@@ -14,7 +14,8 @@
 
 ## 要求
 
-- `dsh web`（DeepSeek Harness 0.2.1-rc.2 及以上）。DSH 桌面版不起 Web 服务，不支持。
+- `dsh web` 或 DSH 桌面版（DeepSeek Harness 0.2.1-rc.2 及以上；桌面版在 0.2.2-rc.2 上验证）。
+- 桌面版装好后，点桌面窗口侧栏底部设置按钮旁的「远程访问」，远程看到的就是这个桌面客户端（同一批会话、文件和设置）。
 - Node.js 22.19 及以上（与 DSH 相同）。
 - 一个 UUMit 账号。
 
@@ -23,6 +24,14 @@
 ```bash
 dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
 ```
+
+桌面版装到 `desktop` 配置里：
+
+```bash
+dsh plugin --profile desktop add @uumit-ai/dsh-uumit-remote@beta
+```
+
+也可以在 DSH 桌面版的插件列表里安装。桌面版会就地启用插件；如果提示需要重启（或安装结果显示失败），重启一次桌面版即可，入口和远程目录浏览会在重启后生效。
 
 装好后重启 `dsh web`。
 

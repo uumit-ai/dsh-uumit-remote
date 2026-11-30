@@ -12,10 +12,10 @@ const source = readFileSync(join(here, '..', 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
 
 // 按 DSH 浏览器端加载器的方式执行：脚本只登记工厂，工厂拿到 require 后返回 cordis 插件导出
-function load(hostname, requireFn = () => ({})) {
+function load(hostname, requireFn = () => ({}), protocol = 'http:') {
   let registered = null
   const window = {
-    location: { hostname },
+    location: { hostname, protocol },
     __ModuleLoader__: { load: (entry) => { registered = entry } },
   }
   vm.runInNewContext(source, { window })
@@ -44,17 +44,42 @@ test('package.json 声明浏览器端：dsh.client 与 ./client 导出', () => {
   assert.ok(pkg.files.includes('client.js'))
 })
 
-test('只在本机地址注册侧栏入口；经 UUMit 打开的远程页面不注册', () => {
+test('只在本机页面注册侧栏入口：回环地址与桌面客户端 dsh-app://app；远程页面不注册', () => {
   const { exports } = load('127.0.0.1')
-  assert.ok(exports.isLocalPage({ hostname: '127.0.0.1' }))
-  assert.ok(exports.isLocalPage({ hostname: 'localhost' }))
-  assert.ok(exports.isLocalPage({ hostname: '[::1]' }))
-  assert.ok(!exports.isLocalPage({ hostname: 'dsh--my-mac.uumit.cn' }))
+  assert.ok(exports.isLocalPage({ hostname: '127.0.0.1', protocol: 'http:' }))
+  assert.ok(exports.isLocalPage({ hostname: 'localhost', protocol: 'http:' }))
+  assert.ok(exports.isLocalPage({ hostname: '[::1]', protocol: 'http:' }))
+  // DSH 桌面客户端主窗口：dsh-app://app，请求由主进程代转到本机 Host
+  assert.ok(exports.isLocalPage({ hostname: 'app', protocol: 'dsh-app:' }))
+  // 同名的浏览器页面不是本机页面
+  assert.ok(!exports.isLocalPage({ hostname: 'app', protocol: 'https:' }))
+  assert.ok(!exports.isLocalPage({ hostname: 'app', protocol: 'http:' }))
+  assert.ok(!exports.isLocalPage({ hostname: 'dsh--my-mac.uumit.cn', protocol: 'https:' }))
+  assert.ok(!exports.isLocalPage(null))
 
-  const remote = load('dsh--my-mac.uumit.cn')
+  const remote = load('dsh--my-mac.uumit.cn', () => ({}), 'https:')
   let injected = 0
   remote.exports.apply({ slots: { inject: () => injected++, register: () => () => {} } })
   assert.equal(injected, 0)
+})
+
+test('桌面客户端页面同样注册入口', () => {
+  const calls = []
+  const desktop = load('app', () => ({}), 'dsh-app:')
+  desktop.exports.apply({
+    slots: {
+      inject: (name, fn) => {
+        calls.push(['inject', name])
+        fn()
+      },
+      register: (spec) => {
+        calls.push(['register', spec])
+        return () => {}
+      },
+    },
+  })
+  assert.deepEqual(plain(calls[0]), ['inject', 'sidebar.footer.action'])
+  assert.deepEqual(plain(calls[1]), ['register', { name: 'sidebar.footer.action', id: 'uumit-remote' }])
 })
 
 test('本机页面把入口注册到 sidebar.footer.action', () => {

@@ -662,8 +662,12 @@ window.__ModuleLoader__.load({
 
     // --- DSH 页面内的入口与弹窗 ---
 
+    // 本机页面：回环地址，或 DSH 桌面客户端的主窗口 dsh-app://app。
+    // 桌面版把该协议下的请求由主进程带 DSH 凭据代转到本机 Host，等价于在本机打开；
+    // 远程页面经 UUMit 域名（http/https）打开，二者都不匹配，所以不会注册入口。
     function isLocalPage(loc) {
       var h = String((loc && loc.hostname) || '').replace(/^\[|\]$/g, '')
+      if (loc && loc.protocol === 'dsh-app:' && h === 'app') return true
       return h === 'localhost' || h === '::1' || /^127\.\d+\.\d+\.\d+$/.test(h)
     }
 
@@ -734,7 +738,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    // cordis 插件（浏览器端）：只在本机地址显示入口；经 UUMit 打开的远程页面不显示
+    // cordis 插件（浏览器端）：只在本机页面（回环地址或桌面客户端 dsh-app://app）显示入口；经 UUMit 打开的远程页面不显示
     module.exports.name = 'uumit-remote'
     module.exports.inject = ['slots']
     module.exports.apply = function apply(ctx) {

@@ -16,7 +16,8 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 
 ## Requirements
 
-- `dsh web`, DeepSeek Harness 0.2.1-rc.2 or later. The DSH desktop app does not run a web server and is not supported.
+- `dsh web`, or the DSH desktop app (DeepSeek Harness 0.2.1-rc.2 or later; the desktop app is verified on 0.2.2-rc.2).
+- In the desktop app, the **Remote access** entry sits next to the settings button at the bottom of the window's sidebar, and the remote page is this same desktop client: the same sessions, files and settings.
 - Node.js 22.19 or later (the same as DSH).
 - A UUMit account.
 
@@ -25,6 +26,14 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 ```bash
 dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
 ```
+
+For the desktop app, install into the `desktop` profile:
+
+```bash
+dsh plugin --profile desktop add @uumit-ai/dsh-uumit-remote@beta
+```
+
+You can also install it from the desktop app's plugin list. The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
 
 Then restart `dsh web`.
 

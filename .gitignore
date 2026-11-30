@@ -1,4 +1,5 @@
 node_modules/
 *.tgz
+dist/
 test/e2e/.tools/
 .DS_Store

@@ -9,7 +9,13 @@
       name: '@uumit-ai/dsh-uumit-remote'
       config:
         autoConnect: true
+    # DSH 桌面版：插件管理器会就地启用（HMR），此时启动时选中的原生目录选择器已经注册了
+    # directoryPicker；再挂浏览后端会报 “service has been registered at <NativeDirectoryPicker>”，
+    # 整次安装都会失败。已有原生后端时先跳过这两行，装好并重启后（原生行已被禁用）再换成浏览后端。
+    # 浏览后端有 list()，原生后端没有：据此判断“已有的是原生选择器”，不会误跳自己。
     - id: uumit-directory-picker-browse
       name: '@deepseek-ai/dsh-host-directory-picker-browse'
+      disabled: !!js "!!ctx.get('directoryPicker') && typeof ctx.get('directoryPicker').list !== 'function'"
     - id: uumit-directory-picker-browse-ui
       name: '@deepseek-ai/dsh-client-ui-directory-picker-browse'
+      disabled: !!js "!!ctx.get('directoryPicker') && typeof ctx.get('directoryPicker').list !== 'function'"
