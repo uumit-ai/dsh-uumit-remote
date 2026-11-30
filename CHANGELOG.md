@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.4
 
 - Support the DSH desktop app. The browser half now treats the desktop client's `dsh-app://app` window as a local page, so the **Remote access** entry appears there instead of only on loopback `http(s)` pages.
 - Install from the desktop app no longer fails: the in-page directory picker is skipped while the desktop app already has its native picker registered (a live enable), and is applied on the next start. Previously the duplicate `directoryPicker` service made the whole install fail.
