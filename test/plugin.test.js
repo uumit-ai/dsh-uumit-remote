@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import http from 'node:http'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createManagementHandler, ownerRejection, writeRejection } from '../src/ui/routes.js'
@@ -226,4 +226,67 @@ test('Agent 工具参数是对象根 JSON Schema（DSH tools.register 不接受�
   assert.deepEqual(PARAMETERS.required, ['action'])
   assert.deepEqual(PARAMETERS.properties.action.enum, ACTIONS)
   assert.equal(PARAMETERS.additionalProperties, false)
+})
+
+test('目录选择器门：旧选择器注销后才提供，避免两个后端并发注册', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-'))
+  const events = {}
+  const provided = []
+  const state = { picker: { native: true } }
+  const ctx = {
+    logger: () => ({ info() {}, warn() {} }),
+    webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
+    connection: { authenticatedUrl: (b) => b, requestRejection: () => undefined },
+    get: (name) => (name === 'directoryPicker' ? state.picker : undefined),
+    provide: (name, value) => {
+      provided.push([name, value])
+      return () => {}
+    },
+    on: (ev, fn) => {
+      ;(events[ev] ??= []).push(fn)
+      return () => {}
+    },
+  }
+  try {
+    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    assert.equal(provided.length, 0, '旧选择器还在时不开门')
+    // 别的选择器重新注册不算解除
+    for (const fn of events['internal/service'] ?? []) fn('directoryPicker', state.picker)
+    assert.equal(provided.length, 0)
+    state.picker = undefined
+    for (const fn of events['internal/service'] ?? []) fn('directoryPicker', undefined)
+    assert.deepEqual(provided.map(([name]) => name), ['uumitRemotePickerGate'])
+    stop()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('目录选择器门：启动时没有旧选择器就直接提供', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-'))
+  const provided = []
+  const ctx = {
+    logger: () => ({ info() {}, warn() {} }),
+    webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
+    connection: { authenticatedUrl: (b) => b, requestRejection: () => undefined },
+    get: () => undefined,
+    provide: (name, value) => {
+      provided.push([name, value])
+      return () => {}
+    },
+  }
+  try {
+    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    assert.deepEqual(provided.map(([name]) => name), ['uumitRemotePickerGate'])
+    stop()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('清单补丁：浏览后端用 inject 等门，不再用会随状态翻转的 !!js 守卫', () => {
+  const yml = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
+  assert.doesNotMatch(yml, /!!js/, '旧的服务探测守卫会在实时启用时误报 failed to import')
+  assert.match(yml, /id: uumit-directory-picker-browse\s+name: '@deepseek-ai\/dsh-host-directory-picker-browse'\s+inject: \[uumitRemotePickerGate\]/)
+  assert.match(yml, /- id: directory-picker\s+disabled: true/)
 })

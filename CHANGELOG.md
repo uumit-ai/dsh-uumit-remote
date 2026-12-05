@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.5
+
+- Installing from the DSH desktop app no longer fails with a bogus "failed to import": the in-page directory picker now waits behind an `inject` gate the plugin opens once the desktop's own picker has actually unregistered. The previous `!!js` condition probed the live `directoryPicker` service while the same patch was disabling it, so the entry was skipped when created and looked enabled (but unloaded) to the installer's activation check, which rolled the whole install back.
+
 ## 0.1.0-beta.4
 
 - Support the DSH desktop app. The browser half now treats the desktop client's `dsh-app://app` window as a local page, so the **Remote access** entry appears there instead of only on loopback `http(s)` pages.

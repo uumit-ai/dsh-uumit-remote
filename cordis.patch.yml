@@ -9,13 +9,14 @@
       name: '@uumit-ai/dsh-uumit-remote'
       config:
         autoConnect: true
-    # DSH 桌面版：插件管理器会就地启用（HMR），此时启动时选中的原生目录选择器已经注册了
-    # directoryPicker；再挂浏览后端会报 “service has been registered at <NativeDirectoryPicker>”，
-    # 整次安装都会失败。已有原生后端时先跳过这两行，装好并重启后（原生行已被禁用）再换成浏览后端。
-    # 浏览后端有 list()，原生后端没有：据此判断“已有的是原生选择器”，不会误跳自己。
+    # 浏览后端不直接启动：它 inject 的 uumitRemotePickerGate 由 uumit-remote 提供，
+    # 而 uumit-remote 要等上面那行停掉的原生/auto 选择器真正注销后才提供。
+    # 插件管理器就地启用（HMR）时，禁用旧选择器的卸载是异步的；直接插入会与仍在注册的
+    # directoryPicker 撞 “service has been registered”，整次安装失败并回滚。
+    # 用条目上的 inject 等待是确定性的：旧服务一注销，它自己就会加载。
     - id: uumit-directory-picker-browse
       name: '@deepseek-ai/dsh-host-directory-picker-browse'
-      disabled: !!js "!!ctx.get('directoryPicker') && typeof ctx.get('directoryPicker').list !== 'function'"
+      inject: [uumitRemotePickerGate]
+    # 浏览器半边只是 UI，不注册服务，不需要等
     - id: uumit-directory-picker-browse-ui
       name: '@deepseek-ai/dsh-client-ui-directory-picker-browse'
-      disabled: !!js "!!ctx.get('directoryPicker') && typeof ctx.get('directoryPicker').list !== 'function'"

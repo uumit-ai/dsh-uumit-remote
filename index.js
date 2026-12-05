@@ -18,6 +18,48 @@ export const name = 'uumit-remote'
 // cordis 的 inject 只有必需服务；Agent 工具在 tools 服务可用时经 ctx.inject 挂载，缺失时不影响插件启动
 export const inject = ['webServer', 'connection']
 
+// 目录选择器接管：补丁禁用了宿主自带的选择器（桌面版是原生/auto 后端），浏览后端条目以
+// `inject: [uumitRemotePickerGate]` 等本服务放行。只在旧选择器真正注销之后才提供，
+// 否则实时启用时两个后端并发注册，cordis 会报 “service has been registered”，整次安装失败。
+const PICKER_GATE = 'uumitRemotePickerGate'
+
+function releasePickerGate(ctx, log) {
+  if (typeof ctx.get !== 'function' || typeof ctx.provide !== 'function') return
+  const picker = () => {
+    try {
+      return ctx.get('directoryPicker')
+    } catch {
+      return undefined
+    }
+  }
+  const open = () => {
+    if (picker() !== undefined) return
+    try {
+      ctx.provide(PICKER_GATE, {})
+    } catch (err) {
+      log.warn?.(`directory picker gate not provided: ${err && err.message}`)
+    }
+  }
+  if (picker() === undefined) {
+    open()
+    return
+  }
+  // 已有选择器：等它随补丁禁用而注销；之后仍可能有别的提供者，open 里再确认一次
+  let opened = false
+  let off
+  const onService = (name, value) => {
+    if (opened || name !== 'directoryPicker' || value !== undefined) return
+    opened = true
+    try {
+      if (typeof off === 'function') off()
+    } catch {
+      // 监听器已随上下文释放
+    }
+    open()
+  }
+  if (typeof ctx.on === 'function') off = ctx.on('internal/service', onService)
+}
+
 function loggerOf(ctx) {
   if (ctx && typeof ctx.logger === 'function') {
     try {
@@ -31,6 +73,7 @@ function loggerOf(ctx) {
 
 export function apply(ctx, config = {}) {
   const log = loggerOf(ctx)
+  releasePickerGate(ctx, log)
   const origin = () => ctx.webServer.getOrigin()
   const store = new Store(config.home || defaultHome())
   const innerAuth = new InnerAuth(ctx.connection, origin)
