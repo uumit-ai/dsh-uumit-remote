@@ -39,18 +39,46 @@ function isLoopbackHostHeader(host) {
   return h === 'localhost' || h === '::1' || /^127\.\d+\.\d+\.\d+$/.test(h)
 }
 
-/** 本机主人判定；返回拒绝状态码或 0。 */
+/**
+ * 本机主人判定；返回拒绝状态码或 0。
+ * DSH 0.3 的 connection 服务用 admit(request) 返回 { rejection } / { peer }；
+ * 0.2 用 requestRejection(request) 直接返回拒绝状态码，保留兼容。
+ */
 export function ownerRejection(req, connection) {
   if (req.headers[REMOTE_MARKER_HEADER] !== undefined) return 403
   if (!isLoopbackAddress(req.socket?.remoteAddress) || !isLoopbackHostHeader(req.headers.host)) return 403
-  if (!connection || typeof connection.requestRejection !== 'function') return 403
-  let rejection
+  if (!connection) return 403
+  let request
   try {
-    rejection = connection.requestRejection({ headers: req.headers })
+    request = {
+      headers: req.headers,
+      method: req.method,
+      url: new URL(req.url || '/', 'http://local'),
+      transport: 'http',
+      ...(req.socket ? { socket: req.socket } : {}),
+    }
   } catch {
     return 403
   }
-  return rejection === undefined ? 0 : rejection
+  try {
+    if (typeof connection.admit === 'function') {
+      const admission = connection.admit(request)
+      if (!admission || typeof admission !== 'object') return 403
+      if (Object.prototype.hasOwnProperty.call(admission, 'rejection')) {
+        return typeof admission.rejection === 'number' ? admission.rejection : 403
+      }
+      if (!admission.peer) return 401
+      const kind = admission.peer.principal && admission.peer.principal.kind
+      return kind === undefined || kind === 'owner' ? 0 : 403
+    }
+    if (typeof connection.requestRejection === 'function') {
+      const rejection = connection.requestRejection(request)
+      return rejection === undefined ? 0 : rejection
+    }
+  } catch {
+    return 403
+  }
+  return 403
 }
 
 /** 写操作的跨站防护：自定义请求头 + 同源抓取元数据 + JSON。 */
@@ -124,7 +152,7 @@ const UNAUTHORIZED_PAGE = `<!doctype html><html lang="zh-CN"><head><meta charset
 /**
  * @param {object} o
  * @param {import('../agent.js').RemoteAgent} o.agent
- * @param {{requestRejection: Function}} o.connection
+ * @param {{admit?: Function, requestRejection?: Function}} o.connection
  * @param {object} [o.log]
  */
 export function createManagementHandler({ agent, connection, log = {} }) {

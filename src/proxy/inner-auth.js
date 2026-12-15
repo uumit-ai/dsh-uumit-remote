@@ -1,5 +1,7 @@
-// DSH 内部凭据：插件在 DSH 进程内用 connection.authenticatedUrl() 兑换一次与回环地址绑定的 dsh-auth-* Cookie，
+// DSH 内部凭据：插件在 DSH 进程内兑换一次与回环地址绑定的 dsh-auth-* Cookie，
 // 只留在内存里，附在转发到 DSH 的请求上；DSH 返回 401 时作废重换。浏览器永远拿不到它。
+// 入口地址：DSH 0.2 由 connection.authenticatedUrl() 提供；0.3 移除了该方法，
+// 改由认证插件监听 webServer 上的 webserver/entry-url 事件并追加入口 URL。
 import http from 'node:http'
 import https from 'node:https'
 
@@ -35,14 +37,47 @@ export function parseAuthCookies(setCookies) {
   return pairs.join('; ')
 }
 
+/**
+ * 取带启动 token 的本机入口地址。优先用 0.2 的 connection.authenticatedUrl()，
+ * 不存在时（0.3+）向 webserver/entry-url 事件收集认证插件追加的入口。
+ */
+export function resolveAuthenticatedUrl({ connection, ctx, baseUrl }) {
+  if (connection && typeof connection.authenticatedUrl === 'function') {
+    return connection.authenticatedUrl(baseUrl)
+  }
+  if (ctx && typeof ctx.emit === 'function' && ctx.webServer) {
+    const entries = []
+    try {
+      ctx.emit(ctx.webServer, 'webserver/entry-url', baseUrl, entries)
+    } catch (err) {
+      throw new InnerAuthError(`entry url lookup failed: ${err && err.message}`)
+    }
+    const baseOrigin = new URL(baseUrl).origin
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      if (!entry || typeof entry.url !== 'string') continue
+      let url
+      try {
+        url = new URL(entry.url)
+      } catch {
+        continue
+      }
+      if (url.origin !== baseOrigin || url.pathname !== '/' || !url.searchParams.get('token')) continue
+      return url.href
+    }
+  }
+  throw new InnerAuthError('authenticated url unavailable')
+}
+
 export class InnerAuth {
   /**
-   * @param {{authenticatedUrl: (base: string) => string}} connection DSH 的 connection 服务
+   * @param {{authenticatedUrl?: (base: string) => string}} connection DSH 的 connection 服务（0.2）
    * @param {() => string} origin DSH 自己的监听地址，例如 http://127.0.0.1:3080
+   * @param {{ctx?: object}} [options] 0.3+ 需要 ctx 以发出 webserver/entry-url 事件
    */
-  constructor(connection, origin) {
+  constructor(connection, origin, options = {}) {
     this.connection = connection
     this.origin = origin
+    this.ctx = options.ctx
     this.cookie = null
     this.pending = null
   }
@@ -63,7 +98,13 @@ export class InnerAuth {
 
   async _exchange() {
     const origin = this.origin()
-    const target = new URL(this.connection.authenticatedUrl(`${origin}/`))
+    let target
+    try {
+      target = new URL(resolveAuthenticatedUrl({ connection: this.connection, ctx: this.ctx, baseUrl: `${origin}/` }))
+    } catch (err) {
+      if (err instanceof InnerAuthError) throw err
+      throw new InnerAuthError(`invalid authenticated url: ${err && err.message}`)
+    }
     if (target.origin !== new URL(origin).origin || target.pathname !== '/') throw new InnerAuthError('authenticated url does not point at this server')
     const transport = target.protocol === 'https:' ? https : http
     const res = await new Promise((resolve, reject) => {

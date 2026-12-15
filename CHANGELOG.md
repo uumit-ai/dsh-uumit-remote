@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-beta.7
+
+- Fix the in-page management panel on DeepSeek Harness 0.3: DSH 0.3's `connection.admit()` reads `connection.authentication`, which Cordis only allows from a context that injected it. The plugin now obtains the connection through an optional `connection.authentication` child context (falling back to DSH 0.2's `connection.requestRejection()` when absent), so `ownerRejection` works on both versions.
+
+## 0.1.0-beta.6
+
+- Support DeepSeek Harness 0.3.0-rc.2. DSH 0.3 removed `connection.authenticatedUrl()` and `connection.requestRejection()` from its connection service, which broke remote pages (all proxied requests returned 503) and the in-page management panel (all API calls returned 403). The plugin now obtains the token entry URL through the `webserver/entry-url` event and checks the local owner through `connection.admit()`, while keeping fallbacks for DSH 0.2.x.
+- Register the local management route as `auth: 'anonymous'` on DSH 0.3, whose web server requires authentication on routes by default; the plugin still enforces its own local-owner check.
+
 ## 0.1.0-beta.5
 
 - Installing from the DSH desktop app no longer fails with a bogus "failed to import": the in-page directory picker now waits behind an `inject` gate the plugin opens once the desktop's own picker has actually unregistered. The previous `!!js` condition probed the live `directoryPicker` service while the same patch was disabling it, so the entry was skipped when created and looked enabled (but unloaded) to the installer's activation check, which rolled the whole install back.

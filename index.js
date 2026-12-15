@@ -60,6 +60,35 @@ function releasePickerGate(ctx, log) {
   if (typeof ctx.on === 'function') off = ctx.on('internal/service', onService)
 }
 
+// DSH 0.3 的 connection.admit() 内部会读取 connection.authentication，cordis 要求调用方上下文
+// 声明该依赖；0.2 没有这个服务，所以用子上下文可选注入：有则拿到可调用 admit 的 connection 代理，
+// 没有则继续走 0.2 的 requestRejection。
+function managementConnection(ctx) {
+  let connection = ctx.connection
+  if (typeof ctx.inject === 'function') {
+    try {
+      ctx.inject(['connection.authentication'], (sub) => {
+        connection = sub.connection
+        if (typeof sub.on === 'function') {
+          sub.on('dispose', () => {
+            connection = ctx.connection
+          })
+        }
+      })
+    } catch {
+      // 旧版没有 connection.authentication，沿用原 connection
+    }
+  }
+  const initial = ctx.connection
+  const view = {}
+  if (initial && typeof initial.requestRejection === 'function') {
+    view.requestRejection = (request) => connection.requestRejection(request)
+  } else if (initial && typeof initial.admit === 'function') {
+    view.admit = (request) => connection.admit(request)
+  }
+  return view
+}
+
 function loggerOf(ctx) {
   if (ctx && typeof ctx.logger === 'function') {
     try {
@@ -76,7 +105,7 @@ export function apply(ctx, config = {}) {
   releasePickerGate(ctx, log)
   const origin = () => ctx.webServer.getOrigin()
   const store = new Store(config.home || defaultHome())
-  const innerAuth = new InnerAuth(ctx.connection, origin)
+  const innerAuth = new InnerAuth(ctx.connection, origin, { ctx })
   const proxy = new LoopbackProxy({ origin, innerAuth, log })
   const tunnelServer = createTunnelServer(proxy, log)
   const agent = new RemoteAgent({
@@ -89,11 +118,14 @@ export function apply(ctx, config = {}) {
   })
 
   const disposers = []
-  const handler = createManagementHandler({ agent, connection: ctx.connection, log })
+  const handler = createManagementHandler({ agent, connection: managementConnection(ctx), log })
   disposers.push(
     ctx.webServer.register({
       kind: 'prefix',
       path: LOCAL_ONLY_PREFIX,
+      // DSH 0.3 起路由默认要求已认证 Peer；本页由插件自己的 ownerRejection 校验本机主人，
+      // 这里与 0.2 保持一致，避免 0.2 没有 auth 字段、0.3 又叠加一层路由认证。
+      auth: 'anonymous',
       handler: (req, res) =>
         handler(req, res).catch((err) => {
           log.warn?.(`management page failed: ${err && err.message}`)

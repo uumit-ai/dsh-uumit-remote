@@ -70,6 +70,9 @@ async function serve(handler) {
 }
 
 const authed = { requestRejection: (r) => (String(r.headers.cookie || '').includes('dsh-auth-x=1') ? undefined : 401) }
+const authed03 = {
+  admit: (r) => (String(r.headers.cookie || '').includes('dsh-auth-x=1') ? { peer: { principal: { kind: 'owner' } } } : { rejection: 401 }),
+}
 const cookie = { cookie: 'dsh-auth-x=1' }
 const write = { ...cookie, 'content-type': 'application/json', 'x-uumit-remote-ui': '1', 'sec-fetch-site': 'same-origin' }
 
@@ -85,6 +88,35 @@ test('管理页保护：远程标记、非回环 Host、无 DSH 凭据都拒绝�
   assert.equal(writeRejection({ headers: { 'content-type': 'application/json' } }), 403)
   assert.equal(writeRejection({ headers: { 'x-uumit-remote-ui': '1', 'content-type': 'application/json', 'sec-fetch-site': 'cross-site' } }), 403)
   assert.equal(writeRejection({ headers: { 'x-uumit-remote-ui': '1', 'content-type': 'text/plain' } }), 415)
+})
+
+test('管理页保护（DSH 0.3）：用 connection.admit 校验本机主人', () => {
+  const base = { socket: { remoteAddress: '127.0.0.1' }, headers: { host: '127.0.0.1:3080', cookie: 'dsh-auth-x=1' } }
+  assert.equal(ownerRejection(base, authed03), 0)
+  assert.equal(ownerRejection({ ...base, headers: { host: '127.0.0.1:3080' } }, authed03), 401)
+  const nonOwner = { admit: () => ({ peer: { principal: { kind: 'guest' } } }) }
+  assert.equal(ownerRejection(base, nonOwner), 403)
+  const rejected = { admit: () => ({ rejection: 403 }) }
+  assert.equal(ownerRejection(base, rejected), 403)
+  const broken = { admit: () => { throw new Error('boom') } }
+  assert.equal(ownerRejection(base, broken), 403)
+  assert.equal(ownerRejection(base, { admit: () => null }), 403)
+})
+
+test('管理页（DSH 0.3）：connection.admit 下状态接口正常，无凭据返回 401', async () => {
+  const agent = new StubAgent()
+  const s = await serve(createManagementHandler({ agent, connection: authed03 }))
+  try {
+    const noAuth = await s.call('GET', '/uumit-remote/api/status')
+    assert.equal(noAuth.status, 401)
+    const st = await s.call('GET', '/uumit-remote/api/status', { headers: cookie })
+    assert.equal(st.status, 200)
+    assert.equal(st.json.data.state, 'paired')
+    const granted = await s.call('POST', '/uumit-remote/api/exposure', { headers: write, body: '{"tier":"granted"}' })
+    assert.equal(granted.status, 200)
+  } finally {
+    s.close()
+  }
 })
 
 test('管理页：页面带 CSP，状态与设置谁能用，所有人必须确认', async () => {
@@ -196,8 +228,9 @@ test('插件入口：注册管理路由、首页注入与工具，释放时清�
       handlers[ev] = fn
     },
   }
-  // 模拟 cordis：tools 可用时以子上下文调用回调
+  // 模拟 cordis：connection.authentication（0.3）不可用则不回调；tools 可用时以子上下文调用回调
   ctx.inject = (deps, cb) => {
+    if (deps[0] === 'connection.authentication') return
     assert.deepEqual(deps, ['tools'])
     const sub = { tools: ctx.tools, on: (ev, fn) => (handlers[`tool:${ev}`] = fn) }
     cb(sub)
@@ -206,7 +239,7 @@ test('插件入口：注册管理路由、首页注入与工具，释放时清�
     assert.deepEqual(plugin.inject, ['webServer', 'connection'])
     assert.equal(plugin.name, 'uumit-remote')
     const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
-    assert.deepEqual(routes.map((r) => [r.kind, r.path]), [['prefix', '/uumit-remote']])
+    assert.deepEqual(routes.map((r) => [r.kind, r.path, r.auth]), [['prefix', '/uumit-remote', 'anonymous']])
     assert.equal(handlers['webserver/index-inject'], undefined, 'no floating entry injected into DSH index')
     assert.equal(handlers.tool.name, 'uumit_remote_access')
     const res = await handlers.tool.execute({ action: 'status' })
@@ -215,6 +248,71 @@ test('插件入口：注册管理路由、首页注入与工具，释放时清�
     handlers['tool:dispose']()
     assert.equal(unregistered, 1)
     assert.equal(toolDisposed, 1)
+    stop()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('插件入口（DSH 0.3）：没有旧 connection 方法时注册为匿名路由并由 admit 校验主人', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-plugin-03-'))
+  const routes = []
+  const events = {}
+  const rawConnection = {
+    admit: () => {
+      throw new Error('cannot get property "connection.authentication" without inject')
+    },
+  }
+  const ctx = {
+    logger: () => ({ info() {}, warn() {} }),
+    webServer: {
+      getOrigin: () => 'http://127.0.0.1:3999',
+      register: (r) => {
+        routes.push(r)
+        return () => {}
+      },
+    },
+    // 直接调用未注入 connection.authentication 的 connection 会抛错；应使用子上下文里的 connection
+    connection: rawConnection,
+    emit: (subject, event, baseUrl, entries) => {
+      if (event === 'webserver/entry-url') entries.push({ label: 'dsh web', url: `${baseUrl}?token=launch`, open: true })
+    },
+    inject: (deps, cb) => {
+      if (deps[0] === 'connection.authentication') return cb({ connection: authed03, on: () => () => {} })
+      assert.deepEqual(deps, ['tools'])
+    },
+    on: (ev, fn) => {
+      ;(events[ev] ??= []).push(fn)
+    },
+  }
+  try {
+    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    assert.equal(routes.length, 1)
+    assert.equal(routes[0].auth, 'anonymous')
+    const call = (headers) =>
+      new Promise((resolve) => {
+        const req = {
+          url: '/uumit-remote/api/status',
+          method: 'GET',
+          headers: { host: '127.0.0.1:3999', ...headers },
+          socket: { remoteAddress: '127.0.0.1' },
+        }
+        const res = {
+          headersSent: false,
+          writeHead(status) {
+            this.status = status
+          },
+          end(body) {
+            resolve({ status: this.status, body })
+          },
+        }
+        routes[0].handler(req, res)
+      })
+    const ok = await call({ cookie: 'dsh-auth-x=1' })
+    assert.equal(ok.status, 200)
+    assert.equal(JSON.parse(ok.body).data.state, 'unpaired')
+    const denied = await call({})
+    assert.equal(denied.status, 401)
     stop()
   } finally {
     rmSync(dir, { recursive: true, force: true })

@@ -16,7 +16,7 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 
 ## Requirements
 
-- `dsh web`, or the DSH desktop app (DeepSeek Harness 0.2.1-rc.2 or later; the desktop app is verified on 0.2.2-rc.2).
+- `dsh web`, or the DSH desktop app (DeepSeek Harness 0.2.1-rc.2 or later; the desktop app is verified on 0.2.2-rc.2 and 0.3.0-rc.2).
 - In the desktop app, the **Remote access** entry sits next to the settings button at the bottom of the window's sidebar, and the remote page is this same desktop client: the same sessions, files and settings.
 - Node.js 22.19 or later (the same as DSH).
 - A UUMit account.

@@ -12,7 +12,7 @@ import {
   canonicalAuthority,
   isLocalOnlyPath,
 } from '../src/proxy/gate.js'
-import { parseAuthCookies, InnerAuth } from '../src/proxy/inner-auth.js'
+import { parseAuthCookies, InnerAuth, InnerAuthError, resolveAuthenticatedUrl } from '../src/proxy/inner-auth.js'
 import { LoopbackProxy, createTunnelServer, cleanPath } from '../src/proxy/loopback.js'
 import { serviceEntry } from '../src/control/entry.js'
 
@@ -93,6 +93,34 @@ test('内部凭据：只接受 HttpOnly、SameSite=Strict 的 dsh-auth-*', () =>
   assert.throws(() => parseAuthCookies([]))
 })
 
+test('内部凭据入口地址：0.2 用 connection.authenticatedUrl，0.3 从 webserver/entry-url 事件收集', () => {
+  const base = 'http://127.0.0.1:3080/'
+  const legacy = { authenticatedUrl: (b) => `${b}?token=old` }
+  assert.equal(resolveAuthenticatedUrl({ connection: legacy, ctx: null, baseUrl: base }), `${base}?token=old`)
+
+  const seen = []
+  const ctx = {
+    webServer: { fake: true },
+    emit: (subject, event, baseUrl, entries) => {
+      seen.push([subject, event, baseUrl])
+      entries.push(
+        { label: 'other', url: 'http://127.0.0.1:9999/?token=wrong-origin', open: false },
+        { label: 'no-token', url: 'http://127.0.0.1:3080/' },
+        { label: 'bad-path', url: 'http://127.0.0.1:3080/app?token=wrong-path' },
+        { label: 'dsh web', url: `${baseUrl}?token=new`, open: true },
+      )
+    },
+  }
+  assert.equal(resolveAuthenticatedUrl({ connection: {}, ctx, baseUrl: base }), `${base}?token=new`)
+  assert.deepEqual(seen, [[ctx.webServer, 'webserver/entry-url', base]])
+
+  const emptyCtx = { webServer: {}, emit: (_s, _e, _b, entries) => entries.push({ label: 'x', url: base }) }
+  assert.throws(() => resolveAuthenticatedUrl({ connection: {}, ctx: emptyCtx, baseUrl: base }), InnerAuthError)
+  assert.throws(() => resolveAuthenticatedUrl({ connection: {}, ctx: null, baseUrl: base }), InnerAuthError)
+  const brokenCtx = { webServer: {}, emit: () => { throw new Error('boom') } }
+  assert.throws(() => resolveAuthenticatedUrl({ connection: {}, ctx: brokenCtx, baseUrl: base }), /entry url lookup failed/)
+})
+
 // --- 端到端：假 DSH + 回环代理 + 进程内服务器 ---
 
 function fakeDSH() {
@@ -141,11 +169,19 @@ function fakeDSH() {
   )
 }
 
-async function harness(initial = { service: 'dsh', tier: 'private', proxy: 'my-mac--dsh', entry }) {
+async function harness(initial = { service: 'dsh', tier: 'private', proxy: 'my-mac--dsh', entry }, options = {}) {
   let rule = initial
   const dsh = await fakeDSH()
-  const connection = { authenticatedUrl: (base) => `${base}?token=launch` }
-  const innerAuth = new InnerAuth(connection, () => dsh.origin)
+  const innerAuth = options.dsh03
+    ? new InnerAuth({}, () => dsh.origin, {
+        ctx: {
+          webServer: {},
+          emit: (_subject, event, baseUrl, entries) => {
+            if (event === 'webserver/entry-url') entries.push({ label: 'dsh web', url: `${baseUrl}?token=launch`, open: true })
+          },
+        },
+      })
+    : new InnerAuth({ authenticatedUrl: (base) => `${base}?token=launch` }, () => dsh.origin)
   const proxy = new LoopbackProxy({ origin: () => dsh.origin, innerAuth })
   const tunnel = createTunnelServer(proxy)
   const front = net.createServer((sock) => tunnel.accept(sock, () => rule))
@@ -182,6 +218,20 @@ const ownerHeaders = {
   'x-uumit-public-proto': 'https',
   'x-forwarded-for': '203.0.113.9',
 }
+
+test('回环代理（DSH 0.3）：connection 没有 authenticatedUrl 时用 webserver/entry-url 获取入口', async () => {
+  const h = await harness(undefined, { dsh03: true })
+  try {
+    const r = await h.request('/', { ...ownerHeaders, accept: 'text/html' })
+    assert.equal(r.status, 200)
+    assert.equal(h.dsh.issued(), 1)
+    const seen = h.dsh.seen.at(-1)
+    assert.equal(seen.headers.cookie, 'dsh-auth-test=c1')
+    assert.equal(seen.url, '/')
+  } finally {
+    h.close()
+  }
+})
 
 test('回环代理：改写为本机形态、附内部凭据、删除 Set-Cookie、首页注入宿主模式', async () => {
   const h = await harness()
