@@ -49,7 +49,7 @@ test('SemVer 比较：预发布优先级与稳定版边界', () => {
 })
 
 test('打包白名单包含运行所需文件', () => {
-  for (const f of ['index.js', 'client.js', 'cordis.patch.yml', 'README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'COMPATIBILITY.md']) {
+  for (const f of ['index.js', 'client.js', 'cordis.patch.yml', 'README.md', 'README.en.md', 'CHANGELOG.md', 'COMPATIBILITY.md']) {
     assert.ok(pkg.files.includes(f), `missing ${f}`)
   }
   assert.ok(pkg.files.includes('src/**/*.js'))

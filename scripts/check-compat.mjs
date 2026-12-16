@@ -30,7 +30,7 @@ if (pkg.engines?.dsh) {
     if (!satisfiesRange(v, pkg.engines.dsh)) fail(`engines.dsh unexpectedly blocks future DSH ${v}`)
   }
 }
-for (const f of ['index.js', 'client.js', 'cordis.patch.yml', 'README.md', 'README.zh-CN.md', 'COMPATIBILITY.md']) {
+for (const f of ['index.js', 'client.js', 'cordis.patch.yml', 'README.md', 'README.en.md', 'COMPATIBILITY.md']) {
   if (!pkg.files?.includes(f)) fail(`package.json files missing ${f}`)
 }
 if (process.exitCode) process.exit(process.exitCode)

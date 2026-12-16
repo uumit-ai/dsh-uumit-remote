@@ -42,7 +42,7 @@
     "src/**/*.html",
     "src/**/*.css",
     "README.md",
-    "README.zh-CN.md",
+    "README.en.md",
     "COMPATIBILITY.md",
     "CHANGELOG.md",
     "NOTICE",
