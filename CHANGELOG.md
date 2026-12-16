@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0-beta.8
+
+- Declare DSH compatibility at the top-level `engines.dsh` with a lower bound only (`>=0.2.1-rc.2`): older hosts are rejected, while newer DSH versions are tried instead of being blocked by an untested upper bound.
+- Add a safe startup shell and runtime capability probing. Missing host APIs now enter a degraded mode that keeps the management page and reports what is missing instead of crashing or doing nothing.
+- Report plugin version, DSH runtime version, host kind (`web` / `desktop`) and Node version to UUMit, and show platform-provided update/compatibility notices in the panel.
+- Update action opens DSH's plugin detail page through `pluginNavigation.openBundle`, with a copyable command or desktop instructions as fallback; reminders can be dismissed per version/host.
+- Keep `$DSH_HOME/uumit-remote` shared between Web and Desktop, but allow only one active tunnel: auto-connect does not take over, manual reconnect can, and stale owners are reclaimed.
+- Add per-host installation/update guidance and `COMPATIBILITY.md`.
+- Register cleanup with Cordis `ctx.effect`: disabling, updating or removing the plugin now stops its tunnel and releases the active-host lock instead of leaving old instances running.
+- On the first local load after installation, when this computer is not paired yet and the guide has not been seen, automatically open the panel with a three-step onboarding card. It does not auto-open when already paired, degraded, or on remote pages.
+
 ## 0.1.0-beta.7
 
 - Fix the in-page management panel on DeepSeek Harness 0.3: DSH 0.3's `connection.admit()` reads `connection.authentication`, which Cordis only allows from a context that injected it. The plugin now obtains the connection through an optional `connection.authentication` child context (falling back to DSH 0.2's `connection.requestRejection()` when absent), so `ownerRejection` works on both versions.

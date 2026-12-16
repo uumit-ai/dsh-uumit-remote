@@ -16,7 +16,7 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 
 ## Requirements
 
-- `dsh web`, or the DSH desktop app (DeepSeek Harness 0.2.1-rc.2 or later; the desktop app is verified on 0.2.2-rc.2 and 0.3.0-rc.2).
+- `dsh web`, or the DSH desktop app (minimum DeepSeek Harness `0.2.1-rc.2`; see [COMPATIBILITY.md](COMPATIBILITY.md) for verified hosts). There is no tested upper bound: newer DSH versions are tried, and the plugin shows a degraded notice if required host capabilities are missing.
 - In the desktop app, the **Remote access** entry sits next to the settings button at the bottom of the window's sidebar, and the remote page is this same desktop client: the same sessions, files and settings.
 - Node.js 22.19 or later (the same as DSH).
 - A UUMit account.
@@ -27,13 +27,9 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
 ```
 
-For the desktop app, install into the `desktop` profile:
+For the desktop app, install or update from the app's **Settings → Plugins** page (the web CLI and desktop runtimes can be different versions, so do not manage the reserved `desktop` profile with an older global `dsh`). The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
 
-```bash
-dsh plugin --profile desktop add @uumit-ai/dsh-uumit-remote@beta
-```
-
-You can also install it from the desktop app's plugin list. The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
+When the panel shows a new-version or incompatibility notice, click **Open plugin page** to let DSH update the plugin (rollback on failure), or copy the shown command. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 Then restart `dsh web`.
 
@@ -50,6 +46,8 @@ To uninstall:
 ```bash
 dsh plugin --profile web remove @uumit-ai/dsh-uumit-remote
 ```
+
+On the first local load after installation, if this computer is not paired yet, the panel opens once with a short three-step guide. It does not auto-open again after the guide has been seen, when already paired, or on remote pages.
 
 The plugin is plain JavaScript with no runtime dependencies and no build step. The browser half (`client.js`) is written directly in the factory format the DSH module loader expects; React comes from the DSH page.
 
@@ -77,7 +75,7 @@ Override the entry with `id: uumit-remote` in the profile's `cordis.patch.yml`. 
 | `serviceName` | `dsh` | Name of the registered app |
 | `deviceName` | `<hostname> · DSH` | Computer name shown on UUMit. Can also be set with `UUMIT_DEVICE_NAME` |
 | `autoConnect` | `true` | Bring a connected computer online when DSH starts. Never starts pairing on its own |
-| `home` | `$DSH_HOME/uumit-remote` | Local state directory |
+| `home` | `$DSH_HOME/uumit-remote` | Local state directory; shared by web and desktop, with an active-host lock keeping one tunnel |
 
 Test-only switches: `UUMIT_TUNNEL_INSECURE_TLS=1` skips verification of the tunnel node certificate, `UUMIT_TUNNEL_CA_FILE` sets a node CA file, and `UUMIT_WEB_BASE` sets the website base URL.
 

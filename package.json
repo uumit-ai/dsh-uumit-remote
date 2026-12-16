@@ -1,6 +1,6 @@
 {
   "name": "@uumit-ai/dsh-uumit-remote",
-  "version": "0.1.0-beta.7",
+  "version": "0.1.0-beta.8",
   "description": "DeepSeek Harness plugin: open your DSH from your phone or any computer through UUMit, with pairing, access control and invitations. No desktop client needed.",
   "keywords": [
     "deepseek-harness",
@@ -43,17 +43,16 @@
     "src/**/*.css",
     "README.md",
     "README.zh-CN.md",
+    "COMPATIBILITY.md",
     "CHANGELOG.md",
     "NOTICE",
     "LICENSE"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.1-rc.2"
   },
   "dsh": {
-    "engines": {
-      "dsh": ">=0.2.1-rc.2"
-    },
     "bundle": {
       "patch": "./cordis.patch.yml"
     },

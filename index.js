@@ -1,8 +1,5 @@
 // UUMit 远程访问 DSH 纯插件：插件在 DSH 进程内连上 UUMit 通道，
 // 把 DSH 自己的网页登记为应用。浏览器端（client.js）在侧栏底部放入口，主人在 DSH 页面内的面板里连接、选择谁能用、邀请与授权。
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { RemoteAgent } from './src/agent.js'
 import { Store, defaultHome } from './src/control/store.js'
 import { InnerAuth } from './src/proxy/inner-auth.js'
@@ -10,10 +7,11 @@ import { LoopbackProxy, createTunnelServer } from './src/proxy/loopback.js'
 import { LOCAL_ONLY_PREFIX } from './src/proxy/gate.js'
 import { createManagementHandler } from './src/ui/routes.js'
 import { registerTool } from './src/tool.js'
+import { detectHost, PACKAGE, VERSION } from './src/compat/host.js'
+import { probeCapabilities } from './src/compat/capabilities.js'
+import { evaluateCompatibility, publicCompat } from './src/compat/guard.js'
 
-const here = dirname(fileURLToPath(import.meta.url))
-export const VERSION = JSON.parse(readFileSync(join(here, 'package.json'), 'utf8')).version
-
+export { VERSION }
 export const name = 'uumit-remote'
 // cordis 的 inject 只有必需服务；Agent 工具在 tools 服务可用时经 ctx.inject 挂载，缺失时不影响插件启动
 export const inject = ['webServer', 'connection']
@@ -24,7 +22,7 @@ export const inject = ['webServer', 'connection']
 const PICKER_GATE = 'uumitRemotePickerGate'
 
 function releasePickerGate(ctx, log) {
-  if (typeof ctx.get !== 'function' || typeof ctx.provide !== 'function') return
+  if (typeof ctx?.get !== 'function' || typeof ctx?.provide !== 'function') return
   const picker = () => {
     try {
       return ctx.get('directoryPicker')
@@ -69,11 +67,11 @@ function managementConnection(ctx) {
     try {
       ctx.inject(['connection.authentication'], (sub) => {
         connection = sub.connection
-        if (typeof sub.on === 'function') {
-          sub.on('dispose', () => {
-            connection = ctx.connection
-          })
+        const reset = () => {
+          connection = ctx.connection
         }
+        if (typeof sub.effect === 'function') sub.effect(() => reset)
+        else if (typeof sub.on === 'function') sub.on('dispose', reset)
       })
     } catch {
       // 旧版没有 connection.authentication，沿用原 connection
@@ -100,9 +98,146 @@ function loggerOf(ctx) {
   return console
 }
 
-export function apply(ctx, config = {}) {
-  const log = loggerOf(ctx)
-  releasePickerGate(ctx, log)
+function safeOrigin(ctx) {
+  try {
+    return typeof ctx?.webServer?.getOrigin === 'function' ? ctx.webServer.getOrigin() : null
+  } catch {
+    return null
+  }
+}
+
+function disposeAll(disposers) {
+  for (const d of disposers.splice(0)) {
+    try {
+      d()
+    } catch {
+      // 已随上下文释放
+    }
+  }
+}
+
+function onDispose(ctx, stop) {
+  if (typeof ctx?.effect === 'function') {
+    try {
+      ctx.effect(() => stop)
+      return
+    } catch {
+      // 旧版 Cordis 回落到 dispose 事件
+    }
+  }
+  if (typeof ctx?.on === 'function') {
+    try {
+      ctx.on('dispose', stop)
+    } catch {
+      // 监听器注册失败时仍返回 stop 供调用方释放
+    }
+  }
+}
+
+function mountTool(ctx, agent, origin) {
+  const mount = (sub) => {
+    try {
+      const d = registerTool(sub, agent, origin)
+      if (typeof d !== 'function') return
+      if (typeof sub.effect === 'function') sub.effect(() => d)
+      else if (typeof sub.on === 'function') sub.on('dispose', d)
+    } catch (err) {
+      // 工具注册失败不影响远程访问与降级提示
+    }
+  }
+  if (typeof ctx.inject === 'function') {
+    try {
+      ctx.inject(['tools'], mount)
+      return
+    } catch {
+      // 回落到直接读取
+    }
+  }
+  if (ctx.tools) mount(ctx)
+}
+
+function registerManagementRoute(ctx, handler, disposers, log) {
+  if (typeof ctx?.webServer?.register !== 'function') return false
+  try {
+    const dispose = ctx.webServer.register({
+      kind: 'prefix',
+      path: LOCAL_ONLY_PREFIX,
+      // DSH 0.3 起路由默认要求已认证 Peer；本页由插件自己的 ownerRejection 校验本机主人，
+      // 这里与 0.2 保持一致，避免 0.2 没有 auth 字段、0.3 又叠加一层路由认证。
+      auth: 'anonymous',
+      handler: (req, res) =>
+        Promise.resolve()
+          .then(() => handler(req, res))
+          .catch((err) => {
+            log.warn?.(`management page failed: ${err && err.message}`)
+            if (!res.headersSent) res.writeHead(500)
+            res.end()
+          }),
+    })
+    if (typeof dispose === 'function') disposers.push(dispose)
+    return true
+  } catch (err) {
+    log.warn?.(`management route unavailable: ${err && err.message}`)
+    return false
+  }
+}
+
+function degradedAgent(compat, config, origin) {
+  const unavailable = () => Promise.reject(Object.assign(new Error('插件与当前 DSH 不兼容，相关操作已暂停'), { status: 503, code: 'PLUGIN_UNAVAILABLE' }))
+  const baseApi = typeof config?.apiBase === 'string' && config.apiBase.trim() ? config.apiBase.trim() : (process.env.UUMIT_API_BASE || 'https://api.uumit.com')
+  return {
+    status() {
+      return {
+        state: 'unavailable',
+        revoked: false,
+        plugin_version: VERSION,
+        api_base: baseApi,
+        web_base: null,
+        dsh_origin: (() => { try { return origin ? origin() : null } catch { return null } })(),
+        pairing: null,
+        device: null,
+        service: null,
+        paused: false,
+        tunnel: null,
+        issue: compat.reason || 'incompatible',
+        last_error: null,
+        compat: publicCompat(compat),
+      }
+    },
+    service: () => null,
+    rule: () => null,
+    api: {},
+    startPairing: unavailable,
+    cancelPairing() {},
+    pairWithCode: unavailable,
+    unpair: unavailable,
+    goOnline: unavailable,
+    refreshConfig: unavailable,
+    async reportStatus() {},
+    stop() {},
+  }
+}
+
+function mountDegraded(ctx, config, compat, log) {
+  const disposers = []
+  const origin = () => safeOrigin(ctx)
+  const agent = degradedAgent(compat, config, origin)
+  const handler = createManagementHandler({ agent, connection: managementConnection(ctx), log })
+  registerManagementRoute(ctx, handler, disposers, log)
+  mountTool(ctx, agent, origin)
+  log.warn?.(`UUMit remote access degraded: host ${compat.host_kind} dsh ${compat.dsh_version}; missing ${compat.missing.join(', ') || compat.reason}`)
+  let stopped = false
+  const stop = () => {
+    if (stopped) return
+    stopped = true
+    disposeAll(disposers)
+  }
+  onDispose(ctx, stop)
+  return stop
+}
+
+function mountFull(ctx, config, compat, log) {
+  const disposers = []
   const origin = () => ctx.webServer.getOrigin()
   const store = new Store(config.home || defaultHome())
   const innerAuth = new InnerAuth(ctx.connection, origin, { ctx })
@@ -114,41 +249,19 @@ export function apply(ctx, config = {}) {
     version: VERSION,
     config,
     log,
+    hostKind: compat.host_kind,
+    dshVersion: compat.dsh_version,
+    compat: publicCompat(compat),
     onWorkConn: (stream, rule) => tunnelServer.accept(stream, rule),
   })
 
-  const disposers = []
   const handler = createManagementHandler({ agent, connection: managementConnection(ctx), log })
-  disposers.push(
-    ctx.webServer.register({
-      kind: 'prefix',
-      path: LOCAL_ONLY_PREFIX,
-      // DSH 0.3 起路由默认要求已认证 Peer；本页由插件自己的 ownerRejection 校验本机主人，
-      // 这里与 0.2 保持一致，避免 0.2 没有 auth 字段、0.3 又叠加一层路由认证。
-      auth: 'anonymous',
-      handler: (req, res) =>
-        handler(req, res).catch((err) => {
-          log.warn?.(`management page failed: ${err && err.message}`)
-          if (!res.headersSent) res.writeHead(500)
-          res.end()
-        }),
-    }),
-  )
-
-  const mountTool = (sub) => {
-    try {
-      const d = registerTool(sub, agent, origin)
-      if (typeof d === 'function' && typeof sub.on === 'function') sub.on('dispose', d)
-    } catch (err) {
-      log.warn?.(`tool registration skipped: ${err && err.message}`)
-    }
-  }
-  if (typeof ctx.inject === 'function') ctx.inject(['tools'], mountTool)
-  else if (ctx.tools) mountTool(ctx)
+  registerManagementRoute(ctx, handler, disposers, log)
+  mountTool(ctx, agent, origin)
 
   agent.init().catch((err) => log.warn?.(`remote access start failed: ${err && err.message}`))
   try {
-    log.info?.(`UUMit remote access ready: ${origin()}${LOCAL_ONLY_PREFIX}/`)
+    log.info?.(`UUMit remote access ready: ${origin()}${LOCAL_ONLY_PREFIX}/ (${compat.host_kind}, DSH ${compat.dsh_version})`)
   } catch {
     // 监听地址尚不可用
   }
@@ -157,17 +270,44 @@ export function apply(ctx, config = {}) {
   const stop = () => {
     if (stopped) return
     stopped = true
-    agent.stop()
-    proxy.close()
-    tunnelServer.server.close()
-    for (const d of disposers.splice(0)) {
-      try {
-        d()
-      } catch {
-        // 已随上下文释放
-      }
+    try {
+      agent.stop()
+    } catch {
+      // 已释放
     }
+    try {
+      proxy.close()
+    } catch {
+      // 已关闭
+    }
+    try {
+      tunnelServer.server.close()
+    } catch {
+      // 已关闭
+    }
+    disposeAll(disposers)
   }
-  if (typeof ctx.on === 'function') ctx.on('dispose', stop)
+  onDispose(ctx, stop)
   return stop
+}
+
+export function apply(ctx, config = {}) {
+  const log = loggerOf(ctx)
+  try {
+    releasePickerGate(ctx, log)
+  } catch (err) {
+    log.warn?.(`directory picker gate skipped: ${err && err.message}`)
+  }
+
+  const host = detectHost(ctx)
+  const capabilities = probeCapabilities(ctx)
+  const compat = evaluateCompatibility({ pkg: PACKAGE, host, capabilities })
+  if (compat.level !== 'ok') return mountDegraded(ctx, config, compat, log)
+
+  try {
+    return mountFull(ctx, config, compat, log)
+  } catch (err) {
+    log.warn?.(`plugin initialization failed, falling back to degraded mode: ${err && err.message}`)
+    return mountDegraded(ctx, config, { ...compat, level: 'degraded', reason: 'init-failed', missing: [...compat.missing, `init:${err && err.message ? err.message : String(err)}`] }, log)
+  }
 }

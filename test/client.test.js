@@ -12,12 +12,13 @@ const source = readFileSync(join(here, '..', 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
 
 // 按 DSH 浏览器端加载器的方式执行：脚本只登记工厂，工厂拿到 require 后返回 cordis 插件导出
-function load(hostname, requireFn = () => ({}), protocol = 'http:') {
+function load(hostname, requireFn = () => ({}), protocol = 'http:', storage) {
   let registered = null
   const window = {
     location: { hostname, protocol },
     __ModuleLoader__: { load: (entry) => { registered = entry } },
   }
+  if (storage) window.localStorage = storage
   vm.runInNewContext(source, { window })
   const requested = []
   const exports = registered.factory((name) => {
@@ -109,4 +110,50 @@ test('面板连接码取 user_code（与客户端、网页一致），只保留�
   assert.equal(exports.pairingCode({ user_code: 'k7qx-m2pa', confirm_code: 'AB12' }), 'K7QXM2PA')
   assert.equal(exports.pairingCode({ confirm_code: 'ab12' }), 'AB12')
   assert.equal(exports.pairingCode(null), '')
+})
+
+
+test('客户端更新/兼容诊断辅助：指纹、诊断文本、按宿主给出更新命令', () => {
+  const { exports } = load('127.0.0.1')
+  const st = {
+    plugin_version: '0.1.0-beta.7',
+    host_kind: 'desktop',
+    dsh_version: '0.3.0-rc.2',
+    compat: { level: 'ok', missing: [] },
+    update: { state: 'update_available', target_version: '0.1.0-beta.8' },
+  }
+  assert.equal(exports.updateFingerprint(st), 'desktop|0.3.0-rc.2|0.1.0-beta.7|update_available|0.1.0-beta.8')
+  const diag = exports.diagnosticsText(st)
+  assert.match(diag, /host=desktop/)
+  assert.match(diag, /dsh=0\.3\.0-rc\.2/)
+  assert.match(diag, /plugin=0\.1\.0-beta\.7/)
+  assert.equal(exports.updateInstruction(st), '', '桌面端默认不输出 CLI 命令')
+  assert.equal(
+    exports.updateInstruction({ host_kind: 'web', update: { target_version: '0.1.0-beta.8' } }),
+    'dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@0.1.0-beta.8'
+  )
+  assert.equal(exports.updateInstruction({ host_kind: 'web', update: { command: 'custom-cmd' } }), 'custom-cmd')
+})
+
+
+test('首次安装引导：未连接且首次加载时自动弹；标记后刷新不重复；已连接或降级不弹', () => {
+  const data = {}
+  const storage = {
+    getItem: (k) => (Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null),
+    setItem: (k, v) => { data[k] = String(v) },
+  }
+  const first = load('127.0.0.1', () => ({}), 'http:', storage).exports
+  assert.equal(first.hasSeenOnboarding(), false)
+  assert.equal(first.shouldAutoOpenOnboarding({ state: 'unpaired', compat: { level: 'ok' } }), true)
+  assert.equal(first.shouldAutoOpenOnboarding({ state: 'paired', compat: { level: 'ok' } }), false)
+  assert.equal(first.shouldAutoOpenOnboarding({ state: 'pairing', compat: { level: 'ok' } }), false)
+  assert.equal(first.shouldAutoOpenOnboarding({ state: 'unpaired', compat: { level: 'degraded' } }), false)
+  assert.equal(first.shouldAutoOpenOnboarding({ state: 'unavailable' }), false)
+  first.markOnboardingSeen()
+  assert.equal(first.hasSeenOnboarding(), true)
+  assert.equal(first.shouldAutoOpenOnboarding({ state: 'unpaired', compat: { level: 'ok' } }), false)
+  // 模拟刷新/重启后的新模块实例：localStorage 里的标记继续生效
+  const second = load('127.0.0.1', () => ({}), 'http:', storage).exports
+  assert.equal(second.hasSeenOnboarding(), true)
+  assert.equal(second.shouldAutoOpenOnboarding({ state: 'unpaired', compat: { level: 'ok' } }), false)
 })

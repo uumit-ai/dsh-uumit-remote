@@ -20,3 +20,5 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - run: node scripts/check-compat.mjs
+      - run: npm pack --dry-run

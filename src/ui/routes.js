@@ -174,7 +174,8 @@ export function createManagementHandler({ agent, connection, log = {} }) {
       return agent.status()
     },
     'POST /api/reconnect': async () => {
-      await agent.goOnline()
+      // 手动点击刷新/「在此 DSH 连接」视为用户明确选择当前宿主接管活跃隧道
+      await agent.goOnline({ takeOver: true })
       return agent.status()
     },
     'GET /api/management': async () => agent.api.desktopManagement(requireService(agent)),

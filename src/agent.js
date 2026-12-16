@@ -1,10 +1,12 @@
 // 编排：未连接 → 等待确认 → 已连接（拉配置、登记应用、维持通道、上报状态） → 被撤销时回到未连接。
 import { EventEmitter } from 'node:events'
+import { randomUUID } from 'node:crypto'
 import net from 'node:net'
 import { APIError, ERR, PlatformClient, isCode, isCredentialRejected, normalizeAPIBase } from './control/api.js'
 import { deviceName, localFingerprint, reportedArch, reportedOS } from './control/device.js'
 import { serviceEntry, validServiceName } from './control/entry.js'
 import { TunnelManager } from './tunnel.js'
+import { normalizePluginUpdate } from './compat/update.js'
 
 export const DEFAULT_API_BASE = 'https://api.uumit.com'
 
@@ -74,6 +76,17 @@ export function describeError(err) {
   return { error_code: 'INTERNAL', message: err && err.message ? err.message : String(err), data: null, retryable: false }
 }
 
+function defaultPidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false
+  if (pid === process.pid) return true
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (err) {
+    return err && err.code === 'EPERM'
+  }
+}
+
 export class RemoteAgent extends EventEmitter {
   /**
    * @param {object} o
@@ -87,7 +100,7 @@ export class RemoteAgent extends EventEmitter {
    * @param {(opts: object) => TunnelManager} [o.tunnelFactory] 测试注入
    * @param {(stream: import('node:stream').Duplex, rule: object) => void} [o.onWorkConn]
    */
-  constructor({ store, dshOrigin, version, config = {}, log = {}, env = process.env, clientFactory, tunnelFactory, onWorkConn = () => {}, now = Date.now, pollMinMs = 1000 }) {
+  constructor({ store, dshOrigin, version, config = {}, log = {}, env = process.env, clientFactory, tunnelFactory, onWorkConn = () => {}, now = Date.now, pollMinMs = 1000, hostKind = 'web', dshVersion = 'unknown', compat = null, instanceId = randomUUID(), pid = process.pid, pidAlive = defaultPidAlive, activeLockTtlMs = 120000, activeCheckMs = 5000 }) {
     super()
     this.store = store
     this.dshOrigin = dshOrigin
@@ -96,6 +109,16 @@ export class RemoteAgent extends EventEmitter {
     this.env = env
     this.now = now
     this.pollMinMs = pollMinMs
+    this.hostKind = hostKind === 'desktop' ? 'desktop' : 'web'
+    this.dshVersion = dshVersion || 'unknown'
+    this.compat = compat || null
+    this.instanceId = instanceId
+    this.pid = pid
+    this.pidAlive = pidAlive
+    this.activeLockTtlMs = activeLockTtlMs
+    this.activeCheckMs = Math.max(200, Number(activeCheckMs) || 5000)
+    this.activeElsewhere = null
+    this.claimedActive = false
     this.serviceName = validServiceName(config.serviceName) ? config.serviceName : 'dsh'
     this.configuredDeviceName = config.deviceName || ''
     this.autoConnect = config.autoConnect !== false
@@ -121,6 +144,7 @@ export class RemoteAgent extends EventEmitter {
     this.tunnel.on('status', () => this.emit('change'))
     this.creds = store.loadCredentials()
     this.config = this.creds ? store.loadConfig() : null
+    this.update = normalizePluginUpdate(this.config?.dsh_plugin_update || this.config?.plugin_update)
     this.pairing = null
     this.pairGen = 0
     this.lastError = null
@@ -146,27 +170,137 @@ export class RemoteAgent extends EventEmitter {
   stop() {
     this.stopped = true
     this.pairGen++
-    for (const t of this.timers) clearInterval(t)
-    this.timers = []
+    this._stopTimers()
+    this._releaseActive()
     this.tunnel.stop()
     this.api.close?.()
   }
 
-  /** 已连接时上线：拉配置、登记、建通道、定时刷新与上报。 */
-  async goOnline() {
+  _stopTimers() {
+    for (const t of this.timers) clearInterval(t)
+    this.timers = []
+  }
+
+  /** 已连接时上线：拉配置、登记、建通道、定时刷新与上报。默认不抢占另一个 DSH 的活跃隧道。 */
+  async goOnline(opts = {}) {
     if (!this.creds) return
     this.revoked = false
+    if (!this._claimActive(!!opts.takeOver)) {
+      this.emit('change')
+      return
+    }
     this._startTimers()
     await this.refreshConfig()
   }
 
   _startTimers() {
-    for (const t of this.timers) clearInterval(t)
-    this.timers = []
+    this._stopTimers()
     const refresh = setInterval(() => this.refreshConfig().catch(() => {}), CONFIG_REFRESH_MS)
     refresh.unref?.()
     this.timers.push(refresh)
+    const activeCheck = setInterval(() => {
+      try {
+        this._reconcileActive()
+      } catch (err) {
+        this.log.warn?.(`active host check failed: ${err && err.message}`)
+      }
+    }, this.activeCheckMs)
+    activeCheck.unref?.()
+    this.timers.push(activeCheck)
     this._scheduleReport()
+  }
+
+  // --- 共享状态下的活跃宿主锁：同一设备只有一个 DSH 实例维持隧道 ---
+
+  _activeRecord() {
+    return this.store.readJSON('activeHost')
+  }
+
+  _lockFresh(rec) {
+    if (!rec || !rec.updated_at) return false
+    const t = Date.parse(rec.updated_at)
+    return Number.isFinite(t) && this.now() - t <= this.activeLockTtlMs
+  }
+
+  _otherActive() {
+    const rec = this._activeRecord()
+    if (!rec || rec.instance_id === this.instanceId) return null
+    if (!this._lockFresh(rec)) return null
+    if (!(rec.pid === this.pid ? true : this.pidAlive(rec.pid))) return null
+    return rec
+  }
+
+  _publicActive(rec) {
+    return {
+      host_kind: rec.host_kind || 'unknown',
+      plugin_version: rec.plugin_version || null,
+      dsh_version: rec.dsh_version || null,
+      origin: rec.origin || null,
+      started_at: rec.started_at || null,
+      updated_at: rec.updated_at || null,
+    }
+  }
+
+  _writeActive() {
+    const iso = new Date(this.now()).toISOString()
+    const prev = this._activeRecord()
+    let origin = null
+    try {
+      origin = this.dshOrigin()
+    } catch {
+      origin = null
+    }
+    this.store.writeJSON('activeHost', {
+      instance_id: this.instanceId,
+      host_kind: this.hostKind,
+      pid: this.pid,
+      origin,
+      plugin_version: this.version,
+      dsh_version: this.dshVersion,
+      started_at: prev && prev.instance_id === this.instanceId && prev.started_at ? prev.started_at : iso,
+      updated_at: iso,
+    })
+    this.claimedActive = true
+    this.activeElsewhere = null
+  }
+
+  _claimActive(takeOver) {
+    const other = this._otherActive()
+    if (other && !takeOver) {
+      this.claimedActive = false
+      this.activeElsewhere = this._publicActive(other)
+      this.tunnel.stop()
+      return false
+    }
+    this._writeActive()
+    return true
+  }
+
+  _releaseActive() {
+    const rec = this._activeRecord()
+    if (rec && rec.instance_id === this.instanceId) this.store.remove('activeHost')
+    this.claimedActive = false
+  }
+
+  /** 维护活跃锁并检测是否被另一个 DSH 接管；返回当前是否仍由本实例持有。 */
+  _reconcileActive() {
+    if (this.stopped || !this.creds) return false
+    if (!this.claimedActive) {
+      const other = this._otherActive()
+      if (other) this.activeElsewhere = this._publicActive(other)
+      return false
+    }
+    const rec = this._activeRecord()
+    if (rec && rec.instance_id && rec.instance_id !== this.instanceId && this._lockFresh(rec) && (rec.pid === this.pid || this.pidAlive(rec.pid))) {
+      this.claimedActive = false
+      this.activeElsewhere = this._publicActive(rec)
+      this.tunnel.stop()
+      this._stopTimers()
+      this.emit('change')
+      return false
+    }
+    if (!rec || rec.instance_id === this.instanceId) this._writeActive()
+    return true
   }
 
   _scheduleReport() {
@@ -342,7 +476,7 @@ export class RemoteAgent extends EventEmitter {
     this.lastError = null
     this.log.info?.(`paired as device ${result.device_id} (handle ${result.handle})`)
     this.emit('change')
-    await this.goOnline()
+    await this.goOnline({ takeOver: true })
   }
 
   /** 断开后清理本地；平台不可达时不清理，避免本机以为断开而网页仍显示在线。 */
@@ -359,8 +493,8 @@ export class RemoteAgent extends EventEmitter {
 
   _clearLocal() {
     this.tunnel.stop()
-    for (const t of this.timers) clearInterval(t)
-    this.timers = []
+    this._stopTimers()
+    this._releaseActive()
     this.store.clearPairing()
     this.creds = null
     this.config = null
@@ -381,6 +515,7 @@ export class RemoteAgent extends EventEmitter {
 
   async refreshConfig() {
     if (!this.creds) return
+    if (!this._reconcileActive()) return
     let cfg
     try {
       cfg = await this.api.getConfig()
@@ -400,6 +535,8 @@ export class RemoteAgent extends EventEmitter {
     this.store.saveSettings({ address: cfg.address, handle: cfg.handle, edition: cfg.edition })
     const prevInterval = this.config?.serving_report_interval_sec
     this.config = this.store.loadConfig()
+    const nextUpdate = normalizePluginUpdate(this.config?.dsh_plugin_update || this.config?.plugin_update)
+    if (nextUpdate) this.update = nextUpdate
     if (prevInterval !== this.config.serving_report_interval_sec && this.timers.length) this._scheduleReport()
     this.lastError = null
     if (!this.service()) await this._registerService()
@@ -449,7 +586,20 @@ export class RemoteAgent extends EventEmitter {
     return [{ name: s.subdomain, subdomain: s.subdomain }]
   }
 
+  _updateBlocked() {
+    return !!(this.update && (this.update.state === 'unsupported' || this.update.state === 'update_required'))
+  }
+
   _applyTunnel(cfg) {
+    if (!this._reconcileActive()) {
+      this.tunnel.stop()
+      return
+    }
+    if (this._updateBlocked()) {
+      this.tunnel.stop()
+      this.issue = 'plugin_update_required'
+      return
+    }
     const node = cfg.node
     if (!node || !node.server_addr || !node.server_port || !this.creds?.tunnelToken) {
       this.tunnel.stop()
@@ -519,18 +669,32 @@ export class RemoteAgent extends EventEmitter {
 
   async reportStatus() {
     if (!this.creds || !this.config || !this.service()) return
+    if (!this._reconcileActive()) return
     const probe = await this.probeDSH()
     let ack
     try {
       ack = await this.api.reportStatus({
         reported_at: new Date(this.now()).toISOString(),
         connector_version: this.version,
+        plugin_version: this.version,
+        dsh_version: this.dshVersion,
+        host_kind: this.hostKind,
+        node_version: process.versions.node,
         transport: this.tunnel.status().transport === 'wss' ? 'wss' : 'tls',
         services: [{ name: this.serviceName, local_reachable: probe.reachable, latency_ms: probe.latency }],
       })
     } catch (err) {
       if (isCredentialRejected(err)) this._markRevoked('status')
       return
+    }
+    const nextUpdate = normalizePluginUpdate(ack?.dsh_plugin_update)
+    if (nextUpdate) {
+      this.update = nextUpdate
+      if (this._updateBlocked()) {
+        this.tunnel.stop()
+        this.issue = 'plugin_update_required'
+      }
+      this.emit('change')
     }
     if (ack && ack.config_version && ack.config_version !== this.config.config_version) await this.refreshConfig()
   }
@@ -560,6 +724,13 @@ export class RemoteAgent extends EventEmitter {
       state,
       revoked: this.revoked,
       plugin_version: this.version,
+      host_kind: this.hostKind,
+      dsh_version: this.dshVersion,
+      node_version: process.versions.node,
+      compat: this.compat,
+      update: this.update,
+      active_elsewhere: this.activeElsewhere,
+      active_here: this.claimedActive,
       api_base: this.apiBase,
       web_base: this.webBase(),
       dsh_origin: (() => {

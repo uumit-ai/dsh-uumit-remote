@@ -14,7 +14,7 @@
 
 ## 要求
 
-- `dsh web` 或 DSH 桌面版（DeepSeek Harness 0.2.1-rc.2 及以上；桌面版在 0.2.2-rc.2 和 0.3.0-rc.2 上验证）。
+- `dsh web` 或 DSH 桌面版（DeepSeek Harness 最低支持 `0.2.1-rc.2`；已记录验证版本见 [COMPATIBILITY.md](COMPATIBILITY.md)。不设已验证上限，更新的 DSH 版本会尝试加载，缺少宿主能力时降级提示）。
 - 桌面版装好后，点桌面窗口侧栏底部设置按钮旁的「远程访问」，远程看到的就是这个桌面客户端（同一批会话、文件和设置）。
 - Node.js 22.19 及以上（与 DSH 相同）。
 - 一个 UUMit 账号。
@@ -25,13 +25,9 @@
 dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
 ```
 
-桌面版装到 `desktop` 配置里：
+桌面版请在 App 内 **设置 → 插件** 中安装或更新（Web 和桌面版 runtime 版本可能不同，不建议用全局旧 `dsh` 管理保留的 `desktop` profile）。桌面版会就地应用插件变更；如果提示需要重启（或安装结果显示失败），重启一次桌面版即可，入口和远程目录浏览会在重启后生效。
 
-```bash
-dsh plugin --profile desktop add @uumit-ai/dsh-uumit-remote@beta
-```
-
-也可以在 DSH 桌面版的插件列表里安装。桌面版会就地启用插件；如果提示需要重启（或安装结果显示失败），重启一次桌面版即可，入口和远程目录浏览会在重启后生效。
+更新插件：面板出现新版本/不兼容提示时，点「打开插件页」由 DSH 插件管理页完成更新（失败会自动恢复旧版）；也可以按页面提示复制更新命令。同一台电脑同时运行 Web 和桌面版时，共享 `$DSH_HOME/uumit-remote`，但同一时刻只有一个活跃隧道；另一个实例面板里点「在此 DSH 连接」即可接管。详见 [COMPATIBILITY.md](COMPATIBILITY.md)。
 
 装好后重启 `dsh web`。
 
@@ -48,6 +44,8 @@ dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta --registry=https://
 ```bash
 dsh plugin --profile web remove @uumit-ai/dsh-uumit-remote
 ```
+
+首次安装后在本机打开 DSH 时，如果这台电脑还没有连接到 UUMit，会自动打开面板并展示三步首次使用引导；看过引导、已连接、兼容性降级或经 UUMit 打开的远程页面不会再自动弹出。
 
 插件是纯 JavaScript，没有运行时依赖，也不需要构建。浏览器端 `client.js` 直接写成 DSH 加载器要求的工厂格式，React 由 DSH 页面提供。
 
@@ -75,7 +73,7 @@ dsh plugin --profile web remove @uumit-ai/dsh-uumit-remote
 | `serviceName` | `dsh` | 登记的应用名 |
 | `deviceName` | `主机名 · DSH` | 在 UUMit 上显示的电脑名；环境变量 `UUMIT_DEVICE_NAME` 也可以设置 |
 | `autoConnect` | `true` | 已连接的电脑在 DSH 启动时自动上线；未连接时不会自动发起连接 |
-| `home` | `$DSH_HOME/uumit-remote` | 本地状态目录 |
+| `home` | `$DSH_HOME/uumit-remote` | 本地状态目录；Web 与桌面版共享，由活跃宿主锁保证单一隧道 |
 
 测试环境开关（只用于联调）：`UUMIT_TUNNEL_INSECURE_TLS=1` 不校验通道节点证书，`UUMIT_TUNNEL_CA_FILE` 指定节点 CA，`UUMIT_WEB_BASE` 指定网页入口。
 

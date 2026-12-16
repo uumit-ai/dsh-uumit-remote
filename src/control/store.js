@@ -12,6 +12,7 @@ const FILES = Object.freeze({
   pairing: 'pairing.json',
   state: 'state.json',
   installId: 'install-id',
+  activeHost: 'active-host.json',
 })
 
 export function dshHome(env = process.env) {

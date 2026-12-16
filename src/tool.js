@@ -36,6 +36,17 @@ function manageURL(origin) {
 
 function summarize(s, origin) {
   const out = { state: s.state, manage_url: manageURL(origin) }
+  if (s.compat && s.compat.level && s.compat.level !== 'ok') {
+    out.compat = s.compat
+    out.say = `当前 DSH ${s.compat.dsh_version || ''} 与远程访问插件不兼容（缺少能力：${(s.compat.missing || []).join(', ') || s.compat.reason || '未知'}），远程访问已暂停。请更新插件后重试。`
+    return out
+  }
+  if (s.active_elsewhere) {
+    out.active_elsewhere = s.active_elsewhere
+    const label = s.active_elsewhere.host_kind === 'desktop' ? 'DSH 桌面版' : 'DSH Web 版'
+    out.say = `这台电脑当前由 ${label} 连接。要改由当前 DSH 连接，请点侧栏底部 UUMit 图标，在面板里点「在此 DSH 连接」。`
+    return out
+  }
   if (s.state === 'pairing' && s.pairing) {
     out.verification_url = s.pairing.verification_url
     out.connect_code = connectCode(s.pairing)
@@ -48,6 +59,8 @@ function summarize(s, origin) {
     return out
   }
   out.address = s.device?.address || null
+  if (s.host_kind) out.host_kind = s.host_kind
+  if (s.dsh_version) out.dsh_version = s.dsh_version
   if (s.service) {
     out.app_url = s.service.entry_url
     out.who_can_use = TIER_TEXT[s.service.tier] || s.service.tier

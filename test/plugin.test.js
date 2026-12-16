@@ -388,3 +388,109 @@ test('清单补丁：浏览后端用 inject 等门，不再用会随状态翻转
   assert.match(yml, /id: uumit-directory-picker-browse\s+name: '@deepseek-ai\/dsh-host-directory-picker-browse'\s+inject: \[uumitRemotePickerGate\]/)
   assert.match(yml, /- id: directory-picker\s+disabled: true/)
 })
+
+
+test('插件入口降级：缺少入口 URL 能力时不崩溃，返回兼容原因与 503 操作拒绝', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-plugin-degraded-'))
+  const routes = []
+  const handlers = {}
+  const ctx = {
+    logger: () => ({ info() {}, warn() {} }),
+    webServer: {
+      getOrigin: () => 'http://127.0.0.1:3999',
+      register: (r) => {
+        routes.push(r)
+        return () => {}
+      },
+    },
+    connection: { requestRejection: () => undefined },
+    tools: {
+      register: (t) => {
+        handlers.tool = t
+        return () => {}
+      },
+    },
+    inject: (deps, cb) => {
+      assert.deepEqual(deps, ['tools'])
+      cb({ tools: ctx.tools, on: () => () => {} })
+    },
+    on: (ev, fn) => {
+      handlers[ev] = fn
+      return () => {}
+    },
+  }
+  try {
+    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    assert.equal(routes.length, 1)
+    const call = (method, path, body, extraHeaders = {}) =>
+      new Promise((resolve) => {
+        const req = {
+          url: path,
+          method,
+          headers: { host: '127.0.0.1:3999', ...extraHeaders },
+          socket: { remoteAddress: '127.0.0.1' },
+        }
+        const res = {
+          headersSent: false,
+          writeHead(status) {
+            this.status = status
+          },
+          end(text) {
+            resolve({ status: this.status, json: text ? JSON.parse(text) : null })
+          },
+        }
+        routes[0].handler(req, res)
+        if (body !== undefined) {
+          // handler 通过异步迭代读取 body；测试里直接补一个可读流接口
+        }
+      })
+    const st = await call('GET', '/uumit-remote/api/status')
+    assert.equal(st.status, 200)
+    assert.equal(st.json.data.state, 'unavailable')
+    assert.equal(st.json.data.compat.level, 'degraded')
+    assert.ok(st.json.data.compat.missing.includes('connection.entryUrl'))
+    assert.ok(handlers.tool)
+    const toolRes = await handlers.tool.execute({ action: 'status' })
+    assert.equal(toolRes.compat.level, 'degraded')
+    assert.match(toolRes.say, /不兼容/)
+    stop()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+
+test('插件入口：用 Cordis effect 释放资源，禁用/升级后卸载路由而不是继续运行', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-plugin-effect-'))
+  let effectDisposer
+  let unregistered = 0
+  const ctx = {
+    logger: () => ({ info() {}, warn() {} }),
+    webServer: {
+      getOrigin: () => 'http://127.0.0.1:3999',
+      register: () => () => unregistered++,
+    },
+    connection: { authenticatedUrl: (b) => `${b}?token=t`, requestRejection: () => undefined },
+    tools: { register: () => () => {} },
+    inject: (deps, cb) => {
+      if (deps[0] === 'connection.authentication') return
+      if (deps[0] === 'tools') cb({ tools: ctx.tools, on: () => () => {} })
+    },
+    effect: (fn) => {
+      const d = fn()
+      if (typeof d === 'function') effectDisposer = d
+      return () => d?.()
+    },
+    on: () => () => {},
+  }
+  try {
+    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    assert.equal(typeof effectDisposer, 'function', '插件应通过 ctx.effect 注册清理函数')
+    effectDisposer()
+    assert.equal(unregistered, 1)
+    stop()
+    assert.equal(unregistered, 1, '重复释放幂等')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

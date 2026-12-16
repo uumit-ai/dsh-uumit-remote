@@ -113,6 +113,22 @@ window.__ModuleLoader__.load({
       '.urm .urm-card .urm-notice{margin:14px 0 0}',
       '.urm .urm-notice.bad{background:var(--urm-bad-soft);color:var(--urm-bad)}.urm .urm-notice.warn{background:var(--urm-warn-soft);color:var(--urm-warn)}.urm .urm-notice.ok{background:var(--urm-ok-soft);color:var(--urm-ok)}',
       '.urm .urm-foot{color:var(--urm-muted);font-size:12px;margin-top:16px;word-break:break-all}',
+      '.urm .urm-banner{border:1px solid var(--urm-line);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--urm-surface);font-size:13px;line-height:20px;word-break:break-word}',
+      '.urm .urm-banner.info{border-color:var(--urm-accent-line);background:var(--urm-accent-soft)}',
+      '.urm .urm-banner.warn{border-color:var(--urm-warn);background:var(--urm-warn-soft)}',
+      '.urm .urm-banner.bad{border-color:var(--urm-bad-line);background:var(--urm-bad-soft)}',
+      '.urm .urm-banner h2{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:22px;margin:0 0 4px}',
+      '.urm .urm-banner p{margin:0 0 6px}',
+      '.urm .urm-banner .urm-muted{color:var(--urm-muted);font-size:12.5px;line-height:18px}',
+      '.urm .urm-banner .urm-row{margin-top:10px}',
+      '.urm .urm-banner code{font-family:var(--dsw-font-mono,ui-monospace,Menlo,monospace);font-size:12px}',
+      '.urm .urm-banner .urm-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}',
+      '.urm .urm-guide{border-color:var(--urm-accent-line);background:var(--urm-accent-soft)}',
+      '.urm .urm-guide h2{margin-top:6px}',
+      '.urm .urm-guide-steps{margin:10px 0 0;padding-left:20px;color:var(--urm-fg);font-size:13px;line-height:22px}',
+      '.urm .urm-guide-steps li+li{margin-top:4px}',
+      '.urm .urm-guide-steps b{font-weight:600}',
+      '.urm .urm-guide .urm-pill{height:24px;padding:0 10px;font-size:12px;background:var(--urm-surface);color:var(--urm-accent)}',
       '.urm .urm-confirm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.25));border-radius:16px;z-index:2}',
       '.urm .urm-confirm-box{background:var(--urm-surface);border:1px solid var(--urm-line);border-radius:16px;box-shadow:var(--dsw-shadow-lv3,0 8px 24px rgba(0,0,0,.18));padding:20px 22px;max-width:380px;margin:16px}',
       '.urm .urm-confirm-box h2{font-size:16px;font-weight:600;margin:0 0 6px}',
@@ -128,6 +144,8 @@ window.__ModuleLoader__.load({
       '.urm-trigger:active{background:var(--dsw-alias-interactive-bg-active,rgba(0,0,0,.08))}',
       '.urm-trigger:focus-visible{outline:none;box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-2,#fff),0 0 0 4px var(--dsw-alias-brand-primary,#0969da)}',
       '.urm-trigger .urm-badge{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-success-primary,#1a7f37);box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-1,#f6f8fa)}',
+      '.urm-trigger .urm-badge.warn{background:var(--dsw-alias-state-warn-primary,#d97706)}',
+      '.urm-trigger .urm-badge.bad{background:var(--dsw-alias-state-error-primary,#dc2626)}',
       '.urm-trigger[data-wide=wide] .urm-badge{left:21px;right:auto;top:8px}',
       '.urm-trigger .urm-label{font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.urm-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center}',
@@ -217,6 +235,8 @@ window.__ModuleLoader__.load({
       laptop: ['M5.5 5h13A1.5 1.5 0 0 1 20 6.5V15H4V6.5A1.5 1.5 0 0 1 5.5 5Z', 'M2.5 18.5h19'],
       globe: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M3 12h18', 'M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9', 'M12 3c-2.4 2.6-3.6 5.6-3.6 9s1.2 6.4 3.6 9'],
       external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10'],
+      warning: ['M12 3.5 21 20H3L12 3.5Z', 'M12 9.5v5.5', 'M12 17.8h.01'],
+      update: ['M12 4v11', 'M7.5 10.5 12 15l4.5-4.5', 'M4.5 19.5h15'],
     }
 
     function icon(name, size, cls) {
@@ -236,6 +256,94 @@ window.__ModuleLoader__.load({
     function pairingCode(p) {
       var raw = String((p && (p.user_code || p.confirm_code)) || '')
       return raw.replace(/[^0-9A-Za-z]/g, '').toUpperCase()
+    }
+
+    var PLUGIN_NAME = '@uumit-ai/dsh-uumit-remote'
+    var UPDATE_DISMISS_KEY = 'uumit-remote.update-dismissed'
+    var ONBOARDING_KEY = 'uumit-remote.onboarding-v2'
+    var memoryPrefs = {}
+
+    function readPref(key) {
+      try {
+        if (window.localStorage) {
+          var stored = window.localStorage.getItem(key)
+          if (stored !== null && stored !== undefined && String(stored) !== '') return String(stored)
+        }
+      } catch (e) {}
+      try {
+        var m = new RegExp('(?:^|; )' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)').exec(document.cookie || '')
+        if (m && m[1]) return decodeURIComponent(m[1])
+      } catch (e) {}
+      return memoryPrefs[key] || ''
+    }
+
+    function writePref(key, value) {
+      memoryPrefs[key] = String(value)
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, String(value))
+          return
+        }
+      } catch (e) {}
+      try {
+        document.cookie = key + '=' + encodeURIComponent(String(value)) + '; path=/; max-age=2592000; SameSite=Strict'
+      } catch (e) {}
+    }
+
+    function readDismiss() {
+      return readPref(UPDATE_DISMISS_KEY)
+    }
+
+    function writeDismiss(value) {
+      writePref(UPDATE_DISMISS_KEY, value)
+    }
+
+    function hasSeenOnboarding() {
+      return readPref(ONBOARDING_KEY) === '1'
+    }
+
+    function markOnboardingSeen() {
+      writePref(ONBOARDING_KEY, '1')
+    }
+
+    function shouldAutoOpenOnboarding(status) {
+      if (!status || status.state !== 'unpaired') return false
+      if (status.compat && status.compat.level && status.compat.level !== 'ok') return false
+      return !hasSeenOnboarding()
+    }
+
+    function updateFingerprint(s) {
+      var u = s && s.update
+      if (!u) return ''
+      return [s.host_kind || '', s.dsh_version || '', s.plugin_version || '', u.state || '', u.target_version || u.latest || ''].join('|')
+    }
+
+    function diagnosticsText(s) {
+      var c = s.compat || {}
+      var u = s.update || {}
+      var lines = [
+        'plugin=' + (s.plugin_version || ''),
+        'host=' + (s.host_kind || c.host_kind || 'unknown'),
+        'dsh=' + (s.dsh_version || c.dsh_version || 'unknown'),
+        'node=' + (s.node_version || c.node_version || 'unknown'),
+        'compat=' + (c.level || 'unknown') + (c.reason ? ' / ' + c.reason : ''),
+        'missing=' + ((c.missing || []).join(', ') || '-'),
+        'update=' + (u.state || 'unknown') + (u.target_version ? ' -> ' + u.target_version : ''),
+      ]
+      if (s.last_error && s.last_error.error_code) lines.push('last_error=' + s.last_error.error_code)
+      return lines.join('\n')
+    }
+
+    function hostLabel(kind) {
+      return kind === 'desktop' ? 'DSH 桌面版' : kind === 'web' ? 'DSH Web 版' : '当前 DSH'
+    }
+
+    function updateInstruction(s) {
+      var u = s.update || {}
+      if (u.command) return u.command
+      if ((s.host_kind || '') === 'desktop') return ''
+      var target = u.target_version || u.latest || ''
+      return 'dsh plugin --profile web add ' + PLUGIN_NAME + (target ? '@' + target : '@beta')
     }
 
     function errorText(err) {
@@ -268,7 +376,7 @@ window.__ModuleLoader__.load({
     function mountManager(root, opts) {
       ensureStyle()
       var o = opts || {}
-      var state = { status: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false }
+      var state = { status: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), guide: !!o.guide }
       var pollTimer = null
       var disposed = false
       var lastRendered = ''
@@ -375,6 +483,20 @@ window.__ModuleLoader__.load({
         return nodes
       }
 
+      function onboardingCard() {
+        if (!state.guide) return null
+        return card('urm-guide',
+          el('span', { class: 'urm-pill', text: '首次使用' }),
+          el('h2', { text: '三步开启远程访问' }),
+          el('ol', { class: 'urm-guide-steps' },
+            el('li', null, el('b', { text: '连接到 UUMit' }), '：点下方「连接到 UUMit」，在打开的页面登录并核对连接码。'),
+            el('li', null, el('b', { text: '选择谁能用' }), '：默认仅自己；也可以邀请别人或按手机号授权。'),
+            el('li', null, el('b', { text: '复制应用网址' }), '：在手机或其他电脑上打开这个 DSH。')),
+          el('div', { class: 'urm-row urm-mt' },
+            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy || updateBlocking(state.status), text: '开始连接', onclick: function () { act('POST', '/pair/start') } }),
+            el('button', { type: 'button', class: 'urm-btn', text: '知道了', onclick: function () { state.guide = false; render(true) } })))
+      }
+
       function unpairedView() {
         var codeInput = el('input', { type: 'text', placeholder: '例如 K7QX-M2PA', maxlength: '9', autocomplete: 'off', 'aria-label': '配对码' })
         var codeRow = el('div', { class: 'urm-row urm-mt', hidden: true }, codeInput,
@@ -386,7 +508,7 @@ window.__ModuleLoader__.load({
               el('h2', { text: '把这台电脑连到 UUMit' }),
               el('p', { class: 'urm-muted', text: '连接后，DeepSeek Harness 会作为一个应用出现在你的 UUMit 地址里。默认只有你自己能打开，可以随时改成邀请别人或关闭。' }),
               el('div', { class: 'urm-row urm-mt' },
-                el('button', { type: 'button', class: 'urm-btn urm-primary urm-lg', disabled: state.busy, text: '连接到 UUMit', onclick: function () { act('POST', '/pair/start') } }),
+                el('button', { type: 'button', class: 'urm-btn urm-primary urm-lg', disabled: state.busy || updateBlocking(state.status), text: '连接到 UUMit', onclick: function () { act('POST', '/pair/start') } }),
                 el('button', { type: 'button', class: 'urm-btn urm-lg', text: '使用配对码', onclick: function () { codeRow.hidden = false; codeInput.focus() } })),
               codeRow)))
       }
@@ -578,10 +700,92 @@ window.__ModuleLoader__.load({
           } }))
       }
 
+      function updateBlocking(s) {
+        var u = s && s.update
+        return !!(u && (u.state === 'update_required' || u.state === 'unsupported'))
+      }
+
+      function openPlugin() {
+        if (typeof o.openPluginPage === 'function') {
+          try {
+            if (o.openPluginPage()) return
+          } catch (e) {}
+        }
+        state.message = { kind: 'warn', text: '请打开 DSH 设置 → 插件，找到 UUMit 远程访问并更新。' }
+        render(true)
+      }
+
+      function compatBanner(s) {
+        var c = s && s.compat
+        if (!c || !c.level || c.level === 'ok') return null
+        var bad = c.level === 'unsupported' || s.state === 'unavailable'
+        var detail = ''
+        if (c.reason === 'dsh-version') {
+          detail = '当前 DSH ' + (c.dsh_version || '未知') + ' 不在插件声明的支持范围内（要求 ' + ((c.requirements && c.requirements.engines_dsh) || '未知') + '）。'
+        } else if (c.missing && c.missing.length) {
+          detail = '当前 DSH 缺少插件需要的接口：' + c.missing.join('、') + '。'
+        } else if (c.reason) {
+          detail = '兼容检查未通过：' + c.reason + '。'
+        }
+        var node = el('div', { class: 'urm-banner ' + (bad ? 'bad' : 'warn') },
+          el('h2', null, icon('warning', 16), bad ? '当前 DSH 与远程访问插件不兼容' : '远程访问插件能力不完整'),
+          el('p', { text: detail || '插件与当前 DSH 版本不兼容。' }),
+          el('p', { class: 'urm-muted', text: '远程访问已暂停，已保存的配对和设置不会丢失。请更新插件后重试。' }))
+        var actions = el('div', { class: 'urm-actions' },
+          el('button', { type: 'button', class: 'urm-btn urm-primary', text: '打开插件页', onclick: openPlugin }),
+          copyButton(diagnosticsText(s), '复制诊断信息'))
+        node.appendChild(actions)
+        return node
+      }
+
+      function updateBanner(s) {
+        var u = s && s.update
+        if (!u || u.state === 'ok') return null
+        var fp = updateFingerprint(s)
+        var dismissible = u.state === 'update_available'
+        if (dismissible && state.dismissed === fp) return null
+        var tone = dismissible ? 'info' : 'bad'
+        var title = dismissible ? '远程访问插件有新版本' : u.state === 'update_required' ? '请更新远程访问插件' : '远程访问插件已停止支持当前版本'
+        var target = u.target_version || u.latest_compatible || u.latest || ''
+        var text = u.message || (target ? '新版本 ' + target + ' 可用。' : '请更新远程访问插件。')
+        var node = el('div', { class: 'urm-banner ' + tone },
+          el('h2', null, icon('update', 16), title),
+          el('p', { text: text }))
+        var meta = []
+        if (s.host_kind || u.host_kind) meta.push(hostLabel(s.host_kind || u.host_kind))
+        if (s.dsh_version || (s.compat && s.compat.dsh_version)) meta.push('DSH ' + (s.dsh_version || s.compat.dsh_version))
+        if (target) meta.push('目标版本 ' + target)
+        if (meta.length) node.appendChild(el('p', { class: 'urm-muted', text: meta.join(' · ') }))
+        if (u.wait_seconds > 0) node.appendChild(el('p', { class: 'urm-muted', text: '新版本刚发布，约 ' + Math.ceil(u.wait_seconds / 3600) + ' 小时后可在插件页更新。' }))
+        var command = updateInstruction(s)
+        if (command) node.appendChild(el('p', { class: 'urm-muted' }, '也可以在命令行更新：', el('code', { text: command })))
+        else if ((s.host_kind || u.host_kind) === 'desktop') node.appendChild(el('p', { class: 'urm-muted', text: '请在 DSH 桌面版中打开 设置 → 插件 → UUMit 远程访问 进行更新。' }))
+        var actions = el('div', { class: 'urm-actions' },
+          el('button', { type: 'button', class: 'urm-btn urm-primary', text: '打开插件页', onclick: openPlugin }))
+        if (command) actions.appendChild(copyButton(command, '复制更新命令'))
+        if (u.changelog_url) actions.appendChild(el('a', { class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 15), '更新日志'))
+        actions.appendChild(copyButton(diagnosticsText(s), '复制诊断信息'))
+        if (dismissible) actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: '暂不提醒', onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
+        node.appendChild(actions)
+        return node
+      }
+
+      function activeElsewhereBanner(s) {
+        if (!s || !s.active_elsewhere) return null
+        var other = s.active_elsewhere
+        var label = hostLabel(other.host_kind)
+        var detail = other.plugin_version ? '（插件 ' + other.plugin_version + (other.dsh_version && other.dsh_version !== 'unknown' ? '，DSH ' + other.dsh_version : '') + '）' : ''
+        return el('div', { class: 'urm-banner warn' },
+          el('h2', null, icon('warning', 16), '当前由 ' + label + ' 连接'),
+          el('p', { text: '同一台电脑的远程访问通道已由 ' + label + detail + ' 使用。为避免同一个网址指向不确定的 DSH，当前实例保持空闲。' }),
+          el('div', { class: 'urm-actions' },
+            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: '在此 DSH 连接', onclick: function () { act('POST', '/reconnect') } })))
+      }
+
       // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
       function render(force) {
         if (disposed) return
-        var key = JSON.stringify([state.status, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite])
+        var key = JSON.stringify([state.status, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.guide])
         if (!force && key === lastRendered) return
         var active = document.activeElement
         if (!force && active && wrap.contains(active) && active.tagName === 'INPUT' && active.type !== 'radio') return
@@ -589,13 +793,33 @@ window.__ModuleLoader__.load({
         var s = state.status
         view.replaceChildren()
         if (!s) {
-          view.appendChild(card('', el('p', { class: 'urm-muted', text: '正在读取状态…' })))
+          var loading = state.message
+            ? el('div', { class: 'urm-notice ' + (state.message.kind || 'bad'), text: state.message.text || '无法读取状态，请稍后重试。' })
+            : el('p', { class: 'urm-muted', text: '正在读取状态…' })
+          view.appendChild(card('', loading))
           return
         }
         noticeView().forEach(function (n) { view.appendChild(n) })
-        if (s.state === 'unpaired') view.appendChild(unpairedView())
+        var cb = compatBanner(s)
+        if (cb) view.appendChild(cb)
+        var ub = updateBanner(s)
+        if (ub) view.appendChild(ub)
+        if (s.compat && s.compat.level && s.compat.level !== 'ok') {
+          // 兼容性问题时不展示常规配对/管理操作，只保留原因与诊断
+          foot.textContent = '插件 ' + s.plugin_version + ' · ' + hostLabel(s.host_kind || s.compat.host_kind) + (s.dsh_version && s.dsh_version !== 'unknown' ? ' · DSH ' + s.dsh_version : '') + ' · 平台 ' + s.api_base
+          return
+        }
+        if (s.state === 'unavailable') {
+          view.appendChild(card('', el('p', { class: 'urm-muted', text: '当前 DSH 环境无法运行远程访问插件，请更新插件后重试。' })))
+        } else if (s.state === 'unpaired') {
+          var gd = onboardingCard()
+          if (gd) view.appendChild(gd)
+          view.appendChild(unpairedView())
+        }
         else if (s.state === 'pairing') view.appendChild(pairingView(s.pairing))
         else {
+          var ab = activeElsewhereBanner(s)
+          if (ab) view.appendChild(ab)
           view.appendChild(addressSection(s))
           var t = tierSection(s)
           if (t) view.appendChild(t)
@@ -603,7 +827,9 @@ window.__ModuleLoader__.load({
           if (sh) view.appendChild(sh)
           view.appendChild(dangerSection())
         }
-        foot.textContent = '插件 ' + s.plugin_version + ' · 平台 ' + s.api_base
+        var host = s.host_kind || (s.compat && s.compat.host_kind) || ''
+        var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
+        foot.textContent = '插件 ' + s.plugin_version + (host ? ' · ' + hostLabel(host) : '') + (dsh && dsh !== 'unknown' ? ' · DSH ' + dsh : '') + ' · 平台 ' + s.api_base
       }
 
       function loadManagement() {
@@ -673,8 +899,18 @@ window.__ModuleLoader__.load({
 
     var ICON_PATH = 'M8 1.6a6.4 6.4 0 1 0 0 12.8A6.4 6.4 0 0 0 8 1.6Zm0 0c1.6 1.7 2.4 3.9 2.4 6.4S9.6 12.7 8 14.4M8 1.6C6.4 3.3 5.6 5.5 5.6 8s.8 4.7 2.4 6.4M2 6h12M2 10h12'
 
-    function createEntry(React, ReactDOM) {
+    function createEntry(React, ReactDOM, hostCtx) {
       var h = React.createElement
+      var openPluginPage = function () {
+        try {
+          var nav = hostCtx && typeof hostCtx.get === 'function' ? hostCtx.get('pluginNavigation') : null
+          if (nav && typeof nav.openBundle === 'function') {
+            nav.openBundle(PLUGIN_NAME)
+            return true
+          }
+        } catch (e) {}
+        return false
+      }
 
       function Icon(props) {
         return h('svg', { width: props.size, height: props.size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' },
@@ -690,7 +926,7 @@ window.__ModuleLoader__.load({
         var bodyRef = React.useRef(null)
         React.useEffect(function () {
           if (!bodyRef.current) return undefined
-          return mountManager(bodyRef.current, { onStatus: props.onStatus })
+          return mountManager(bodyRef.current, { onStatus: props.onStatus, openPluginPage: props.openPluginPage, guide: props.guide })
         }, [])
         React.useEffect(function () {
           var onKey = function (e) {
@@ -713,28 +949,70 @@ window.__ModuleLoader__.load({
         var s = React.useState(false)
         var open = s[0]
         var setOpen = s[1]
-        var o = React.useState(false)
-        var online = o[0]
-        var setOnline = o[1]
+        var o = React.useState('')
+        var tone = o[0]
+        var setTone = o[1]
+        var g = React.useState(false)
+        var guide = g[0]
+        var setGuide = g[1]
+        var autoChecked = React.useRef(false)
+        var statusRef = React.useRef(null)
         var close = React.useCallback(function () { setOpen(false) }, [])
         var onStatus = React.useCallback(function (st) {
-          setOnline(!!(st && st.state === 'paired' && st.tunnel && st.tunnel.state === 'online' && st.service && st.service.tier !== 'disabled'))
+          statusRef.current = st
+          var next = ''
+          var c = st && st.compat
+          if (c && c.level && c.level !== 'ok') next = 'bad'
+          else if (st && st.update && (st.update.state === 'update_required' || st.update.state === 'unsupported')) next = 'bad'
+          else if (st && st.update && st.update.state === 'update_available') {
+            if (readDismiss() !== updateFingerprint(st)) next = 'warn'
+          } else if (st && st.state === 'paired' && st.tunnel && st.tunnel.state === 'online' && st.service && st.service.tier !== 'disabled') next = 'ok'
+          setTone(next)
         }, [])
         React.useEffect(function () {
-          // 只读一次状态给入口加「在线」小圆点；面板打开后由面板自己轮询
-          api('GET', '/status').then(function (r) { if (r.ok) onStatus(r.data) })
+          // 只读一次状态给入口加状态小圆点；首次安装且未连接时自动打开引导面板
+          var alive = true
+          var timer = null
+          api('GET', '/status').then(function (r) {
+            if (!alive || !r.ok || !r.data) return
+            onStatus(r.data)
+            if (autoChecked.current) return
+            autoChecked.current = true
+            if (!shouldAutoOpenOnboarding(r.data)) return
+            markOnboardingSeen()
+            timer = setTimeout(function () {
+              if (!alive) return
+              setGuide(true)
+              setOpen(true)
+            }, 350)
+          }, function () {})
+          return function () {
+            alive = false
+            if (timer) clearTimeout(timer)
+          }
         }, [])
+        var openFromUser = function () {
+          var st = statusRef.current
+          if (st && shouldAutoOpenOnboarding(st)) {
+            markOnboardingSeen()
+            setGuide(true)
+          } else {
+            setGuide(false)
+          }
+          setOpen(true)
+        }
+        var title = tone === 'bad' ? 'UUMit 远程访问（需要更新）' : tone === 'warn' ? 'UUMit 远程访问（有可用更新）' : tone === 'ok' ? 'UUMit 远程访问（在线）' : 'UUMit 远程访问'
         return h(React.Fragment, null,
           h('button', {
             type: 'button',
             className: 'urm-trigger',
             'data-wide': wide ? 'wide' : 'rail',
-            title: online ? 'UUMit 远程访问（在线）' : 'UUMit 远程访问',
+            title: title,
             'aria-label': 'UUMit 远程访问',
             'aria-expanded': open,
-            onClick: function () { setOpen(true) },
-          }, h(Icon, { size: wide ? 16 : 18 }), wide ? h('span', { className: 'urm-label' }, '远程访问') : null, online ? h('span', { className: 'urm-badge', 'aria-hidden': 'true' }) : null),
-          open ? ReactDOM.createPortal(h(Panel, { onClose: close, onStatus: onStatus }), document.body) : null)
+            onClick: openFromUser,
+          }, h(Icon, { size: wide ? 16 : 18 }), wide ? h('span', { className: 'urm-label' }, '远程访问') : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }) : null),
+          open ? ReactDOM.createPortal(h(Panel, { onClose: close, onStatus: onStatus, openPluginPage: openPluginPage, guide: guide }), document.body) : null)
       }
     }
 
@@ -744,7 +1022,7 @@ window.__ModuleLoader__.load({
     module.exports.apply = function apply(ctx) {
       if (!isLocalPage(window.location)) return
       ensureStyle()
-      var Entry = createEntry(require('react'), require('react-dom'))
+      var Entry = createEntry(require('react'), require('react-dom'), ctx)
       ctx.slots.inject('sidebar.footer.action', function () {
         try {
           return ctx.slots.register({ name: 'sidebar.footer.action', id: 'uumit-remote' }, Entry)
@@ -756,6 +1034,14 @@ window.__ModuleLoader__.load({
     module.exports.mountManager = mountManager
     module.exports.isLocalPage = isLocalPage
     module.exports.pairingCode = pairingCode
+    module.exports.updateFingerprint = updateFingerprint
+    module.exports.diagnosticsText = diagnosticsText
+    module.exports.updateInstruction = updateInstruction
+    module.exports.readDismiss = readDismiss
+    module.exports.writeDismiss = writeDismiss
+    module.exports.hasSeenOnboarding = hasSeenOnboarding
+    module.exports.markOnboardingSeen = markOnboardingSeen
+    module.exports.shouldAutoOpenOnboarding = shouldAutoOpenOnboarding
     return module.exports
   },
 })

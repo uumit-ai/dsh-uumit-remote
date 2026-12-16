@@ -164,7 +164,7 @@ class FakeAPI {
   }
   async reportStatus(body) {
     this.calls.push(['C05', body])
-    return { config_version: this.ackVersion || this.config.config_version }
+    return { config_version: this.ackVersion || this.config.config_version, ...(this.ackUpdate ? { dsh_plugin_update: this.ackUpdate } : {}) }
   }
   async registerService(handle, body) {
     this.calls.push(['REG', handle, body])
@@ -370,4 +370,115 @@ test('网页入口：正式环境内地版是 m.uumit.com（不是官网 uumit.c
   assert.equal(normalizeWebBase('https://uumit.io'), 'https://m.uumit.ai')
   assert.equal(normalizeWebBase('https://uumit.com/address/connect?code=ABCD'), 'https://m.uumit.com/address/connect?code=ABCD')
   assert.equal(normalizeWebBase(''), '')
+})
+
+
+test('上报与状态：携带插件版本、DSH 版本、宿主类型与兼容信息', async () => {
+  const compat = { level: 'ok', host_kind: 'desktop', dsh_version: '0.3.0-rc.2', missing: [] }
+  const { agent, api, cleanup } = makeAgent(new FakeAPI(), { hostKind: 'desktop', dshVersion: '0.3.0-rc.2', compat })
+  try {
+    await agent.pairWithCode('K7QXM2PA')
+    await agent.reportStatus()
+    const body = api.calls.find((c) => c[0] === 'C05')[1]
+    assert.equal(body.connector_version, '0.1.0')
+    assert.equal(body.plugin_version, '0.1.0')
+    assert.equal(body.dsh_version, '0.3.0-rc.2')
+    assert.equal(body.host_kind, 'desktop')
+    assert.equal(typeof body.node_version, 'string')
+    const st = agent.status()
+    assert.equal(st.host_kind, 'desktop')
+    assert.equal(st.dsh_version, '0.3.0-rc.2')
+    assert.deepEqual(st.compat, compat)
+  } finally {
+    cleanup()
+  }
+})
+
+test('平台更新提示：配置下发可见，状态回执要求更新时停止隧道', async () => {
+  const api = new FakeAPI()
+  api.config = {
+    ...baseConfig(),
+    dsh_plugin_update: { state: 'update_available', latest: '0.1.0-beta.8', message: '有新版本' },
+  }
+  const { agent, tunnel, cleanup } = makeAgent(api)
+  try {
+    await agent.pairWithCode('K7QXM2PA')
+    assert.equal(agent.status().update.state, 'update_available')
+    assert.equal(agent.status().update.target_version, '0.1.0-beta.8')
+    const stoppedBefore = tunnel.stopped
+    api.ackUpdate = { state: 'update_required', min_supported: '0.1.0-beta.8' }
+    await agent.reportStatus()
+    assert.equal(agent.status().update.state, 'update_required')
+    assert.equal(agent.status().issue, 'plugin_update_required')
+    assert.ok(tunnel.stopped > stoppedBefore)
+  } finally {
+    agent.stop()
+    cleanup()
+  }
+})
+
+test('共享状态单活跃隧道：自动连接不抢占，手动可接管，丢失后原实例停止隧道', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-active-'))
+  const store = new Store(join(dir, 'uumit-remote'))
+  const api = new FakeAPI()
+  const tunnelA = new FakeTunnel()
+  const tunnelB = new FakeTunnel()
+  const base = {
+    store,
+    dshOrigin: () => 'http://127.0.0.1:1',
+    version: '0.1.0',
+    env: {},
+    clientFactory: () => api,
+    pollMinMs: 1,
+    activeCheckMs: 50,
+  }
+  const a = new RemoteAgent({ ...base, tunnelFactory: () => tunnelA, instanceId: 'inst-a', hostKind: 'web' })
+  let b = null
+  try {
+    await a.pairWithCode('K7QXM2PA')
+    assert.equal(a.status().active_here, true)
+    assert.ok(tunnelA.configured.length > 0)
+    // 另一个 DSH 进程在共享目录已有凭证后启动
+    b = new RemoteAgent({ ...base, tunnelFactory: () => tunnelB, instanceId: 'inst-b', hostKind: 'desktop', dshVersion: '0.3.0-rc.2' })
+    await b.init()
+    assert.equal(b.status().active_here, false)
+    assert.equal(b.status().active_elsewhere.host_kind, 'web')
+    assert.equal(tunnelB.configured.length, 0)
+    await b.goOnline({ takeOver: true })
+    assert.equal(b.status().active_here, true)
+    assert.equal(b.status().active_elsewhere, null)
+    await a.reportStatus()
+    assert.equal(a.status().active_here, false)
+    assert.equal(a.status().active_elsewhere.host_kind, 'desktop')
+    assert.ok(tunnelA.stopped > 0)
+    b.stop()
+    assert.equal(store.readJSON('activeHost'), null)
+  } finally {
+    a.stop()
+    b?.stop()
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('共享状态活跃锁：过期记录可回收，不同 PID 死进程不阻塞', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-active-stale-'))
+  const store = new Store(join(dir, 'uumit-remote'))
+  const api = new FakeAPI()
+  const { agent, cleanup } = makeAgent(api)
+  try {
+    store.writeJSON('activeHost', {
+      instance_id: 'old',
+      host_kind: 'web',
+      pid: 999999,
+      origin: 'http://127.0.0.1:1',
+      started_at: new Date(Date.now() - 600000).toISOString(),
+      updated_at: new Date(Date.now() - 600000).toISOString(),
+    })
+    await agent.pairWithCode('K7QXM2PA')
+    assert.equal(agent.status().active_here, true)
+  } finally {
+    agent.stop()
+    cleanup()
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
