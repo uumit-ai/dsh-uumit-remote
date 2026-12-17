@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-beta.9
 
 - Switch the canonical npm package name to the unscoped `dsh-uumit-remote`; `@uumit-ai/dsh-uumit-remote` stays published as a compatibility package with the same version.
+- Install commands drop the `@beta` suffix: each release now updates both `beta` and `latest`, so a plain install gets the newest release.
+- Fix the compatibility package's update-command normalization when the platform sends the scoped package command.
+- Add a plugin-market icon (`assets/icon-180.png`).
 
 ## 0.1.0-beta.8
 
