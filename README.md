@@ -21,15 +21,26 @@
 
 ## 安装
 
+Web 版：
+
 ```bash
 dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
 ```
 
-桌面版请在 App 内 **设置 → 插件** 中安装或更新（Web 和桌面版 runtime 版本可能不同，不建议用全局旧 `dsh` 管理保留的 `desktop` profile）。桌面版会就地应用插件变更；如果提示需要重启（或安装结果显示失败），重启一次桌面版即可，入口和远程目录浏览会在重启后生效。
+装好后重启 `dsh web`。
+
+DSH 桌面版：
+
+- 在 App 内打开 **设置 → 插件**，搜索并安装或更新；
+- 需要命令行时，先完全退出 App，再使用桌面 App 自带的 `dsh` 执行（不要用可能更旧的全局 CLI；Web 和桌面版 runtime 版本可能不同）：
+
+```bash
+dsh plugin --profile desktop add @uumit-ai/dsh-uumit-remote@beta
+```
+
+桌面版会就地应用插件变更；如果提示需要重启（或安装结果显示失败），重启一次桌面版即可，入口和远程目录浏览会在重启后生效。
 
 更新插件：面板出现新版本/不兼容提示时，点「打开插件页」由 DSH 插件管理页完成更新（失败会自动恢复旧版）；也可以按页面提示复制更新命令。同一台电脑同时运行 Web 和桌面版时，共享 `$DSH_HOME/uumit-remote`，但同一时刻只有一个活跃隧道；另一个实例面板里点「在此 DSH 连接」即可接管。详见 [COMPATIBILITY.md](COMPATIBILITY.md)。
-
-装好后重启 `dsh web`。
 
 DSH 用 pnpm 安装插件，pnpm 默认会跳过最近 24 小时内发布的版本。新版本发布后一天内，`@beta` 可能还会装到上一个版本；想马上用新版，可以写明版本号，例如 `@uumit-ai/dsh-uumit-remote@0.1.0-beta.5`。
 

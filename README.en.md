@@ -23,15 +23,26 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 
 ## Install
 
+Web:
+
 ```bash
 dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
 ```
 
-For the desktop app, install or update from the app's **Settings → Plugins** page (the web CLI and desktop runtimes can be different versions, so do not manage the reserved `desktop` profile with an older global `dsh`). The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
+Then restart `dsh web`.
+
+DSH desktop app:
+
+- In the app, open **Settings → Plugins** to search for, install or update the plugin.
+- For the CLI, quit the app first and use the `dsh` bundled with the desktop app (not an older global CLI; the web and desktop runtimes can be different versions):
+
+```bash
+dsh plugin --profile desktop add @uumit-ai/dsh-uumit-remote@beta
+```
+
+The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
 
 When the panel shows a new-version or incompatibility notice, click **Open plugin page** to let DSH update the plugin (rollback on failure), or copy the shown command. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
-
-Then restart `dsh web`.
 
 DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, `@beta` can still give you the previous version; to get the new one right away, name the exact version, for example `@uumit-ai/dsh-uumit-remote@0.1.0-beta.5`.
 
