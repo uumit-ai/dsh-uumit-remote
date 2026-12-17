@@ -24,7 +24,7 @@
 Web 版：
 
 ```bash
-dsh plugin --profile web add dsh-uumit-remote@beta
+dsh plugin --profile web add dsh-uumit-remote
 ```
 
 装好后重启 `dsh web`。
@@ -37,19 +37,19 @@ DSH 桌面版：
 - 需要命令行时，先完全退出 App，再使用桌面 App 自带的 `dsh` 执行（不要用可能更旧的全局 CLI；Web 和桌面版 runtime 版本可能不同）：
 
 ```bash
-dsh plugin --profile desktop add dsh-uumit-remote@beta
+dsh plugin --profile desktop add dsh-uumit-remote
 ```
 
 桌面版会就地应用插件变更；如果提示需要重启（或安装结果显示失败），重启一次桌面版即可，入口和远程目录浏览会在重启后生效。
 
 更新插件：面板出现新版本/不兼容提示时，点「打开插件页」由 DSH 插件管理页完成更新（失败会自动恢复旧版）；也可以按页面提示复制更新命令。同一台电脑同时运行 Web 和桌面版时，共享 `$DSH_HOME/uumit-remote`，但同一时刻只有一个活跃隧道；另一个实例面板里点「在此 DSH 连接」即可接管。详见 [COMPATIBILITY.md](COMPATIBILITY.md)。
 
-DSH 用 pnpm 安装插件，pnpm 默认会跳过最近 24 小时内发布的版本。新版本发布后一天内，`@beta` 可能还会装到上一个版本；想马上用新版，可以写明版本号，例如 `dsh-uumit-remote@0.1.0-beta.5`。
+DSH 用 pnpm 安装插件，pnpm 默认会跳过最近 24 小时内发布的版本。新版本发布后一天内，直接安装可能还会装到上一个版本；想马上用新版，可以写明版本号，例如 `dsh-uumit-remote@0.1.0-beta.8`。
 
 使用 npmmirror 等镜像源时，如果提示找不到这个版本，说明镜像还没同步到新版本，可以直连官方源安装：
 
 ```bash
-dsh plugin --profile web add dsh-uumit-remote@beta --registry=https://registry.npmjs.org/
+dsh plugin --profile web add dsh-uumit-remote --registry=https://registry.npmjs.org/
 ```
 
 卸载：

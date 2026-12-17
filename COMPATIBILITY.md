@@ -92,7 +92,7 @@ DSH 会允许加载插件，插件启动时：
 Web：
 
 ```bash
-dsh plugin --profile web add dsh-uumit-remote@beta
+dsh plugin --profile web add dsh-uumit-remote
 ```
 
 桌面版：

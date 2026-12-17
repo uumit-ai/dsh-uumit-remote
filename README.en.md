@@ -26,7 +26,7 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 Web:
 
 ```bash
-dsh plugin --profile web add dsh-uumit-remote@beta
+dsh plugin --profile web add dsh-uumit-remote
 ```
 
 Then restart `dsh web`.
@@ -39,19 +39,19 @@ DSH desktop app:
 - For the CLI, quit the app first and use the `dsh` bundled with the desktop app (not an older global CLI; the web and desktop runtimes can be different versions):
 
 ```bash
-dsh plugin --profile desktop add dsh-uumit-remote@beta
+dsh plugin --profile desktop add dsh-uumit-remote
 ```
 
 The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
 
 When the panel shows a new-version or incompatibility notice, click **Open plugin page** to let DSH update the plugin (rollback on failure), or copy the shown command. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
-DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, `@beta` can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.1.0-beta.5`.
+DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.1.0-beta.8`.
 
 If you use a registry mirror such as npmmirror and the install reports that no matching version was found, the mirror has not synced this release yet. Install straight from the official registry:
 
 ```bash
-dsh plugin --profile web add dsh-uumit-remote@beta --registry=https://registry.npmjs.org/
+dsh plugin --profile web add dsh-uumit-remote --registry=https://registry.npmjs.org/
 ```
 
 To uninstall:
