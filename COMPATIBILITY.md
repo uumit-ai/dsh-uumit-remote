@@ -1,6 +1,6 @@
 # 兼容性说明
 
-本文说明 `@uumit-ai/dsh-uumit-remote` 支持哪些 DeepSeek Harness（DSH）版本、在 DSH Web 与桌面版上的差异、兼容性检查和降级行为，以及更新与验证流程。
+本文说明 `dsh-uumit-remote` 支持哪些 DeepSeek Harness（DSH）版本、在 DSH Web 与桌面版上的差异、兼容性检查和降级行为，以及更新与验证流程。
 
 ## 1. 兼容声明
 
@@ -61,7 +61,7 @@ DSH 会允许加载插件，插件启动时：
 - `update_required` / `unsupported`：插件暂停隧道并显示警告，需更新后恢复；
 - 平台没有配置或旧平台不返回该字段：不提示，不影响正常使用。
 
-插件更新优先通过 DSH 客户端提供的 `pluginNavigation.openBundle('@uumit-ai/dsh-uumit-remote')` 打开插件详情页；不可用时显示按宿主类型区分的命令/指引。
+插件更新优先通过 DSH 客户端提供的 `pluginNavigation.openBundle('dsh-uumit-remote')` 打开插件详情页；不可用时显示按宿主类型区分的命令/指引。
 
 ## 4. Web 与桌面版差异
 
@@ -92,7 +92,7 @@ DSH 会允许加载插件，插件启动时：
 Web：
 
 ```bash
-dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
+dsh plugin --profile web add dsh-uumit-remote@beta
 ```
 
 桌面版：

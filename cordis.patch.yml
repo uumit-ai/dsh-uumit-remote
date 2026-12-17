@@ -6,7 +6,7 @@
   disabled: true
 - insert:
     - id: uumit-remote
-      name: '@uumit-ai/dsh-uumit-remote'
+      name: 'dsh-uumit-remote'
       config:
         autoConnect: true
     # 浏览后端不直接启动：它 inject 的 uumitRemotePickerGate 由 uumit-remote 提供，

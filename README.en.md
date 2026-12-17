@@ -1,4 +1,4 @@
-# @uumit-ai/dsh-uumit-remote
+# dsh-uumit-remote
 
 [简体中文](README.md) | English
 
@@ -26,10 +26,12 @@ The plugin runs inside the DSH process and connects to the UUMit tunnel directly
 Web:
 
 ```bash
-dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta
+dsh plugin --profile web add dsh-uumit-remote@beta
 ```
 
 Then restart `dsh web`.
+
+The previous scoped package `@uumit-ai/dsh-uumit-remote` is still published with the same release, so existing installations keep updating.
 
 DSH desktop app:
 
@@ -37,25 +39,25 @@ DSH desktop app:
 - For the CLI, quit the app first and use the `dsh` bundled with the desktop app (not an older global CLI; the web and desktop runtimes can be different versions):
 
 ```bash
-dsh plugin --profile desktop add @uumit-ai/dsh-uumit-remote@beta
+dsh plugin --profile desktop add dsh-uumit-remote@beta
 ```
 
 The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
 
 When the panel shows a new-version or incompatibility notice, click **Open plugin page** to let DSH update the plugin (rollback on failure), or copy the shown command. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
-DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, `@beta` can still give you the previous version; to get the new one right away, name the exact version, for example `@uumit-ai/dsh-uumit-remote@0.1.0-beta.5`.
+DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, `@beta` can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.1.0-beta.5`.
 
 If you use a registry mirror such as npmmirror and the install reports that no matching version was found, the mirror has not synced this release yet. Install straight from the official registry:
 
 ```bash
-dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@beta --registry=https://registry.npmjs.org/
+dsh plugin --profile web add dsh-uumit-remote@beta --registry=https://registry.npmjs.org/
 ```
 
 To uninstall:
 
 ```bash
-dsh plugin --profile web remove @uumit-ai/dsh-uumit-remote
+dsh plugin --profile web remove dsh-uumit-remote
 ```
 
 On the first local load after installation, if this computer is not paired yet, the panel opens once with a short three-step guide. It does not auto-open again after the guide has been seen, when already paired, or on remote pages.

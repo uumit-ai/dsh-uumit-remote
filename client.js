@@ -3,7 +3,7 @@
 // 入口注册到侧栏底部 sidebar.footer.action（设置按钮旁），点击在 DSH 页面内弹出管理面板，不另开窗口。
 // 管理面板是原生 DOM（mountManager），独立兜底页 /uumit-remote/ 复用同一份代码。
 window.__ModuleLoader__.load({
-  id: '@uumit-ai/dsh-uumit-remote',
+  id: 'dsh-uumit-remote',
   factory: (require) => {
     'use strict'
     var module = { exports: {} }
@@ -179,7 +179,7 @@ window.__ModuleLoader__.load({
       var tag = document.createElement('style')
       tag.id = STYLE_ID
       // 加载器卸载插件时会移除带自己 data-plugin 的样式
-      tag.dataset.plugin = '@uumit-ai/dsh-uumit-remote'
+      tag.dataset.plugin = 'dsh-uumit-remote'
       tag.textContent = CSS
       document.head.appendChild(tag)
     }
@@ -270,7 +270,7 @@ window.__ModuleLoader__.load({
       return raw.replace(/[^0-9A-Za-z]/g, '').toUpperCase()
     }
 
-    var PLUGIN_NAME = '@uumit-ai/dsh-uumit-remote'
+    var PLUGIN_NAME = 'dsh-uumit-remote'
     var UPDATE_DISMISS_KEY = 'uumit-remote.update-dismissed'
     var ONBOARDING_KEY = 'uumit-remote.onboarding-v2'
     var memoryPrefs = {}

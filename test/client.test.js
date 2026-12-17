@@ -130,12 +130,12 @@ test('客户端更新/兼容诊断辅助：指纹、诊断文本、按宿主给�
   assert.equal(exports.updateInstruction(st), '', '桌面端默认不输出 CLI 命令')
   assert.equal(
     exports.updateInstruction({ host_kind: 'web', update: { target_version: '0.1.0-beta.8' } }),
-    'dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@0.1.0-beta.8'
+    'dsh plugin --profile web add dsh-uumit-remote@0.1.0-beta.8'
   )
   assert.equal(exports.updateInstruction({ host_kind: 'web', update: { command: 'custom-cmd' } }), 'custom-cmd')
   assert.equal(
     exports.updateInstruction({ host_kind: 'web', update: { command: 'dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@0.1.0-beta.8' } }),
-    'dsh plugin --profile web add @uumit-ai/dsh-uumit-remote@0.1.0-beta.8'
+    'dsh plugin --profile web add dsh-uumit-remote@0.1.0-beta.8'
   )
 })
 

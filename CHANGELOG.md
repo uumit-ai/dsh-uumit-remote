@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Switch the canonical npm package name to the unscoped `dsh-uumit-remote`; `@uumit-ai/dsh-uumit-remote` stays published as a compatibility package with the same version.
+
 ## 0.1.0-beta.8
 
 - Publish the same release under the unscoped npm package `dsh-uumit-remote` as well, so searching for the plugin in DSH without the `@uumit-ai/` prefix also finds it; update notices keep the package name you installed.
