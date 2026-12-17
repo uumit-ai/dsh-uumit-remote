@@ -2,6 +2,7 @@
 
 ## 0.1.0-beta.8
 
+- Publish the same release under the unscoped npm package `dsh-uumit-remote` as well, so searching for the plugin in DSH without the `@uumit-ai/` prefix also finds it; update notices keep the package name you installed.
 - Declare DSH compatibility at the top-level `engines.dsh` with a lower bound only (`>=0.2.1-rc.2`): older hosts are rejected, while newer DSH versions are tried instead of being blocked by an untested upper bound.
 - Add a safe startup shell and runtime capability probing. Missing host APIs now enter a degraded mode that keeps the management page and reports what is missing instead of crashing or doing nothing.
 - Report plugin version, DSH runtime version, host kind (`web` / `desktop`) and Node version to UUMit, and show platform-provided update/compatibility notices in the panel.

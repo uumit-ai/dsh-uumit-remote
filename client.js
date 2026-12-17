@@ -79,11 +79,14 @@ window.__ModuleLoader__.load({
       '.urm .urm-more[open]>summary::before{transform:rotate(45deg)}',
       '.urm .urm-more>summary:hover{color:var(--urm-fg)}',
       '.urm .urm-more-body{margin-top:8px;padding:2px 4px 2px 12px;border-radius:12px;background:var(--urm-hover)}',
+      '.urm .more-sub{margin-top:14px;padding-top:12px;border-top:1px solid var(--urm-line)}',
+      '.urm .more-sub>h3:first-child{margin-top:0}',
+      '.urm .more-sub .urm-tiers{margin-top:10px}', 
       '.urm .urm-mini-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;column-gap:8px;min-height:36px;font-size:12.5px}',
       '.urm .urm-mini-row>span:first-child{color:var(--urm-muted)}',
       '.urm .urm-mini-row .urm-link{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal}',
       '.urm .urm-mini-row .urm-btn{height:28px;width:28px;padding:0;background-color:transparent;border-color:transparent}',
-      // 谁能用：整行可点的选项卡片
+      // 选项卡片（保留样式）
       '.urm .urm-tiers{display:grid;gap:10px;margin-top:14px}',
       '.urm .urm-tier{position:relative;display:flex;gap:14px;align-items:center;border:1px solid var(--urm-line);border-radius:14px;padding:12px 16px;background:var(--urm-surface);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease}',
       '.urm .urm-tier:hover{border-color:var(--urm-accent-line)}',
@@ -103,6 +106,14 @@ window.__ModuleLoader__.load({
       '.urm .urm-code{font:700 30px/1.2 var(--dsw-font-mono,ui-monospace,Menlo,monospace);letter-spacing:.18em;text-align:center;color:var(--urm-title);background:var(--urm-accent-soft);border-radius:12px;padding:14px;font-variant-numeric:tabular-nums}',
       '.urm .urm-code-sep{margin:0 .04em 0 -.06em;color:var(--urm-faint);font-weight:500;user-select:none}',
       '.urm .urm-code+.urm-hint{margin:8px 0 16px}',
+      '.urm .qr-layout{display:grid;grid-template-columns:196px minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}',
+      '.urm .qr-frame{width:196px;height:196px;padding:10px;border:1px solid var(--urm-line);border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.06)}',
+      '.urm .qr-frame img{width:100%;height:100%;display:block;border-radius:8px}',
+      '.urm .qr-side{min-width:0}',
+      '.urm .urm-code.qr-code{font-size:26px;letter-spacing:.2em;padding:11px 12px}',
+      '.urm .qr-code+.urm-hint{margin:6px 0 0}',
+      '.urm .qr-empty{display:flex;align-items:center;justify-content:center;text-align:center;height:100%}',
+      '@media (max-width:520px){.urm .qr-layout{grid-template-columns:1fr;justify-items:center;text-align:center}.urm .qr-side{display:flex;flex-direction:column;align-items:center}}',
       '.urm input[type=text],.urm input[type=tel],.urm input[type=number]{height:32px;font:inherit;font-size:13px;color:var(--urm-fg);background:var(--urm-surface);border:1px solid var(--urm-line);border-radius:10px;padding:0 10px;outline:none}',
       '.urm input[type=text]:focus,.urm input[type=tel]:focus,.urm input[type=number]:focus{border-color:var(--urm-accent)}',
       '.urm input[type=number]{width:4.5em}',
@@ -179,6 +190,7 @@ window.__ModuleLoader__.load({
       public: ['所有人', '任何拿到网址的人都能打开，并以你的身份完整操作这个 DSH（终端、文件、设置）'],
       disabled: ['关闭', '谁都打不开'],
     }
+
     var TUNNEL = {
       online: ['ok', '在线'],
       connecting: ['warn', '正在连接'],
@@ -340,7 +352,7 @@ window.__ModuleLoader__.load({
 
     function updateInstruction(s) {
       var u = s.update || {}
-      if (u.command) return u.command
+      if (u.command) return String(u.command).split('@uumit-ai/dsh-uumit-remote').join(PLUGIN_NAME)
       if ((s.host_kind || '') === 'desktop') return ''
       var target = u.target_version || u.latest || ''
       return 'dsh plugin --profile web add ' + PLUGIN_NAME + (target ? '@' + target : '@beta')
@@ -376,7 +388,7 @@ window.__ModuleLoader__.load({
     function mountManager(root, opts) {
       ensureStyle()
       var o = opts || {}
-      var state = { status: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), guide: !!o.guide }
+      var state = { status: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false }
       var pollTimer = null
       var disposed = false
       var lastRendered = ''
@@ -483,70 +495,43 @@ window.__ModuleLoader__.load({
         return nodes
       }
 
-      function onboardingCard() {
-        if (!state.guide) return null
-        return card('urm-guide',
-          el('span', { class: 'urm-pill', text: '首次使用' }),
-          el('h2', { text: '三步开启远程访问' }),
-          el('ol', { class: 'urm-guide-steps' },
-            el('li', null, el('b', { text: '连接到 UUMit' }), '：点下方「连接到 UUMit」，在打开的页面登录并核对连接码。'),
-            el('li', null, el('b', { text: '选择谁能用' }), '：默认仅自己；也可以邀请别人或按手机号授权。'),
-            el('li', null, el('b', { text: '复制应用网址' }), '：在手机或其他电脑上打开这个 DSH。')),
-          el('div', { class: 'urm-row urm-mt' },
-            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy || updateBlocking(state.status), text: '开始连接', onclick: function () { act('POST', '/pair/start') } }),
-            el('button', { type: 'button', class: 'urm-btn', text: '知道了', onclick: function () { state.guide = false; render(true) } })))
-      }
-
       function unpairedView() {
-        var codeInput = el('input', { type: 'text', placeholder: '例如 K7QX-M2PA', maxlength: '9', autocomplete: 'off', 'aria-label': '配对码' })
-        var codeRow = el('div', { class: 'urm-row urm-mt', hidden: true }, codeInput,
-          el('button', { type: 'button', class: 'urm-btn', text: '用配对码连接', onclick: function () { act('POST', '/pair/code', { code: codeInput.value }) } }))
         return card('',
           el('div', { class: 'urm-device urm-device-flush' },
-            el('div', { class: 'urm-tile' }, icon('globe', 28)),
+            el('div', { class: 'urm-tile' }, icon('laptop', 28)),
             el('div', null,
-              el('h2', { text: '把这台电脑连到 UUMit' }),
-              el('p', { class: 'urm-muted', text: '连接后，DeepSeek Harness 会作为一个应用出现在你的 UUMit 地址里。默认只有你自己能打开，可以随时改成邀请别人或关闭。' }),
-              el('div', { class: 'urm-row urm-mt' },
-                el('button', { type: 'button', class: 'urm-btn urm-primary urm-lg', disabled: state.busy || updateBlocking(state.status), text: '连接到 UUMit', onclick: function () { act('POST', '/pair/start') } }),
-                el('button', { type: 'button', class: 'urm-btn urm-lg', text: '使用配对码', onclick: function () { codeRow.hidden = false; codeInput.focus() } })),
-              codeRow)))
-      }
-
-      // 连接码与客户端一致：用 user_code（网页上可直接输入，确认页显示同一个码），8 位按 4-4 分组；
-      // 短横线只用于阅读，手动选中复制时去掉
-      function codeView(code) {
-        var node = code.length === 8
-          ? el('div', { class: 'urm-code' }, code.slice(0, 4), el('span', { class: 'urm-code-sep', 'aria-hidden': 'true', text: '-' }), code.slice(4))
-          : el('div', { class: 'urm-code', text: code || '— — — —' })
-        node.addEventListener('copy', function (e) {
-          var sel = window.getSelection()
-          if (!sel || !node.contains(sel.anchorNode) || !node.contains(sel.focusNode)) return
-          e.preventDefault()
-          e.clipboardData.setData('text/plain', sel.toString().replace(/[\s-]+/g, ''))
-        })
-        return node
+              el('h2', { text: '扫码连接这台电脑' }),
+              el('p', { class: 'urm-muted', text: '支持微信等 App' }),
+              state.pairTrying
+                ? el('div', { class: 'urm-row urm-mt' }, el('span', { class: 'urm-spinner' }), el('span', { class: 'urm-muted', text: '正在生成二维码…' }))
+                : el('div', { class: 'urm-row urm-mt' },
+                    el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy || updateBlocking(state.status), text: '重新生成二维码', onclick: function () { state.pairPaused = false; state.pairAutoTried = true; act('POST', '/pair/start') } })))))
       }
 
       function pairingView(p) {
         var expires = new Date(p.expires_at)
-        var code = pairingCode(p)
+        var code = String(p.confirm_code || '').toUpperCase()
+        var qr = el('div', { class: 'qr-frame' },
+          p.qr_data_url
+            ? el('img', { src: p.qr_data_url, alt: '扫码连接二维码' })
+            : el('div', { class: 'qr-empty' }, el('span', { class: 'urm-muted', text: '二维码生成中' })))
         return card('',
           el('span', { class: 'urm-pill warn' }, el('span', { class: 'urm-dot warn' }), '等待确认'),
           el('div', { class: 'urm-device' },
             el('div', { class: 'urm-tile' }, icon('laptop', 28)),
             el('div', null,
-              el('h2', { text: '在浏览器里确认这是你的电脑' }),
-              el('p', { class: 'urm-muted', text: '打开确认页并登录 UUMit，核对网页上的连接码与这里一致后点「是我」。确认后这里会自动更新。' }),
-              el('div', { class: 'urm-code-label', text: '连接码' }),
-              codeView(code),
-              el('p', { class: 'urm-hint', text: '网页上显示的连接码应与这里一致；也可以在网页上输入它来连接' }),
-              el('div', { class: 'urm-row' },
-                el('a', { class: 'urm-btn urm-primary', href: p.verification_url, target: '_blank', rel: 'noopener' }, icon('external', 15), '打开确认页'),
-                code ? copyButton(code, '复制连接码') : null,
-                copyButton(p.verification_url, '复制链接'),
-                el('button', { type: 'button', class: 'urm-btn', text: '取消', onclick: function () { act('POST', '/pair/cancel') } })),
-              el('p', { class: 'urm-muted urm-mt', text: '连接码在 ' + expires.toLocaleTimeString() + ' 前有效，过期会自动换一个。' }))))
+              el('h2', { text: '扫码连接这台电脑' }),
+              el('p', { class: 'urm-muted', text: '支持微信等 App' }))),
+          el('div', { class: 'qr-layout' },
+            qr,
+            el('div', { class: 'qr-side' },
+              el('div', { class: 'urm-code-label', text: '电脑上的确认码' }),
+              el('div', { class: 'urm-code qr-code', text: code || '— — — —' }),
+              el('p', { class: 'urm-hint', text: '小程序里显示的确认码应和这里一致' }))),
+          el('div', { class: 'urm-row urm-mt' },
+            el('a', { class: 'urm-btn', href: p.verification_url, target: '_blank', rel: 'noopener' }, icon('external', 15), '浏览器登录'),
+            el('button', { type: 'button', class: 'urm-btn urm-icon-btn', title: '刷新二维码', 'aria-label': '刷新二维码', onclick: function () { act('POST', '/pair/start') } }, icon('refresh', 15))),
+          el('p', { class: 'urm-muted urm-mt', text: '确认码在 ' + expires.toLocaleTimeString() + ' 前有效，过期会自动换一个。' }))
       }
 
       // 显示用：去掉协议与末尾斜杠，过长时保留开头和域名结尾，中间省略；复制、打开仍用完整网址
@@ -561,7 +546,7 @@ window.__ModuleLoader__.load({
         var svc = s.service
         if (s.paused) return ['warn', '已暂停', '地址已在 UUMit 上暂停']
         if (!svc) return ['warn', '正在登记', s.issue === 'limit_reached' ? '地址的应用数量已满，请到网页删除不用的应用' : s.issue === 'feature_unavailable' ? '平台暂未开放登记这类应用' : '正在把 DSH 登记到 UUMit']
-        if (svc.tier === 'disabled') return ['', '已关闭', '「谁能用」选了关闭，谁都打不开']
+        if (svc.tier === 'disabled') return ['', '已关闭', '应用在 UUMit 上已关闭']
         var proxy = s.device ? (t.proxies || {})[s.device.handle + '--' + svc.name] : null
         if (proxy && proxy.state === 'rejected') return ['bad', '被拒绝', '通道拒绝了这个应用：' + proxy.reason]
         var meta = TUNNEL[t.state || 'stopped'] || TUNNEL.stopped
@@ -591,16 +576,28 @@ window.__ModuleLoader__.load({
           if (!svc.full_access) body.push(el('p', { class: 'urm-hint warn', text: '这是旧路径形式的网址，DSH 需要独立网址才能完整使用，请到 UUMit 网页为这个应用开启独立网址。' }))
         }
 
+        var moreBody = el('div', { class: 'urm-more-body' },
+          el('div', { class: 'urm-mini-row' }, el('span', { text: 'UUMit 地址' }),
+            d.address ? el('a', { class: 'urm-link', href: d.address, target: '_blank', rel: 'noopener', title: d.address, text: shortURL(d.address) }) : el('span', { text: '—' }),
+            d.address ? iconCopy(d.address, '复制地址') : el('span')),
+          el('div', { class: 'urm-mini-row' }, el('span', { text: '连接方式' }),
+            el('span', { text: t.state === 'online' ? (t.transport === 'wss' ? '经 443 端口（网络限制时自动切换）' : '加密直连') : '—' }), el('span')),
+          el('div', { class: 'urm-mini-row' }, el('span', { text: '应用名' }), el('span', { text: svc ? svc.name : '—' }), el('span')))
+        if (svc) {
+          var tierNode = tierBlock(s)
+          if (tierNode) moreBody.appendChild(tierNode)
+          var stockNode = sharingBlock(s)
+          if (stockNode) moreBody.appendChild(stockNode)
+        }
         var more = el('details', { class: 'urm-more', open: state.moreOpen },
           el('summary', { text: '更多信息' }),
-          el('div', { class: 'urm-more-body' },
-            el('div', { class: 'urm-mini-row' }, el('span', { text: 'UUMit 地址' }),
-              d.address ? el('a', { class: 'urm-link', href: d.address, target: '_blank', rel: 'noopener', title: d.address, text: shortURL(d.address) }) : el('span', { text: '—' }),
-              d.address ? iconCopy(d.address, '复制地址') : el('span')),
-            el('div', { class: 'urm-mini-row' }, el('span', { text: '连接方式' }),
-              el('span', { text: t.state === 'online' ? (t.transport === 'wss' ? '经 443 端口（网络限制时自动切换）' : '加密直连') : '—' }), el('span')),
-            el('div', { class: 'urm-mini-row' }, el('span', { text: '应用名' }), el('span', { text: svc ? svc.name : '—' }), el('span'))))
-        more.addEventListener('toggle', function () { state.moreOpen = more.open })
+          moreBody)
+        more.addEventListener('toggle', function () {
+          state.moreOpen = more.open
+          if (more.open && s.service && s.service.tier === 'granted' && !state.management && !state.managementError) {
+            loadManagement().then(function () { render(true) })
+          }
+        })
 
         var c = card('', head)
         body.forEach(function (n) { c.appendChild(n) })
@@ -608,7 +605,7 @@ window.__ModuleLoader__.load({
         return c
       }
 
-      function tierSection(s) {
+      function tierBlock(s) {
         var svc = s.service
         if (!svc) return null
         var list = el('div', { class: 'urm-tiers', role: 'radiogroup', 'aria-label': '谁能用' })
@@ -630,18 +627,27 @@ window.__ModuleLoader__.load({
           })
           list.appendChild(label)
         })
-        return card('', el('h2', { text: '谁能用' }), el('p', { class: 'urm-muted', text: '设置谁可以通过这个链接打开你的 DSH' }), list)
+        return el('div', { class: 'more-sub' },
+          el('h3', { text: '谁能用' }),
+          el('p', { class: 'urm-muted', text: '设置谁可以通过这个链接打开你的 DSH' }),
+          list)
       }
 
-      function sharingSection(s) {
+      function sharingBlock(s) {
         var svc = s.service
         if (!svc || svc.tier !== 'granted') return null
         var m = state.management
         if (state.managementError) {
           var link = state.managementError.error_code === 'FEATURE_REQUIRED' ? webLink('/address/grants', '到网页管理邀请与授权') : null
-          return card('', el('h2', { text: '邀请与授权' }), el('p', { class: 'urm-muted' }, errorText(state.managementError), link ? ' ' : null, link))
+          return el('div', { class: 'more-sub' },
+            el('h3', { text: '邀请与授权' }),
+            el('p', { class: 'urm-muted' }, errorText(state.managementError), link ? ' ' : null, link))
         }
-        if (!m) return card('', el('h2', { text: '邀请与授权' }), el('p', { class: 'urm-muted', text: '正在读取…' }))
+        if (!m) {
+          return el('div', { class: 'more-sub' },
+            el('h3', { text: '邀请与授权' }),
+            el('p', { class: 'urm-muted', text: '正在读取…' }))
+        }
         var defs = m.invite_defaults || { expires_in_days: 7, max_expires_in_days: 30, max_uses: 1, max_uses_cap: 10 }
         var days = el('input', { type: 'number', min: '1', max: String(defs.max_expires_in_days), value: String(defs.expires_in_days), 'aria-label': '有效天数' })
         var uses = el('input', { type: 'number', min: '1', max: String(defs.max_uses_cap), value: String(defs.max_uses), 'aria-label': '可用次数' })
@@ -685,7 +691,10 @@ window.__ModuleLoader__.load({
                 } }))
               : el('p', { class: 'urm-muted urm-mt', text: found.is_self ? '这是你自己的账号。' : '没有找到这个手机号的 UUMit 账号，可以改用邀请链接。' })) : null)
         }
-        return card('', el('h2', { text: '邀请与授权' }), el('p', { class: 'urm-muted', text: '把这个应用分给指定的人：发邀请链接，或按手机号直接授权。' }), inviteBox,
+        return el('div', { class: 'more-sub' },
+          el('h3', { text: '邀请与授权' }),
+          el('p', { class: 'urm-muted', text: '把这个应用分给指定的人：发邀请链接，或按手机号直接授权。' }),
+          inviteBox,
           el('h3', { text: '有效的邀请' }), invites.childNodes.length ? invites : el('p', { class: 'urm-muted', text: '暂无' }),
           byPhone,
           el('h3', { text: '已授权的人' }), grants.childNodes.length ? grants : el('p', { class: 'urm-muted', text: '暂无' }))
@@ -785,7 +794,7 @@ window.__ModuleLoader__.load({
       // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
       function render(force) {
         if (disposed) return
-        var key = JSON.stringify([state.status, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.guide])
+        var key = JSON.stringify([state.status, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying])
         if (!force && key === lastRendered) return
         var active = document.activeElement
         if (!force && active && wrap.contains(active) && active.tagName === 'INPUT' && active.type !== 'radio') return
@@ -812,8 +821,6 @@ window.__ModuleLoader__.load({
         if (s.state === 'unavailable') {
           view.appendChild(card('', el('p', { class: 'urm-muted', text: '当前 DSH 环境无法运行远程访问插件，请更新插件后重试。' })))
         } else if (s.state === 'unpaired') {
-          var gd = onboardingCard()
-          if (gd) view.appendChild(gd)
           view.appendChild(unpairedView())
         }
         else if (s.state === 'pairing') view.appendChild(pairingView(s.pairing))
@@ -821,10 +828,6 @@ window.__ModuleLoader__.load({
           var ab = activeElsewhereBanner(s)
           if (ab) view.appendChild(ab)
           view.appendChild(addressSection(s))
-          var t = tierSection(s)
-          if (t) view.appendChild(t)
-          var sh = sharingSection(s)
-          if (sh) view.appendChild(sh)
           view.appendChild(dangerSection())
         }
         var host = s.host_kind || (s.compat && s.compat.host_kind) || ''
@@ -856,7 +859,20 @@ window.__ModuleLoader__.load({
           var prevTier = state.status && state.status.service && state.status.service.tier
           state.status = r.data
           if (o.onStatus) o.onStatus(r.data)
-          var tier = r.data.service && r.data.service.tier
+          var s = r.data
+          var badCompat = s && s.compat && s.compat.level && s.compat.level !== 'ok'
+          if (s && s.state === 'unpaired' && !state.pairAutoTried && !state.pairPaused && !badCompat && !updateBlocking(s)) {
+            state.pairAutoTried = true
+            state.pairTrying = true
+            return api('POST', '/pair/start').then(function (started) {
+              state.pairTrying = false
+              if (!started.ok) {
+                state.message = { kind: 'bad', text: errorText(started.error), error: started.error }
+              }
+              return refresh(true)
+            })
+          }
+          var tier = s && s.service && s.service.tier
           var p = tier === 'granted' && (force || prevTier !== 'granted' || !state.management) ? loadManagement() : Promise.resolve()
           if (tier !== 'granted') {
             state.management = null

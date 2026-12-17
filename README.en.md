@@ -4,7 +4,7 @@
 
 A [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh) (DSH) plugin that lets you open the DSH running on your computer from your phone or any other computer, through [UUMit](https://uumit.com). No desktop client to install.
 
-After installing, click **Remote access** (远程访问) next to the settings button at the bottom of the DSH sidebar. A panel opens inside DSH where you connect to UUMit and choose who can use it. You, and the people you invite, then open the app URL (like `https://dsh--<your-computer>.<UUMit address domain>/`) and get the same DSH as on your computer: chats, terminal, files and settings all work, and settings are saved back to this computer.
+After installing, click **Remote access** (远程访问) next to the settings button at the bottom of the DSH sidebar. A panel opens inside DSH where you connect to UUMit. Then open the app URL (like `https://dsh--<your-computer>.<UUMit address domain>/`) and get the same DSH as on your computer: chats, terminal, files and settings all work, and settings are saved back to this computer. Expand **More info** (更多信息) to change who can use it and manage invites and grants.
 
 ![The UUMit remote access panel inside DSH](assets/screenshot-1-panel.png)
 
@@ -54,14 +54,10 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 ## Use
 
 1. Open DSH on this computer and click **Remote access** (远程访问, a globe icon when the sidebar is collapsed) next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
-2. Click **Connect to UUMit** (连接到 UUMit), sign in to UUMit on the page that opens, check that the connection code (连接码) matches the one in the panel, and confirm. If the confirmation page does not open, you can generate an 8-character pairing code on the UUMit website and enter it instead.
-3. Once connected, DSH appears as the app `dsh` under your UUMit address. Under **Who can use it** (谁能用), choose:
-   - **Only me** (仅自己): only you, signed in to UUMit;
-   - **Me and people I invite** (我和我邀请的人): create invite links or grant access by phone number, and revoke at any time;
-   - **Everyone** (所有人): anyone with the URL can fully operate this DSH as you. The panel asks you to confirm;
-   - **Off** (关闭).
+2. The panel shows a QR code by default: scan it with WeChat to open the UUMit mini program, check the 4-digit confirmation code and confirm once. You can also click **Browser login** (浏览器登录); after signing in to UUMit the binding completes automatically.
+3. A unique DeepSeek Harness address is created and bound automatically. It does not count toward the regular computer binding quota and can only be opened by you.
 4. Open the **App URL** (应用网址) shown in the panel from anywhere.
-5. When you no longer need it, click **Disconnect this computer** (断开这台电脑). The computer is removed from your UUMit devices.
+6. When you no longer need it, click **Disconnect this computer** (断开这台电脑). The computer is removed from your UUMit devices.
 
 The DSH agent can help too: the plugin registers the tool `uumit_remote_access` (show status, start connecting, tell you where to manage it). The agent cannot change who can use the app.
 
@@ -108,7 +104,7 @@ QA_API_PORT=18990 node test/e2e/qa-stack.mjs > /tmp/qa-stack.log
 DSH_HOME=/tmp/dsh-qa dsh plugin --profile web add link:$(pwd)
 DSH_HOME=/tmp/dsh-qa UUMIT_API_BASE=http://127.0.0.1:18990 UUMIT_TUNNEL_INSECURE_TLS=1 dsh web --host 127.0.0.1 --port 3191 --no-open > /tmp/dsh-qa-web.log
 # 3. nine acceptance steps: connect, open the real DSH through the tunnel, rejections,
-#    who can use it, invites and grants, the "Everyone" confirmation, off, disconnect and re-pair
+#    disconnect and pair again
 node test/e2e/qa-flow.mjs /tmp/dsh-qa-web.log /tmp/qa-stack.log
 ```
 

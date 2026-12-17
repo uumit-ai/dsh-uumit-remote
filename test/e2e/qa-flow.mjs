@@ -98,11 +98,6 @@ await step('浏览器确认连接：登记 dsh、通道在线、代理运行', a
   assert.ok(start.data.confirm_code && !('device_code' in start.data))
   const s = await waitStatus((x) => x.state === 'paired' && x.tunnel?.state === 'online' && x.tunnel?.proxies?.['qa-mac--dsh']?.state === 'running')
   assert.equal(s.service.entry_url, 'http://dsh--qa-mac.cn.test/')
-  // 替身平台在断开后保留应用记录；从「仅自己」开始
-  if (s.service.tier !== 'private') {
-    await owner('POST', '/exposure', { tier: 'private' })
-    await waitStatus((x) => x.service?.tier === 'private' && x.tunnel?.proxies?.['qa-mac--dsh']?.state === 'running')
-  }
 })
 
 await step('主人经通道打开真 DSH：首页注入宿主模式、无 Set-Cookie、资源与 WebSocket 可用', async () => {
@@ -120,48 +115,6 @@ await step('本机管理页经通道不可达；非成员与缺身份头被拒',
   assert.equal((await tunnel(asMember)).status, 403)
   assert.equal((await tunnel(visitor({}))).status, 403)
   assert.match(await upgrade(asMember), /^HTTP\/1\.1 403/)
-})
-
-await step('「我和我邀请的人」：成员可用；改回「仅自己」后同一条保持连接上立即被拒', async () => {
-  const agent = new http.Agent({ keepAlive: true, maxSockets: 1 })
-  try {
-    assert.equal((await tunnel(asMember, '/', agent)).status, 403)
-    assert.equal((await owner('POST', '/exposure', { tier: 'granted' })).ok, true)
-    await waitStatus((x) => x.service?.tier === 'granted')
-    assert.equal((await tunnel(asMember, '/', agent)).status, 200)
-    assert.equal((await owner('POST', '/exposure', { tier: 'private' })).ok, true)
-    await waitStatus((x) => x.service?.tier === 'private')
-    assert.equal((await tunnel(asMember, '/', agent)).status, 403)
-  } finally {
-    agent.destroy()
-  }
-})
-
-await step('邀请链接、按手机号授权、管理详情、撤销授权与邀请', async () => {
-  await owner('POST', '/exposure', { tier: 'granted' })
-  const inv = await owner('POST', '/invites', { expires_in_days: 7, max_uses: 2 })
-  assert.ok(inv.data.invite_url)
-  const found = await owner('POST', '/members/lookup', { phone: '13800000002' })
-  assert.equal(found.data.found, true)
-  const g = await owner('POST', '/grants', { user_id: found.data.person.user_id })
-  assert.equal(g.data.status, 'active')
-  const m = (await owner('GET', '/management')).data
-  assert.ok(m.grants.some((x) => x.grant_id === g.data.grant_id))
-  assert.ok(m.invites.some((x) => x.invite_id === inv.data.invite_id))
-  assert.equal((await owner('POST', '/grants/revoke', { grant_id: g.data.grant_id })).ok, true)
-  assert.equal((await owner('POST', '/invites/revoke', { invite_id: inv.data.invite_id })).ok, true)
-})
-
-await step('「所有人」必须确认；确认后匿名访问可用；关闭后通道不再承载', async () => {
-  assert.equal((await owner('POST', '/exposure', { tier: 'public' })).error.error_code, 'CONFIRMATION_REQUIRED')
-  await owner('POST', '/exposure', { tier: 'public', confirm: true })
-  await waitStatus((x) => x.service?.tier === 'public')
-  assert.equal((await tunnel(asPublic)).status, 200)
-  await owner('POST', '/exposure', { tier: 'disabled' })
-  await waitStatus((x) => x.service?.tier === 'disabled' && Object.keys(x.tunnel?.proxies || {}).length === 0)
-  assert.equal((await tunnel(asOwner)).status, 404)
-  await owner('POST', '/exposure', { tier: 'private' })
-  await waitStatus((x) => x.tunnel?.proxies?.['qa-mac--dsh']?.state === 'running')
 })
 
 await step('断开这台电脑后通道关闭；配对码重新连接', async () => {

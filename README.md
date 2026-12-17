@@ -4,7 +4,7 @@
 
 [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh)（DSH）插件：不用安装 UUMit 客户端，在手机或其他电脑上，通过 [UUMit](https://uumit.com) 打开这台电脑上的 DSH。
 
-装好插件后，点 DSH 侧栏底部设置按钮旁的「远程访问」，在 DSH 页面内弹出的面板里连接到 UUMit、选择谁能用。之后你和你邀请的人打开应用网址（形如 `https://dsh--<你的电脑>.<UUMit 地址域名>/`），看到的就是和本机一样的 DSH：对话、终端、文件、设置都可以用，设置会写回这台电脑。
+装好插件后，点 DSH 侧栏底部设置按钮旁的「远程访问」，在 DSH 页面内弹出的面板里连接到 UUMit。之后打开应用网址（形如 `https://dsh--<你的电脑>.<UUMit 地址域名>/`），看到的就是和本机一样的 DSH：对话、终端、文件、设置都可以用，设置会写回这台电脑。点开「更多信息」可以修改谁能用，以及管理邀请与授权。
 
 ![DSH 里的 UUMit 远程访问面板](assets/screenshot-1-panel.png)
 
@@ -52,14 +52,11 @@ dsh plugin --profile web remove @uumit-ai/dsh-uumit-remote
 ## 使用
 
 1. 在本机打开 DSH，点侧栏底部设置按钮旁的「远程访问」（侧栏收起时是一个地球图标），管理面板会在 DSH 页面内弹出，不会另开窗口。入口没有出现时，可以打开 `<dsh web 地址>/uumit-remote/` 兜底页。
-2. 点「连接到 UUMit」，在打开的网页里登录 UUMit，核对网页上的连接码与面板里一致后确认。打不开确认页时，可以在 UUMit 网页生成 8 位配对码填进来。
-3. 连接后 DSH 会作为应用 `dsh` 出现在你的 UUMit 地址里，在「谁能用」里选择：
-   - **仅自己**：只有你登录 UUMit 后能打开；
-   - **我和我邀请的人**：可以生成邀请链接，或按手机号直接授权，随时撤销；
-   - **所有人**：任何拿到网址的人都能以你的身份完整操作这个 DSH，面板会二次确认；
-   - **关闭**。
-4. 在任何地方打开面板里的「应用网址」即可使用。
-5. 不用了可以点「断开这台电脑」，这台电脑会从你的 UUMit 设备中移除。
+2. 面板默认展示二维码：用微信扫码打开 UUMit 小程序，核对 4 位确认码并点一次确认；也可以点「浏览器登录」，登录 UUMit 后自动完成绑定。
+3. 确认后会自动生成唯一的 DeepSeek Harness 地址并绑定，不占用普通电脑绑定台数额度；默认只有你自己能打开。
+4. 展开「更多信息」可以修改「谁能用」，并在「我和我邀请的人」下管理邀请链接、手机号授权和撤销授权。
+5. 在任何地方打开面板里的「应用网址」即可使用。
+6. 不用了可以点「断开这台电脑」，这台电脑会从你的 UUMit 设备中移除。
 
 也可以让 DSH 里的 Agent 帮忙：插件注册了工具 `uumit_remote_access`（查看状态、发起连接、告诉你在哪里管理）。Agent 不能替你改「谁能用」。
 
@@ -105,7 +102,7 @@ QA_API_PORT=18990 node test/e2e/qa-stack.mjs > /tmp/qa-stack.log
 # 2. 把插件装进临时 profile 并启动 dsh web
 DSH_HOME=/tmp/dsh-qa dsh plugin --profile web add link:$(pwd)
 DSH_HOME=/tmp/dsh-qa UUMIT_API_BASE=http://127.0.0.1:18990 UUMIT_TUNNEL_INSECURE_TLS=1 dsh web --host 127.0.0.1 --port 3191 --no-open > /tmp/dsh-qa-web.log
-# 3. 九步验收：连接、经通道打开真 DSH、拦截、谁能用、邀请与授权、所有人确认、关闭、断开与配对码重连
+# 3. 验收：连接、经通道打开真 DSH、拦截、断开与配对码重连
 node test/e2e/qa-flow.mjs /tmp/dsh-qa-web.log /tmp/qa-stack.log
 ```
 

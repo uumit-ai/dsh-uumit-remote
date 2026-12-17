@@ -334,6 +334,7 @@ export class RemoteAgent extends EventEmitter {
       user_code: started.user_code,
       confirm_code: started.confirm_code,
       verification_url: started.verification_url,
+      qr_data_url: started.qr_data_url || null,
       expires_at: new Date(this.now() + Number(started.expires_in) * 1000).toISOString(),
       interval: pollInterval(started.interval),
     }
@@ -354,8 +355,14 @@ export class RemoteAgent extends EventEmitter {
 
   publicPairing() {
     if (!this.pairing) return null
-    const { user_code, confirm_code, verification_url, expires_at } = this.pairing
-    return { user_code, confirm_code, verification_url: normalizeWebBase(verification_url), expires_at }
+    const { user_code, confirm_code, verification_url, qr_data_url, expires_at } = this.pairing
+    return {
+      user_code,
+      confirm_code,
+      verification_url: normalizeWebBase(verification_url),
+      qr_data_url: qr_data_url || null,
+      expires_at,
+    }
   }
 
   async _pollPairing(gen) {
@@ -416,6 +423,7 @@ export class RemoteAgent extends EventEmitter {
           user_code: started.user_code,
           confirm_code: started.confirm_code,
           verification_url: started.verification_url,
+          qr_data_url: started.qr_data_url || null,
           expires_at: new Date(this.now() + Number(started.expires_in) * 1000).toISOString(),
           interval: pollInterval(started.interval),
         }
