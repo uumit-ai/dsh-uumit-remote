@@ -22,17 +22,17 @@
 
 ## 2. 已验证宿主版本
 
-最后更新：2026-12-16。
+最后更新：2026-12-21。
 
 | 宿主 | DSH runtime | 运行环境 | 状态 |
 | --- | --- | --- | --- |
-| `dsh web` / CLI | `0.2.2-rc.1` | Node 22.23.1，`web` profile | 已验证 |
-| DSH Desktop App | `0.3.0-rc.2` | App 内置 runtime，Node 24.22.3，`desktop` profile | 已验证 |
+| `dsh web` / CLI | `0.2.2-rc.1` | Node 22.23.1，`web` profile | 既有验证（0.2.0 客户端变更未复测） |
+| DSH Desktop App | `0.3.0-rc.4` | App 内置 runtime，Node 24.22.3，`desktop` profile | 已验证（新面板/更新检查/引导） |
 | 历史记录 | `0.2.2-rc.2`、`0.3.0-rc.2` | 桌面版 | 既有发布记录 |
 
 说明：
 
-- Web/CLI 与桌面版是两条独立更新通道，版本可能不同（例如本机全局 `dsh` 是 `0.2.2-rc.1`，桌面 App 内置 runtime 是 `0.3.0-rc.2`）。同一个插件版本会分别在各自加载它的 runtime 上接受 `engines.dsh` 检查。
+- Web/CLI 与桌面版是两条独立更新通道，版本可能不同（例如本机全局 `dsh` 是 `0.2.2-rc.1`，桌面 App 内置 runtime 是 `0.3.0-rc.4`）。同一个插件版本会分别在各自加载它的 runtime 上接受 `engines.dsh` 检查。
 - 同一个 profile 内的 DSH 包版本一致；不要在版本不一致时用全局旧 CLI 去管理桌面版 `desktop` profile。
 
 ## 3. 运行时行为
@@ -63,6 +63,8 @@ DSH 会允许加载插件，插件启动时：
 
 插件更新优先通过 DSH 客户端提供的 `pluginNavigation.openBundle('dsh-uumit-remote')` 打开插件详情页；不可用时显示按宿主类型区分的命令/指引。
 
+除平台下发外，本机页面还会自动调用 DSH 插件管理器的版本清单（`remote.pluginManager.listVersions`）检查 npm 新版本：平台未配置更新提示时以该结果兜底，选中规则与 DSH 插件页一致（可安装、未弃用、非预发布、兼容当前 DSH）。侧栏入口会定时刷新状态；检测到有可用更新或更新要求时在入口右上角显示小标签（可用更新为「可更新」，要求更新/不兼容为「需更新」），可在面板中「暂不提醒」。
+
 ## 4. Web 与桌面版差异
 
 | 项目 | DSH Web / CLI | DSH Desktop |
@@ -72,10 +74,12 @@ DSH 会允许加载插件，插件启动时：
 | 页面入口 | 回环 `http(s)` 地址 | Electron 窗口 `dsh-app://app`（由主进程代转到本机 Host） |
 | 认证 | DSH token / 启动凭据 | 桌面认证 + 启动凭据 |
 | 目录选择器 | 网页内浏览 | 原生选择器会被补丁禁用，改用网页内浏览 |
-| 安装/更新入口 | `dsh plugin --profile web add ...` 或 Web 设置页 | App 内 Settings → Plugins（或版本一致的桌面自带 CLI，先退出 App） |
+| 安装/更新入口 | `dsh plugin --profile web add ...` 或 Web 设置页 | App 左侧栏顶部「插件」页（或版本一致的桌面自带 CLI，先退出 App） |
 | 本地状态 | 共享 `$DSH_HOME/uumit-remote/` | 共享 `$DSH_HOME/uumit-remote/` |
 
 `dsh.client.platform: "web"` 只是浏览器端模块声明，桌面 App 同样渲染 Web 前端，所以两种宿主都会加载侧栏入口。
+
+注意：在 UUMit 更改地址名（`/address` 页的改名操作）后，旧地址会立即失效、旧的主人会话也会失效。手机等浏览器需要打开新地址并重新登录一次 UUMit 授权页；旧书签或旧地址页无法继续使用。
 
 ## 5. 共享状态与单活跃隧道
 
@@ -97,7 +101,7 @@ dsh plugin --profile web add dsh-uumit-remote
 
 桌面版：
 
-- 优先使用 App 内 **Settings → Plugins** 安装/更新；
+- 优先使用 App 左侧栏顶部 **插件** 页安装/更新；
 - 需要 CLI 时使用桌面 App 自带的那份 `dsh`（不是可能更旧的全局 CLI），并先完全退出 App；
 - 桌面版就地应用插件变更，提示重启时重启一次。
 
@@ -119,14 +123,16 @@ node scripts/check-compat.mjs
 - 宿主识别、能力探测、降级判定、更新信息规范化；
 - 0.2/0.3 认证与入口 URL 路径、桌面 `dsh-app://app` 页面判断；
 - 共享状态单活跃隧道、自动连接不抢占、手动接管与过期锁回收；
-- 平台更新提示（`update_available` / `update_required` / 隧道暂停）。
+- 平台更新提示（`update_available` / `update_required` / 隧道暂停）；
+- DSH 插件管理器版本查询兜底、两步首次使用引导、入口「可更新」标签与更新指纹/暂不提醒；
+- 打包白名单包含图标与截图文件、中文描述与插件清单校验。
 
 发布前矩阵（按声明线路挑代表版本，不逐 rc 回归）：
 
 | 层级 | 覆盖 | 触发 |
 | --- | --- | --- |
 | L0 | manifest/SemVer/打包白名单/纯函数单测 | 每次 PR/发布 |
-| L1 Web | 0.2 线代表版本（如 `0.2.2-rc.1`）与 0.3 线代表版本（如 `0.3.0-rc.2`）：临时 `DSH_HOME` 安装 tarball、启动、确认无 `skippedBundles`、面板接口正常 | 每次插件发布 |
+| L1 Web | 0.2 线代表版本（如 `0.2.2-rc.1`）与 0.3 线代表版本（如 `0.3.0-rc.4`）：临时 `DSH_HOME` 安装 tarball、启动、确认无 `skippedBundles`、面板接口正常 | 每次插件发布 |
 | L1 Desktop | 真实 App（当前支持线路各一）：App 内安装/更新、侧栏入口、`dsh-app://app`、桌面认证、目录选择器、远程面板 | 每次发布至少检查；触及客户端/patch/认证/picker/manifest 时必跑 |
 | L2 DSH 新版本 | 新 rc/桌面版：先验证再决定是否放宽兼容说明与发布插件新版 | DSH 发版后 |
 

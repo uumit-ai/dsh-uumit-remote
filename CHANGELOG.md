@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0
+
+- Panel footer's platform link now points to `https://uumit.com/dsh-remote/` and opens in a new tab.
+- Restore the two-step first-use onboarding card in the panel (matching the QR pairing flow) and add bundle-owned onboarding through DSH's `plugins.bundle.activation` slot when the plugin is enabled from the Plugins page.
+- Automatically check for plugin updates: poll status while the local page is open and fall back to DSH Plugin Manager's version check (`remote.pluginManager.listVersions`) when the platform does not send an update notice. Show a small “可更新” / “需更新” tag at the top-right of the sidebar footer entry when an update is available or required; the update check refreshes immediately when the DSH plugin-manager service becomes available.
+- Fix hot-reloaded plugin styles: refresh the injected `<style>` content when the client bundle changes, so new badge styles take effect without a page reload.
+- Point desktop update guidance to the **Plugins** entry at the top of the left sidebar instead of Settings → Plugins.
+- Remove the secondary “知道了” button from the plugin activation guide so users are not accidentally dismissed from it; keep only “开始连接”.
+- Redesign the connected panel: a device card with refresh, app URL copy/open actions and collapsible connection details; four quick action cards (manage address, invite/share, manage devices, help); a blue information-style disconnect prompt; and footer links to the plugin landing page (“关于插件”) and the official website.
+- Declare the package-level `icon` (`./assets/icon-180.png`) and include it in the npm `files` whitelist, so DSH plugin pages display the UUMit icon instead of the default artwork.
+- Use the concise Chinese plugin description on DSH plugin cards and npm.
+- Compact the update notice into a single slim banner with inline actions, and remove the redundant multi-line version/host/instruction stack.
+- Remove the “复制诊断信息” buttons from the update and compatibility banners to reduce clutter; the diagnostics helper remains available internally.
+
+## 0.1.0
+
+- Stable release of `dsh-uumit-remote` / `@uumit-ai/dsh-uumit-remote`, same functionality as `0.1.0-beta.9`.
+- DSH only offers updates to versions without a prerelease suffix by default; publishing `0.1.0` lets the in-app update check find this release without enabling "Show prereleases".
+
 ## 0.1.0-beta.9
 
 - Switch the canonical npm package name to the unscoped `dsh-uumit-remote`; `@uumit-ai/dsh-uumit-remote` stays published as a compatibility package with the same version.

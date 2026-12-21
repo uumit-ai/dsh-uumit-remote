@@ -4,7 +4,7 @@
 
 A [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh) (DSH) plugin that lets you open the DSH running on your computer from your phone or any other computer, through [UUMit](https://uumit.com). No desktop client to install.
 
-After installing, click **Remote access** (远程访问) next to the settings button at the bottom of the DSH sidebar. A panel opens inside DSH where you connect to UUMit. Then open the app URL (like `https://dsh--<your-computer>.<UUMit address domain>/`) and get the same DSH as on your computer: chats, terminal, files and settings all work, and settings are saved back to this computer. Expand **More info** (更多信息) to change who can use it and manage invites and grants.
+After installing, click **Remote access** (远程访问) next to the settings button at the bottom of the DSH sidebar. A panel opens inside DSH where you connect to UUMit. Then open the app URL (like `https://dsh--<your-computer>.<UUMit address domain>/`) and get the same DSH as on your computer: chats, terminal, files and settings all work, and settings are saved back to this computer. Expand **More connection info** (更多连接信息) to change who can use it and manage invites and grants.
 
 ![The UUMit remote access panel inside DSH](assets/screenshot-1-panel.png)
 
@@ -35,7 +35,7 @@ The previous scoped package `@uumit-ai/dsh-uumit-remote` is still published with
 
 DSH desktop app:
 
-- In the app, open **Settings → Plugins** to search for, install or update the plugin.
+- In the app, open **Plugins** at the top of the left sidebar to search for, install or update the plugin.
 - For the CLI, quit the app first and use the `dsh` bundled with the desktop app (not an older global CLI; the web and desktop runtimes can be different versions):
 
 ```bash
@@ -46,7 +46,7 @@ The desktop app applies plugin changes live; if it asks for a restart (or report
 
 When the panel shows a new-version or incompatibility notice, click **Open plugin page** to let DSH update the plugin (rollback on failure), or copy the shown command. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
-DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.1.0-beta.8`.
+DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.2.0`.
 
 If you use a registry mirror such as npmmirror and the install reports that no matching version was found, the mirror has not synced this release yet. Install straight from the official registry:
 
@@ -60,7 +60,7 @@ To uninstall:
 dsh plugin --profile web remove dsh-uumit-remote
 ```
 
-On the first local load after installation, if this computer is not paired yet, the panel opens once with a short three-step guide. It does not auto-open again after the guide has been seen, when already paired, or on remote pages.
+On the first local load after installation, if this computer is not paired yet, the panel opens once with a short two-step guide. It does not auto-open again after the guide has been seen, when already paired, or on remote pages.
 
 The plugin is plain JavaScript with no runtime dependencies and no build step. The browser half (`client.js`) is written directly in the factory format the DSH module loader expects; React comes from the DSH page.
 
@@ -69,8 +69,9 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 1. Open DSH on this computer and click **Remote access** (远程访问, a globe icon when the sidebar is collapsed) next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
 2. The panel shows a QR code by default: scan it with WeChat to open the UUMit mini program, check the 4-digit confirmation code and confirm once. You can also click **Browser login** (浏览器登录); after signing in to UUMit the binding completes automatically.
 3. A unique DeepSeek Harness address is created and bound automatically. It does not count toward the regular computer binding quota and can only be opened by you.
-4. Open the **App URL** (应用网址) shown in the panel from anywhere.
-6. When you no longer need it, click **Disconnect this computer** (断开这台电脑). The computer is removed from your UUMit devices.
+4. Expand **More connection info** (更多连接信息) to change who can use it, and manage invite links, phone-number grants and revocations under **Me and people I invited**.
+5. Open the **App URL** (应用网址) shown in the panel from anywhere. If you rename the address later on the UUMit website, the old URL stops working immediately and phones need to open the new URL and sign in once again.
+6. When you no longer need it, click **Disconnect** (断开连接). The computer is removed from your UUMit devices.
 
 The DSH agent can help too: the plugin registers the tool `uumit_remote_access` (show status, start connecting, tell you where to manage it). The agent cannot change who can use the app.
 

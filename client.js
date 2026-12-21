@@ -22,7 +22,7 @@ window.__ModuleLoader__.load({
       '.urm *{box-sizing:border-box}',
       '.urm p{margin:0}',
       '.urm .urm-muted{color:var(--urm-muted);font-size:13px;line-height:20px}',
-      '.urm .urm-card{background:var(--urm-card);border:1px solid var(--urm-line);border-radius:16px;padding:18px 20px;margin-top:16px}',
+      '.urm .urm-card{background:var(--urm-card);border:1px solid var(--urm-line);border-radius:16px;padding:20px 24px;margin-top:18px}',
       '.urm .urm-card:first-child{margin-top:0}',
       '.urm .urm-card h2{font-size:16px;font-weight:600;line-height:24px;margin:0}',
       '.urm .urm-card h2+.urm-muted{margin-top:2px}',
@@ -56,23 +56,25 @@ window.__ModuleLoader__.load({
       '.urm .urm-tile{width:56px;height:56px;border-radius:14px;background:var(--urm-accent-soft);color:var(--urm-accent);display:flex;align-items:center;justify-content:center}',
       '.urm .urm-cap{color:var(--urm-muted);font-size:13px;line-height:20px}',
       '.urm .urm-name{font-size:16px;font-weight:600;line-height:24px;margin-top:2px;word-break:break-all}',
-      // 已连接卡片：头部一行（图标、名称、状态、刷新），主体是应用网址，其余收进「更多信息」
-      '.urm .urm-head-row{display:flex;align-items:center;gap:12px}',
-      '.urm .urm-tile.urm-tile-sm{width:40px;height:40px;border-radius:12px}',
+      // 已连接卡片：头部一行（图标、名称、状态、刷新），主体是应用网址，其余收进「更多连接信息」
+      '.urm .urm-head-row{display:flex;align-items:center;gap:14px}',
+      '.urm .urm-tile.urm-tile-sm{width:44px;height:44px;border-radius:12px}',
       '.urm .urm-head-text{flex:1;min-width:0}',
-      '.urm .urm-title{font-size:15px;font-weight:600;line-height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      '.urm .urm-title{font-size:16px;font-weight:600;line-height:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
       '.urm .urm-status{display:flex;align-items:center;gap:6px;margin-top:1px;min-width:0;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
       '.urm .urm-status>b{font-weight:500;color:var(--urm-fg)}',
       '.urm .urm-status>b.ok{color:var(--urm-ok)}.urm .urm-status>b.warn{color:var(--urm-warn)}.urm .urm-status>b.bad{color:var(--urm-bad)}',
       '.urm .urm-status>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
       '.urm .urm-btn.urm-icon-btn{width:32px;padding:0}',
-      '.urm .urm-field-label{margin:16px 0 6px;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
-      '.urm .urm-linkbox{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border:1px solid var(--urm-line);border-radius:12px;background:var(--urm-surface)}',
-      '.urm .urm-linkbox .urm-link{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal;font:500 13px/20px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)}',
-      '.urm .urm-linkbox .urm-btn{height:30px}',
+      '.urm .urm-field-label{margin:18px 0 8px;font-size:13px;line-height:20px;color:var(--urm-muted)}',
+      '.urm .urm-linkbox{display:flex;align-items:center;gap:2px;padding:4px 6px 4px 14px;border:1px solid var(--urm-line);border-radius:12px;background:var(--urm-surface)}',
+      '.urm .urm-linkbox .urm-link{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal;font:500 14px/22px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)}',
+      '.urm .urm-linkbox .urm-btn{height:34px;padding:0 10px;background-color:transparent;border-color:transparent;color:var(--urm-fg);font-size:12.5px}',
+      '.urm .urm-linkbox .urm-btn:hover:not(:disabled){background-image:linear-gradient(var(--urm-hover),var(--urm-hover));border-color:transparent}',
+      '.urm .urm-linkbox .urm-link-open{border-left:1px solid var(--urm-line);border-radius:0 8px 8px 0;padding-left:12px}',
       '.urm .urm-hint{margin-top:8px;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
       '.urm .urm-hint.warn{color:var(--urm-warn)}',
-      '.urm .urm-more{margin-top:12px}',
+      '.urm .urm-more{margin-top:14px}',
       '.urm .urm-more>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;user-select:none;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
       '.urm .urm-more>summary::-webkit-details-marker{display:none}',
       '.urm .urm-more>summary::before{content:"";width:5px;height:5px;margin:0 2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform 120ms ease}',
@@ -86,6 +88,24 @@ window.__ModuleLoader__.load({
       '.urm .urm-mini-row>span:first-child{color:var(--urm-muted)}',
       '.urm .urm-mini-row .urm-link{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal}',
       '.urm .urm-mini-row .urm-btn{height:28px;width:28px;padding:0;background-color:transparent;border-color:transparent}',
+      '.urm .urm-refresh-btn{height:34px;padding:0 14px;border-radius:10px;font-weight:500}',
+      '.urm .urm-actions-section{margin-top:20px}',
+      '.urm .urm-section-title{margin:0 0 10px;font-size:15px;font-weight:600;line-height:22px;color:var(--urm-fg)}',
+      '.urm .urm-actions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
+      '.urm .urm-action-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px 16px;border:1px solid var(--urm-line);border-radius:14px;background:var(--urm-surface);color:var(--urm-fg);text-decoration:none;transition:border-color 120ms ease,background-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-action-card:hover{border-color:var(--urm-accent-line);background-color:var(--urm-card);box-shadow:0 2px 8px rgba(15,23,42,.04)}',
+      '.urm .urm-action-card.is-disabled{opacity:.5;cursor:default;pointer-events:none}',
+      '.urm .urm-action-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;color:var(--urm-accent)}',
+      '.urm .urm-action-text{display:flex;flex-direction:column;min-width:0;gap:2px}',
+      '.urm .urm-action-text b{font-size:13px;font-weight:600;line-height:20px;color:var(--urm-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.urm .urm-action-text span{font-size:12px;line-height:18px;color:var(--urm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.urm .urm-info-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--urm-accent-line);border-radius:14px;background:var(--urm-accent-soft)}',
+      '.urm .urm-info-main{display:flex;align-items:flex-start;gap:10px;flex:1 1 360px;min-width:0}',
+      '.urm .urm-info-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;color:var(--urm-accent)}',
+      '.urm .urm-info-title{margin:0;font-size:14px;font-weight:600;line-height:22px;color:var(--urm-accent)}',
+      '.urm .urm-info-desc{margin:2px 0 0;font-size:13px;line-height:20px;color:var(--urm-fg)}',
+      '.urm .urm-info-action{flex:none;height:36px;padding:0 18px;border-color:var(--urm-accent-line);color:var(--urm-accent);background:var(--urm-surface);font-weight:500}',
+      '.urm .urm-info-action:hover:not(:disabled){background-color:var(--urm-surface);border-color:var(--urm-accent)}',
       // 选项卡片（保留样式）
       '.urm .urm-tiers{display:grid;gap:10px;margin-top:14px}',
       '.urm .urm-tier{position:relative;display:flex;gap:14px;align-items:center;border:1px solid var(--urm-line);border-radius:14px;padding:12px 16px;background:var(--urm-surface);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease}',
@@ -123,7 +143,11 @@ window.__ModuleLoader__.load({
       '.urm .urm-notice{border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:13px;line-height:20px;background:var(--urm-accent-soft);color:var(--urm-fg);word-break:break-all}',
       '.urm .urm-card .urm-notice{margin:14px 0 0}',
       '.urm .urm-notice.bad{background:var(--urm-bad-soft);color:var(--urm-bad)}.urm .urm-notice.warn{background:var(--urm-warn-soft);color:var(--urm-warn)}.urm .urm-notice.ok{background:var(--urm-ok-soft);color:var(--urm-ok)}',
-      '.urm .urm-foot{color:var(--urm-muted);font-size:12px;margin-top:16px;word-break:break-all}',
+      '.urm .urm-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:20px -36px 0;padding:14px 36px 0;border-top:1px solid var(--urm-line);color:var(--urm-muted);font-size:12px;line-height:18px}',
+      '.urm .urm-foot-meta{white-space:normal;word-break:break-word}',
+      '.urm .urm-foot-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}',
+      '.urm .urm-foot-link{display:inline-flex;align-items:center;gap:4px;color:var(--urm-accent);text-decoration:none;white-space:nowrap}',
+      '.urm .urm-foot-link:hover{text-decoration:underline;text-underline-offset:3px}',
       '.urm .urm-banner{border:1px solid var(--urm-line);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--urm-surface);font-size:13px;line-height:20px;word-break:break-word}',
       '.urm .urm-banner.info{border-color:var(--urm-accent-line);background:var(--urm-accent-soft)}',
       '.urm .urm-banner.warn{border-color:var(--urm-warn);background:var(--urm-warn-soft)}',
@@ -134,6 +158,17 @@ window.__ModuleLoader__.load({
       '.urm .urm-banner .urm-row{margin-top:10px}',
       '.urm .urm-banner code{font-family:var(--dsw-font-mono,ui-monospace,Menlo,monospace);font-size:12px}',
       '.urm .urm-banner .urm-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}',
+      '.urm .urm-update-banner{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:10px 12px;margin:0 0 12px;border-radius:12px}',
+      '.urm .urm-update-main{display:flex;align-items:flex-start;gap:8px;flex:1 1 320px;min-width:0}',
+      '.urm .urm-update-icon{flex:none;display:inline-flex;margin-top:1px;color:var(--urm-accent)}',
+      '.urm .urm-update-banner.bad .urm-update-icon{color:var(--urm-bad)}',
+      '.urm .urm-update-copy{min-width:0}',
+      '.urm .urm-update-title{font-size:13px;font-weight:600;line-height:19px;color:var(--urm-fg)}',
+      '.urm .urm-update-meta{margin-top:1px;font-size:12px;line-height:17px;color:var(--urm-muted);word-break:break-word}',
+      '.urm .urm-update-meta code{font-family:var(--dsw-font-mono,ui-monospace,Menlo,monospace);font-size:11.5px}',
+      '.urm .urm-update-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}',
+      '.urm .urm-update-actions .urm-btn{height:28px;padding:0 10px;border-radius:8px;font-size:12px;gap:4px}',
+      '.urm .urm-update-actions .urm-btn svg{width:13px;height:13px}',
       '.urm .urm-guide{border-color:var(--urm-accent-line);background:var(--urm-accent-soft)}',
       '.urm .urm-guide h2{margin-top:6px}',
       '.urm .urm-guide-steps{margin:10px 0 0;padding-left:20px;color:var(--urm-fg);font-size:13px;line-height:22px}',
@@ -156,26 +191,35 @@ window.__ModuleLoader__.load({
       '.urm-trigger:focus-visible{outline:none;box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-2,#fff),0 0 0 4px var(--dsw-alias-brand-primary,#0969da)}',
       '.urm-trigger .urm-badge{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-success-primary,#1a7f37);box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-1,#f6f8fa)}',
       '.urm-trigger .urm-badge.warn{background:var(--dsw-alias-state-warn-primary,#d97706)}',
-      '.urm-trigger .urm-badge.bad{background:var(--dsw-alias-state-error-primary,#dc2626)}',
+      '.urm-trigger .urm-badge.update,.urm-trigger .urm-badge.bad{top:-2px;right:-4px;width:auto;height:16px;padding:0 5px;display:inline-flex;align-items:center;border-radius:999px;background:var(--dsw-alias-state-error-primary,#dc2626);color:#fff;font-size:10px;font-weight:600;line-height:16px;white-space:nowrap;box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-1,#f6f8fa);pointer-events:none}',
       '.urm-trigger[data-wide=wide] .urm-badge{left:21px;right:auto;top:8px}',
+      '.urm-trigger[data-wide=wide] .urm-badge.update,.urm-trigger[data-wide=wide] .urm-badge.bad{left:auto;right:4px;top:3px;width:auto;height:16px;padding:0 5px;font-size:10px;line-height:16px;box-shadow:none}',
       '.urm-trigger .urm-label{font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.urm-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center}',
       '.urm-mask{position:absolute;inset:0;background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.3));backdrop-filter:var(--dsw-mask-blur,none)}',
-      '.urm-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:680px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:var(--dsw-shadow-lv3,0 16px 40px rgba(15,23,42,.18));color:var(--urm-fg)}',
-      '.urm-head{display:flex;align-items:flex-start;gap:12px;padding:26px 28px 18px}',
+      '.urm-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:840px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:var(--dsw-shadow-lv3,0 16px 40px rgba(15,23,42,.18));color:var(--urm-fg)}',
+      '.urm-head{display:flex;align-items:flex-start;gap:12px;padding:30px 36px 20px}',
       '.urm-titles{flex:1;min-width:0}',
-      '.urm-head h1,.urm-standalone h1{margin:0;font-size:24px;font-weight:700;line-height:32px;letter-spacing:-.01em;color:var(--urm-title)}',
+      '.urm-head h1,.urm-standalone h1{margin:0;font-size:26px;font-weight:700;line-height:34px;letter-spacing:-.01em;color:var(--urm-title)}',
       '.urm-head p,.urm-standalone .sub{margin:4px 0 0;color:var(--urm-muted);font-size:14px;line-height:22px;font-weight:400}',
       '.urm-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:none;border-radius:50%;padding:0;background:transparent;color:var(--urm-muted);cursor:pointer}',
       '.urm-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05));color:var(--urm-fg)}',
-      '.urm-body{overflow:auto;padding:0 28px 24px}',
-      '.urm-standalone{max-width:680px;margin:40px auto;padding:32px 32px 24px;border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px rgba(15,23,42,.06);color:var(--urm-fg)}',
+      '.urm-body{overflow:auto;padding:0 36px 28px}',
+      '.urm-standalone{max-width:840px;margin:40px auto;padding:32px 32px 24px;border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px rgba(15,23,42,.06);color:var(--urm-fg)}',
       '.urm-standalone .sub{margin-bottom:22px}',
-      '@media (max-width:520px){.urm-head{padding:20px 18px 14px}.urm-body{padding:0 18px 18px}.urm-standalone{margin:0;border-radius:0;padding:24px 16px}}',
+      '@media (max-width:720px){.urm .urm-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
+      '@media (max-width:520px){.urm-head{padding:20px 18px 14px}.urm-body{padding:0 18px 18px}.urm-standalone{margin:0;border-radius:0;padding:24px 16px}.urm .urm-actions-grid{grid-template-columns:1fr}.urm .urm-foot{flex-direction:column;align-items:flex-start;margin:20px -18px 0;padding:14px 18px 0}}',
+      '.urm-standalone .urm-foot{margin:20px 0 0;padding:14px 0 0}',
     ].join('\n')
 
     function ensureStyle() {
-      if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return
+      if (typeof document === 'undefined') return
+      var existing = document.getElementById(STYLE_ID)
+      if (existing) {
+        // 热更新时旧样式标签可能还在，内容有变化就刷新，避免沿用旧 CSS
+        if (existing.textContent !== CSS) existing.textContent = CSS
+        return
+      }
       var tag = document.createElement('style')
       tag.id = STYLE_ID
       // 加载器卸载插件时会移除带自己 data-plugin 的样式
@@ -249,6 +293,10 @@ window.__ModuleLoader__.load({
       external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10'],
       warning: ['M12 3.5 21 20H3L12 3.5Z', 'M12 9.5v5.5', 'M12 17.8h.01'],
       update: ['M12 4v11', 'M7.5 10.5 12 15l4.5-4.5', 'M4.5 19.5h15'],
+      edit: ['M4 20h4L18.5 9.5a2.121 2.121 0 0 0-3-3L5 17v3Z', 'M13.5 6.5l4 4'],
+      users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'],
+      help: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.9.7-1.7 1.2-1.7 2.7', 'M12 17.2h.01'],
+      info: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M12 11v5', 'M12 7.5h.01'],
     }
 
     function icon(name, size, cls) {
@@ -271,8 +319,19 @@ window.__ModuleLoader__.load({
     }
 
     var PLUGIN_NAME = 'dsh-uumit-remote'
+    // 面板底部链接：关于插件（落地页）与官网
+    var PLATFORM_LANDING_URL = 'https://uumit.com/dsh-remote/'
+    var SITE_HOME_URL = 'https://uumit.com/'
     var UPDATE_DISMISS_KEY = 'uumit-remote.update-dismissed'
     var ONBOARDING_KEY = 'uumit-remote.onboarding-v2'
+    var STATUS_POLL_MS = 30000
+    var VERSION_CHECK_TTL_MS = 6 * 60 * 60 * 1000
+    var VERSION_CHECK_RETRY_MS = 30 * 60 * 1000
+    // 首次使用引导的两步说明（面板引导卡片与插件启用引导共用）
+    var GUIDE_STEPS = [
+      ['扫码连接', '：用微信扫码打开 UUMit，核对确认码后点确认；也可以点「浏览器登录」。'],
+      ['打开应用网址', '：复制网址，在手机或其他电脑上打开这个 DSH。'],
+    ]
     var memoryPrefs = {}
 
     function readPref(key) {
@@ -328,6 +387,130 @@ window.__ModuleLoader__.load({
       var u = s && s.update
       if (!u) return ''
       return [s.host_kind || '', s.dsh_version || '', s.plugin_version || '', u.state || '', u.target_version || u.latest || ''].join('|')
+    }
+
+    /**
+     * 把 DSH 插件管理器的版本列表转成面板/角标使用的更新信息。
+     * 选版本规则与 DSH 插件页一致：只提示可安装、未被弃用、非预发布的稳定版本。
+     */
+    function pluginUpdateFromVersionList(list, currentVersion) {
+      if (!list || list.status !== 'listed' || !Array.isArray(list.versions)) return null
+      var candidate = null
+      for (var i = 0; i < list.versions.length; i++) {
+        var v = list.versions[i]
+        if (!v || !v.bundle || v.incompatible != null || v.deprecated != null || v.prerelease) continue
+        candidate = v
+        break
+      }
+      if (!candidate || !candidate.version) return null
+      return {
+        state: 'update_available',
+        current: list.installed || currentVersion || null,
+        latest: candidate.version,
+        latest_compatible: candidate.version,
+        min_supported: null,
+        target_version: candidate.version,
+        host_kind: null,
+        message: null,
+        changelog_url: null,
+        command: null,
+        published_at: typeof candidate.publishedAt === 'string' ? candidate.publishedAt : null,
+        wait_seconds: 0,
+      }
+    }
+
+    // 平台下发的更新/兼容提示优先；平台未配置时用 DSH 插件管理器自带版本检查兜底。
+    function mergeStatusUpdate(status, localUpdate) {
+      if (!status) return status
+      var platform = status.update
+      if (platform && (platform.state === 'update_required' || platform.state === 'unsupported' || platform.state === 'update_available')) return status
+      if (localUpdate && localUpdate.state === 'update_available') {
+        var merged = {}
+        for (var k in status) if (Object.prototype.hasOwnProperty.call(status, k)) merged[k] = status[k]
+        merged.update = localUpdate
+        return merged
+      }
+      return status
+    }
+
+    function entryPresentation(status, localUpdate) {
+      var s = mergeStatusUpdate(status, localUpdate)
+      var c = s && s.compat
+      if (c && c.level && c.level !== 'ok') return { tone: 'bad', title: 'UUMit 远程访问（需要更新）' }
+      if (s && s.update && (s.update.state === 'update_required' || s.update.state === 'unsupported')) return { tone: 'bad', title: 'UUMit 远程访问（需要更新）' }
+      if (s && s.update && s.update.state === 'update_available') {
+        if (readDismiss() !== updateFingerprint(s)) return { tone: 'update', title: 'UUMit 远程访问（有可用更新）' }
+      } else if (s && s.state === 'paired' && s.tunnel && s.tunnel.state === 'online' && s.service && s.service.tier !== 'disabled') {
+        return { tone: 'ok', title: 'UUMit 远程访问（在线）' }
+      }
+      return { tone: '', title: 'UUMit 远程访问' }
+    }
+
+    function badgeLabel(tone) {
+      if (tone === 'update') return '可更新'
+      if (tone === 'bad') return '需更新'
+      return ''
+    }
+
+    /** 自动检查更新：优先问 DSH 插件管理器的远程版本清单，带内存缓存与失败退避。 */
+    function createUpdateProbe() {
+      var fetcher = null
+      var cached = null
+      var lastChecked = 0
+      var inflight = null
+      var listeners = []
+      function notify() {
+        listeners.slice().forEach(function (fn) {
+          try { fn() } catch (e) {}
+        })
+      }
+      function run() {
+        if (!fetcher) return Promise.resolve(null)
+        var p
+        try {
+          p = fetcher()
+        } catch (e) {
+          p = null
+        }
+        return Promise.resolve(p).then(function (answer) {
+          if (!answer || !answer.ok) return null
+          return pluginUpdateFromVersionList(answer.value)
+        }, function () { return null })
+      }
+      return {
+        setFetcher: function (fn) {
+          fetcher = fn
+          cached = null
+          lastChecked = 0
+          inflight = null
+          notify()
+        },
+        subscribe: function (fn) {
+          listeners.push(fn)
+          return function () {
+            var i = listeners.indexOf(fn)
+            if (i >= 0) listeners.splice(i, 1)
+          }
+        },
+        check: function () {
+          if (!fetcher) return Promise.resolve(null)
+          if (inflight) return inflight
+          var now = Date.now()
+          if (lastChecked && now - lastChecked < (cached ? VERSION_CHECK_TTL_MS : VERSION_CHECK_RETRY_MS)) return Promise.resolve(cached)
+          inflight = run().then(function (u) {
+            cached = u
+            lastChecked = Date.now()
+            inflight = null
+            return u
+          }, function () {
+            cached = null
+            lastChecked = Date.now()
+            inflight = null
+            return null
+          })
+          return inflight
+        },
+      }
     }
 
     function diagnosticsText(s) {
@@ -388,7 +571,7 @@ window.__ModuleLoader__.load({
     function mountManager(root, opts) {
       ensureStyle()
       var o = opts || {}
-      var state = { status: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false }
+      var state = { status: null, localUpdate: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide }
       var pollTimer = null
       var disposed = false
       var lastRendered = ''
@@ -495,6 +678,20 @@ window.__ModuleLoader__.load({
         return nodes
       }
 
+      function onboardingCard() {
+        if (!state.guide) return null
+        var steps = el('ol', { class: 'urm-guide-steps' })
+        GUIDE_STEPS.forEach(function (step) {
+          steps.appendChild(el('li', null, el('b', { text: step[0] }), step[1]))
+        })
+        return card('urm-guide',
+          el('span', { class: 'urm-pill', text: '首次使用' }),
+          el('h2', { text: '两步开启远程访问' }),
+          steps,
+          el('div', { class: 'urm-row urm-mt' },
+            el('button', { type: 'button', class: 'urm-btn', text: '知道了', onclick: function () { state.guide = false; render(true) } })))
+      }
+
       function unpairedView() {
         return card('',
           el('div', { class: 'urm-device urm-device-flush' },
@@ -554,26 +751,39 @@ window.__ModuleLoader__.load({
         return [meta[0], meta[1], TUNNEL_REASON[t.reason] || '']
       }
 
+      function actionCard(iconName, title, desc, href) {
+        return el(href ? 'a' : 'div', {
+          class: 'urm-action-card' + (href ? '' : ' is-disabled'),
+          href: href || undefined,
+          target: href ? '_blank' : undefined,
+          rel: href ? 'noopener' : undefined,
+          title: href ? title : undefined,
+          'aria-disabled': href ? undefined : 'true',
+        },
+          el('span', { class: 'urm-action-icon' }, icon(iconName, 22)),
+          el('span', { class: 'urm-action-text' }, el('b', { text: title }), el('span', { text: desc })))
+      }
+
       function addressSection(s) {
         var d = s.device || {}
         var svc = s.service
         var t = s.tunnel || {}
         var st = connectionStatus(s)
         var head = el('div', { class: 'urm-head-row' },
-          el('div', { class: 'urm-tile urm-tile-sm' }, icon('laptop', 22)),
+          el('div', { class: 'urm-tile urm-tile-sm' }, icon('laptop', 24)),
           el('div', { class: 'urm-head-text' },
             el('div', { class: 'urm-title', title: d.device_name || '', text: d.device_name || '这台电脑' }),
-            el('div', { class: 'urm-status' }, el('span', { class: 'urm-dot ' + st[0] }), el('b', { class: st[0], text: st[1] }), st[2] ? el('span', { title: st[2], text: '· ' + st[2] }) : null)),
-          iconButton('refresh', '刷新', function () { act('POST', '/reconnect') }))
+            el('div', { class: 'urm-status' }, el('span', { class: 'urm-dot ' + st[0] }), el('b', { class: st[0], text: st[1] }), st[2] ? el('span', { title: st[2], text: ' · ' + st[2] }) : null)),
+          el('button', { type: 'button', class: 'urm-btn urm-refresh-btn', title: '刷新状态并重新连接', disabled: state.busy, onclick: function () { act('POST', '/reconnect') } }, icon('refresh', 15), el('span', { text: '刷新' })))
 
-        var body = []
+        var c = card('urm-device-card', head)
         if (svc && svc.entry_url) {
-          body.push(el('div', { class: 'urm-field-label', text: '应用网址 · 在手机或其他电脑上用它打开' }))
-          body.push(el('div', { class: 'urm-linkbox' },
+          c.appendChild(el('div', { class: 'urm-field-label', text: '应用网址 · 在手机或其他电脑上用它打开' }))
+          c.appendChild(el('div', { class: 'urm-linkbox' },
             el('a', { class: 'urm-link', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) }),
-            copyButton(svc.entry_url, '复制链接'),
-            el('a', { class: 'urm-btn urm-icon-btn', href: svc.entry_url, target: '_blank', rel: 'noopener', title: '在新窗口打开', 'aria-label': '在新窗口打开' }, icon('external', 15))))
-          if (!svc.full_access) body.push(el('p', { class: 'urm-hint warn', text: '这是旧路径形式的网址，DSH 需要独立网址才能完整使用，请到 UUMit 网页为这个应用开启独立网址。' }))
+            copyButton(svc.entry_url, '复制'),
+            el('a', { class: 'urm-btn urm-link-action urm-link-open', href: svc.entry_url, target: '_blank', rel: 'noopener', title: '在浏览器中打开' }, icon('external', 15), el('span', { text: '在浏览器中打开' }))))
+          if (!svc.full_access) c.appendChild(el('p', { class: 'urm-hint warn', text: '这是旧路径形式的网址，DSH 需要独立网址才能完整使用，请到 UUMit 网页为这个应用开启独立网址。' }))
         }
 
         var moreBody = el('div', { class: 'urm-more-body' },
@@ -590,7 +800,7 @@ window.__ModuleLoader__.load({
           if (stockNode) moreBody.appendChild(stockNode)
         }
         var more = el('details', { class: 'urm-more', open: state.moreOpen },
-          el('summary', { text: '更多信息' }),
+          el('summary', { text: '更多连接信息' }),
           moreBody)
         more.addEventListener('toggle', function () {
           state.moreOpen = more.open
@@ -599,10 +809,19 @@ window.__ModuleLoader__.load({
           }
         })
 
-        var c = card('', head)
-        body.forEach(function (n) { c.appendChild(n) })
         c.appendChild(more)
         return c
+      }
+
+      function moreActionsSection(s) {
+        var base = s && s.web_base ? String(s.web_base).replace(/\/+$/, '') : ''
+        return el('div', { class: 'urm-actions-section' },
+          el('h2', { class: 'urm-section-title', text: '更多操作' }),
+          el('div', { class: 'urm-actions-grid' },
+            actionCard('edit', '管理地址', '查看与管理我的地址', base ? base + '/address' : ''),
+            actionCard('users', '邀请分享', '生成邀请链接', base ? base + '/address/start?wizard=invite_friend' : ''),
+            actionCard('laptop', '管理设备', '查看与管理设备', base ? base + '/address/devices' : ''),
+            actionCard('help', '使用帮助', '常见问题与教程', PLATFORM_LANDING_URL)))
       }
 
       function tierBlock(s) {
@@ -701,11 +920,14 @@ window.__ModuleLoader__.load({
       }
 
       function dangerSection() {
-        return card('urm-danger-card',
-          el('div', { class: 'urm-danger-text' }, el('h2', { text: '断开这台电脑' }),
-            el('p', { class: 'urm-muted', text: '断开后，这台电脑会从你的 UUMit 设备中移除，所有人都无法再经 UUMit 打开这个 DSH。' })),
-          el('button', { type: 'button', class: 'urm-btn urm-danger-fill urm-lg', disabled: state.busy, text: '断开这台电脑', onclick: function () {
-            confirmDialog('断开这台电脑？', '之后需要重新连接才能远程使用。', '断开', true).then(function (yes) { if (yes) act('POST', '/unpair') })
+        return el('div', { class: 'urm-info-banner' },
+          el('div', { class: 'urm-info-main' },
+            el('span', { class: 'urm-info-icon' }, icon('info', 18)),
+            el('div', null,
+              el('h2', { class: 'urm-info-title', text: '温馨提示' }),
+              el('p', { class: 'urm-info-desc', text: '断开连接后，该设备将无法通过 UUMit 访问此 DSH。您可以稍后随时重新连接。' }))),
+          el('button', { type: 'button', class: 'urm-btn urm-info-action', disabled: state.busy, text: '断开连接', onclick: function () {
+            confirmDialog('断开连接？', '断开后，这台电脑会从你的 UUMit 设备中移除，之后需要重新连接才能远程使用。', '断开', true).then(function (yes) { if (yes) act('POST', '/unpair') })
           } }))
       }
 
@@ -720,7 +942,7 @@ window.__ModuleLoader__.load({
             if (o.openPluginPage()) return
           } catch (e) {}
         }
-        state.message = { kind: 'warn', text: '请打开 DSH 设置 → 插件，找到 UUMit 远程访问并更新。' }
+        state.message = { kind: 'warn', text: '请点击 DSH 左侧栏顶部的「插件」，找到 UUMit 远程访问并更新。' }
         render(true)
       }
 
@@ -741,8 +963,7 @@ window.__ModuleLoader__.load({
           el('p', { text: detail || '插件与当前 DSH 版本不兼容。' }),
           el('p', { class: 'urm-muted', text: '远程访问已暂停，已保存的配对和设置不会丢失。请更新插件后重试。' }))
         var actions = el('div', { class: 'urm-actions' },
-          el('button', { type: 'button', class: 'urm-btn urm-primary', text: '打开插件页', onclick: openPlugin }),
-          copyButton(diagnosticsText(s), '复制诊断信息'))
+          el('button', { type: 'button', class: 'urm-btn urm-primary', text: '打开插件页', onclick: openPlugin }))
         node.appendChild(actions)
         return node
       }
@@ -754,29 +975,38 @@ window.__ModuleLoader__.load({
         var dismissible = u.state === 'update_available'
         if (dismissible && state.dismissed === fp) return null
         var tone = dismissible ? 'info' : 'bad'
-        var title = dismissible ? '远程访问插件有新版本' : u.state === 'update_required' ? '请更新远程访问插件' : '远程访问插件已停止支持当前版本'
+        var titleBase = dismissible ? '远程访问插件有新版本' : u.state === 'update_required' ? '请更新远程访问插件' : '远程访问插件已停止支持当前版本'
         var target = u.target_version || u.latest_compatible || u.latest || ''
-        var text = u.message || (target ? '新版本 ' + target + ' 可用。' : '请更新远程访问插件。')
-        var node = el('div', { class: 'urm-banner ' + tone },
-          el('h2', null, icon('update', 16), title),
-          el('p', { text: text }))
-        var meta = []
-        if (s.host_kind || u.host_kind) meta.push(hostLabel(s.host_kind || u.host_kind))
-        if (s.dsh_version || (s.compat && s.compat.dsh_version)) meta.push('DSH ' + (s.dsh_version || s.compat.dsh_version))
-        if (target) meta.push('目标版本 ' + target)
-        if (meta.length) node.appendChild(el('p', { class: 'urm-muted', text: meta.join(' · ') }))
-        if (u.wait_seconds > 0) node.appendChild(el('p', { class: 'urm-muted', text: '新版本刚发布，约 ' + Math.ceil(u.wait_seconds / 3600) + ' 小时后可在插件页更新。' }))
+        var title = target ? titleBase + ' · ' + target : titleBase
+        var hostKind = s.host_kind || u.host_kind || ''
+        var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
         var command = updateInstruction(s)
-        if (command) node.appendChild(el('p', { class: 'urm-muted' }, '也可以在命令行更新：', el('code', { text: command })))
-        else if ((s.host_kind || u.host_kind) === 'desktop') node.appendChild(el('p', { class: 'urm-muted', text: '请在 DSH 桌面版中打开 设置 → 插件 → UUMit 远程访问 进行更新。' }))
-        var actions = el('div', { class: 'urm-actions' },
+        var metaParts = []
+        if (hostKind) metaParts.push(hostLabel(hostKind))
+        if (dsh) metaParts.push('DSH ' + dsh)
+        if (u.message) metaParts.push(u.message)
+        if (u.wait_seconds > 0) metaParts.push('约 ' + Math.ceil(u.wait_seconds / 3600) + ' 小时后可更新')
+        var meta = el('div', { class: 'urm-update-meta' })
+        var summary = metaParts.join(' · ')
+        if (command) {
+          if (summary) meta.appendChild(el('span', { text: summary + ' · ' }))
+          meta.appendChild(el('span', null, '命令行更新 ', el('code', { text: command, title: command })))
+        } else if (hostKind === 'desktop') {
+          meta.appendChild(el('span', { text: summary ? summary + ' · 在左侧栏顶部「插件」更新' : '在左侧栏顶部「插件」更新' }))
+        } else if (summary) {
+          meta.appendChild(el('span', { text: summary }))
+        }
+        var main = el('div', { class: 'urm-update-main' },
+          el('span', { class: 'urm-update-icon' }, icon('update', 15)),
+          el('div', { class: 'urm-update-copy' },
+            el('div', { class: 'urm-update-title', text: title }),
+            meta))
+        var actions = el('div', { class: 'urm-update-actions' },
           el('button', { type: 'button', class: 'urm-btn urm-primary', text: '打开插件页', onclick: openPlugin }))
-        if (command) actions.appendChild(copyButton(command, '复制更新命令'))
-        if (u.changelog_url) actions.appendChild(el('a', { class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 15), '更新日志'))
-        actions.appendChild(copyButton(diagnosticsText(s), '复制诊断信息'))
+        if (command) actions.appendChild(copyButton(command, '复制命令'))
+        if (u.changelog_url) actions.appendChild(el('a', { class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 14), '更新日志'))
         if (dismissible) actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: '暂不提醒', onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
-        node.appendChild(actions)
-        return node
+        return el('div', { class: 'urm-banner urm-update-banner ' + tone }, main, actions)
       }
 
       function activeElsewhereBanner(s) {
@@ -791,15 +1021,28 @@ window.__ModuleLoader__.load({
             el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: '在此 DSH 连接', onclick: function () { act('POST', '/reconnect') } })))
       }
 
+      // 页脚：版本信息 + 平台落地页、官网、文档与隐私链接（新标签页打开）
+      function footerLink(href, text) {
+        return el('a', { class: 'urm-foot-link', href: href, target: '_blank', rel: 'noopener', title: href }, el('span', { text: text }), icon('external', 12))
+      }
+
+      function setFoot(text) {
+        foot.replaceChildren(
+          el('span', { class: 'urm-foot-meta', text: text }),
+          el('span', { class: 'urm-foot-links' },
+            footerLink(PLATFORM_LANDING_URL, '关于插件'),
+            footerLink(SITE_HOME_URL, '官网')))
+      }
+
       // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
       function render(force) {
         if (disposed) return
-        var key = JSON.stringify([state.status, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying])
+        var key = JSON.stringify([state.status, state.localUpdate, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide])
         if (!force && key === lastRendered) return
         var active = document.activeElement
         if (!force && active && wrap.contains(active) && active.tagName === 'INPUT' && active.type !== 'radio') return
         lastRendered = key
-        var s = state.status
+        var s = mergeStatusUpdate(state.status, state.localUpdate)
         view.replaceChildren()
         if (!s) {
           var loading = state.message
@@ -815,12 +1058,14 @@ window.__ModuleLoader__.load({
         if (ub) view.appendChild(ub)
         if (s.compat && s.compat.level && s.compat.level !== 'ok') {
           // 兼容性问题时不展示常规配对/管理操作，只保留原因与诊断
-          foot.textContent = '插件 ' + s.plugin_version + ' · ' + hostLabel(s.host_kind || s.compat.host_kind) + (s.dsh_version && s.dsh_version !== 'unknown' ? ' · DSH ' + s.dsh_version : '') + ' · 平台 ' + s.api_base
+          setFoot('插件 ' + s.plugin_version + ' · ' + hostLabel(s.host_kind || s.compat.host_kind) + (s.dsh_version && s.dsh_version !== 'unknown' ? ' · DSH ' + s.dsh_version : ''))
           return
         }
         if (s.state === 'unavailable') {
           view.appendChild(card('', el('p', { class: 'urm-muted', text: '当前 DSH 环境无法运行远程访问插件，请更新插件后重试。' })))
         } else if (s.state === 'unpaired') {
+          var gd = onboardingCard()
+          if (gd) view.appendChild(gd)
           view.appendChild(unpairedView())
         }
         else if (s.state === 'pairing') view.appendChild(pairingView(s.pairing))
@@ -828,11 +1073,12 @@ window.__ModuleLoader__.load({
           var ab = activeElsewhereBanner(s)
           if (ab) view.appendChild(ab)
           view.appendChild(addressSection(s))
+          view.appendChild(moreActionsSection(s))
           view.appendChild(dangerSection())
         }
         var host = s.host_kind || (s.compat && s.compat.host_kind) || ''
         var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
-        foot.textContent = '插件 ' + s.plugin_version + (host ? ' · ' + hostLabel(host) : '') + (dsh && dsh !== 'unknown' ? ' · DSH ' + dsh : '') + ' · 平台 ' + s.api_base
+        setFoot('插件 ' + s.plugin_version + (host ? ' · ' + hostLabel(host) : '') + (dsh && dsh !== 'unknown' ? ' · DSH ' + dsh : ''))
       }
 
       function loadManagement() {
@@ -848,7 +1094,21 @@ window.__ModuleLoader__.load({
         })
       }
 
+      function refreshLocalUpdate(force) {
+        if (typeof o.probeUpdate !== 'function') return
+        Promise.resolve()
+          .then(function () { return o.probeUpdate() })
+          .then(function (u) {
+            if (disposed) return
+            var next = u || null
+            if (JSON.stringify(state.localUpdate) === JSON.stringify(next)) return
+            state.localUpdate = next
+            render(force)
+          }, function () {})
+      }
+
       function refresh(force) {
+        refreshLocalUpdate(force)
         return api('GET', '/status').then(function (r) {
           if (disposed) return
           if (!r.ok) {
@@ -914,8 +1174,69 @@ window.__ModuleLoader__.load({
     }
 
     var ICON_PATH = 'M8 1.6a6.4 6.4 0 1 0 0 12.8A6.4 6.4 0 0 0 8 1.6Zm0 0c1.6 1.7 2.4 3.9 2.4 6.4S9.6 12.7 8 14.4M8 1.6C6.4 3.3 5.6 5.5 5.6 8s.8 4.7 2.4 6.4M2 6h12M2 10h12'
+    // 供 DSH 插件页启用引导打开本插件的远程访问面板
+    var entryOpeners = []
+    var pendingOpenRequest = false
 
-    function createEntry(React, ReactDOM, hostCtx) {
+    function requestOpenRemotePanel() {
+      for (var i = entryOpeners.length - 1; i >= 0; i--) {
+        try {
+          entryOpeners[i]()
+          return true
+        } catch (e) {}
+      }
+      pendingOpenRequest = true
+      return false
+    }
+
+    function createActivationGuide(React, ReactDOM) {
+      var h = React.createElement
+      function CloseIcon() {
+        return h('svg', { width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' },
+          h('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round' }))
+      }
+      function guideSteps() {
+        return h('ol', { className: 'urm-guide-steps' }, GUIDE_STEPS.map(function (step, i) {
+          return h('li', { key: i }, h('b', null, step[0]), step[1])
+        }))
+      }
+      return function UumitActivationGuide(props) {
+        var packageName = props && props.packageName
+        var dismiss = function (openPanel) {
+          markOnboardingSeen()
+          try {
+            if (typeof props.onDismiss === 'function') props.onDismiss()
+          } catch (e) {}
+          if (openPanel) requestOpenRemotePanel()
+        }
+        React.useEffect(function () {
+          var onKey = function (e) {
+            if (e.key === 'Escape') dismiss(false)
+          }
+          window.addEventListener('keydown', onKey)
+          return function () { window.removeEventListener('keydown', onKey) }
+        }, [props.onDismiss])
+        if (packageName && packageName !== PLUGIN_NAME) return null
+        return ReactDOM.createPortal(
+          h('div', { className: 'urm-overlay', role: 'presentation' },
+            h('div', { className: 'urm-mask', 'aria-hidden': 'true', onClick: function () { dismiss(false) } }),
+            h('div', { className: 'urm-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'UUMit 远程访问引导' },
+              h('div', { className: 'urm-head' },
+                h('div', { className: 'urm-titles' }, h('h1', null, 'UUMit 远程访问已启用'), h('p', null, '两步开启这台电脑的远程访问')),
+                h('button', { type: 'button', className: 'urm-close', 'aria-label': '关闭', onClick: function () { dismiss(false) } }, h(CloseIcon))),
+              h('div', { className: 'urm-body' },
+                h('div', { className: 'urm' },
+                  h('div', { className: 'urm-card urm-guide' },
+                    h('span', { className: 'urm-pill' }, '首次使用'),
+                    h('h2', null, '两步开启远程访问'),
+                    guideSteps()),
+                  h('div', { className: 'urm-row urm-mt' },
+                    h('button', { type: 'button', className: 'urm-btn urm-primary', onClick: function () { dismiss(true) } }, '开始连接')))))),
+          document.body)
+      }
+    }
+
+    function createEntry(React, ReactDOM, hostCtx, probe) {
       var h = React.createElement
       var openPluginPage = function () {
         try {
@@ -927,6 +1248,9 @@ window.__ModuleLoader__.load({
         } catch (e) {}
         return false
       }
+      var probeUpdate = probe && typeof probe.check === 'function'
+        ? function () { return probe.check() }
+        : undefined
 
       function Icon(props) {
         return h('svg', { width: props.size, height: props.size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' },
@@ -942,7 +1266,7 @@ window.__ModuleLoader__.load({
         var bodyRef = React.useRef(null)
         React.useEffect(function () {
           if (!bodyRef.current) return undefined
-          return mountManager(bodyRef.current, { onStatus: props.onStatus, openPluginPage: props.openPluginPage, guide: props.guide })
+          return mountManager(bodyRef.current, { onStatus: props.onStatus, openPluginPage: props.openPluginPage, guide: props.guide, probeUpdate: props.probeUpdate })
         }, [])
         React.useEffect(function () {
           var onKey = function (e) {
@@ -965,51 +1289,110 @@ window.__ModuleLoader__.load({
         var s = React.useState(false)
         var open = s[0]
         var setOpen = s[1]
-        var o = React.useState('')
-        var tone = o[0]
-        var setTone = o[1]
+        var st = React.useState(null)
+        var status = st[0]
+        var setStatus = st[1]
+        var lu = React.useState(null)
+        var localUpdate = lu[0]
+        var setLocalUpdate = lu[1]
         var g = React.useState(false)
         var guide = g[0]
         var setGuide = g[1]
         var autoChecked = React.useRef(false)
         var statusRef = React.useRef(null)
         var close = React.useCallback(function () { setOpen(false) }, [])
-        var onStatus = React.useCallback(function (st) {
-          statusRef.current = st
-          var next = ''
-          var c = st && st.compat
-          if (c && c.level && c.level !== 'ok') next = 'bad'
-          else if (st && st.update && (st.update.state === 'update_required' || st.update.state === 'unsupported')) next = 'bad'
-          else if (st && st.update && st.update.state === 'update_available') {
-            if (readDismiss() !== updateFingerprint(st)) next = 'warn'
-          } else if (st && st.state === 'paired' && st.tunnel && st.tunnel.state === 'online' && st.service && st.service.tier !== 'disabled') next = 'ok'
-          setTone(next)
+        var onStatus = React.useCallback(function (next) {
+          if (!next) return
+          statusRef.current = next
+          setStatus(next)
         }, [])
         React.useEffect(function () {
-          // 只读一次状态给入口加状态小圆点；首次安装且未连接时自动打开引导面板
+          // 自动轮询状态和版本更新（面板关闭时也生效），首次安装且未连接时自动打开引导面板
           var alive = true
-          var timer = null
-          api('GET', '/status').then(function (r) {
-            if (!alive || !r.ok || !r.data) return
-            onStatus(r.data)
-            if (autoChecked.current) return
-            autoChecked.current = true
-            if (!shouldAutoOpenOnboarding(r.data)) return
-            markOnboardingSeen()
-            timer = setTimeout(function () {
+          var statusTimer = null
+          var openTimer = null
+          var lastStatusAt = 0
+          function applyStatus(next) {
+            if (!alive || !next) return
+            statusRef.current = next
+            lastStatusAt = Date.now()
+            setStatus(next)
+          }
+          function refreshStatus() {
+            return api('GET', '/status').then(function (r) {
+              if (!alive || !r.ok || !r.data) return
+              applyStatus(r.data)
+              if (autoChecked.current) return
+              autoChecked.current = true
+              if (!shouldAutoOpenOnboarding(r.data)) return
+              markOnboardingSeen()
+              openTimer = setTimeout(function () {
+                if (!alive) return
+                setGuide(true)
+                setOpen(true)
+              }, 350)
+            }, function () {})
+          }
+          function refreshUpdate() {
+            if (!probeUpdate) return
+            probeUpdate().then(function (u) {
               if (!alive) return
-              setGuide(true)
-              setOpen(true)
-            }, 350)
-          }, function () {})
+              setLocalUpdate(u || null)
+            }, function () {})
+          }
+          function schedule() {
+            if (!alive) return
+            clearTimeout(statusTimer)
+            statusTimer = setTimeout(function () {
+              if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+                refreshStatus().then(function () { refreshUpdate(); schedule() })
+              } else {
+                schedule()
+              }
+            }, STATUS_POLL_MS)
+          }
+          function onVisible() {
+            if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') return
+            if (Date.now() - lastStatusAt < 10000) return
+            refreshStatus().then(function () { refreshUpdate(); schedule() })
+          }
+          var unsubscribeProbe = probe && typeof probe.subscribe === 'function'
+            ? probe.subscribe(function () { refreshUpdate() })
+            : null
+          refreshStatus()
+          refreshUpdate()
+          schedule()
+          if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisible)
+          if (typeof window !== 'undefined') window.addEventListener('focus', onVisible)
           return function () {
             alive = false
-            if (timer) clearTimeout(timer)
+            clearTimeout(statusTimer)
+            if (openTimer) clearTimeout(openTimer)
+            if (unsubscribeProbe) unsubscribeProbe()
+            if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible)
+            if (typeof window !== 'undefined') window.removeEventListener('focus', onVisible)
+          }
+        }, [])
+        React.useEffect(function () {
+          // 注册外部打开面板的入口：DSH 插件页启用引导里的「开始连接」会调用
+          var opener = function () {
+            markOnboardingSeen()
+            setGuide(false)
+            setOpen(true)
+          }
+          entryOpeners.push(opener)
+          if (pendingOpenRequest) {
+            pendingOpenRequest = false
+            opener()
+          }
+          return function () {
+            var i = entryOpeners.indexOf(opener)
+            if (i >= 0) entryOpeners.splice(i, 1)
           }
         }, [])
         var openFromUser = function () {
-          var st = statusRef.current
-          if (st && shouldAutoOpenOnboarding(st)) {
+          var current = statusRef.current
+          if (current && shouldAutoOpenOnboarding(current)) {
             markOnboardingSeen()
             setGuide(true)
           } else {
@@ -1017,18 +1400,21 @@ window.__ModuleLoader__.load({
           }
           setOpen(true)
         }
-        var title = tone === 'bad' ? 'UUMit 远程访问（需要更新）' : tone === 'warn' ? 'UUMit 远程访问（有可用更新）' : tone === 'ok' ? 'UUMit 远程访问（在线）' : 'UUMit 远程访问'
+        var look = entryPresentation(status, localUpdate)
+        var tone = look.tone
+        var title = look.title
+        var badgeText = badgeLabel(tone)
         return h(React.Fragment, null,
           h('button', {
             type: 'button',
             className: 'urm-trigger',
             'data-wide': wide ? 'wide' : 'rail',
             title: title,
-            'aria-label': 'UUMit 远程访问',
+            'aria-label': title,
             'aria-expanded': open,
             onClick: openFromUser,
-          }, h(Icon, { size: wide ? 16 : 18 }), wide ? h('span', { className: 'urm-label' }, '远程访问') : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }) : null),
-          open ? ReactDOM.createPortal(h(Panel, { onClose: close, onStatus: onStatus, openPluginPage: openPluginPage, guide: guide }), document.body) : null)
+          }, h(Icon, { size: wide ? 16 : 18 }), wide ? h('span', { className: 'urm-label' }, '远程访问') : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }, badgeText || null) : null),
+          open ? ReactDOM.createPortal(h(Panel, { onClose: close, onStatus: onStatus, openPluginPage: openPluginPage, guide: guide, probeUpdate: probeUpdate }), document.body) : null)
       }
     }
 
@@ -1038,7 +1424,22 @@ window.__ModuleLoader__.load({
     module.exports.apply = function apply(ctx) {
       if (!isLocalPage(window.location)) return
       ensureStyle()
-      var Entry = createEntry(require('react'), require('react-dom'), ctx)
+      var probe = createUpdateProbe()
+      if (typeof ctx.inject === 'function') {
+        try {
+          // 可选依赖：旧版 DSH 没有插件管理器时，仍由平台心跳提示兜底
+          ctx.inject(['remote', 'remote.pluginManager'], function (scope) {
+            var pm = scope && scope.remote && scope.remote.pluginManager
+            if (pm && typeof pm.listVersions === 'function') {
+              probe.setFetcher(function () { return pm.listVersions(PLUGIN_NAME, {}) })
+            }
+          })
+        } catch (e) {}
+      }
+      var React = require('react')
+      var ReactDOM = require('react-dom')
+      var Entry = createEntry(React, ReactDOM, ctx, probe)
+      var ActivationGuide = createActivationGuide(React, ReactDOM)
       ctx.slots.inject('sidebar.footer.action', function () {
         try {
           return ctx.slots.register({ name: 'sidebar.footer.action', id: 'uumit-remote' }, Entry)
@@ -1046,11 +1447,26 @@ window.__ModuleLoader__.load({
           return function () {}
         }
       })
+      try {
+        // DSH 插件页的启用引导：用户从插件列表开关启用本插件后展示两步引导
+        ctx.slots.inject('plugins.bundle.activation', function () {
+          try {
+            return ctx.slots.register({ name: 'plugins.bundle.activation', key: PLUGIN_NAME }, ActivationGuide)
+          } catch (e) {
+            return function () {}
+          }
+        })
+      } catch (e) {}
     }
     module.exports.mountManager = mountManager
     module.exports.isLocalPage = isLocalPage
     module.exports.pairingCode = pairingCode
     module.exports.updateFingerprint = updateFingerprint
+    module.exports.pluginUpdateFromVersionList = pluginUpdateFromVersionList
+    module.exports.mergeStatusUpdate = mergeStatusUpdate
+    module.exports.entryPresentation = entryPresentation
+    module.exports.badgeLabel = badgeLabel
+    module.exports.createUpdateProbe = createUpdateProbe
     module.exports.diagnosticsText = diagnosticsText
     module.exports.updateInstruction = updateInstruction
     module.exports.readDismiss = readDismiss

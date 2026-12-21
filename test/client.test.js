@@ -140,6 +140,87 @@ test('客户端更新/兼容诊断辅助：指纹、诊断文本、按宿主给�
 })
 
 
+test('自动更新检查：取版本列表里最新的可安装稳定版本，跳过预发布/被弃用/不兼容', () => {
+  const { exports } = load('127.0.0.1')
+  assert.equal(exports.pluginUpdateFromVersionList(null), null)
+  assert.equal(exports.pluginUpdateFromVersionList({ status: 'refused' }), null)
+  const list = {
+    status: 'listed',
+    installed: '0.1.0',
+    versions: [
+      { version: '0.3.0-beta.1', bundle: true, prerelease: true, tags: ['beta'] },
+      { version: '0.2.1', bundle: true, prerelease: false, deprecated: 'broken', tags: [] },
+      { version: '0.2.0', bundle: true, prerelease: false, incompatible: { reason: 'dsh-version' }, tags: [] },
+      { version: '0.7.0', bundle: false, prerelease: false, tags: [] },
+      { version: '0.2.0', bundle: true, prerelease: false, publishedAt: '2026-12-20T00:00:00Z', tags: ['latest'] },
+      { version: '0.1.9', bundle: true, prerelease: false, tags: [] },
+    ],
+  }
+  const update = exports.pluginUpdateFromVersionList(list)
+  assert.equal(update.state, 'update_available')
+  assert.equal(update.target_version, '0.2.0')
+  assert.equal(update.current, '0.1.0')
+  assert.equal(update.published_at, '2026-12-20T00:00:00Z')
+})
+
+test('自动更新检查：DSH 插件管理器服务晚到时通知入口重新检查并立即出更新', async () => {
+  const { exports } = load('127.0.0.1')
+  const probe = exports.createUpdateProbe()
+  let notified = 0
+  const off = probe.subscribe(() => { notified += 1 })
+  // 服务还没注入时先查一次：不缓存失败结果
+  assert.equal(await probe.check(), null)
+  let fetches = 0
+  probe.setFetcher(async () => {
+    fetches += 1
+    return {
+      ok: true,
+      value: {
+        status: 'listed',
+        installed: '0.0.9',
+        versions: [{ version: '0.1.0', bundle: true, prerelease: false, tags: ['latest'] }],
+      },
+    }
+  })
+  assert.equal(notified, 1, '注入插件管理器服务后通知入口刷新')
+  const update = await probe.check()
+  assert.equal(update.state, 'update_available')
+  assert.equal(update.target_version, '0.1.0')
+  // 命中缓存，不重复请求
+  await probe.check()
+  assert.equal(fetches, 1)
+  off()
+})
+
+test('更新来源合并：平台更新优先，平台没配置时用本地版本检查兜底', () => {
+  const { exports } = load('127.0.0.1')
+  const local = { state: 'update_available', target_version: '0.2.0' }
+  const base = { state: 'paired', plugin_version: '0.1.0', update: null }
+  const merged = exports.mergeStatusUpdate(base, local)
+  assert.equal(merged.update, local)
+  assert.equal(base.update, null, '不原地修改平台状态对象')
+  const platformAvailable = { ...base, update: { state: 'update_available', target_version: '0.1.1', message: '平台提示' } }
+  assert.equal(exports.mergeStatusUpdate(platformAvailable, local).update.target_version, '0.1.1')
+  const platformRequired = { ...base, update: { state: 'update_required', target_version: '0.2.0' } }
+  assert.equal(exports.mergeStatusUpdate(platformRequired, local).update.state, 'update_required')
+})
+
+test('入口展示：有可用更新时显示「可更新」标签；暂不提醒后不再显示；在线是绿点', () => {
+  const first = load('127.0.0.1').exports
+  const status = { state: 'paired', plugin_version: '0.1.0', host_kind: 'desktop', dsh_version: '0.3.0-rc.4', tunnel: { state: 'online' }, service: { tier: 'private' }, compat: { level: 'ok' } }
+  const local = { state: 'update_available', target_version: '0.2.0' }
+  assert.deepEqual(plain(first.entryPresentation(status, local)), { tone: 'update', title: 'UUMit 远程访问（有可用更新）' })
+  assert.equal(first.badgeLabel('update'), '可更新')
+  assert.equal(first.badgeLabel('bad'), '需更新')
+  assert.equal(first.badgeLabel('ok'), '')
+  assert.deepEqual(plain(first.entryPresentation(status, null)), { tone: 'ok', title: 'UUMit 远程访问（在线）' })
+  const fp = first.updateFingerprint(first.mergeStatusUpdate(status, local))
+  first.writeDismiss(fp)
+  assert.deepEqual(plain(first.entryPresentation(status, local)), { tone: '', title: 'UUMit 远程访问' })
+  const required = first.entryPresentation({ ...status, update: { state: 'update_required', target_version: '0.2.0' } }, null)
+  assert.deepEqual(plain(required), { tone: 'bad', title: 'UUMit 远程访问（需要更新）' })
+})
+
 test('首次安装引导：未连接且首次加载时自动弹；标记后刷新不重复；已连接或降级不弹', () => {
   const data = {}
   const storage = {

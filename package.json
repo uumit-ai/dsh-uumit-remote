@@ -1,7 +1,7 @@
 {
   "name": "dsh-uumit-remote",
-  "version": "0.1.0-beta.9",
-  "description": "DeepSeek Harness plugin: open your DSH from your phone or any computer through UUMit, with pairing, access control and invitations. No desktop client needed.",
+  "version": "0.2.0",
+  "description": "在手机或其他电脑上远程打开这台 DeepSeek Harness，支持扫码配对、授权访问和邀请分享。",
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -27,6 +27,7 @@
     }
   ],
   "license": "MIT",
+  "icon": "./assets/icon-180.png",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -41,6 +42,8 @@
     "src/**/*.js",
     "src/**/*.html",
     "src/**/*.css",
+    "assets/icon-180.png",
+    "assets/screenshot-1-panel.png",
     "README.md",
     "README.en.md",
     "COMPATIBILITY.md",

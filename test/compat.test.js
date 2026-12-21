@@ -53,4 +53,6 @@ test('打包白名单包含运行所需文件', () => {
     assert.ok(pkg.files.includes(f), `missing ${f}`)
   }
   assert.ok(pkg.files.includes('src/**/*.js'))
+  assert.equal(pkg.icon, './assets/icon-180.png')
+  assert.ok(pkg.files.includes('assets/icon-180.png'))
 })
