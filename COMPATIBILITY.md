@@ -26,7 +26,7 @@
 
 | 宿主 | DSH runtime | 运行环境 | 状态 |
 | --- | --- | --- | --- |
-| `dsh web` / CLI | `0.2.2-rc.1` | Node 22.23.1，`web` profile | 既有验证（0.2.0 客户端变更未复测） |
+| `dsh web` / CLI | `0.2.2-rc.1` | Node 22.23.1，`web` profile | 既有验证（0.2.x 客户端变更未复测） |
 | DSH Desktop App | `0.3.0-rc.4` | App 内置 runtime，Node 24.22.3，`desktop` profile | 已验证（新面板/更新检查/引导） |
 | 历史记录 | `0.2.2-rc.2`、`0.3.0-rc.2` | 桌面版 | 既有发布记录 |
 

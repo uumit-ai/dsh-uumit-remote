@@ -95,6 +95,21 @@ test('接口：服务登记与授权、邀请带新的 Idempotency-Key', async (
   }
 })
 
+test('接口：主人自己的注册邀请使用设备鉴权 GET /desktop/invite', async () => {
+  const p = await fakePlatform(() => ok({ code: 'ABC123', invite_url: 'https://m.uumit.com/join?code=ABC123', reward: { enabled: false } }))
+  try {
+    const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+    const inv = await api.desktopUserInvite()
+    assert.equal(inv.invite_url, 'https://m.uumit.com/join?code=ABC123')
+    assert.equal(p.calls[0].method, 'GET')
+    assert.equal(p.calls[0].url, '/api/v1/agent-address/connector/desktop/invite')
+    assert.equal(p.calls[0].headers.authorization, 'Device dvc_x')
+    api.close()
+  } finally {
+    p.close()
+  }
+})
+
 test('接口：本机管理详情按游标合并两侧分页', async () => {
   const p = await fakePlatform((c) => {
     const u = new URL(c.url, 'http://x')

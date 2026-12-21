@@ -179,6 +179,7 @@ export function createManagementHandler({ agent, connection, log = {} }) {
       return agent.status()
     },
     'GET /api/management': async () => agent.api.desktopManagement(requireService(agent)),
+    'GET /api/share-invite': async () => agent.api.desktopUserInvite(),
     'POST /api/exposure': async (body) => {
       const name = requireService(agent)
       if (!TIERS.has(body.tier)) throw Object.assign(new Error('tier'), { status: 422, code: 'VALIDATION_FAILED' })

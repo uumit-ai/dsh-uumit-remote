@@ -92,9 +92,10 @@ window.__ModuleLoader__.load({
       '.urm .urm-actions-section{margin-top:20px}',
       '.urm .urm-section-title{margin:0 0 10px;font-size:15px;font-weight:600;line-height:22px;color:var(--urm-fg)}',
       '.urm .urm-actions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
-      '.urm .urm-action-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px 16px;border:1px solid var(--urm-line);border-radius:14px;background:var(--urm-surface);color:var(--urm-fg);text-decoration:none;transition:border-color 120ms ease,background-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-action-card{display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:14px 16px;border:1px solid var(--urm-line);border-radius:14px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease,box-shadow 120ms ease}',
       '.urm .urm-action-card:hover{border-color:var(--urm-accent-line);background-color:var(--urm-card);box-shadow:0 2px 8px rgba(15,23,42,.04)}',
-      '.urm .urm-action-card.is-disabled{opacity:.5;cursor:default;pointer-events:none}',
+      '.urm .urm-action-card:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
+      '.urm .urm-action-card:disabled,.urm .urm-action-card.is-disabled{opacity:.5;cursor:default;pointer-events:none}',
       '.urm .urm-action-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;color:var(--urm-accent)}',
       '.urm .urm-action-text{display:flex;flex-direction:column;min-width:0;gap:2px}',
       '.urm .urm-action-text b{font-size:13px;font-weight:600;line-height:20px;color:var(--urm-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -322,6 +323,7 @@ window.__ModuleLoader__.load({
     // 面板底部链接：关于插件（落地页）与官网
     var PLATFORM_LANDING_URL = 'https://uumit.com/dsh-remote/'
     var SITE_HOME_URL = 'https://uumit.com/'
+    var GITHUB_URL = 'https://github.com/uumit-ai/dsh-uumit-remote'
     var UPDATE_DISMISS_KEY = 'uumit-remote.update-dismissed'
     var ONBOARDING_KEY = 'uumit-remote.onboarding-v2'
     var STATUS_POLL_MS = 30000
@@ -562,6 +564,17 @@ window.__ModuleLoader__.load({
       })
     }
 
+    /** 生成邀请好友注册 UUMit 的分享文案；链接需由平台返回（带个人邀请码与分享归因）。 */
+    function shareInviteText(invite) {
+      var url = invite && invite.invite_url ? String(invite.invite_url) : ''
+      if (!url) return ''
+      var reward = invite && invite.reward
+      var amount = reward && reward.enabled ? Number(reward.invitee_amount_ut || 0) : 0
+      var head = '邀请你加入 UUMit，一起用 DeepSeek Harness 远程访问插件，在手机或其他电脑上打开电脑里的 DSH。'
+      if (amount > 0) return head + '用我的专属链接注册并连上电脑，可得 ' + reward.invitee_amount_ut + ' UT：' + url
+      return head + '用我的专属链接注册：' + url
+    }
+
     /**
      * 把管理界面挂到 root 下（全部数据经 textContent 写入，不拼接 HTML）。
      * @param {HTMLElement} root
@@ -669,7 +682,12 @@ window.__ModuleLoader__.load({
         var nodes = []
         if (m) {
           var extra = null
-          if (m.error && m.error.error_code === 'FEATURE_REQUIRED') extra = webLink('/address/services', '到网页管理')
+          if (m.error && m.error.error_code === 'FEATURE_REQUIRED') {
+            var feature = m.error.data && m.error.data.feature_required
+            extra = feature === 'feature_flag.agent_address_desktop_invite'
+              ? webLink('/invite', '到网页邀请页')
+              : webLink('/address/services', '到网页管理')
+          }
           if (m.error && m.error.error_code === 'VERIFICATION_REQUIRED') extra = webLink('/settings/verification', '去实名认证')
           nodes.push(el('div', { class: 'urm-notice ' + (m.kind || '') }, m.text, extra ? ' ' : null, extra))
         }
@@ -751,17 +769,54 @@ window.__ModuleLoader__.load({
         return [meta[0], meta[1], TUNNEL_REASON[t.reason] || '']
       }
 
-      function actionCard(iconName, title, desc, href) {
-        return el(href ? 'a' : 'div', {
-          class: 'urm-action-card' + (href ? '' : ' is-disabled'),
-          href: href || undefined,
-          target: href ? '_blank' : undefined,
-          rel: href ? 'noopener' : undefined,
-          title: href ? title : undefined,
-          'aria-disabled': href ? undefined : 'true',
-        },
+      function actionCard(iconName, title, desc, href, action) {
+        var attrs = {
+          class: 'urm-action-card' + (action || href ? '' : ' is-disabled'),
+          title: action || href ? title : undefined,
+          'aria-disabled': action || href ? undefined : 'true',
+        }
+        if (action) {
+          attrs.type = 'button'
+          attrs.disabled = state.busy
+          attrs.onclick = action
+        } else {
+          attrs.href = href || undefined
+          attrs.target = href ? '_blank' : undefined
+          attrs.rel = href ? 'noopener' : undefined
+        }
+        return el(action ? 'button' : href ? 'a' : 'div', attrs,
           el('span', { class: 'urm-action-icon' }, icon(iconName, 22)),
           el('span', { class: 'urm-action-text' }, el('b', { text: title }), el('span', { text: desc })))
+      }
+
+      function shareInvite() {
+        if (state.busy) return
+        state.busy = true
+        state.message = null
+        render(true)
+        api('GET', '/share-invite').then(function (r) {
+          state.busy = false
+          if (!r.ok) {
+            state.message = { kind: 'bad', text: errorText(r.error), error: r.error }
+            return render(true)
+          }
+          var text = shareInviteText(r.data)
+          if (!text) {
+            state.message = { kind: 'bad', text: '没有拿到邀请链接，请稍后再试。' }
+            return render(true)
+          }
+          if (!navigator.clipboard) {
+            state.message = { kind: 'bad', text: '当前环境不支持自动复制，请打开 UUMit 邀请页。' }
+            return render(true)
+          }
+          navigator.clipboard.writeText(text).then(function () {
+            state.message = { kind: 'ok', text: '已经复制邀请链接，快发送给您的好友吧' }
+            render(true)
+          }, function () {
+            state.message = { kind: 'bad', text: '复制失败，请打开 UUMit 邀请页重试。' }
+            render(true)
+          })
+        })
       }
 
       function addressSection(s) {
@@ -818,8 +873,8 @@ window.__ModuleLoader__.load({
         return el('div', { class: 'urm-actions-section' },
           el('h2', { class: 'urm-section-title', text: '更多操作' }),
           el('div', { class: 'urm-actions-grid' },
+            actionCard('users', '邀请分享', '把插件分享给好友', '', function () { shareInvite() }),
             actionCard('edit', '管理地址', '查看与管理我的地址', base ? base + '/address' : ''),
-            actionCard('users', '邀请分享', '生成邀请链接', base ? base + '/address/start?wizard=invite_friend' : ''),
             actionCard('laptop', '管理设备', '查看与管理设备', base ? base + '/address/devices' : ''),
             actionCard('help', '使用帮助', '常见问题与教程', PLATFORM_LANDING_URL)))
       }
@@ -1031,7 +1086,8 @@ window.__ModuleLoader__.load({
           el('span', { class: 'urm-foot-meta', text: text }),
           el('span', { class: 'urm-foot-links' },
             footerLink(PLATFORM_LANDING_URL, '关于插件'),
-            footerLink(SITE_HOME_URL, '官网')))
+            footerLink(SITE_HOME_URL, '官网'),
+            footerLink(GITHUB_URL, 'GitHub 仓库')))
       }
 
       // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
@@ -1468,6 +1524,7 @@ window.__ModuleLoader__.load({
     module.exports.badgeLabel = badgeLabel
     module.exports.createUpdateProbe = createUpdateProbe
     module.exports.diagnosticsText = diagnosticsText
+    module.exports.shareInviteText = shareInviteText
     module.exports.updateInstruction = updateInstruction
     module.exports.readDismiss = readDismiss
     module.exports.writeDismiss = writeDismiss

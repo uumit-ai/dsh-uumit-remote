@@ -213,6 +213,11 @@ export class PlatformClient {
     return this._do({ method: 'POST', path: desktopPath(name, `grants/${encodeURIComponent(grantId)}/revoke`), body: {}, auth: true, retryNetwork: true })
   }
 
+  /** 主人自己的 UUMit 注册邀请（C29）：固定邀请码 + 带分享归因的注册链接。 */
+  desktopUserInvite() {
+    return this._do({ method: 'GET', path: '/desktop/invite', auth: true, retryNetwork: true })
+  }
+
   desktopInvite(name, { expiresInDays, maxUses, note = null }) {
     return this._do({
       method: 'POST',

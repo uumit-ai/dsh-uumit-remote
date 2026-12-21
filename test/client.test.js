@@ -221,6 +221,21 @@ test('入口展示：有可用更新时显示「可更新」标签；暂不提�
   assert.deepEqual(plain(required), { tone: 'bad', title: 'UUMit 远程访问（需要更新）' })
 })
 
+test('注册邀请分享：文案带上 DSH 插件与个人邀请链接，奖励生效时补充 UT 说明', () => {
+  const { exports } = load('127.0.0.1')
+  assert.equal(exports.shareInviteText(null), '')
+  assert.equal(exports.shareInviteText({ invite_url: '' }), '')
+  const url = 'https://m.uumit.com/join?code=ABC123&invite_code=ABC123'
+  const plainText = exports.shareInviteText({ invite_url: url, reward: { enabled: false } })
+  assert.match(plainText, /邀请你加入 UUMit/)
+  assert.match(plainText, /DeepSeek Harness 远程访问插件/)
+  assert.ok(plainText.endsWith('：' + url))
+  assert.ok(!plainText.includes('UT'))
+  const rewardText = exports.shareInviteText({ invite_url: url, reward: { enabled: true, invitee_amount_ut: '200.00' } })
+  assert.match(rewardText, /200\.00 UT/)
+  assert.ok(rewardText.endsWith(url))
+})
+
 test('首次安装引导：未连接且首次加载时自动弹；标记后刷新不重复；已连接或降级不弹', () => {
   const data = {}
   const storage = {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- 「更多操作」里的「邀请分享」改为复制个人 UUMit 注册邀请文案：通过桌面客户端邀请接口获取带个人邀请码的注册链接，文案包含 DSH 远程访问插件说明；奖励生效时补充好友可得 UT 说明。
+- 页脚增加 GitHub 仓库链接。
+- 移除 README 中的 Beta/预览版说明。
+
 ## 0.2.0
 
 - Panel footer's platform link now points to `https://uumit.com/dsh-remote/` and opens in a new tab.

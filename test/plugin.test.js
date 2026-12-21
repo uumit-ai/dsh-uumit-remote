@@ -18,6 +18,10 @@ class StubAgent {
         return { name, tier: o.tier }
       },
       desktopManagement: async (name) => ({ service: { name }, grants: [], invites: [] }),
+      desktopUserInvite: async () => {
+        this.calls.push(['userInvite'])
+        return { code: 'ABC123', invite_url: 'https://m.uumit.com/join?code=ABC123&invite_code=ABC123', reward: { enabled: true, invitee_amount_ut: '200.00' } }
+      },
       desktopInvite: async (name, o) => {
         this.calls.push(['invite', name, o])
         return { invite_id: 'i', invite_url: 'https://uumit.com/address/invite?t=x' }
@@ -163,6 +167,11 @@ test('管理页：邀请、撤销授权、配对码格式错误与未知接口',
   const agent = new StubAgent()
   const s = await serve(createManagementHandler({ agent, connection: authed }))
   try {
+    const shareInv = await s.call('GET', '/uumit-remote/api/share-invite', { headers: cookie })
+    assert.equal(shareInv.status, 200)
+    assert.equal(shareInv.json.data.code, 'ABC123')
+    assert.match(shareInv.json.data.invite_url, /invite_code=ABC123/)
+    assert.ok(agent.calls.some((c) => c[0] === 'userInvite'))
     const inv = await s.call('POST', '/uumit-remote/api/invites', { headers: write, body: '{"expires_in_days":7,"max_uses":2}' })
     assert.equal(inv.json.data.invite_url, 'https://uumit.com/address/invite?t=x')
     const badInv = await s.call('POST', '/uumit-remote/api/invites', { headers: write, body: '{"expires_in_days":0,"max_uses":2}' })
