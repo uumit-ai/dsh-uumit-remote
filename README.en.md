@@ -10,7 +10,7 @@ After installing, click **Remote access** (远程访问) next to the settings bu
 
 The plugin runs inside the DSH process and connects to the UUMit tunnel directly. It does not download or start any other program, and it does not open any port on your computer.
 
-> **Beta.** This is a preview release, published under the `beta` tag. Behaviour and configuration may change before 1.0.
+> **Preview.** This is a preview release before 1.0; behaviour and configuration may still change.
 >
 > The plugin's interface is currently in Simplified Chinese. The button and option names below are translated, with the Chinese label in parentheses.
 
