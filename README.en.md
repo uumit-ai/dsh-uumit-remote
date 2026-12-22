@@ -1,16 +1,16 @@
 # dsh-uumit-remote
 
-[简体中文](README.md) | English
+[Chinese](README.md) | English
 
 A [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh) (DSH) plugin that lets you open the DSH running on your computer from your phone or any other computer, through [UUMit](https://uumit.com). No desktop client to install.
 
-After installing, click **Remote access** (远程访问) next to the settings button at the bottom of the DSH sidebar. A panel opens inside DSH where you connect to UUMit. Then open the app URL (like `https://dsh--<your-computer>.<UUMit address domain>/`) and get the same DSH as on your computer: chats, terminal, files and settings all work, and settings are saved back to this computer. Expand **More connection info** (更多连接信息) to change who can use it and manage invites and grants.
+After installing, click **Remote access** next to the settings button at the bottom of the DSH sidebar. A panel opens inside DSH where you connect to UUMit. Then open the app URL (like `https://dsh--<your-computer>.<UUMit address domain>/`) and get the same DSH as on your computer: chats, terminal, files and settings all work, and settings are saved back to this computer. Expand **More connection info** to change who can use it and manage invites and grants.
 
-![The UUMit remote access panel inside DSH](assets/screenshot-1-panel.png)
+![The UUMit remote access panel inside DSH](assets/screenshot-1-panel-en.png)
 
 The plugin runs inside the DSH process and connects to the UUMit tunnel directly. It does not download or start any other program, and it does not open any port on your computer.
 
-> The plugin's interface is currently in Simplified Chinese. The button and option names below are translated, with the Chinese label in parentheses.
+> The plugin's interface is currently in Simplified Chinese. The button and option names below are English translations of the Chinese labels.
 
 ## Requirements
 
@@ -64,13 +64,13 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 
 ## Use
 
-1. Open DSH on this computer and click **Remote access** (远程访问, a globe icon when the sidebar is collapsed) next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
-2. The panel shows a QR code by default: scan it with WeChat to open the UUMit mini program, check the 4-digit confirmation code and confirm once. You can also click **Browser login** (浏览器登录); after signing in to UUMit the binding completes automatically.
+1. Open DSH on this computer and click **Remote access** (a globe icon when the sidebar is collapsed) next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
+2. The panel shows a QR code by default: scan it with WeChat to open the UUMit mini program, check the 4-digit confirmation code and confirm once. You can also click **Browser login**; after signing in to UUMit the binding completes automatically.
 3. A unique DeepSeek Harness address is created and bound automatically. It does not count toward the regular computer binding quota and can only be opened by you.
-4. Expand **More connection info** (更多连接信息) to change who can use it, and manage invite links, phone-number grants and revocations under **Me and people I invited**.
-5. **More actions → Invite & share** (邀请分享) copies a personal UUMit registration message with your invite code and sign-up link, ready to send to a friend; friends who register and connect a computer can earn rewards under the current campaign rules.
-6. Open the **App URL** (应用网址) shown in the panel from anywhere. If you rename the address later on the UUMit website, the old URL stops working immediately and phones need to open the new URL and sign in once again.
-7. When you no longer need it, click **Disconnect** (断开连接). The computer is removed from your UUMit devices.
+4. Expand **More connection info** to change who can use it, and manage invite links, phone-number grants and revocations under **Me and people I invited**.
+5. **More actions → Invite & share** copies a personal UUMit registration message with your invite code and sign-up link, ready to send to a friend; friends who register and connect a computer can earn rewards under the current campaign rules.
+6. Open the **App URL** shown in the panel from anywhere. If you rename the address later on the UUMit website, the old URL stops working immediately and phones need to open the new URL and sign in once again.
+7. When you no longer need it, click **Disconnect**. The computer is removed from your UUMit devices.
 
 The DSH agent can help too: the plugin registers the tool `uumit_remote_access` (show status, start connecting, tell you where to manage it). The agent cannot change who can use the app.
 

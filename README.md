@@ -1,6 +1,6 @@
 # dsh-uumit-remote
 
-[English](README.en.md) | 简体中文
+简体中文 | [English](README.en.md)
 
 [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh)（DSH）插件：不用安装 UUMit 客户端，在手机或其他电脑上，通过 [UUMit](https://uumit.com) 打开这台电脑上的 DSH。
 
