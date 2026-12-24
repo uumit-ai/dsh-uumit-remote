@@ -10,6 +10,522 @@ window.__ModuleLoader__.load({
 
     var API = '/uumit-remote/api'
     var STYLE_ID = 'uumit-remote-style'
+    var LOCALE_NS = 'uumitRemote'
+
+    // 插件自己的中英文文案；DSH 页面内优先使用宿主 ctx.locale（可跟随设置实时切换），
+    // 独立兜底页与旧宿主则回退到浏览器语言。其他 DSH 语言按 en 回退。
+    var I18N = {
+      zh: {
+        'entry.label': '远程访问',
+        'entry.title.base': 'UUMit 远程访问',
+        'entry.title.online': 'UUMit 远程访问（在线）',
+        'entry.title.update': 'UUMit 远程访问（有可用更新）',
+        'entry.title.needUpdate': 'UUMit 远程访问（需要更新）',
+        'entry.badge.update': '可更新',
+        'entry.badge.bad': '需更新',
+        'panel.title': 'UUMit 远程访问',
+        'panel.subtitle': '在手机或其他电脑上打开这个 DeepSeek Harness',
+        'panel.close': '关闭',
+        'activation.title': 'UUMit 远程访问已启用',
+        'activation.subtitle': '两步开启这台电脑的远程访问',
+        'activation.close': '关闭',
+        'activation.pill': '首次使用',
+        'activation.heading': '两步开启远程访问',
+        'activation.start': '开始连接',
+        'guide.pill': '首次使用',
+        'guide.title': '两步开启远程访问',
+        'guide.dismiss': '知道了',
+        'guide.step1.title': '扫码连接',
+        'guide.step1.body': '：用微信扫码打开 UUMit，核对确认码后点确认；也可以点「浏览器登录」。',
+        'guide.step2.title': '打开应用网址',
+        'guide.step2.body': '：复制网址，在手机或其他电脑上打开这个 DSH。',
+        'tier.private.name': '仅自己',
+        'tier.private.desc': '只有你登录 UUMit 后能打开',
+        'tier.granted.name': '我和我邀请的人',
+        'tier.granted.desc': '你和接受邀请、被你授权的人能打开',
+        'tier.public.name': '所有人',
+        'tier.public.desc': '任何拿到网址的人都能打开，并以你的身份完整操作这个 DSH（终端、文件、设置）',
+        'tier.disabled.name': '关闭',
+        'tier.disabled.desc': '谁都打不开',
+        'tier.aria': '谁能用',
+        'tier.title': '谁能用',
+        'tier.subtitle': '设置谁可以通过这个链接打开你的 DSH',
+        'tier.publicConfirm.title': '让所有人都能打开？',
+        'tier.publicConfirm.body': '任何拿到网址的人都能以你的身份使用这个 DSH，包括终端、文件和设置。只在你清楚风险时选择。',
+        'tier.publicConfirm.ok': '仍然选择所有人',
+        'tunnel.online': '在线',
+        'tunnel.connecting': '正在连接',
+        'tunnel.offline': '暂时离线',
+        'tunnel.revoked': '已被移除',
+        'tunnel.stopped': '未开启',
+        'tunnelReason.network_unavailable': '连不上 UUMit 通道，请检查网络',
+        'tunnelReason.wrong_node': '正在切换通道节点',
+        'tunnelReason.rejected': '通道拒绝了这台电脑，稍后自动重试',
+        'tunnelReason.disconnected': '连接中断，正在重连',
+        'tunnelReason.device_revoked': '这台电脑已在 UUMit 上被移除',
+        'error.NETWORK_UNAVAILABLE': '连不上 UUMit，请检查网络后重试。',
+        'error.FEATURE_REQUIRED': '平台还没有开放在电脑上管理，请到 UUMit 网页管理。',
+        'error.VERIFICATION_REQUIRED': '需要先完成实名认证才能这样设置。',
+        'error.VISIBILITY_NOT_ALLOWED': '这个应用不允许设为这个范围。',
+        'error.SERVICE_NOT_PUBLISHED': '应用已在 UUMit 上被删除或停用。',
+        'error.SERVICE_NOT_REGISTERED': '应用还没有登记到 UUMit。',
+        'error.DEVICE_REVOKED': '这台电脑已在 UUMit 上被移除，需要重新连接。',
+        'error.PAIRING_DENIED': '你在网页上选择了「不是我」，本次连接已取消。',
+        'error.PAIRING_EXPIRED': '确认请求已过期，请重新连接。',
+        'error.PAIR_CODE_INVALID': '配对码无效或已过期，请在网页重新生成。',
+        'error.PAIR_CODE_FORMAT': '配对码是 8 位字母或数字。',
+        'error.RATE_LIMITED': '操作太频繁，请稍后再试。',
+        'error.LOCAL_OWNER_REQUIRED': '只能在这台电脑上、已打开 DSH 的浏览器里操作。',
+        'error.VALIDATION_FAILED': '输入内容不正确，请检查后重试。',
+        'error.CONFIRMATION_REQUIRED': '请先确认这个操作。',
+        'error.PLUGIN_UNAVAILABLE': '插件与当前 DSH 不兼容，相关操作已暂停。',
+        'error.PAIR_RESULT_UNKNOWN': '结果不确定，请到 UUMit 网页「我的设备」确认这台电脑是否已连接。',
+        'error.generic': '操作没有成功，请稍后再试。',
+        'error.http': '请求失败（{status}）',
+        'common.cancel': '取消',
+        'common.confirm': '确定',
+        'common.copied': '已复制',
+        'common.copy': '复制',
+        'common.none': '暂无',
+        'common.refresh': '刷新',
+        'common.unknown': '未知',
+        'common.readingStatus': '正在读取状态…',
+        'common.readStatusFailed': '无法读取状态，请稍后重试。',
+        'notice.toInvitePage': '到网页邀请页',
+        'notice.toWebManage': '到网页管理',
+        'notice.toVerification': '去实名认证',
+        'pair.title': '扫码连接这台电脑',
+        'pair.subtitle': '支持微信等 App',
+        'pair.generating': '正在生成二维码…',
+        'pair.regenerate': '重新生成二维码',
+        'pair.qrAlt': '扫码连接二维码',
+        'pair.qrGenerating': '二维码生成中',
+        'pair.waiting': '等待确认',
+        'pair.codeLabel': '电脑上的确认码',
+        'pair.codeHint': '小程序里显示的确认码应和这里一致',
+        'pair.browserLogin': '浏览器登录',
+        'pair.refreshQr': '刷新二维码',
+        'pair.expires': '确认码在 {time} 前有效，过期会自动换一个。',
+        'status.paused': '已暂停',
+        'status.pausedDesc': '地址已在 UUMit 上暂停',
+        'status.registering': '正在登记',
+        'status.limitReached': '地址的应用数量已满，请到网页删除不用的应用',
+        'status.featureUnavailable': '平台暂未开放登记这类应用',
+        'status.registeringDesc': '正在把 DSH 登记到 UUMit',
+        'status.closed': '已关闭',
+        'status.closedDesc': '应用在 UUMit 上已关闭',
+        'status.rejected': '被拒绝',
+        'status.rejectedDesc': '通道拒绝了这个应用：{reason}',
+        'status.onlineDesc': '手机或其他电脑现在可以打开',
+        'device.thisComputer': '这台电脑',
+        'address.refreshTitle': '刷新状态并重新连接',
+        'address.appUrlLabel': '应用网址 · 在手机或其他电脑上用它打开',
+        'address.openInBrowser': '在浏览器中打开',
+        'address.legacyWarning': '这是旧路径形式的网址，DSH 需要独立网址才能完整使用，请到 UUMit 网页为这个应用开启独立网址。',
+        'address.uumitAddress': 'UUMit 地址',
+        'address.copyAddress': '复制地址',
+        'address.connection': '连接方式',
+        'address.transportWss': '经 443 端口（网络限制时自动切换）',
+        'address.transportDirect': '加密直连',
+        'address.appName': '应用名',
+        'address.moreInfo': '更多连接信息',
+        'actions.title': '更多操作',
+        'actions.invite': '邀请分享',
+        'actions.inviteDesc': '把插件分享给好友',
+        'actions.manageAddress': '管理地址',
+        'actions.manageAddressDesc': '查看与管理我的地址',
+        'actions.manageDevices': '管理设备',
+        'actions.manageDevicesDesc': '查看与管理设备',
+        'actions.help': '使用帮助',
+        'actions.helpDesc': '常见问题与教程',
+        'sharing.title': '邀请与授权',
+        'sharing.reading': '正在读取…',
+        'sharing.webGrants': '到网页管理邀请与授权',
+        'sharing.daysAria': '有效天数',
+        'sharing.usesAria': '可用次数',
+        'sharing.inviteLink': '邀请链接',
+        'sharing.validPrefix': '有效',
+        'sharing.validMiddle': '天，可用',
+        'sharing.validSuffix': '次',
+        'sharing.generate': '生成邀请链接',
+        'sharing.inviteNotice': '把这个链接发给对方，对方登录 UUMit 后接受即可：',
+        'sharing.scopeApp': '本应用',
+        'sharing.scopeAddress': '整个地址',
+        'sharing.inviteMeta': '{scope} · 已用 {used}/{max} · {date} 到期',
+        'sharing.revoke': '撤销',
+        'sharing.revokeOnWeb': '到网页撤销',
+        'sharing.revokeGrant': '撤销授权',
+        'sharing.revokeGrantTitle': '撤销授权？',
+        'sharing.revokeGrantBody': '对方的下一次访问就会被拒绝。',
+        'sharing.revokeGrantOk': '撤销',
+        'sharing.byPhone': '按手机号授权',
+        'sharing.phonePlaceholder': '对方手机号',
+        'sharing.phoneAria': '手机号',
+        'sharing.search': '查找',
+        'sharing.grantUse': '授权使用',
+        'sharing.selfAccount': '这是你自己的账号。',
+        'sharing.notFound': '没有找到这个手机号的 UUMit 账号，可以改用邀请链接。',
+        'sharing.grantScopeSuffix': ' · 整个地址',
+        'sharing.subtitle': '把这个应用分给指定的人：发邀请链接，或按手机号直接授权。',
+        'sharing.activeInvites': '有效的邀请',
+        'sharing.grantedPeople': '已授权的人',
+        'danger.title': '温馨提示',
+        'danger.body': '断开连接后，该设备将无法通过 UUMit 访问此 DSH。您可以稍后随时重新连接。',
+        'danger.disconnect': '断开连接',
+        'danger.disconnectTitle': '断开连接？',
+        'danger.disconnectBody': '断开后，这台电脑会从你的 UUMit 设备中移除，之后需要重新连接才能远程使用。',
+        'danger.disconnectOk': '断开',
+        'update.openPlugin': '打开插件页',
+        'update.openPluginWarn': '请点击 DSH 左侧栏顶部的「插件」，找到 UUMit 远程访问并更新。',
+        'compat.incompatible': '当前 DSH 与远程访问插件不兼容',
+        'compat.incomplete': '远程访问插件能力不完整',
+        'compat.detailVersion': '当前 DSH {dsh} 不在插件声明的支持范围内（要求 {required}）。',
+        'compat.detailMissing': '当前 DSH 缺少插件需要的接口：{missing}。',
+        'compat.detailReason': '兼容检查未通过：{reason}。',
+        'compat.detailFallback': '插件与当前 DSH 版本不兼容。',
+        'compat.paused': '远程访问已暂停，已保存的配对和设置不会丢失。请更新插件后重试。',
+        'update.titleAvailable': '远程访问插件有新版本',
+        'update.titleRequired': '请更新远程访问插件',
+        'update.titleUnsupported': '远程访问插件已停止支持当前版本',
+        'update.waitHours': '约 {hours} 小时后可更新',
+        'update.cliPrefix': '命令行更新 ',
+        'update.desktopSuffix': '在左侧栏顶部「插件」更新',
+        'update.changelog': '更新日志',
+        'update.dismiss': '暂不提醒',
+        'update.copyCommand': '复制命令',
+        'elsewhere.title': '当前由 {host} 连接',
+        'elsewhere.body': '同一台电脑的远程访问通道已由 {host}{detail} 使用。为避免同一个网址指向不确定的 DSH，当前实例保持空闲。',
+        'elsewhere.detail': '（插件 {version}{dsh}）',
+        'elsewhere.detailDsh': '，DSH {dsh}',
+        'elsewhere.connect': '在此 DSH 连接',
+        'footer.about': '关于插件',
+        'footer.site': '官网',
+        'footer.github': 'GitHub 仓库',
+        'footer.plugin': '插件 {version}',
+        'footer.pluginHost': '插件 {version} · {host}',
+        'footer.pluginDsh': '插件 {version} · DSH {dsh}',
+        'footer.pluginHostDsh': '插件 {version} · {host} · DSH {dsh}',
+        'host.desktop': 'DSH 桌面版',
+        'host.web': 'DSH Web 版',
+        'host.current': '当前 DSH',
+        'unavailable': '当前 DSH 环境无法运行远程访问插件，请更新插件后重试。',
+        'share.noLink': '没有拿到邀请链接，请稍后再试。',
+        'share.noClipboard': '当前环境不支持自动复制，请打开 UUMit 邀请页。',
+        'share.copied': '已经复制邀请链接，快发送给您的好友吧',
+        'share.copyFailed': '复制失败，请打开 UUMit 邀请页重试。',
+        'invite.head': '邀请你加入 UUMit，一起用 DeepSeek Harness 远程访问插件，在手机或其他电脑上打开电脑里的 DSH。',
+        'invite.withReward': '用我的专属链接注册并连上电脑，可得 {amount} UT：{url}',
+        'invite.plain': '用我的专属链接注册：{url}',
+        'standalone.title': 'UUMit 远程访问',
+        'standalone.pageTitle': 'UUMit 远程访问 · DeepSeek Harness',
+        'standalone.subtitle': '在手机或其他电脑上打开这个 DeepSeek Harness。平时请点 DSH 侧栏底部设置按钮旁的「远程访问」。',
+      },
+      en: {
+        'entry.label': 'Remote access',
+        'entry.title.base': 'UUMit Remote Access',
+        'entry.title.online': 'UUMit Remote Access (Online)',
+        'entry.title.update': 'UUMit Remote Access (Update available)',
+        'entry.title.needUpdate': 'UUMit Remote Access (Update required)',
+        'entry.badge.update': 'Update',
+        'entry.badge.bad': 'Update',
+        'panel.title': 'UUMit Remote Access',
+        'panel.subtitle': 'Open this DeepSeek Harness from your phone or another computer',
+        'panel.close': 'Close',
+        'activation.title': 'UUMit Remote Access is enabled',
+        'activation.subtitle': 'Turn on remote access for this computer in two steps',
+        'activation.close': 'Close',
+        'activation.pill': 'First use',
+        'activation.heading': 'Turn on remote access in two steps',
+        'activation.start': 'Start connecting',
+        'guide.pill': 'First use',
+        'guide.title': 'Turn on remote access in two steps',
+        'guide.dismiss': 'Got it',
+        'guide.step1.title': 'Connect by QR code',
+        'guide.step1.body': ': Scan the QR code with WeChat to open UUMit, check the confirmation code and confirm. You can also click "Browser login".',
+        'guide.step2.title': 'Open the app URL',
+        'guide.step2.body': ': Copy the URL and open this DSH on your phone or another computer.',
+        'tier.private.name': 'Only me',
+        'tier.private.desc': 'Only you can open it after signing in to UUMit',
+        'tier.granted.name': 'Me and people I invited',
+        'tier.granted.desc': 'You and people you invited or authorized can open it',
+        'tier.public.name': 'Everyone',
+        'tier.public.desc': 'Anyone with the URL can open it and fully operate this DSH as you (terminal, files, settings)',
+        'tier.disabled.name': 'Off',
+        'tier.disabled.desc': 'No one can open it',
+        'tier.aria': 'Who can use it',
+        'tier.title': 'Who can use it',
+        'tier.subtitle': 'Choose who can open your DSH through this link',
+        'tier.publicConfirm.title': 'Let everyone open it?',
+        'tier.publicConfirm.body': 'Anyone with the URL can use this DSH as you, including terminal, files and settings. Choose this only if you understand the risk.',
+        'tier.publicConfirm.ok': 'Choose Everyone',
+        'tunnel.online': 'Online',
+        'tunnel.connecting': 'Connecting',
+        'tunnel.offline': 'Temporarily offline',
+        'tunnel.revoked': 'Removed',
+        'tunnel.stopped': 'Off',
+        'tunnelReason.network_unavailable': 'Cannot reach the UUMit tunnel. Check your network.',
+        'tunnelReason.wrong_node': 'Switching tunnel node',
+        'tunnelReason.rejected': 'The tunnel rejected this computer; retrying automatically later',
+        'tunnelReason.disconnected': 'Connection lost; reconnecting',
+        'tunnelReason.device_revoked': 'This computer was removed from UUMit',
+        'error.NETWORK_UNAVAILABLE': 'Cannot reach UUMit. Check your network and try again.',
+        'error.FEATURE_REQUIRED': 'Managing this from the computer is not available yet. Manage it on the UUMit website.',
+        'error.VERIFICATION_REQUIRED': 'Complete identity verification before changing this setting.',
+        'error.VISIBILITY_NOT_ALLOWED': 'This app cannot be set to this visibility.',
+        'error.SERVICE_NOT_PUBLISHED': 'This app was deleted or disabled on UUMit.',
+        'error.SERVICE_NOT_REGISTERED': 'The app has not been registered on UUMit yet.',
+        'error.DEVICE_REVOKED': 'This computer was removed from UUMit. Reconnect to continue.',
+        'error.PAIRING_DENIED': 'You selected "Not me" on the web page. This connection was cancelled.',
+        'error.PAIRING_EXPIRED': 'The confirmation request expired. Try connecting again.',
+        'error.PAIR_CODE_INVALID': 'The pairing code is invalid or expired. Generate a new one on the website.',
+        'error.PAIR_CODE_FORMAT': 'The pairing code has 8 letters or numbers.',
+        'error.RATE_LIMITED': 'Too many requests. Try again later.',
+        'error.LOCAL_OWNER_REQUIRED': 'This action can only be performed in a browser on this computer with DSH open.',
+        'error.VALIDATION_FAILED': 'Some input is invalid. Check it and try again.',
+        'error.CONFIRMATION_REQUIRED': 'Confirm this change first.',
+        'error.PLUGIN_UNAVAILABLE': 'The plugin is not compatible with this DSH version, so this action is paused.',
+        'error.PAIR_RESULT_UNKNOWN': 'The result is uncertain. Check My devices on the UUMit website to see whether this computer is connected.',
+        'error.generic': 'The action did not succeed. Try again later.',
+        'error.http': 'Request failed ({status})',
+        'common.cancel': 'Cancel',
+        'common.confirm': 'OK',
+        'common.copied': 'Copied',
+        'common.copy': 'Copy',
+        'common.none': 'None',
+        'common.refresh': 'Refresh',
+        'common.unknown': 'Unknown',
+        'common.readingStatus': 'Reading status…',
+        'common.readStatusFailed': 'Unable to read status. Try again later.',
+        'notice.toInvitePage': 'Open invite page',
+        'notice.toWebManage': 'Manage on website',
+        'notice.toVerification': 'Verify identity',
+        'pair.title': 'Connect this computer by QR code',
+        'pair.subtitle': 'Works with WeChat and other apps',
+        'pair.generating': 'Generating QR code…',
+        'pair.regenerate': 'Regenerate QR code',
+        'pair.qrAlt': 'Connect QR code',
+        'pair.qrGenerating': 'Generating QR code',
+        'pair.waiting': 'Waiting for confirmation',
+        'pair.codeLabel': 'Confirmation code on this computer',
+        'pair.codeHint': 'The code shown in the mini program should match this one',
+        'pair.browserLogin': 'Browser login',
+        'pair.refreshQr': 'Refresh QR code',
+        'pair.expires': 'The code is valid until {time}. A new one is generated automatically after it expires.',
+        'status.paused': 'Paused',
+        'status.pausedDesc': 'The address is paused on UUMit',
+        'status.registering': 'Registering',
+        'status.limitReached': 'The address has reached its app limit. Delete unused apps on the website.',
+        'status.featureUnavailable': 'Registering this kind of app is not enabled on the platform yet',
+        'status.registeringDesc': 'Registering DSH on UUMit',
+        'status.closed': 'Off',
+        'status.closedDesc': 'This app is turned off on UUMit',
+        'status.rejected': 'Rejected',
+        'status.rejectedDesc': 'The tunnel rejected this app: {reason}',
+        'status.onlineDesc': 'Your phone or another computer can open it now',
+        'device.thisComputer': 'This computer',
+        'address.refreshTitle': 'Refresh status and reconnect',
+        'address.appUrlLabel': 'App URL · open it on your phone or another computer',
+        'address.openInBrowser': 'Open in browser',
+        'address.legacyWarning': 'This is an old path-style URL. DSH needs a dedicated URL to work fully; enable a dedicated URL for this app on the UUMit website.',
+        'address.uumitAddress': 'UUMit address',
+        'address.copyAddress': 'Copy address',
+        'address.connection': 'Connection',
+        'address.transportWss': 'Via port 443 (switches automatically if the network is restricted)',
+        'address.transportDirect': 'Encrypted direct connection',
+        'address.appName': 'App name',
+        'address.moreInfo': 'More connection info',
+        'actions.title': 'More actions',
+        'actions.invite': 'Invite & share',
+        'actions.inviteDesc': 'Share the plugin with a friend',
+        'actions.manageAddress': 'Manage address',
+        'actions.manageAddressDesc': 'View and manage my addresses',
+        'actions.manageDevices': 'Manage devices',
+        'actions.manageDevicesDesc': 'View and manage devices',
+        'actions.help': 'Help',
+        'actions.helpDesc': 'FAQ and tutorials',
+        'sharing.title': 'Invites & grants',
+        'sharing.reading': 'Loading…',
+        'sharing.webGrants': 'Manage invites and grants on the website',
+        'sharing.daysAria': 'Valid days',
+        'sharing.usesAria': 'Max uses',
+        'sharing.inviteLink': 'Invite link',
+        'sharing.validPrefix': 'Valid for',
+        'sharing.validMiddle': 'days, usable',
+        'sharing.validSuffix': 'times',
+        'sharing.generate': 'Generate invite link',
+        'sharing.inviteNotice': 'Send this link to the other person; they can accept it after signing in to UUMit:',
+        'sharing.scopeApp': 'This app',
+        'sharing.scopeAddress': 'Whole address',
+        'sharing.inviteMeta': '{scope} · Used {used}/{max} · Expires {date}',
+        'sharing.revoke': 'Revoke',
+        'sharing.revokeOnWeb': 'Revoke on website',
+        'sharing.revokeGrant': 'Revoke grant',
+        'sharing.revokeGrantTitle': 'Revoke this grant?',
+        'sharing.revokeGrantBody': 'The other person\'s next visit will be denied.',
+        'sharing.revokeGrantOk': 'Revoke',
+        'sharing.byPhone': 'Grant by phone number',
+        'sharing.phonePlaceholder': 'Their phone number',
+        'sharing.phoneAria': 'Phone number',
+        'sharing.search': 'Search',
+        'sharing.grantUse': 'Grant access',
+        'sharing.selfAccount': 'This is your own account.',
+        'sharing.notFound': 'No UUMit account found for this phone number. You can use an invite link instead.',
+        'sharing.grantScopeSuffix': ' · Whole address',
+        'sharing.subtitle': 'Share this app with specific people: send an invite link or grant access by phone number.',
+        'sharing.activeInvites': 'Active invites',
+        'sharing.grantedPeople': 'Granted people',
+        'danger.title': 'Heads up',
+        'danger.body': 'After disconnecting, this device can no longer access this DSH through UUMit. You can reconnect at any time.',
+        'danger.disconnect': 'Disconnect',
+        'danger.disconnectTitle': 'Disconnect?',
+        'danger.disconnectBody': 'After disconnecting, this computer is removed from your UUMit devices and must reconnect before remote access works again.',
+        'danger.disconnectOk': 'Disconnect',
+        'update.openPlugin': 'Open plugin page',
+        'update.openPluginWarn': 'Click "Plugins" at the top of the DSH sidebar, find UUMit Remote Access and update it.',
+        'compat.incompatible': 'This DSH is not compatible with the remote access plugin',
+        'compat.incomplete': 'The remote access plugin is missing capabilities',
+        'compat.detailVersion': 'This DSH {dsh} is outside the supported range declared by the plugin (requires {required}).',
+        'compat.detailMissing': 'This DSH is missing interfaces the plugin needs: {missing}.',
+        'compat.detailReason': 'Compatibility check failed: {reason}.',
+        'compat.detailFallback': 'The plugin is not compatible with this DSH version.',
+        'compat.paused': 'Remote access is paused. Saved pairing and settings are not lost. Update the plugin and try again.',
+        'update.titleAvailable': 'A new version of the remote access plugin is available',
+        'update.titleRequired': 'Update the remote access plugin',
+        'update.titleUnsupported': 'The remote access plugin no longer supports this version',
+        'update.waitHours': 'Available in about {hours} hours',
+        'update.cliPrefix': 'Update via CLI ',
+        'update.desktopSuffix': 'Update in Plugins at the top of the sidebar',
+        'update.changelog': 'Changelog',
+        'update.dismiss': 'Don\'t remind me',
+        'update.copyCommand': 'Copy command',
+        'elsewhere.title': 'Currently connected by {host}',
+        'elsewhere.body': 'The remote access tunnel on this computer is in use by {host}{detail}. To avoid the same URL pointing to an uncertain DSH, this instance stays idle.',
+        'elsewhere.detail': ' (plugin {version}{dsh})',
+        'elsewhere.detailDsh': ', DSH {dsh}',
+        'elsewhere.connect': 'Connect from this DSH',
+        'footer.about': 'About plugin',
+        'footer.site': 'Website',
+        'footer.github': 'GitHub repository',
+        'footer.plugin': 'Plugin {version}',
+        'footer.pluginHost': 'Plugin {version} · {host}',
+        'footer.pluginDsh': 'Plugin {version} · DSH {dsh}',
+        'footer.pluginHostDsh': 'Plugin {version} · {host} · DSH {dsh}',
+        'host.desktop': 'DSH Desktop',
+        'host.web': 'DSH Web',
+        'host.current': 'Current DSH',
+        'unavailable': 'This DSH environment cannot run the remote access plugin. Update the plugin and try again.',
+        'share.noLink': 'No invite link was returned. Try again later.',
+        'share.noClipboard': 'This environment does not support automatic copying. Open the UUMit invite page.',
+        'share.copied': 'Invite link copied. Send it to your friend!',
+        'share.copyFailed': 'Copy failed. Open the UUMit invite page and try again.',
+        'invite.head': 'Join me on UUMit to use the DeepSeek Harness remote access plugin and open my computer\'s DSH from a phone or another computer.',
+        'invite.withReward': 'Sign up with my invite link and connect your computer to get {amount} UT: {url}',
+        'invite.plain': 'Sign up with my invite link: {url}',
+        'standalone.title': 'UUMit Remote Access',
+        'standalone.pageTitle': 'UUMit Remote Access · DeepSeek Harness',
+        'standalone.subtitle': 'Open this DeepSeek Harness from your phone or another computer. Normally click Remote access next to the settings button at the bottom of the DSH sidebar.',
+      },
+    }
+
+    function normalizeLocale(raw) {
+      var s = String(raw || '').toLowerCase()
+      if (s === 'zh' || s.indexOf('zh-') === 0 || s.indexOf('zh_') === 0) return 'zh'
+      return 'en'
+    }
+
+    function translate(locale, key, params) {
+      var lang = normalizeLocale(locale)
+      var table = I18N[lang] || I18N.en
+      var value = table[key]
+      if (value === undefined) value = I18N.en[key]
+      if (value === undefined) value = I18N.zh[key]
+      if (value === undefined) return key
+      if (!params) return value
+      return String(value).replace(/\{(\w+)\}/g, function (match, name) {
+        return Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match
+      })
+    }
+
+    function makeT(locale) {
+      var lang = normalizeLocale(locale)
+      return function (key, params) {
+        return translate(lang, key, params)
+      }
+    }
+
+    function detectBrowserLocale(nav) {
+      var n = nav || (typeof navigator !== 'undefined' ? navigator : null)
+      if (!n) return 'zh'
+      var list = []
+      if (n.languages && n.languages.length) {
+        for (var i = 0; i < n.languages.length; i++) list.push(n.languages[i])
+      } else if (n.language) {
+        list.push(n.language)
+      }
+      for (var j = 0; j < list.length; j++) {
+        var tag = String(list[j] || '').toLowerCase()
+        if (tag === 'zh' || tag.indexOf('zh-') === 0 || tag.indexOf('zh_') === 0) return 'zh'
+        if (tag === 'en' || tag.indexOf('en-') === 0) return 'en'
+      }
+      return list.length ? 'en' : 'zh'
+    }
+
+    function createStandaloneI18n(locale) {
+      var lang = locale ? normalizeLocale(locale) : detectBrowserLocale()
+      return {
+        lang: function () { return lang },
+        t: makeT(lang),
+        htmlLang: lang === 'zh' ? 'zh-CN' : 'en',
+        intlLocale: function () { return lang === 'zh' ? 'zh-CN' : 'en-US' },
+        subscribe: function () { return function () {} },
+      }
+    }
+
+    // DSH 页面内使用的语言桥：跟随宿主 ctx.locale（设置里的语言偏好、浏览器回退和即时切换）。
+    function createDshI18n(localeService) {
+      if (!localeService || typeof localeService.bind !== 'function') return createStandaloneI18n()
+      var bound = localeService.bind(LOCALE_NS)
+      function active() {
+        try {
+          var snap = typeof localeService.getLocale === 'function'
+            ? localeService.getLocale()
+            : typeof localeService.getSnapshot === 'function' ? localeService.getSnapshot() : null
+          return normalizeLocale(snap && snap.active)
+        } catch (e) {
+          return 'en'
+        }
+      }
+      return {
+        lang: active,
+        t: function (key, params) {
+          var value = bound(key, params)
+          if (value === key) return translate(active(), key, params)
+          return value
+        },
+        intlLocale: function () { return active() === 'zh' ? 'zh-CN' : 'en-US' },
+        subscribe: function (fn) {
+          if (typeof localeService.subscribe === 'function') return localeService.subscribe(fn)
+          return function () {}
+        },
+      }
+    }
+
+    // 兼容直接调用导出函数（旧版测试/调用方）时的默认语言；界面内总是显式传入 t。
+    var defaultT = makeT('zh')
+
+    function tOr(t, key, params) {
+      return typeof t === 'function' ? t(key, params) : defaultT(key, params)
+    }
+
+    function i18nT(i18n, key, params) {
+      if (i18n && typeof i18n.t === 'function') return i18n.t(key, params)
+      return defaultT(key, params)
+    }
+
+    function i18nIntl(i18n) {
+      if (i18n && typeof i18n.intlLocale === 'function') return i18n.intlLocale()
+      return 'zh-CN'
+    }
 
     var LIGHT = '--urm-line:#e6eaf0;--urm-card:#fbfcfe;--urm-surface:var(--dsw-alias-bg-layer-2,#fff);--urm-accent:#2563eb;--urm-accent-fill:#2563eb;--urm-accent-soft:#eff5ff;--urm-accent-line:#c7d9fd;--urm-title:#1e3a8a;--urm-ok:#16a34a;--urm-ok-soft:#e7f7ed;--urm-warn:#b45309;--urm-warn-soft:#fff6e5;--urm-bad:#dc2626;--urm-bad-fill:#dc2626;--urm-bad-soft:#fff5f5;--urm-bad-line:#fad4d4;--urm-hover:rgba(15,23,42,.04);--urm-radio-dot:#fff'
     var DARK = '--urm-line:rgba(255,255,255,.1);--urm-card:rgba(255,255,255,.03);--urm-accent:#60a5fa;--urm-accent-fill:#3b82f6;--urm-accent-soft:rgba(96,165,250,.12);--urm-accent-line:rgba(96,165,250,.45);--urm-title:#93c5fd;--urm-ok:#4ade80;--urm-ok-soft:rgba(74,222,128,.12);--urm-warn:#fbbf24;--urm-warn-soft:rgba(251,191,36,.1);--urm-bad:#f87171;--urm-bad-fill:#ef4444;--urm-bad-soft:rgba(248,113,113,.07);--urm-bad-line:rgba(248,113,113,.3);--urm-hover:rgba(255,255,255,.06);--urm-radio-dot:var(--dsw-alias-bg-layer-2,#1b1f27)'
@@ -229,41 +745,14 @@ window.__ModuleLoader__.load({
       document.head.appendChild(tag)
     }
 
-    var TIER = {
-      private: ['仅自己', '只有你登录 UUMit 后能打开'],
-      granted: ['我和我邀请的人', '你和接受邀请、被你授权的人能打开'],
-      public: ['所有人', '任何拿到网址的人都能打开，并以你的身份完整操作这个 DSH（终端、文件、设置）'],
-      disabled: ['关闭', '谁都打不开'],
+    var TUNNEL_TONE = {
+      online: 'ok',
+      connecting: 'warn',
+      offline: 'warn',
+      revoked: 'bad',
+      stopped: '',
     }
-
-    var TUNNEL = {
-      online: ['ok', '在线'],
-      connecting: ['warn', '正在连接'],
-      offline: ['warn', '暂时离线'],
-      revoked: ['bad', '已被移除'],
-      stopped: ['', '未开启'],
-    }
-    var TUNNEL_REASON = {
-      network_unavailable: '连不上 UUMit 通道，请检查网络',
-      wrong_node: '正在切换通道节点',
-      rejected: '通道拒绝了这台电脑，稍后自动重试',
-      disconnected: '连接中断，正在重连',
-      device_revoked: '这台电脑已在 UUMit 上被移除',
-    }
-    var ERROR_TEXT = {
-      NETWORK_UNAVAILABLE: '连不上 UUMit，请检查网络后重试。',
-      FEATURE_REQUIRED: '平台还没有开放在电脑上管理，请到 UUMit 网页管理。',
-      VERIFICATION_REQUIRED: '需要先完成实名认证才能这样设置。',
-      VISIBILITY_NOT_ALLOWED: '这个应用不允许设为这个范围。',
-      SERVICE_NOT_PUBLISHED: '应用已在 UUMit 上被删除或停用。',
-      DEVICE_REVOKED: '这台电脑已在 UUMit 上被移除，需要重新连接。',
-      PAIRING_DENIED: '你在网页上选择了「不是我」，本次连接已取消。',
-      PAIRING_EXPIRED: '确认请求已过期，请重新连接。',
-      PAIR_CODE_INVALID: '配对码无效或已过期，请在网页重新生成。',
-      PAIR_CODE_FORMAT: '配对码是 8 位字母或数字。',
-      RATE_LIMITED: '操作太频繁，请稍后再试。',
-      LOCAL_OWNER_REQUIRED: '只能在这台电脑上、已打开 DSH 的浏览器里操作。',
-    }
+    var TIER_ORDER = ['private', 'granted', 'public', 'disabled']
 
     function el(tag, attrs) {
       var node = document.createElement(tag)
@@ -331,8 +820,8 @@ window.__ModuleLoader__.load({
     var VERSION_CHECK_RETRY_MS = 30 * 60 * 1000
     // 首次使用引导的两步说明（面板引导卡片与插件启用引导共用）
     var GUIDE_STEPS = [
-      ['扫码连接', '：用微信扫码打开 UUMit，核对确认码后点确认；也可以点「浏览器登录」。'],
-      ['打开应用网址', '：复制网址，在手机或其他电脑上打开这个 DSH。'],
+      ['guide.step1.title', 'guide.step1.body'],
+      ['guide.step2.title', 'guide.step2.body'],
     ]
     var memoryPrefs = {}
 
@@ -435,22 +924,22 @@ window.__ModuleLoader__.load({
       return status
     }
 
-    function entryPresentation(status, localUpdate) {
+    function entryPresentation(status, localUpdate, t) {
       var s = mergeStatusUpdate(status, localUpdate)
       var c = s && s.compat
-      if (c && c.level && c.level !== 'ok') return { tone: 'bad', title: 'UUMit 远程访问（需要更新）' }
-      if (s && s.update && (s.update.state === 'update_required' || s.update.state === 'unsupported')) return { tone: 'bad', title: 'UUMit 远程访问（需要更新）' }
+      if (c && c.level && c.level !== 'ok') return { tone: 'bad', title: tOr(t, 'entry.title.needUpdate') }
+      if (s && s.update && (s.update.state === 'update_required' || s.update.state === 'unsupported')) return { tone: 'bad', title: tOr(t, 'entry.title.needUpdate') }
       if (s && s.update && s.update.state === 'update_available') {
-        if (readDismiss() !== updateFingerprint(s)) return { tone: 'update', title: 'UUMit 远程访问（有可用更新）' }
+        if (readDismiss() !== updateFingerprint(s)) return { tone: 'update', title: tOr(t, 'entry.title.update') }
       } else if (s && s.state === 'paired' && s.tunnel && s.tunnel.state === 'online' && s.service && s.service.tier !== 'disabled') {
-        return { tone: 'ok', title: 'UUMit 远程访问（在线）' }
+        return { tone: 'ok', title: tOr(t, 'entry.title.online') }
       }
-      return { tone: '', title: 'UUMit 远程访问' }
+      return { tone: '', title: tOr(t, 'entry.title.base') }
     }
 
-    function badgeLabel(tone) {
-      if (tone === 'update') return '可更新'
-      if (tone === 'bad') return '需更新'
+    function badgeLabel(tone, t) {
+      if (tone === 'update') return tOr(t, 'entry.badge.update')
+      if (tone === 'bad') return tOr(t, 'entry.badge.bad')
       return ''
     }
 
@@ -531,8 +1020,8 @@ window.__ModuleLoader__.load({
       return lines.join('\n')
     }
 
-    function hostLabel(kind) {
-      return kind === 'desktop' ? 'DSH 桌面版' : kind === 'web' ? 'DSH Web 版' : '当前 DSH'
+    function hostLabel(kind, t) {
+      return kind === 'desktop' ? tOr(t, 'host.desktop') : kind === 'web' ? tOr(t, 'host.web') : tOr(t, 'host.current')
     }
 
     function updateInstruction(s) {
@@ -543,13 +1032,32 @@ window.__ModuleLoader__.load({
       return 'dsh plugin --profile web add ' + PLUGIN_NAME + (target ? '@' + target : '@beta')
     }
 
-    function errorText(err) {
+    function errorText(err, t) {
       if (!err) return ''
-      return ERROR_TEXT[err.error_code] || err.message || '操作没有成功，请稍后再试。'
+      var code = err.error_code
+      if (code && String(code).indexOf('HTTP_') === 0) return tOr(t, 'error.http', { status: String(code).slice(5) })
+      if (code) {
+        var key = 'error.' + code
+        var localized = tOr(t, key)
+        if (localized !== key) return localized
+      }
+      return err.message || tOr(t, 'error.generic')
+    }
+
+    function pageLocale() {
+      try {
+        if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) return document.documentElement.lang
+      } catch (e) {}
+      try {
+        if (typeof navigator !== 'undefined') return navigator.language || (navigator.languages && navigator.languages[0]) || ''
+      } catch (e) {}
+      return ''
     }
 
     function api(method, path, body) {
       var opts = { method: method, headers: { accept: 'application/json' }, credentials: 'same-origin' }
+      var lang = pageLocale()
+      if (lang) opts.headers['x-uumit-locale'] = String(lang)
       if (method === 'POST') {
         opts.headers['content-type'] = 'application/json'
         opts.headers['x-uumit-remote-ui'] = '1'
@@ -557,7 +1065,7 @@ window.__ModuleLoader__.load({
       }
       return fetch(API + path, opts).then(function (r) {
         return r.json().catch(function () {
-          return { ok: false, error: { error_code: 'HTTP_' + r.status, message: '请求失败（' + r.status + '）' } }
+          return { ok: false, error: { error_code: 'HTTP_' + r.status, message: 'HTTP ' + r.status } }
         })
       }, function () {
         return { ok: false, error: { error_code: 'NETWORK_UNAVAILABLE', message: '' } }
@@ -565,14 +1073,16 @@ window.__ModuleLoader__.load({
     }
 
     /** 生成邀请好友注册 UUMit 的分享文案；链接需由平台返回（带个人邀请码与分享归因）。 */
-    function shareInviteText(invite) {
+    function shareInviteText(invite, t) {
       var url = invite && invite.invite_url ? String(invite.invite_url) : ''
       if (!url) return ''
       var reward = invite && invite.reward
       var amount = reward && reward.enabled ? Number(reward.invitee_amount_ut || 0) : 0
-      var head = '邀请你加入 UUMit，一起用 DeepSeek Harness 远程访问插件，在手机或其他电脑上打开电脑里的 DSH。'
-      if (amount > 0) return head + '用我的专属链接注册并连上电脑，可得 ' + reward.invitee_amount_ut + ' UT：' + url
-      return head + '用我的专属链接注册：' + url
+      var head = tOr(t, 'invite.head')
+      if (amount > 0) {
+        return head + tOr(t, 'invite.withReward', { amount: reward.invitee_amount_ut, url: url })
+      }
+      return head + tOr(t, 'invite.plain', { url: url })
     }
 
     /**
@@ -584,6 +1094,8 @@ window.__ModuleLoader__.load({
     function mountManager(root, opts) {
       ensureStyle()
       var o = opts || {}
+      var i18n = o.i18n || createStandaloneI18n()
+      function t(key, params) { return i18nT(i18n, key, params) }
       var state = { status: null, localUpdate: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide }
       var pollTimer = null
       var disposed = false
@@ -594,6 +1106,9 @@ window.__ModuleLoader__.load({
       wrap.appendChild(view)
       wrap.appendChild(foot)
       root.appendChild(wrap)
+      var offLocale = typeof i18n.subscribe === 'function'
+        ? i18n.subscribe(function () { render(true) })
+        : null
 
       function webLink(path, text) {
         var base = state.status && state.status.web_base
@@ -608,7 +1123,7 @@ window.__ModuleLoader__.load({
         render(true)
         return api(method, path, body).then(function (r) {
           state.busy = false
-          if (!r.ok) state.message = { kind: 'bad', text: errorText(r.error), error: r.error }
+          if (!r.ok) state.message = { kind: 'bad', text: errorText(r.error, t), error: r.error }
           if (r.ok && after) after(r.data)
           return refresh(true)
         })
@@ -625,8 +1140,8 @@ window.__ModuleLoader__.load({
               el('h2', { text: title }),
               el('p', { class: 'urm-muted', text: body }),
               el('div', { class: 'urm-row urm-mt' },
-                el('button', { type: 'button', class: 'urm-btn', text: '取消', onclick: function () { done(false) } }),
-                el('button', { type: 'button', class: 'urm-btn ' + (danger ? 'urm-danger-fill' : 'urm-primary'), text: okText || '确定', onclick: function () { done(true) } }))))
+                el('button', { type: 'button', class: 'urm-btn', text: t('common.cancel'), onclick: function () { done(false) } }),
+                el('button', { type: 'button', class: 'urm-btn ' + (danger ? 'urm-danger-fill' : 'urm-primary'), text: okText || t('common.confirm'), onclick: function () { done(true) } }))))
           wrap.appendChild(layer)
         })
       }
@@ -636,17 +1151,17 @@ window.__ModuleLoader__.load({
         navigator.clipboard.writeText(text).then(function () {
           var span = btn && btn.querySelector('span')
           if (!span) {
-            state.message = { kind: 'ok', text: '已复制' }
+            state.message = { kind: 'ok', text: t('common.copied') }
             render(true)
             return
           }
-          span.textContent = '已复制'
-          setTimeout(function () { span.textContent = label || '复制' }, 1500)
+          span.textContent = t('common.copied')
+          setTimeout(function () { span.textContent = label || t('common.copy') }, 1500)
         })
       }
 
       function copyButton(text, label) {
-        var btn = el('button', { type: 'button', class: 'urm-btn' }, icon('copy', 15), el('span', { text: label || '复制' }))
+        var btn = el('button', { type: 'button', class: 'urm-btn' }, icon('copy', 15), el('span', { text: label || t('common.copy') }))
         btn.addEventListener('click', function () { copy(text, btn, label) })
         return btn
       }
@@ -668,7 +1183,7 @@ window.__ModuleLoader__.load({
         var btn = iconButton('copy', label, function () {
           if (!navigator.clipboard) return
           navigator.clipboard.writeText(text).then(function () {
-            btn.title = '已复制'
+            btn.title = t('common.copied')
             btn.classList.add('urm-copied')
             setTimeout(function () { btn.title = label; btn.classList.remove('urm-copied') }, 1500)
           })
@@ -685,14 +1200,14 @@ window.__ModuleLoader__.load({
           if (m.error && m.error.error_code === 'FEATURE_REQUIRED') {
             var feature = m.error.data && m.error.data.feature_required
             extra = feature === 'feature_flag.agent_address_desktop_invite'
-              ? webLink('/invite', '到网页邀请页')
-              : webLink('/address/services', '到网页管理')
+              ? webLink('/invite', t('notice.toInvitePage'))
+              : webLink('/address/services', t('notice.toWebManage'))
           }
-          if (m.error && m.error.error_code === 'VERIFICATION_REQUIRED') extra = webLink('/settings/verification', '去实名认证')
+          if (m.error && m.error.error_code === 'VERIFICATION_REQUIRED') extra = webLink('/settings/verification', t('notice.toVerification'))
           nodes.push(el('div', { class: 'urm-notice ' + (m.kind || '') }, m.text, extra ? ' ' : null, extra))
         }
-        if (s && s.revoked && s.state === 'unpaired') nodes.push(el('div', { class: 'urm-notice bad', text: ERROR_TEXT.DEVICE_REVOKED }))
-        else if (s && s.last_error && !m && s.state !== 'paired') nodes.push(el('div', { class: 'urm-notice warn', text: errorText(s.last_error) }))
+        if (s && s.revoked && s.state === 'unpaired') nodes.push(el('div', { class: 'urm-notice bad', text: t('error.DEVICE_REVOKED') }))
+        else if (s && s.last_error && !m && s.state !== 'paired') nodes.push(el('div', { class: 'urm-notice warn', text: errorText(s.last_error, t) }))
         return nodes
       }
 
@@ -700,14 +1215,14 @@ window.__ModuleLoader__.load({
         if (!state.guide) return null
         var steps = el('ol', { class: 'urm-guide-steps' })
         GUIDE_STEPS.forEach(function (step) {
-          steps.appendChild(el('li', null, el('b', { text: step[0] }), step[1]))
+          steps.appendChild(el('li', null, el('b', { text: t(step[0]) }), t(step[1])))
         })
         return card('urm-guide',
-          el('span', { class: 'urm-pill', text: '首次使用' }),
-          el('h2', { text: '两步开启远程访问' }),
+          el('span', { class: 'urm-pill', text: t('guide.pill') }),
+          el('h2', { text: t('guide.title') }),
           steps,
           el('div', { class: 'urm-row urm-mt' },
-            el('button', { type: 'button', class: 'urm-btn', text: '知道了', onclick: function () { state.guide = false; render(true) } })))
+            el('button', { type: 'button', class: 'urm-btn', text: t('guide.dismiss'), onclick: function () { state.guide = false; render(true) } })))
       }
 
       function unpairedView() {
@@ -715,12 +1230,12 @@ window.__ModuleLoader__.load({
           el('div', { class: 'urm-device urm-device-flush' },
             el('div', { class: 'urm-tile' }, icon('laptop', 28)),
             el('div', null,
-              el('h2', { text: '扫码连接这台电脑' }),
-              el('p', { class: 'urm-muted', text: '支持微信等 App' }),
+              el('h2', { text: t('pair.title') }),
+              el('p', { class: 'urm-muted', text: t('pair.subtitle') }),
               state.pairTrying
-                ? el('div', { class: 'urm-row urm-mt' }, el('span', { class: 'urm-spinner' }), el('span', { class: 'urm-muted', text: '正在生成二维码…' }))
+                ? el('div', { class: 'urm-row urm-mt' }, el('span', { class: 'urm-spinner' }), el('span', { class: 'urm-muted', text: t('pair.generating') }))
                 : el('div', { class: 'urm-row urm-mt' },
-                    el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy || updateBlocking(state.status), text: '重新生成二维码', onclick: function () { state.pairPaused = false; state.pairAutoTried = true; act('POST', '/pair/start') } })))))
+                    el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy || updateBlocking(state.status), text: t('pair.regenerate'), onclick: function () { state.pairPaused = false; state.pairAutoTried = true; act('POST', '/pair/start') } })))))
       }
 
       function pairingView(p) {
@@ -728,25 +1243,25 @@ window.__ModuleLoader__.load({
         var code = String(p.confirm_code || '').toUpperCase()
         var qr = el('div', { class: 'qr-frame' },
           p.qr_data_url
-            ? el('img', { src: p.qr_data_url, alt: '扫码连接二维码' })
-            : el('div', { class: 'qr-empty' }, el('span', { class: 'urm-muted', text: '二维码生成中' })))
+            ? el('img', { src: p.qr_data_url, alt: t('pair.qrAlt') })
+            : el('div', { class: 'qr-empty' }, el('span', { class: 'urm-muted', text: t('pair.qrGenerating') })))
         return card('',
-          el('span', { class: 'urm-pill warn' }, el('span', { class: 'urm-dot warn' }), '等待确认'),
+          el('span', { class: 'urm-pill warn' }, el('span', { class: 'urm-dot warn' }), t('pair.waiting')),
           el('div', { class: 'urm-device' },
             el('div', { class: 'urm-tile' }, icon('laptop', 28)),
             el('div', null,
-              el('h2', { text: '扫码连接这台电脑' }),
-              el('p', { class: 'urm-muted', text: '支持微信等 App' }))),
+              el('h2', { text: t('pair.title') }),
+              el('p', { class: 'urm-muted', text: t('pair.subtitle') }))),
           el('div', { class: 'qr-layout' },
             qr,
             el('div', { class: 'qr-side' },
-              el('div', { class: 'urm-code-label', text: '电脑上的确认码' }),
+              el('div', { class: 'urm-code-label', text: t('pair.codeLabel') }),
               el('div', { class: 'urm-code qr-code', text: code || '— — — —' }),
-              el('p', { class: 'urm-hint', text: '小程序里显示的确认码应和这里一致' }))),
+              el('p', { class: 'urm-hint', text: t('pair.codeHint') }))),
           el('div', { class: 'urm-row urm-mt' },
-            el('a', { class: 'urm-btn', href: p.verification_url, target: '_blank', rel: 'noopener' }, icon('external', 15), '浏览器登录'),
-            el('button', { type: 'button', class: 'urm-btn urm-icon-btn', title: '刷新二维码', 'aria-label': '刷新二维码', onclick: function () { act('POST', '/pair/start') } }, icon('refresh', 15))),
-          el('p', { class: 'urm-muted urm-mt', text: '确认码在 ' + expires.toLocaleTimeString() + ' 前有效，过期会自动换一个。' }))
+            el('a', { class: 'urm-btn', href: p.verification_url, target: '_blank', rel: 'noopener' }, icon('external', 15), t('pair.browserLogin')),
+            el('button', { type: 'button', class: 'urm-btn urm-icon-btn', title: t('pair.refreshQr'), 'aria-label': t('pair.refreshQr'), onclick: function () { act('POST', '/pair/start') } }, icon('refresh', 15))),
+          el('p', { class: 'urm-muted urm-mt', text: t('pair.expires', { time: expires.toLocaleTimeString(i18nIntl(i18n)) }) }))
       }
 
       // 显示用：去掉协议与末尾斜杠，过长时保留开头和域名结尾，中间省略；复制、打开仍用完整网址
@@ -757,16 +1272,24 @@ window.__ModuleLoader__.load({
 
       // 把「电脑已连接」和「通道状态」合成一个对外状态：颜色、短词、补充说明
       function connectionStatus(s) {
-        var t = s.tunnel || {}
+        var tunnel = s.tunnel || {}
         var svc = s.service
-        if (s.paused) return ['warn', '已暂停', '地址已在 UUMit 上暂停']
-        if (!svc) return ['warn', '正在登记', s.issue === 'limit_reached' ? '地址的应用数量已满，请到网页删除不用的应用' : s.issue === 'feature_unavailable' ? '平台暂未开放登记这类应用' : '正在把 DSH 登记到 UUMit']
-        if (svc.tier === 'disabled') return ['', '已关闭', '应用在 UUMit 上已关闭']
-        var proxy = s.device ? (t.proxies || {})[s.device.handle + '--' + svc.name] : null
-        if (proxy && proxy.state === 'rejected') return ['bad', '被拒绝', '通道拒绝了这个应用：' + proxy.reason]
-        var meta = TUNNEL[t.state || 'stopped'] || TUNNEL.stopped
-        if ((t.state || 'stopped') === 'online') return ['ok', '在线', '手机或其他电脑现在可以打开']
-        return [meta[0], meta[1], TUNNEL_REASON[t.reason] || '']
+        if (s.paused) return ['warn', t('status.paused'), t('status.pausedDesc')]
+        if (!svc) {
+          return ['warn', t('status.registering'),
+            s.issue === 'limit_reached' ? t('status.limitReached')
+              : s.issue === 'feature_unavailable' ? t('status.featureUnavailable')
+                : t('status.registeringDesc')]
+        }
+        if (svc.tier === 'disabled') return ['', t('status.closed'), t('status.closedDesc')]
+        var proxy = s.device ? (tunnel.proxies || {})[s.device.handle + '--' + svc.name] : null
+        if (proxy && proxy.state === 'rejected') return ['bad', t('status.rejected'), t('status.rejectedDesc', { reason: proxy.reason })]
+        var state = tunnel.state || 'stopped'
+        if (state === 'online') return ['ok', t('tunnel.online'), t('status.onlineDesc')]
+        var tone = TUNNEL_TONE[state] !== undefined ? TUNNEL_TONE[state] : ''
+        var label = t('tunnel.' + state)
+        if (label === 'tunnel.' + state) label = t('tunnel.stopped')
+        return [tone, label, tunnel.reason ? t('tunnelReason.' + tunnel.reason) : '']
       }
 
       function actionCard(iconName, title, desc, href, action) {
@@ -797,23 +1320,23 @@ window.__ModuleLoader__.load({
         api('GET', '/share-invite').then(function (r) {
           state.busy = false
           if (!r.ok) {
-            state.message = { kind: 'bad', text: errorText(r.error), error: r.error }
+            state.message = { kind: 'bad', text: errorText(r.error, t), error: r.error }
             return render(true)
           }
-          var text = shareInviteText(r.data)
+          var text = shareInviteText(r.data, t)
           if (!text) {
-            state.message = { kind: 'bad', text: '没有拿到邀请链接，请稍后再试。' }
+            state.message = { kind: 'bad', text: t('share.noLink') }
             return render(true)
           }
           if (!navigator.clipboard) {
-            state.message = { kind: 'bad', text: '当前环境不支持自动复制，请打开 UUMit 邀请页。' }
+            state.message = { kind: 'bad', text: t('share.noClipboard') }
             return render(true)
           }
           navigator.clipboard.writeText(text).then(function () {
-            state.message = { kind: 'ok', text: '已经复制邀请链接，快发送给您的好友吧' }
+            state.message = { kind: 'ok', text: t('share.copied') }
             render(true)
           }, function () {
-            state.message = { kind: 'bad', text: '复制失败，请打开 UUMit 邀请页重试。' }
+            state.message = { kind: 'bad', text: t('share.copyFailed') }
             render(true)
           })
         })
@@ -822,32 +1345,32 @@ window.__ModuleLoader__.load({
       function addressSection(s) {
         var d = s.device || {}
         var svc = s.service
-        var t = s.tunnel || {}
+        var tunnel = s.tunnel || {}
         var st = connectionStatus(s)
         var head = el('div', { class: 'urm-head-row' },
           el('div', { class: 'urm-tile urm-tile-sm' }, icon('laptop', 24)),
           el('div', { class: 'urm-head-text' },
-            el('div', { class: 'urm-title', title: d.device_name || '', text: d.device_name || '这台电脑' }),
+            el('div', { class: 'urm-title', title: d.device_name || '', text: d.device_name || t('device.thisComputer') }),
             el('div', { class: 'urm-status' }, el('span', { class: 'urm-dot ' + st[0] }), el('b', { class: st[0], text: st[1] }), st[2] ? el('span', { title: st[2], text: ' · ' + st[2] }) : null)),
-          el('button', { type: 'button', class: 'urm-btn urm-refresh-btn', title: '刷新状态并重新连接', disabled: state.busy, onclick: function () { act('POST', '/reconnect') } }, icon('refresh', 15), el('span', { text: '刷新' })))
+          el('button', { type: 'button', class: 'urm-btn urm-refresh-btn', title: t('address.refreshTitle'), disabled: state.busy, onclick: function () { act('POST', '/reconnect') } }, icon('refresh', 15), el('span', { text: t('common.refresh') })))
 
         var c = card('urm-device-card', head)
         if (svc && svc.entry_url) {
-          c.appendChild(el('div', { class: 'urm-field-label', text: '应用网址 · 在手机或其他电脑上用它打开' }))
+          c.appendChild(el('div', { class: 'urm-field-label', text: t('address.appUrlLabel') }))
           c.appendChild(el('div', { class: 'urm-linkbox' },
             el('a', { class: 'urm-link', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) }),
-            copyButton(svc.entry_url, '复制'),
-            el('a', { class: 'urm-btn urm-link-action urm-link-open', href: svc.entry_url, target: '_blank', rel: 'noopener', title: '在浏览器中打开' }, icon('external', 15), el('span', { text: '在浏览器中打开' }))))
-          if (!svc.full_access) c.appendChild(el('p', { class: 'urm-hint warn', text: '这是旧路径形式的网址，DSH 需要独立网址才能完整使用，请到 UUMit 网页为这个应用开启独立网址。' }))
+            copyButton(svc.entry_url, t('common.copy')),
+            el('a', { class: 'urm-btn urm-link-action urm-link-open', href: svc.entry_url, target: '_blank', rel: 'noopener', title: t('address.openInBrowser') }, icon('external', 15), el('span', { text: t('address.openInBrowser') }))))
+          if (!svc.full_access) c.appendChild(el('p', { class: 'urm-hint warn', text: t('address.legacyWarning') }))
         }
 
         var moreBody = el('div', { class: 'urm-more-body' },
-          el('div', { class: 'urm-mini-row' }, el('span', { text: 'UUMit 地址' }),
+          el('div', { class: 'urm-mini-row' }, el('span', { text: t('address.uumitAddress') }),
             d.address ? el('a', { class: 'urm-link', href: d.address, target: '_blank', rel: 'noopener', title: d.address, text: shortURL(d.address) }) : el('span', { text: '—' }),
-            d.address ? iconCopy(d.address, '复制地址') : el('span')),
-          el('div', { class: 'urm-mini-row' }, el('span', { text: '连接方式' }),
-            el('span', { text: t.state === 'online' ? (t.transport === 'wss' ? '经 443 端口（网络限制时自动切换）' : '加密直连') : '—' }), el('span')),
-          el('div', { class: 'urm-mini-row' }, el('span', { text: '应用名' }), el('span', { text: svc ? svc.name : '—' }), el('span')))
+            d.address ? iconCopy(d.address, t('address.copyAddress')) : el('span')),
+          el('div', { class: 'urm-mini-row' }, el('span', { text: t('address.connection') }),
+            el('span', { text: tunnel.state === 'online' ? (tunnel.transport === 'wss' ? t('address.transportWss') : t('address.transportDirect')) : '—' }), el('span')),
+          el('div', { class: 'urm-mini-row' }, el('span', { text: t('address.appName') }), el('span', { text: svc ? svc.name : '—' }), el('span')))
         if (svc) {
           var tierNode = tierBlock(s)
           if (tierNode) moreBody.appendChild(tierNode)
@@ -855,7 +1378,7 @@ window.__ModuleLoader__.load({
           if (stockNode) moreBody.appendChild(stockNode)
         }
         var more = el('details', { class: 'urm-more', open: state.moreOpen },
-          el('summary', { text: '更多连接信息' }),
+          el('summary', { text: t('address.moreInfo') }),
           moreBody)
         more.addEventListener('toggle', function () {
           state.moreOpen = more.open
@@ -871,27 +1394,27 @@ window.__ModuleLoader__.load({
       function moreActionsSection(s) {
         var base = s && s.web_base ? String(s.web_base).replace(/\/+$/, '') : ''
         return el('div', { class: 'urm-actions-section' },
-          el('h2', { class: 'urm-section-title', text: '更多操作' }),
+          el('h2', { class: 'urm-section-title', text: t('actions.title') }),
           el('div', { class: 'urm-actions-grid' },
-            actionCard('users', '邀请分享', '把插件分享给好友', '', function () { shareInvite() }),
-            actionCard('edit', '管理地址', '查看与管理我的地址', base ? base + '/address' : ''),
-            actionCard('laptop', '管理设备', '查看与管理设备', base ? base + '/address/devices' : ''),
-            actionCard('help', '使用帮助', '常见问题与教程', PLATFORM_LANDING_URL)))
+            actionCard('users', t('actions.invite'), t('actions.inviteDesc'), '', function () { shareInvite() }),
+            actionCard('edit', t('actions.manageAddress'), t('actions.manageAddressDesc'), base ? base + '/address' : ''),
+            actionCard('laptop', t('actions.manageDevices'), t('actions.manageDevicesDesc'), base ? base + '/address/devices' : ''),
+            actionCard('help', t('actions.help'), t('actions.helpDesc'), PLATFORM_LANDING_URL)))
       }
 
       function tierBlock(s) {
         var svc = s.service
         if (!svc) return null
-        var list = el('div', { class: 'urm-tiers', role: 'radiogroup', 'aria-label': '谁能用' })
-        ;['private', 'granted', 'public', 'disabled'].forEach(function (tier) {
+        var list = el('div', { class: 'urm-tiers', role: 'radiogroup', 'aria-label': t('tier.aria') })
+        TIER_ORDER.forEach(function (tier) {
           var on = svc.tier === tier
           var input = el('input', { type: 'radio', name: 'urm-tier', value: tier, checked: on, disabled: state.busy })
           var label = el('label', { class: 'urm-tier' + (on ? ' on' : ''), 'data-disabled': state.busy && !on },
             input, el('span', { class: 'urm-radio', 'aria-hidden': 'true' }),
-            el('span', { class: 'urm-tier-text' }, el('b', { text: TIER[tier][0] }), el('small', { text: TIER[tier][1] })))
+            el('span', { class: 'urm-tier-text' }, el('b', { text: t('tier.' + tier + '.name') }), el('small', { text: t('tier.' + tier + '.desc') })))
           input.addEventListener('change', function () {
             if (tier === 'public') {
-              confirmDialog('让所有人都能打开？', '任何拿到网址的人都能以你的身份使用这个 DSH，包括终端、文件和设置。只在你清楚风险时选择。', '仍然选择所有人', true).then(function (yes) {
+              confirmDialog(t('tier.publicConfirm.title'), t('tier.publicConfirm.body'), t('tier.publicConfirm.ok'), true).then(function (yes) {
                 if (yes) act('POST', '/exposure', { tier: 'public', confirm: true })
                 else render(true)
               })
@@ -902,8 +1425,8 @@ window.__ModuleLoader__.load({
           list.appendChild(label)
         })
         return el('div', { class: 'more-sub' },
-          el('h3', { text: '谁能用' }),
-          el('p', { class: 'urm-muted', text: '设置谁可以通过这个链接打开你的 DSH' }),
+          el('h3', { text: t('tier.title') }),
+          el('p', { class: 'urm-muted', text: t('tier.subtitle') }),
           list)
       }
 
@@ -912,66 +1435,71 @@ window.__ModuleLoader__.load({
         if (!svc || svc.tier !== 'granted') return null
         var m = state.management
         if (state.managementError) {
-          var link = state.managementError.error_code === 'FEATURE_REQUIRED' ? webLink('/address/grants', '到网页管理邀请与授权') : null
+          var link = state.managementError.error_code === 'FEATURE_REQUIRED' ? webLink('/address/grants', t('sharing.webGrants')) : null
           return el('div', { class: 'more-sub' },
-            el('h3', { text: '邀请与授权' }),
-            el('p', { class: 'urm-muted' }, errorText(state.managementError), link ? ' ' : null, link))
+            el('h3', { text: t('sharing.title') }),
+            el('p', { class: 'urm-muted' }, errorText(state.managementError, t), link ? ' ' : null, link))
         }
         if (!m) {
           return el('div', { class: 'more-sub' },
-            el('h3', { text: '邀请与授权' }),
-            el('p', { class: 'urm-muted', text: '正在读取…' }))
+            el('h3', { text: t('sharing.title') }),
+            el('p', { class: 'urm-muted', text: t('sharing.reading') }))
         }
         var defs = m.invite_defaults || { expires_in_days: 7, max_expires_in_days: 30, max_uses: 1, max_uses_cap: 10 }
-        var days = el('input', { type: 'number', min: '1', max: String(defs.max_expires_in_days), value: String(defs.expires_in_days), 'aria-label': '有效天数' })
-        var uses = el('input', { type: 'number', min: '1', max: String(defs.max_uses_cap), value: String(defs.max_uses), 'aria-label': '可用次数' })
+        var days = el('input', { type: 'number', min: '1', max: String(defs.max_expires_in_days), value: String(defs.expires_in_days), 'aria-label': t('sharing.daysAria') })
+        var uses = el('input', { type: 'number', min: '1', max: String(defs.max_uses_cap), value: String(defs.max_uses), 'aria-label': t('sharing.usesAria') })
         var inviteBox = el('div', null,
-          el('h3', { text: '邀请链接' }),
-          el('div', { class: 'urm-row' }, '有效', days, '天，可用', uses, '次',
-            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: '生成邀请链接', onclick: function () {
+          el('h3', { text: t('sharing.inviteLink') }),
+          el('div', { class: 'urm-row' }, t('sharing.validPrefix'), days, t('sharing.validMiddle'), uses, t('sharing.validSuffix'),
+            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: t('sharing.generate'), onclick: function () {
               act('POST', '/invites', { expires_in_days: Number(days.value), max_uses: Number(uses.value) }, function (data) { state.invite = data })
             } })))
         if (state.invite && state.invite.invite_url) {
-          inviteBox.appendChild(el('div', { class: 'urm-notice urm-mt' }, '把这个链接发给对方，对方登录 UUMit 后接受即可：',
+          inviteBox.appendChild(el('div', { class: 'urm-notice urm-mt' }, t('sharing.inviteNotice'),
             el('div', { class: 'urm-row urm-mt' }, el('span', { class: 'urm-link', text: state.invite.invite_url }), copyButton(state.invite.invite_url))))
         }
         var invites = el('ul', { class: 'urm-list' })
         ;(m.invites || []).filter(function (i) { return i.status === 'active' || i.status === 'pending' }).forEach(function (i) {
           invites.appendChild(el('li', null,
-            el('span', null, (i.service_name ? '本应用' : '整个地址') + ' · 已用 ' + i.used_count + '/' + i.max_uses + ' · ' + new Date(i.expires_at).toLocaleDateString() + ' 到期'),
-            i.service_name ? el('button', { class: 'urm-btn urm-danger', text: '撤销', onclick: function () { act('POST', '/invites/revoke', { invite_id: i.invite_id }) } }) : el('span', { class: 'urm-muted', text: '到网页撤销' })))
+            el('span', null, t('sharing.inviteMeta', {
+              scope: i.service_name ? t('sharing.scopeApp') : t('sharing.scopeAddress'),
+              used: i.used_count,
+              max: i.max_uses,
+              date: new Date(i.expires_at).toLocaleDateString(i18nIntl(i18n)),
+            })),
+            i.service_name ? el('button', { class: 'urm-btn urm-danger', text: t('sharing.revoke'), onclick: function () { act('POST', '/invites/revoke', { invite_id: i.invite_id }) } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
         })
         var grants = el('ul', { class: 'urm-list' })
         ;(m.grants || []).filter(function (g) { return g.status === 'active' }).forEach(function (g) {
           var p = g.grantee || {}
           grants.appendChild(el('li', null,
-            el('span', null, (p.nickname || p.masked_phone || g.grantee_user_id) + (g.service_name ? '' : ' · 整个地址')),
-            g.service_name ? el('button', { class: 'urm-btn urm-danger', text: '撤销授权', onclick: function () {
-              confirmDialog('撤销授权？', '对方的下一次访问就会被拒绝。', '撤销', true).then(function (yes) { if (yes) act('POST', '/grants/revoke', { grant_id: g.grant_id }) })
-            } }) : el('span', { class: 'urm-muted', text: '到网页撤销' })))
+            el('span', null, (p.nickname || p.masked_phone || g.grantee_user_id) + (g.service_name ? '' : t('sharing.grantScopeSuffix'))),
+            g.service_name ? el('button', { class: 'urm-btn urm-danger', text: t('sharing.revokeGrant'), onclick: function () {
+              confirmDialog(t('sharing.revokeGrantTitle'), t('sharing.revokeGrantBody'), t('sharing.revokeGrantOk'), true).then(function (yes) { if (yes) act('POST', '/grants/revoke', { grant_id: g.grant_id }) })
+            } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
         })
         var byPhone = null
         if (m.features && m.features.grant_by_contact) {
-          var phone = el('input', { type: 'tel', placeholder: '对方手机号', 'aria-label': '手机号' })
+          var phone = el('input', { type: 'tel', placeholder: t('sharing.phonePlaceholder'), 'aria-label': t('sharing.phoneAria') })
           var found = state.lookup
-          byPhone = el('div', null, el('h3', { text: '按手机号授权' }),
-            el('div', { class: 'urm-row' }, phone, el('button', { class: 'urm-btn', text: '查找', onclick: function () {
+          byPhone = el('div', null, el('h3', { text: t('sharing.byPhone') }),
+            el('div', { class: 'urm-row' }, phone, el('button', { class: 'urm-btn', text: t('sharing.search'), onclick: function () {
               act('POST', '/members/lookup', { phone: phone.value }, function (data) { state.lookup = data })
             } })),
             found ? (found.found && !found.is_self && found.person
               ? el('div', { class: 'urm-row urm-mt' }, (found.person.nickname || '') + ' ' + (found.person.masked_phone || ''),
-                el('button', { class: 'urm-btn urm-primary', text: '授权使用', onclick: function () {
+                el('button', { class: 'urm-btn urm-primary', text: t('sharing.grantUse'), onclick: function () {
                   act('POST', '/grants', { user_id: found.person.user_id }, function () { state.lookup = null })
                 } }))
-              : el('p', { class: 'urm-muted urm-mt', text: found.is_self ? '这是你自己的账号。' : '没有找到这个手机号的 UUMit 账号，可以改用邀请链接。' })) : null)
+              : el('p', { class: 'urm-muted urm-mt', text: found.is_self ? t('sharing.selfAccount') : t('sharing.notFound') })) : null)
         }
         return el('div', { class: 'more-sub' },
-          el('h3', { text: '邀请与授权' }),
-          el('p', { class: 'urm-muted', text: '把这个应用分给指定的人：发邀请链接，或按手机号直接授权。' }),
+          el('h3', { text: t('sharing.title') }),
+          el('p', { class: 'urm-muted', text: t('sharing.subtitle') }),
           inviteBox,
-          el('h3', { text: '有效的邀请' }), invites.childNodes.length ? invites : el('p', { class: 'urm-muted', text: '暂无' }),
+          el('h3', { text: t('sharing.activeInvites') }), invites.childNodes.length ? invites : el('p', { class: 'urm-muted', text: t('common.none') }),
           byPhone,
-          el('h3', { text: '已授权的人' }), grants.childNodes.length ? grants : el('p', { class: 'urm-muted', text: '暂无' }))
+          el('h3', { text: t('sharing.grantedPeople') }), grants.childNodes.length ? grants : el('p', { class: 'urm-muted', text: t('common.none') }))
       }
 
       function dangerSection() {
@@ -979,10 +1507,10 @@ window.__ModuleLoader__.load({
           el('div', { class: 'urm-info-main' },
             el('span', { class: 'urm-info-icon' }, icon('info', 18)),
             el('div', null,
-              el('h2', { class: 'urm-info-title', text: '温馨提示' }),
-              el('p', { class: 'urm-info-desc', text: '断开连接后，该设备将无法通过 UUMit 访问此 DSH。您可以稍后随时重新连接。' }))),
-          el('button', { type: 'button', class: 'urm-btn urm-info-action', disabled: state.busy, text: '断开连接', onclick: function () {
-            confirmDialog('断开连接？', '断开后，这台电脑会从你的 UUMit 设备中移除，之后需要重新连接才能远程使用。', '断开', true).then(function (yes) { if (yes) act('POST', '/unpair') })
+              el('h2', { class: 'urm-info-title', text: t('danger.title') }),
+              el('p', { class: 'urm-info-desc', text: t('danger.body') }))),
+          el('button', { type: 'button', class: 'urm-btn urm-info-action', disabled: state.busy, text: t('danger.disconnect'), onclick: function () {
+            confirmDialog(t('danger.disconnectTitle'), t('danger.disconnectBody'), t('danger.disconnectOk'), true).then(function (yes) { if (yes) act('POST', '/unpair') })
           } }))
       }
 
@@ -997,7 +1525,7 @@ window.__ModuleLoader__.load({
             if (o.openPluginPage()) return
           } catch (e) {}
         }
-        state.message = { kind: 'warn', text: '请点击 DSH 左侧栏顶部的「插件」，找到 UUMit 远程访问并更新。' }
+        state.message = { kind: 'warn', text: t('update.openPluginWarn') }
         render(true)
       }
 
@@ -1007,18 +1535,21 @@ window.__ModuleLoader__.load({
         var bad = c.level === 'unsupported' || s.state === 'unavailable'
         var detail = ''
         if (c.reason === 'dsh-version') {
-          detail = '当前 DSH ' + (c.dsh_version || '未知') + ' 不在插件声明的支持范围内（要求 ' + ((c.requirements && c.requirements.engines_dsh) || '未知') + '）。'
+          detail = t('compat.detailVersion', {
+            dsh: c.dsh_version || t('common.unknown'),
+            required: (c.requirements && c.requirements.engines_dsh) || t('common.unknown'),
+          })
         } else if (c.missing && c.missing.length) {
-          detail = '当前 DSH 缺少插件需要的接口：' + c.missing.join('、') + '。'
+          detail = t('compat.detailMissing', { missing: c.missing.join(', ') })
         } else if (c.reason) {
-          detail = '兼容检查未通过：' + c.reason + '。'
+          detail = t('compat.detailReason', { reason: c.reason })
         }
         var node = el('div', { class: 'urm-banner ' + (bad ? 'bad' : 'warn') },
-          el('h2', null, icon('warning', 16), bad ? '当前 DSH 与远程访问插件不兼容' : '远程访问插件能力不完整'),
-          el('p', { text: detail || '插件与当前 DSH 版本不兼容。' }),
-          el('p', { class: 'urm-muted', text: '远程访问已暂停，已保存的配对和设置不会丢失。请更新插件后重试。' }))
+          el('h2', null, icon('warning', 16), bad ? t('compat.incompatible') : t('compat.incomplete')),
+          el('p', { text: detail || t('compat.detailFallback') }),
+          el('p', { class: 'urm-muted', text: t('compat.paused') }))
         var actions = el('div', { class: 'urm-actions' },
-          el('button', { type: 'button', class: 'urm-btn urm-primary', text: '打开插件页', onclick: openPlugin }))
+          el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
         node.appendChild(actions)
         return node
       }
@@ -1030,24 +1561,26 @@ window.__ModuleLoader__.load({
         var dismissible = u.state === 'update_available'
         if (dismissible && state.dismissed === fp) return null
         var tone = dismissible ? 'info' : 'bad'
-        var titleBase = dismissible ? '远程访问插件有新版本' : u.state === 'update_required' ? '请更新远程访问插件' : '远程访问插件已停止支持当前版本'
+        var titleBase = dismissible ? t('update.titleAvailable')
+          : u.state === 'update_required' ? t('update.titleRequired')
+            : t('update.titleUnsupported')
         var target = u.target_version || u.latest_compatible || u.latest || ''
         var title = target ? titleBase + ' · ' + target : titleBase
         var hostKind = s.host_kind || u.host_kind || ''
         var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
         var command = updateInstruction(s)
         var metaParts = []
-        if (hostKind) metaParts.push(hostLabel(hostKind))
+        if (hostKind) metaParts.push(hostLabel(hostKind, t))
         if (dsh) metaParts.push('DSH ' + dsh)
         if (u.message) metaParts.push(u.message)
-        if (u.wait_seconds > 0) metaParts.push('约 ' + Math.ceil(u.wait_seconds / 3600) + ' 小时后可更新')
+        if (u.wait_seconds > 0) metaParts.push(t('update.waitHours', { hours: Math.ceil(u.wait_seconds / 3600) }))
         var meta = el('div', { class: 'urm-update-meta' })
         var summary = metaParts.join(' · ')
         if (command) {
           if (summary) meta.appendChild(el('span', { text: summary + ' · ' }))
-          meta.appendChild(el('span', null, '命令行更新 ', el('code', { text: command, title: command })))
+          meta.appendChild(el('span', null, t('update.cliPrefix'), el('code', { text: command, title: command })))
         } else if (hostKind === 'desktop') {
-          meta.appendChild(el('span', { text: summary ? summary + ' · 在左侧栏顶部「插件」更新' : '在左侧栏顶部「插件」更新' }))
+          meta.appendChild(el('span', { text: summary ? summary + ' · ' + t('update.desktopSuffix') : t('update.desktopSuffix') }))
         } else if (summary) {
           meta.appendChild(el('span', { text: summary }))
         }
@@ -1057,23 +1590,26 @@ window.__ModuleLoader__.load({
             el('div', { class: 'urm-update-title', text: title }),
             meta))
         var actions = el('div', { class: 'urm-update-actions' },
-          el('button', { type: 'button', class: 'urm-btn urm-primary', text: '打开插件页', onclick: openPlugin }))
-        if (command) actions.appendChild(copyButton(command, '复制命令'))
-        if (u.changelog_url) actions.appendChild(el('a', { class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 14), '更新日志'))
-        if (dismissible) actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: '暂不提醒', onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
+          el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
+        if (command) actions.appendChild(copyButton(command, t('update.copyCommand')))
+        if (u.changelog_url) actions.appendChild(el('a', { class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 14), t('update.changelog')))
+        if (dismissible) actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('update.dismiss'), onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
         return el('div', { class: 'urm-banner urm-update-banner ' + tone }, main, actions)
       }
 
       function activeElsewhereBanner(s) {
         if (!s || !s.active_elsewhere) return null
         var other = s.active_elsewhere
-        var label = hostLabel(other.host_kind)
-        var detail = other.plugin_version ? '（插件 ' + other.plugin_version + (other.dsh_version && other.dsh_version !== 'unknown' ? '，DSH ' + other.dsh_version : '') + '）' : ''
+        var label = hostLabel(other.host_kind, t)
+        var detail = other.plugin_version ? t('elsewhere.detail', {
+          version: other.plugin_version,
+          dsh: other.dsh_version && other.dsh_version !== 'unknown' ? t('elsewhere.detailDsh', { dsh: other.dsh_version }) : '',
+        }) : ''
         return el('div', { class: 'urm-banner warn' },
-          el('h2', null, icon('warning', 16), '当前由 ' + label + ' 连接'),
-          el('p', { text: '同一台电脑的远程访问通道已由 ' + label + detail + ' 使用。为避免同一个网址指向不确定的 DSH，当前实例保持空闲。' }),
+          el('h2', null, icon('warning', 16), t('elsewhere.title', { host: label })),
+          el('p', { text: t('elsewhere.body', { host: label, detail: detail }) }),
           el('div', { class: 'urm-actions' },
-            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: '在此 DSH 连接', onclick: function () { act('POST', '/reconnect') } })))
+            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: t('elsewhere.connect'), onclick: function () { act('POST', '/reconnect') } })))
       }
 
       // 页脚：版本信息 + 平台落地页、官网、文档与隐私链接（新标签页打开）
@@ -1085,15 +1621,25 @@ window.__ModuleLoader__.load({
         foot.replaceChildren(
           el('span', { class: 'urm-foot-meta', text: text }),
           el('span', { class: 'urm-foot-links' },
-            footerLink(PLATFORM_LANDING_URL, '关于插件'),
-            footerLink(SITE_HOME_URL, '官网'),
-            footerLink(GITHUB_URL, 'GitHub 仓库')))
+            footerLink(PLATFORM_LANDING_URL, t('footer.about')),
+            footerLink(SITE_HOME_URL, t('footer.site')),
+            footerLink(GITHUB_URL, t('footer.github'))))
+      }
+
+      function footText(s) {
+        var host = s.host_kind || (s.compat && s.compat.host_kind) || ''
+        var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
+        var version = s.plugin_version
+        if (host && dsh && dsh !== 'unknown') return t('footer.pluginHostDsh', { version: version, host: hostLabel(host, t), dsh: dsh })
+        if (host) return t('footer.pluginHost', { version: version, host: hostLabel(host, t) })
+        if (dsh && dsh !== 'unknown') return t('footer.pluginDsh', { version: version, dsh: dsh })
+        return t('footer.plugin', { version: version })
       }
 
       // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
       function render(force) {
         if (disposed) return
-        var key = JSON.stringify([state.status, state.localUpdate, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide])
+        var key = JSON.stringify([state.status, state.localUpdate, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide, i18nIntl(i18n)])
         if (!force && key === lastRendered) return
         var active = document.activeElement
         if (!force && active && wrap.contains(active) && active.tagName === 'INPUT' && active.type !== 'radio') return
@@ -1102,8 +1648,8 @@ window.__ModuleLoader__.load({
         view.replaceChildren()
         if (!s) {
           var loading = state.message
-            ? el('div', { class: 'urm-notice ' + (state.message.kind || 'bad'), text: state.message.text || '无法读取状态，请稍后重试。' })
-            : el('p', { class: 'urm-muted', text: '正在读取状态…' })
+            ? el('div', { class: 'urm-notice ' + (state.message.kind || 'bad'), text: state.message.text || t('common.readStatusFailed') })
+            : el('p', { class: 'urm-muted', text: t('common.readingStatus') })
           view.appendChild(card('', loading))
           return
         }
@@ -1114,11 +1660,11 @@ window.__ModuleLoader__.load({
         if (ub) view.appendChild(ub)
         if (s.compat && s.compat.level && s.compat.level !== 'ok') {
           // 兼容性问题时不展示常规配对/管理操作，只保留原因与诊断
-          setFoot('插件 ' + s.plugin_version + ' · ' + hostLabel(s.host_kind || s.compat.host_kind) + (s.dsh_version && s.dsh_version !== 'unknown' ? ' · DSH ' + s.dsh_version : ''))
+          setFoot(footText(s))
           return
         }
         if (s.state === 'unavailable') {
-          view.appendChild(card('', el('p', { class: 'urm-muted', text: '当前 DSH 环境无法运行远程访问插件，请更新插件后重试。' })))
+          view.appendChild(card('', el('p', { class: 'urm-muted', text: t('unavailable') })))
         } else if (s.state === 'unpaired') {
           var gd = onboardingCard()
           if (gd) view.appendChild(gd)
@@ -1132,9 +1678,7 @@ window.__ModuleLoader__.load({
           view.appendChild(moreActionsSection(s))
           view.appendChild(dangerSection())
         }
-        var host = s.host_kind || (s.compat && s.compat.host_kind) || ''
-        var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
-        setFoot('插件 ' + s.plugin_version + (host ? ' · ' + hostLabel(host) : '') + (dsh && dsh !== 'unknown' ? ' · DSH ' + dsh : ''))
+        setFoot(footText(s))
       }
 
       function loadManagement() {
@@ -1168,7 +1712,7 @@ window.__ModuleLoader__.load({
         return api('GET', '/status').then(function (r) {
           if (disposed) return
           if (!r.ok) {
-            state.message = { kind: 'bad', text: errorText(r.error), error: r.error }
+            state.message = { kind: 'bad', text: errorText(r.error, t), error: r.error }
             render(force)
             return
           }
@@ -1183,7 +1727,7 @@ window.__ModuleLoader__.load({
             return api('POST', '/pair/start').then(function (started) {
               state.pairTrying = false
               if (!started.ok) {
-                state.message = { kind: 'bad', text: errorText(started.error), error: started.error }
+                state.message = { kind: 'bad', text: errorText(started.error, t), error: started.error }
               }
               return refresh(true)
             })
@@ -1214,6 +1758,7 @@ window.__ModuleLoader__.load({
       return function dispose() {
         disposed = true
         clearTimeout(pollTimer)
+        if (typeof offLocale === 'function') offLocale()
         wrap.remove()
       }
     }
@@ -1245,18 +1790,19 @@ window.__ModuleLoader__.load({
       return false
     }
 
-    function createActivationGuide(React, ReactDOM) {
+    function createActivationGuide(React, ReactDOM, i18n) {
       var h = React.createElement
       function CloseIcon() {
         return h('svg', { width: 16, height: 16, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' },
           h('path', { d: 'M4 4l8 8M12 4l-8 8', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round' }))
       }
-      function guideSteps() {
+      function guideSteps(t) {
         return h('ol', { className: 'urm-guide-steps' }, GUIDE_STEPS.map(function (step, i) {
-          return h('li', { key: i }, h('b', null, step[0]), step[1])
+          return h('li', { key: i }, h('b', null, t(step[0])), t(step[1]))
         }))
       }
       return function UumitActivationGuide(props) {
+        var t = props && typeof props.t === 'function' ? props.t : i18n.t
         var packageName = props && props.packageName
         var dismiss = function (openPanel) {
           markOnboardingSeen()
@@ -1276,24 +1822,25 @@ window.__ModuleLoader__.load({
         return ReactDOM.createPortal(
           h('div', { className: 'urm-overlay', role: 'presentation' },
             h('div', { className: 'urm-mask', 'aria-hidden': 'true', onClick: function () { dismiss(false) } }),
-            h('div', { className: 'urm-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'UUMit 远程访问引导' },
+            h('div', { className: 'urm-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('activation.title') },
               h('div', { className: 'urm-head' },
-                h('div', { className: 'urm-titles' }, h('h1', null, 'UUMit 远程访问已启用'), h('p', null, '两步开启这台电脑的远程访问')),
-                h('button', { type: 'button', className: 'urm-close', 'aria-label': '关闭', onClick: function () { dismiss(false) } }, h(CloseIcon))),
+                h('div', { className: 'urm-titles' }, h('h1', null, t('activation.title')), h('p', null, t('activation.subtitle'))),
+                h('button', { type: 'button', className: 'urm-close', 'aria-label': t('activation.close'), onClick: function () { dismiss(false) } }, h(CloseIcon))),
               h('div', { className: 'urm-body' },
                 h('div', { className: 'urm' },
                   h('div', { className: 'urm-card urm-guide' },
-                    h('span', { className: 'urm-pill' }, '首次使用'),
-                    h('h2', null, '两步开启远程访问'),
-                    guideSteps()),
+                    h('span', { className: 'urm-pill' }, t('activation.pill')),
+                    h('h2', null, t('activation.heading')),
+                    guideSteps(t)),
                   h('div', { className: 'urm-row urm-mt' },
-                    h('button', { type: 'button', className: 'urm-btn urm-primary', onClick: function () { dismiss(true) } }, '开始连接')))))),
+                    h('button', { type: 'button', className: 'urm-btn urm-primary', onClick: function () { dismiss(true) } }, t('activation.start'))))))),
           document.body)
       }
     }
 
-    function createEntry(React, ReactDOM, hostCtx, probe) {
+    function createEntry(React, ReactDOM, hostCtx, probe, i18n) {
       var h = React.createElement
+      var locale = i18n || createStandaloneI18n()
       var openPluginPage = function () {
         try {
           var nav = hostCtx && typeof hostCtx.get === 'function' ? hostCtx.get('pluginNavigation') : null
@@ -1319,10 +1866,11 @@ window.__ModuleLoader__.load({
       }
 
       function Panel(props) {
+        var t = props && typeof props.t === 'function' ? props.t : locale.t
         var bodyRef = React.useRef(null)
         React.useEffect(function () {
           if (!bodyRef.current) return undefined
-          return mountManager(bodyRef.current, { onStatus: props.onStatus, openPluginPage: props.openPluginPage, guide: props.guide, probeUpdate: props.probeUpdate })
+          return mountManager(bodyRef.current, { onStatus: props.onStatus, openPluginPage: props.openPluginPage, guide: props.guide, probeUpdate: props.probeUpdate, i18n: locale })
         }, [])
         React.useEffect(function () {
           var onKey = function (e) {
@@ -1333,15 +1881,16 @@ window.__ModuleLoader__.load({
         }, [props.onClose])
         return h('div', { className: 'urm-overlay', role: 'presentation' },
           h('div', { className: 'urm-mask', 'aria-hidden': 'true', onClick: props.onClose }),
-          h('div', { className: 'urm-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'UUMit 远程访问' },
+          h('div', { className: 'urm-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('panel.title') },
             h('div', { className: 'urm-head' },
-              h('div', { className: 'urm-titles' }, h('h1', null, 'UUMit 远程访问'), h('p', null, '在手机或其他电脑上打开这个 DeepSeek Harness')),
-              h('button', { type: 'button', className: 'urm-close', 'aria-label': '关闭', onClick: props.onClose }, h(CloseIcon))),
+              h('div', { className: 'urm-titles' }, h('h1', null, t('panel.title')), h('p', null, t('panel.subtitle'))),
+              h('button', { type: 'button', className: 'urm-close', 'aria-label': t('panel.close'), onClick: props.onClose }, h(CloseIcon))),
             h('div', { className: 'urm-body', ref: bodyRef })))
       }
 
       return function UumitRemoteEntry(props) {
         var wide = !!(props && props.wide)
+        var t = props && typeof props.t === 'function' ? props.t : locale.t
         var s = React.useState(false)
         var open = s[0]
         var setOpen = s[1]
@@ -1354,6 +1903,8 @@ window.__ModuleLoader__.load({
         var g = React.useState(false)
         var guide = g[0]
         var setGuide = g[1]
+        var tickState = React.useState(0)
+        var setLocaleTick = tickState[1]
         var autoChecked = React.useRef(false)
         var statusRef = React.useRef(null)
         var close = React.useCallback(function () { setOpen(false) }, [])
@@ -1361,6 +1912,10 @@ window.__ModuleLoader__.load({
           if (!next) return
           statusRef.current = next
           setStatus(next)
+        }, [])
+        React.useEffect(function () {
+          if (typeof locale.subscribe !== 'function') return undefined
+          return locale.subscribe(function () { setLocaleTick(function (n) { return n + 1 }) })
         }, [])
         React.useEffect(function () {
           // 自动轮询状态和版本更新（面板关闭时也生效），首次安装且未连接时自动打开引导面板
@@ -1456,10 +2011,10 @@ window.__ModuleLoader__.load({
           }
           setOpen(true)
         }
-        var look = entryPresentation(status, localUpdate)
+        var look = entryPresentation(status, localUpdate, t)
         var tone = look.tone
         var title = look.title
-        var badgeText = badgeLabel(tone)
+        var badgeText = badgeLabel(tone, t)
         return h(React.Fragment, null,
           h('button', {
             type: 'button',
@@ -1469,17 +2024,31 @@ window.__ModuleLoader__.load({
             'aria-label': title,
             'aria-expanded': open,
             onClick: openFromUser,
-          }, h(Icon, { size: wide ? 16 : 18 }), wide ? h('span', { className: 'urm-label' }, '远程访问') : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }, badgeText || null) : null),
+          }, h(Icon, { size: wide ? 16 : 18 }), wide ? h('span', { className: 'urm-label' }, t('entry.label')) : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }, badgeText || null) : null),
           open ? ReactDOM.createPortal(h(Panel, { onClose: close, onStatus: onStatus, openPluginPage: openPluginPage, guide: guide, probeUpdate: probeUpdate }), document.body) : null)
       }
     }
 
     // cordis 插件（浏览器端）：只在本机页面（回环地址或桌面客户端 dsh-app://app）显示入口；经 UUMit 打开的远程页面不显示
     module.exports.name = 'uumit-remote'
-    module.exports.inject = ['slots']
+    module.exports.inject = ['slots', 'locale']
     module.exports.apply = function apply(ctx) {
       if (!isLocalPage(window.location)) return
       ensureStyle()
+      var localeService = ctx && ctx.locale ? ctx.locale : null
+      if (localeService && typeof localeService.register === 'function') {
+        var register = function () { return localeService.register(LOCALE_NS, { zh: I18N.zh, en: I18N.en }) }
+        if (typeof ctx.effect === 'function') {
+          try {
+            ctx.effect(register, 'uumit-remote: locale dictionaries')
+          } catch (e) {
+            register()
+          }
+        } else {
+          register()
+        }
+      }
+      var i18n = createDshI18n(localeService)
       var probe = createUpdateProbe()
       if (typeof ctx.inject === 'function') {
         try {
@@ -1494,11 +2063,17 @@ window.__ModuleLoader__.load({
       }
       var React = require('react')
       var ReactDOM = require('react-dom')
-      var Entry = createEntry(React, ReactDOM, ctx, probe)
-      var ActivationGuide = createActivationGuide(React, ReactDOM)
+      var Entry = createEntry(React, ReactDOM, ctx, probe, i18n)
+      var ActivationGuide = createActivationGuide(React, ReactDOM, i18n)
+      var entrySpec = { name: 'sidebar.footer.action', id: 'uumit-remote' }
+      var activationSpec = { name: 'plugins.bundle.activation', key: PLUGIN_NAME }
+      if (localeService && typeof localeService.bind === 'function') {
+        entrySpec.locale = LOCALE_NS
+        activationSpec.locale = LOCALE_NS
+      }
       ctx.slots.inject('sidebar.footer.action', function () {
         try {
-          return ctx.slots.register({ name: 'sidebar.footer.action', id: 'uumit-remote' }, Entry)
+          return ctx.slots.register(entrySpec, Entry)
         } catch (e) {
           return function () {}
         }
@@ -1507,7 +2082,7 @@ window.__ModuleLoader__.load({
         // DSH 插件页的启用引导：用户从插件列表开关启用本插件后展示两步引导
         ctx.slots.inject('plugins.bundle.activation', function () {
           try {
-            return ctx.slots.register({ name: 'plugins.bundle.activation', key: PLUGIN_NAME }, ActivationGuide)
+            return ctx.slots.register(activationSpec, ActivationGuide)
           } catch (e) {
             return function () {}
           }
@@ -1531,6 +2106,13 @@ window.__ModuleLoader__.load({
     module.exports.hasSeenOnboarding = hasSeenOnboarding
     module.exports.markOnboardingSeen = markOnboardingSeen
     module.exports.shouldAutoOpenOnboarding = shouldAutoOpenOnboarding
+    module.exports.LOCALE_NS = LOCALE_NS
+    module.exports.I18N = I18N
+    module.exports.makeT = makeT
+    module.exports.translate = translate
+    module.exports.detectBrowserLocale = detectBrowserLocale
+    module.exports.createStandaloneI18n = createStandaloneI18n
+    module.exports.createDshI18n = createDshI18n
     return module.exports
   },
 })

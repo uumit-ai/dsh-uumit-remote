@@ -10,6 +10,7 @@ import { registerTool } from './src/tool.js'
 import { detectHost, PACKAGE, VERSION } from './src/compat/host.js'
 import { probeCapabilities } from './src/compat/capabilities.js'
 import { evaluateCompatibility, publicCompat } from './src/compat/guard.js'
+import { normalizeLocale } from './src/i18n.js'
 
 export { VERSION }
 export const name = 'uumit-remote'
@@ -134,10 +135,10 @@ function onDispose(ctx, stop) {
   }
 }
 
-function mountTool(ctx, agent, origin) {
+function mountTool(ctx, agent, origin, locale) {
   const mount = (sub) => {
     try {
-      const d = registerTool(sub, agent, origin)
+      const d = registerTool(sub, agent, origin, locale ? () => locale.get() : undefined)
       if (typeof d !== 'function') return
       if (typeof sub.effect === 'function') sub.effect(() => d)
       else if (typeof sub.on === 'function') sub.on('dispose', d)
@@ -154,6 +155,45 @@ function mountTool(ctx, agent, origin) {
     }
   }
   if (ctx.tools) mount(ctx)
+}
+
+// 语言来源：优先 DSH Host settings 里的 locale.preference（设置 → 通用 → 语言），
+// 其次使用浏览器请求头上报的当前页面语言，最后回退中文以兼容旧版插件行为。
+function createLocaleSource(ctx) {
+  let observed = null
+  let cachedPref = null
+  let cachedAt = 0
+  function readPreference() {
+    const now = Date.now()
+    if (now - cachedAt < 5000) return cachedPref
+    cachedAt = now
+    cachedPref = null
+    try {
+      const settings = typeof ctx?.get === 'function' ? ctx.get('settings') : ctx?.settings
+      if (!settings || typeof settings.describe !== 'function') return null
+      const rows = settings.describe() || []
+      for (const row of rows) {
+        if (row && row.ns === 'locale') {
+          const pref = row.value && row.value.preference
+          if (typeof pref === 'string' && pref.trim()) {
+            cachedPref = normalizeLocale(pref)
+            break
+          }
+        }
+      }
+    } catch {
+      cachedPref = null
+    }
+    return cachedPref
+  }
+  return {
+    observe(value) {
+      if (typeof value === 'string' && value.trim()) observed = normalizeLocale(value)
+    },
+    get() {
+      return readPreference() || observed || 'zh'
+    },
+  }
 }
 
 function registerManagementRoute(ctx, handler, disposers, log) {
@@ -222,9 +262,10 @@ function mountDegraded(ctx, config, compat, log) {
   const disposers = []
   const origin = () => safeOrigin(ctx)
   const agent = degradedAgent(compat, config, origin)
-  const handler = createManagementHandler({ agent, connection: managementConnection(ctx), log })
+  const locale = createLocaleSource(ctx)
+  const handler = createManagementHandler({ agent, connection: managementConnection(ctx), log, locale })
   registerManagementRoute(ctx, handler, disposers, log)
-  mountTool(ctx, agent, origin)
+  mountTool(ctx, agent, origin, locale)
   log.warn?.(`UUMit remote access degraded: host ${compat.host_kind} dsh ${compat.dsh_version}; missing ${compat.missing.join(', ') || compat.reason}`)
   let stopped = false
   const stop = () => {
@@ -255,9 +296,10 @@ function mountFull(ctx, config, compat, log) {
     onWorkConn: (stream, rule) => tunnelServer.accept(stream, rule),
   })
 
-  const handler = createManagementHandler({ agent, connection: managementConnection(ctx), log })
+  const locale = createLocaleSource(ctx)
+  const handler = createManagementHandler({ agent, connection: managementConnection(ctx), log, locale })
   registerManagementRoute(ctx, handler, disposers, log)
-  mountTool(ctx, agent, origin)
+  mountTool(ctx, agent, origin, locale)
 
   agent.init().catch((err) => log.warn?.(`remote access start failed: ${err && err.message}`))
   try {

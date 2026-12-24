@@ -10,7 +10,7 @@ After installing, click **Remote access** next to the settings button at the bot
 
 The plugin runs inside the DSH process and connects to the UUMit tunnel directly. It does not download or start any other program, and it does not open any port on your computer.
 
-> The plugin's interface is currently in Simplified Chinese. The button and option names below are English translations of the Chinese labels.
+> The plugin interface follows the DeepSeek Harness display language (Settings → General → Language): Simplified Chinese and English are available, and other DSH languages fall back to English. The standalone fallback page follows the browser language.
 
 ## Requirements
 
@@ -126,3 +126,9 @@ Layout: `client.js` browser half (sidebar entry, in-page panel), `src/frp/` frp 
 ## License
 
 [MIT](LICENSE). See [NOTICE](NOTICE).
+
+## Star History
+
+<a href="https://star-history.com/#uumit-ai/dsh-uumit-remote&Date">
+  <img src="https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date" alt="GitHub star history for UUMit DSH Remote Access" />
+</a>

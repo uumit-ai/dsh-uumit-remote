@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createManagementHandler, ownerRejection, writeRejection } from '../src/ui/routes.js'
 import { executeAction, renderResult, connectCode, PARAMETERS, ACTIONS } from '../src/tool.js'
+import { localeFromAcceptLanguage, makeT, translate } from '../src/i18n.js'
 import * as plugin from '../index.js'
 
 class StubAgent {
@@ -132,6 +133,9 @@ test('管理页：页面带 CSP，状态与设置谁能用，所有人必须确�
     const pageNoAuth = await s.call('GET', '/uumit-remote/')
     assert.equal(pageNoAuth.status, 401)
     assert.match(pageNoAuth.text, /请先打开 DeepSeek Harness/)
+    const pageNoAuthEn = await s.call('GET', '/uumit-remote/', { headers: { 'accept-language': 'en-US,en;q=0.9' } })
+    assert.equal(pageNoAuthEn.status, 401)
+    assert.match(pageNoAuthEn.text, /Open DeepSeek Harness first/)
     const page = await s.call('GET', '/uumit-remote/', { headers: cookie })
     assert.equal(page.status, 200)
     assert.match(page.headers['content-security-policy'], /script-src 'self'/)
@@ -190,6 +194,21 @@ test('管理页：邀请、撤销授权、配对码格式错误与未知接口',
   }
 })
 
+test('宿主侧文案：中英文 key 一致，Accept-Language 归一与回退', () => {
+  const zh = makeT('zh')
+  const en = makeT('en')
+  for (const key of ['tier.private', 'tool.compat', 'tool.connected', 'tool.manage', 'page.unauthorizedTitle']) {
+    assert.notEqual(zh(key), key)
+    assert.notEqual(en(key), key)
+    assert.notEqual(zh(key), en(key))
+  }
+  assert.equal(translate('ja', 'tier.private'), 'Only me')
+  assert.equal(translate('zh-CN', 'tier.private'), '仅自己')
+  assert.equal(localeFromAcceptLanguage('zh-CN,zh;q=0.9,en;q=0.8'), 'zh')
+  assert.equal(localeFromAcceptLanguage('en-US,en;q=0.9'), 'en')
+  assert.equal(localeFromAcceptLanguage('fr-FR'), null)
+})
+
 test('Agent 工具：connect 返回确认码，status 说明谁能用，不提供改范围的动作', async () => {
   const agent = new StubAgent()
   const st = await executeAction(agent, 'http://127.0.0.1:3080', { action: 'status' })
@@ -209,6 +228,13 @@ test('Agent 工具：connect 返回确认码，status 说明谁能用，不提�
   assert.match(p8.say, /1234-5678/)
   const bad = await executeAction(agent, null, { action: 'set_tier' })
   assert.equal(bad.ok, false)
+  // 英文环境：工具返回的 say / who_can_use 随 locale 切换
+  agent.st = { state: 'paired', service: { name: 'dsh', tier: 'private', entry_url: 'https://dsh--m.uumit.cn/' }, device: { address: 'https://m.uumit.cn' }, tunnel: { state: 'online' } }
+  const en = await executeAction(agent, 'http://127.0.0.1:3080', { action: 'status' }, 'en')
+  assert.equal(en.who_can_use, 'Only me')
+  assert.match(en.say, /Connected\. App URL:/)
+  const manageEn = await executeAction(agent, 'http://127.0.0.1:3080', { action: 'manage' }, 'en')
+  assert.match(manageEn.say, /UUMit icon/)
 })
 
 test('插件入口：注册管理路由、首页注入与工具，释放时清理', async () => {
@@ -462,12 +488,41 @@ test('插件入口降级：缺少入口 URL 能力时不崩溃，返回兼容原
     const toolRes = await handlers.tool.execute({ action: 'status' })
     assert.equal(toolRes.compat.level, 'degraded')
     assert.match(toolRes.say, /不兼容/)
+    // 浏览器请求带上当前页面语言后，工具提示跟随切换为英文
+    const stEn = await call('GET', '/uumit-remote/api/status', undefined, { 'x-uumit-locale': 'en-US' })
+    assert.equal(stEn.status, 200)
+    const toolResEn = await handlers.tool.execute({ action: 'status' })
+    assert.match(toolResEn.say, /not compatible with the remote access plugin/)
     stop()
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
 })
 
+
+test('Agent 工具语言优先跟随 DSH 设置中的 locale.preference', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-plugin-locale-'))
+  let tool = null
+  const ctx = {
+    logger: () => ({ info() {}, warn() {} }),
+    webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
+    connection: { requestRejection: () => undefined },
+    get: (name) => (name === 'settings'
+      ? { describe: () => [{ ns: 'locale', value: { preference: 'en' } }] }
+      : undefined),
+    tools: { register: (t) => { tool = t; return () => {} } },
+    inject: (deps, cb) => { if (deps[0] === 'tools') cb({ tools: ctx.tools, on: () => () => {} }) },
+    on: () => () => {},
+  }
+  try {
+    plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    assert.ok(tool)
+    const res = await tool.execute({ action: 'manage' })
+    assert.match(res.say, /Click the UUMit icon/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
 
 test('插件入口：用 Cordis effect 释放资源，禁用/升级后卸载路由而不是继续运行', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'uumit-plugin-effect-'))

@@ -18,6 +18,8 @@
 - Node.js 22.19 及以上（与 DSH 相同）。
 - 一个 UUMit 账号。
 
+插件界面会跟随 DeepSeek Harness 的界面语言（设置 → 通用 → 语言）自动切换简体中文或英文；其他 DSH 语言回退到英文。独立兜底页按浏览器语言自动选择。
+
 ## 安装
 
 Web 版：
@@ -126,3 +128,9 @@ node test/e2e/qa-flow.mjs /tmp/dsh-qa-web.log /tmp/qa-stack.log
 ## 许可证
 
 [MIT](LICENSE)，另见 [NOTICE](NOTICE)。
+
+## Star 走势
+
+<a href="https://star-history.com/#uumit-ai/dsh-uumit-remote&Date">
+  <img src="https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date" alt="UUMit DSH Remote Access 的 GitHub Star 走势图" />
+</a>

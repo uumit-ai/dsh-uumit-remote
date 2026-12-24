@@ -1,6 +1,7 @@
 // Agent 工具 uumit_remote_access：查看状态、发起连接、给出本机管理页地址。
 // 不提供修改「谁能用」的动作：可见范围只由主人在管理页或 Web3.0 选择。
 import { LOCAL_ONLY_PREFIX } from './proxy/gate.js'
+import { normalizeLocale, translate } from './i18n.js'
 
 export const TOOL_NAME = 'uumit_remote_access'
 export const ACTIONS = ['status', 'connect', 'manage']
@@ -22,7 +23,11 @@ export const PARAMETERS = {
   additionalProperties: false,
 }
 
-const TIER_TEXT = { private: '仅自己', granted: '我和我邀请的人', public: '所有人', disabled: '关闭' }
+function tierText(tier, t) {
+  const key = 'tier.' + tier
+  const value = t(key)
+  return value === key ? tier : value
+}
 
 // 连接码与客户端一致：优先 user_code，8 位时按 4-4 加短横线显示
 export function connectCode(p) {
@@ -34,28 +39,31 @@ function manageURL(origin) {
   return origin ? `${origin}${LOCAL_ONLY_PREFIX}/` : null
 }
 
-function summarize(s, origin) {
+function summarize(s, origin, t) {
   const out = { state: s.state, manage_url: manageURL(origin) }
   if (s.compat && s.compat.level && s.compat.level !== 'ok') {
     out.compat = s.compat
-    out.say = `当前 DSH ${s.compat.dsh_version || ''} 与远程访问插件不兼容（缺少能力：${(s.compat.missing || []).join(', ') || s.compat.reason || '未知'}），远程访问已暂停。请更新插件后重试。`
+    out.say = t('tool.compat', {
+      dsh: s.compat.dsh_version || '',
+      missing: (s.compat.missing || []).join(', ') || s.compat.reason || t('tool.unknown'),
+    })
     return out
   }
   if (s.active_elsewhere) {
     out.active_elsewhere = s.active_elsewhere
-    const label = s.active_elsewhere.host_kind === 'desktop' ? 'DSH 桌面版' : 'DSH Web 版'
-    out.say = `这台电脑当前由 ${label} 连接。要改由当前 DSH 连接，请点侧栏底部 UUMit 图标，在面板里点「在此 DSH 连接」。`
+    const label = t(s.active_elsewhere.host_kind === 'desktop' ? 'tool.host.desktop' : 'tool.host.web')
+    out.say = t('tool.activeElsewhere', { label })
     return out
   }
   if (s.state === 'pairing' && s.pairing) {
     out.verification_url = s.pairing.verification_url
     out.connect_code = connectCode(s.pairing)
     out.confirm_code = s.pairing.confirm_code
-    out.say = `请在浏览器打开确认页登录 UUMit，核对网页上的连接码 ${out.connect_code} 后点「是我」。`
+    out.say = t('tool.pairing', { code: out.connect_code })
     return out
   }
   if (s.state !== 'paired') {
-    out.say = s.revoked ? '这台电脑已在 UUMit 上被移除，可以重新连接。' : '这台电脑还没有连到 UUMit。'
+    out.say = s.revoked ? t('tool.revoked') : t('tool.unpaired')
     return out
   }
   out.address = s.device?.address || null
@@ -63,30 +71,36 @@ function summarize(s, origin) {
   if (s.dsh_version) out.dsh_version = s.dsh_version
   if (s.service) {
     out.app_url = s.service.entry_url
-    out.who_can_use = TIER_TEXT[s.service.tier] || s.service.tier
+    out.who_can_use = tierText(s.service.tier, t)
     out.tunnel = s.tunnel?.state || null
-    out.say = `已连接。应用网址 ${s.service.entry_url || '（还在生成）'}，现在「${out.who_can_use}」可以打开。要改谁能用，请点侧栏底部设置按钮旁的 UUMit 图标。`
+    out.say = t('tool.connected', {
+      url: s.service.entry_url || t('tool.generatingUrl'),
+      who: out.who_can_use,
+    })
   } else {
-    out.say = '已连接，正在把 DSH 登记到 UUMit。'
+    out.say = t('tool.connecting')
   }
   return out
 }
 
-export async function executeAction(agent, origin, args) {
+export async function executeAction(agent, origin, args, locale) {
+  const resolved = typeof locale === 'function' ? locale() : locale
+  const lang = normalizeLocale(resolved || 'zh')
+  const t = (key, params) => translate(lang, key, params)
   const action = args && args.action
   try {
-    if (action === 'status') return { ok: true, action, ...summarize(agent.status(), origin) }
-    if (action === 'manage') return { ok: true, action, manage_url: manageURL(origin), say: '请点 DSH 侧栏底部设置按钮旁的 UUMit 图标，在弹出的面板里选择谁能用、邀请别人或断开。图标不出现时也可以打开本机管理页。' }
+    if (action === 'status') return { ok: true, action, ...summarize(agent.status(), origin, t) }
+    if (action === 'manage') return { ok: true, action, manage_url: manageURL(origin), say: t('tool.manage') }
     if (action === 'connect') {
       const s = agent.status()
-      if (s.state === 'paired' || s.state === 'pairing') return { ok: true, action, ...summarize(s, origin) }
+      if (s.state === 'paired' || s.state === 'pairing') return { ok: true, action, ...summarize(s, origin, t) }
       await agent.startPairing()
-      return { ok: true, action, ...summarize(agent.status(), origin) }
+      return { ok: true, action, ...summarize(agent.status(), origin, t) }
     }
   } catch (err) {
-    return { ok: false, action, say: '操作没有成功，请打开本机管理页查看原因。', manage_url: manageURL(origin), error: { message: err && err.message ? err.message : String(err) } }
+    return { ok: false, action, say: t('tool.failed'), manage_url: manageURL(origin), error: { message: err && err.message ? err.message : String(err) } }
   }
-  return { ok: false, action: String(action), say: '调用方式不对。', error: { message: `action must be one of ${ACTIONS.join(', ')}` } }
+  return { ok: false, action: String(action), say: t('tool.badAction'), error: { message: `action must be one of ${ACTIONS.join(', ')}` } }
 }
 
 export function renderResult(v) {
@@ -98,7 +112,7 @@ export function renderResult(v) {
   return lines.join('\n')
 }
 
-export function registerTool(ctx, agent, origin) {
+export function registerTool(ctx, agent, origin, locale) {
   if (!ctx.tools || typeof ctx.tools.register !== 'function') return null
   return ctx.tools.register({
     name: TOOL_NAME,
@@ -115,7 +129,7 @@ export function registerTool(ctx, agent, origin) {
       } catch {
         o = null
       }
-      return executeAction(agent, o, args)
+      return executeAction(agent, o, args, locale)
     },
   })
 }

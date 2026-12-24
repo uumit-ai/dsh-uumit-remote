@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LOCAL_ONLY_PREFIX, REMOTE_MARKER_HEADER } from '../proxy/gate.js'
 import { describeError } from '../agent.js'
+import { localeFromAcceptLanguage, makeT } from '../i18n.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const MAX_BODY_BYTES = 16 * 1024
@@ -147,15 +148,20 @@ function requireService(agent) {
   return s.name
 }
 
-const UNAUTHORIZED_PAGE = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>请先打开 DeepSeek Harness</title></head><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1.5rem;line-height:1.6"><h1 style="font-size:1.25rem">请先打开 DeepSeek Harness</h1><p>这个页面只给这台电脑的主人使用。请用 <code>dsh web</code> 打印的地址在本机打开 DSH，再点侧栏底部设置按钮旁的 UUMit 图标。</p></body></html>`
+function unauthorizedPage(locale) {
+  const t = makeT(locale)
+  const title = t('page.unauthorizedTitle')
+  return `<!doctype html><html lang="${locale === 'zh' ? 'zh-CN' : 'en'}"><head><meta charset="utf-8"><title>${title}</title></head><body style="font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1.5rem;line-height:1.6"><h1 style="font-size:1.25rem">${t('page.unauthorizedHeading')}</h1><p>${t('page.unauthorizedBody')}</p></body></html>`
+}
 
 /**
  * @param {object} o
  * @param {import('../agent.js').RemoteAgent} o.agent
  * @param {{admit?: Function, requestRejection?: Function}} o.connection
  * @param {object} [o.log]
+ * @param {{observe?: Function, get?: Function}} [o.locale]
  */
-export function createManagementHandler({ agent, connection, log = {} }) {
+export function createManagementHandler({ agent, connection, log = {}, locale: localeSource }) {
   const files = Object.fromEntries(Object.entries(STATIC).map(([p, [file, type]]) => [p, { body: readFileSync(file), type }]))
 
   const actions = {
@@ -225,11 +231,18 @@ export function createManagementHandler({ agent, connection, log = {} }) {
       res.end()
       return
     }
+    if (localeSource && typeof localeSource.observe === 'function') {
+      const tag = req.headers['x-uumit-locale'] || localeFromAcceptLanguage(req.headers['accept-language'])
+      if (tag) localeSource.observe(tag)
+    }
+    const pageLocale = localeSource && typeof localeSource.get === 'function'
+      ? localeSource.get()
+      : localeFromAcceptLanguage(req.headers['accept-language']) || 'zh'
     const rejected = ownerRejection(req, connection)
     if (rejected) {
       if (req.method === 'GET' && !sub.startsWith('/api/')) {
         res.writeHead(rejected === 401 ? 401 : 403, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': PAGE_CSP })
-        res.end(UNAUTHORIZED_PAGE)
+        res.end(unauthorizedPage(pageLocale))
         return
       }
       return fail(res, rejected, { error_code: 'LOCAL_OWNER_REQUIRED', message: '只能在这台电脑上、已打开 DSH 的浏览器里操作', data: null })

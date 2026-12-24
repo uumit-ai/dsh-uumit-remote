@@ -15,7 +15,18 @@
       var mod = entry.factory(function (name) {
         throw new Error('module ' + name + ' is not available on the standalone page')
       })
-      mod.mountManager(document.getElementById('view'))
+      // 兜底页没有 DSH 的 ctx.locale，按浏览器语言自动选择中英文并同步页面标题与说明
+      var i18n = typeof mod.createStandaloneI18n === 'function' ? mod.createStandaloneI18n() : null
+      if (i18n) {
+        document.documentElement.lang = i18n.htmlLang
+        document.title = i18n.t('standalone.pageTitle')
+        var nodes = document.querySelectorAll('[data-i18n]')
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n')
+          if (key) nodes[i].textContent = i18n.t(key)
+        }
+      }
+      mod.mountManager(document.getElementById('view'), i18n ? { i18n: i18n } : undefined)
     },
   }
 })()

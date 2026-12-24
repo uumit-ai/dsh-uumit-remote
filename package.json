@@ -33,7 +33,8 @@
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
   },
   "files": [
     "index.js",
@@ -45,6 +46,7 @@
     "assets/icon-180.png",
     "assets/screenshot-1-panel.png",
     "assets/screenshot-1-panel-en.png",
+    "locale/*.json",
     "README.md",
     "README.en.md",
     "COMPATIBILITY.md",
@@ -63,7 +65,8 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-ui-sidebar"
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
       ]
     }
   },

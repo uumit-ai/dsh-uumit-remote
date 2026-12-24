@@ -32,7 +32,7 @@ test('client.js 是 DSH 加载器认的工厂格式，id 与包名一致，顶�
   const { registered, exports, requested } = load('127.0.0.1')
   assert.equal(registered.id, pkg.name)
   assert.equal(typeof registered.factory, 'function')
-  assert.deepEqual(plain(exports.inject), ['slots'])
+  assert.deepEqual(plain(exports.inject), ['slots', 'locale'])
   assert.equal(typeof exports.apply, 'function')
   assert.equal(typeof exports.mountManager, 'function')
   assert.deepEqual(requested, [], 'standalone page shim relies on no top-level require')
@@ -42,7 +42,16 @@ test('package.json 声明浏览器端：dsh.client 与 ./client 导出', () => {
   assert.equal(pkg.exports['./client'], './client.js')
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-sidebar'))
+  assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-locale'))
   assert.ok(pkg.files.includes('client.js'))
+  assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
+  assert.ok(pkg.files.includes('locale/*.json'))
+  const zhMeta = JSON.parse(readFileSync(join(here, '..', 'locale', 'zh.json'), 'utf8'))
+  const enMeta = JSON.parse(readFileSync(join(here, '..', 'locale', 'en.json'), 'utf8'))
+  assert.equal(zhMeta.meta.title, 'UUMit 远程访问')
+  assert.equal(enMeta.meta.title, 'UUMit Remote Access')
+  assert.equal(zhMeta.meta.detail, 'README.md')
+  assert.equal(enMeta.meta.detail, 'README.en.md')
 })
 
 test('只在本机页面注册侧栏入口：回环地址与桌面客户端 dsh-app://app；远程页面不注册', () => {
@@ -110,6 +119,93 @@ test('面板连接码取 user_code（与客户端、网页一致），只保留�
   assert.equal(exports.pairingCode({ user_code: 'k7qx-m2pa', confirm_code: 'AB12' }), 'K7QXM2PA')
   assert.equal(exports.pairingCode({ confirm_code: 'ab12' }), 'AB12')
   assert.equal(exports.pairingCode(null), '')
+})
+
+test('中英文字典完整且与缺失 key 回退一致；浏览器语言自动识别中文/英文', () => {
+  const { exports } = load('127.0.0.1')
+  const zhKeys = Object.keys(exports.I18N.zh).sort()
+  const enKeys = Object.keys(exports.I18N.en).sort()
+  assert.deepEqual(enKeys, zhKeys)
+  for (const key of zhKeys) {
+    assert.ok(exports.I18N.en[key], 'missing en translation for ' + key)
+    assert.ok(!exports.I18N.zh[key].includes('\u200b') && !exports.I18N.en[key].includes('\u200b'))
+  }
+  assert.equal(exports.makeT('zh')('entry.label'), '远程访问')
+  assert.equal(exports.makeT('en')('entry.label'), 'Remote access')
+  assert.equal(exports.makeT('en')('pair.expires', { time: '10:00' }), 'The code is valid until 10:00. A new one is generated automatically after it expires.')
+  // 未提供的语言与缺失 key 回退到英文，再回退到 key 本身
+  assert.equal(exports.makeT('ja')('entry.label'), 'Remote access')
+  assert.equal(exports.makeT('en')('unknown.key'), 'unknown.key')
+  assert.equal(exports.detectBrowserLocale({ languages: ['zh-CN', 'en-US'] }), 'zh')
+  assert.equal(exports.detectBrowserLocale({ language: 'en-GB' }), 'en')
+  assert.equal(exports.detectBrowserLocale({ languages: ['ja-JP'] }), 'en')
+  assert.equal(exports.detectBrowserLocale({}), 'zh')
+})
+
+test('DSH locale 接入：注册中英文字典、slot 声明 locale，并订阅语言切换', () => {
+  const calls = []
+  const registered = []
+  const dicts = {}
+  let localeListener = null
+  let active = 'zh'
+  const locale = {
+    register: (ns, value) => {
+      dicts[ns] = value
+      calls.push(['locale.register', ns, Object.keys(value).sort()])
+      return () => {}
+    },
+    bind: (ns) => (key, params) => {
+      const dict = dicts[ns] && (dicts[ns][active] || dicts[ns].en)
+      const value = !dict || dict[key] === undefined ? key : dict[key]
+      return params ? value.replace(/\{(\w+)\}/g, (m, n) => (n in params ? String(params[n]) : m)) : value
+    },
+    getLocale: () => ({ active, locales: [{ id: 'zh' }, { id: 'en' }], revision: 1 }),
+    subscribe: (fn) => {
+      localeListener = fn
+      return () => { localeListener = null }
+    },
+  }
+  const fakeReact = { createElement: () => null, useState: (v) => [v, () => {}], useRef: () => ({}), useEffect: () => {}, useCallback: (f) => f, Fragment: 'f' }
+  const local = load('127.0.0.1', (name) => (name === 'react' ? fakeReact : { createPortal: () => null }))
+  local.exports.apply({
+    locale,
+    effect: (fn, label) => {
+      calls.push(['effect', label])
+      const disposer = fn()
+      if (typeof disposer === 'function') registered.push(disposer)
+      return () => disposer?.()
+    },
+    slots: {
+      inject: (name, fn) => {
+        calls.push(['inject', name])
+        fn()
+      },
+      register: (spec) => {
+        calls.push(['register', spec])
+        return () => {}
+      },
+    },
+  })
+  assert.deepEqual(calls[0], ['effect', 'uumit-remote: locale dictionaries'])
+  assert.deepEqual(calls[1], ['locale.register', 'uumitRemote', ['en', 'zh']])
+  const entrySpec = calls.find((c) => c[0] === 'register' && c[1].name === 'sidebar.footer.action')[1]
+  const guideSpec = calls.find((c) => c[0] === 'register' && c[1].name === 'plugins.bundle.activation')[1]
+  assert.equal(entrySpec.locale, 'uumitRemote')
+  assert.equal(guideSpec.locale, 'uumitRemote')
+  assert.equal(registered.length, 1)
+  assert.deepEqual(local.requested, ['react', 'react-dom'])
+  // 语言桥跟随 active 切换，并回退 en 再回退 key
+  const bridge = local.exports.createDshI18n(locale)
+  assert.equal(bridge.t('entry.label'), '远程访问')
+  const off = bridge.subscribe(() => {})
+  assert.equal(typeof localeListener, 'function')
+  off()
+  assert.equal(localeListener, null)
+  active = 'en'
+  assert.equal(bridge.t('entry.label'), 'Remote access')
+  assert.equal(bridge.t('no.such.key'), 'no.such.key')
+  active = 'ja'
+  assert.equal(bridge.t('entry.label'), 'Remote access')
 })
 
 
@@ -219,6 +315,15 @@ test('入口展示：有可用更新时显示「可更新」标签；暂不提�
   assert.deepEqual(plain(first.entryPresentation(status, local)), { tone: '', title: 'UUMit 远程访问' })
   const required = first.entryPresentation({ ...status, update: { state: 'update_required', target_version: '0.2.0' } }, null)
   assert.deepEqual(plain(required), { tone: 'bad', title: 'UUMit 远程访问（需要更新）' })
+  // 英文环境：标题和角标都跟随传入的 t（新实例避免沿用上一段的暂不提醒状态）
+  const second = load('127.0.0.1').exports
+  const en = second.makeT('en')
+  assert.deepEqual(plain(second.entryPresentation(status, local, en)), { tone: 'update', title: 'UUMit Remote Access (Update available)' })
+  assert.equal(second.badgeLabel('update', en), 'Update')
+  assert.equal(second.badgeLabel('bad', en), 'Update')
+  assert.deepEqual(plain(second.entryPresentation(status, null, en)), { tone: 'ok', title: 'UUMit Remote Access (Online)' })
+  second.writeDismiss(second.updateFingerprint(second.mergeStatusUpdate(status, local)))
+  assert.deepEqual(plain(second.entryPresentation(status, local, en)), { tone: '', title: 'UUMit Remote Access' })
 })
 
 test('注册邀请分享：文案带上 DSH 插件与个人邀请链接，奖励生效时补充 UT 说明', () => {
@@ -234,6 +339,12 @@ test('注册邀请分享：文案带上 DSH 插件与个人邀请链接，奖励
   const rewardText = exports.shareInviteText({ invite_url: url, reward: { enabled: true, invitee_amount_ut: '200.00' } })
   assert.match(rewardText, /200\.00 UT/)
   assert.ok(rewardText.endsWith(url))
+  const en = exports.makeT('en')
+  const enPlain = exports.shareInviteText({ invite_url: url, reward: { enabled: false } }, en)
+  assert.match(enPlain, /Join me on UUMit/)
+  assert.ok(enPlain.endsWith(': ' + url))
+  const enReward = exports.shareInviteText({ invite_url: url, reward: { enabled: true, invitee_amount_ut: '200.00' } }, en)
+  assert.match(enReward, /200\.00 UT/)
 })
 
 test('首次安装引导：未连接且首次加载时自动弹；标记后刷新不重复；已连接或降级不弹', () => {
