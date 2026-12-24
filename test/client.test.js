@@ -12,7 +12,7 @@ const source = readFileSync(join(here, '..', 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
 
 // 按 DSH 浏览器端加载器的方式执行：脚本只登记工厂，工厂拿到 require 后返回 cordis 插件导出
-function load(hostname, requireFn = () => ({}), protocol = 'http:', storage, bootVersion) {
+function load(hostname, requireFn = () => ({}), protocol = 'http:', storage, bootVersion, windowExtras) {
   let registered = null
   const window = {
     location: { hostname, protocol },
@@ -20,6 +20,7 @@ function load(hostname, requireFn = () => ({}), protocol = 'http:', storage, boo
   }
   if (storage) window.localStorage = storage
   if (bootVersion) window.__DSH_BOOT__ = { release: { version: bootVersion }, rev: 'test', entries: [], batches: [] }
+  if (windowExtras) Object.assign(window, windowExtras)
   vm.runInNewContext(source, { window })
   const requested = []
   const exports = registered.factory((name) => {
@@ -296,6 +297,36 @@ test('DSH 0.3 目录流桥接：注册 directory.browser 工厂与三个工作�
   const old = load('127.0.0.1', undefined, 'http:', undefined, '0.2.2-rc.1')
   assert.equal(old.exports.dshSupportsDirectoryFlowFactories(), false)
   assert.equal(load('127.0.0.1').exports.dshSupportsDirectoryFlowFactories(), false)
+})
+
+test('DSH 0.3 插件禁用时恢复目录选择器广播，让宿主 auto 浏览器端重新占用目录流槽位', () => {
+  const fakeReact = { createElement: () => null, useState: (v) => [v, () => {}], useRef: () => ({}), useEffect: () => {}, useCallback: (f) => f, Fragment: 'f' }
+  const local = load(
+    '127.0.0.1',
+    (name) => (name === 'react' ? fakeReact : { createPortal: () => null }),
+    'http:',
+    undefined,
+    '0.3.0-rc.5',
+    { __UUMIT_DIRECTORY_PICKER_RESTORE__: { kind: 'native' } },
+  )
+  const disposers = []
+  local.exports.apply({
+    effect: (fn) => {
+      const d = fn()
+      const dispose = typeof d === 'function' ? d : () => {}
+      disposers.push(dispose)
+      return () => dispose()
+    },
+    slots: {
+      inject: (name, fn) => fn(),
+      registerFactory: () => () => {},
+      register: () => () => {},
+    },
+  })
+  assert.equal(local.window.__DSH_DIRECTORY_PICKER_BACKEND__, undefined)
+  assert.ok(disposers.length >= 1)
+  for (const dispose of disposers) dispose()
+  assert.deepEqual(plain(local.window.__DSH_DIRECTORY_PICKER_BACKEND__), { kind: 'native' })
 })
 
 test('自动更新检查：取版本列表里最新的可安装稳定版本，跳过预发布/被弃用/不兼容', () => {

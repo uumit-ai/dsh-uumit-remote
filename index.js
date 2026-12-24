@@ -17,54 +17,80 @@ export const name = 'uumit-remote'
 // cordis 的 inject 只有必需服务；Agent 工具在 tools 服务可用时经 ctx.inject 挂载，缺失时不影响插件启动
 export const inject = ['webServer', 'connection']
 
-// 目录选择器接管：补丁禁用了宿主自带的选择器（桌面版是原生/auto 后端），浏览后端条目以
-// `inject: [uumitRemotePickerGate]` 等本服务放行。只在旧选择器真正注销之后才提供，
-// 否则实时启用时两个后端并发注册，cordis 会报 “service has been registered”，整次安装失败。
-const PICKER_GATE = 'uumitRemotePickerGate'
-const PICKER_SURFACE_PACKAGE = '@deepseek-ai/dsh-client-ui-directory-picker-browse'
+// 目录选择器接管：仅在插件本体启用期间动态切换到网页内浏览后端。
+// 插件行被禁用时，恢复宿主默认的 directory-picker-auto，避免原生/auto 选择器被静态补丁永久关掉。
+const DIRECTORY_PICKER_AUTO_PACKAGE = '@deepseek-ai/dsh-host-directory-picker-auto'
+const DIRECTORY_PICKER_BROWSE_PACKAGE = '@deepseek-ai/dsh-host-directory-picker-browse'
+const DIRECTORY_PICKER_SURFACE_PACKAGE = '@deepseek-ai/dsh-client-ui-directory-picker-browse'
+const DIRECTORY_PICKER_ADVERT_KEY = '__DSH_DIRECTORY_PICKER_BACKEND__'
+const DIRECTORY_PICKER_RESTORE_KEY = '__UUMIT_DIRECTORY_PICKER_RESTORE__'
 
-function releasePickerGate(ctx, log, onReady) {
-  if (typeof ctx?.get !== 'function' || typeof ctx?.provide !== 'function') return
-  const picker = () => {
-    try {
-      return ctx.get('directoryPicker')
-    } catch {
-      return undefined
-    }
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+function currentDirectoryPicker(ctx) {
+  try {
+    return typeof ctx?.get === 'function' ? ctx.get('directoryPicker') : ctx?.directoryPicker
+  } catch {
+    return undefined
   }
-  const open = () => {
-    if (picker() !== undefined) return
-    try {
-      ctx.provide(PICKER_GATE, {})
-    } catch (err) {
-      log.warn?.(`directory picker gate not provided: ${err && err.message}`)
+}
+
+function pickerKindOf(service) {
+  try {
+    const capability = service && typeof service.capability === 'function' ? service.capability() : null
+    if (capability && typeof capability.kind === 'string' && capability.kind) return capability.kind
+  } catch {
+    // capability 读取失败时按未知处理
+  }
+  return null
+}
+
+async function waitForPickerKind(ctx, timeoutMs = 5000) {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    const kind = pickerKindOf(currentDirectoryPicker(ctx))
+    if (kind) return kind
+    await delay(25)
+  }
+  return null
+}
+
+async function waitForPickerGone(ctx, timeoutMs = 3000) {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (currentDirectoryPicker(ctx) === undefined) return
+    await delay(25)
+  }
+}
+
+function loaderOf(ctx) {
+  try {
+    return typeof ctx?.get === 'function' ? ctx.get('loader') : ctx?.loader
+  } catch {
+    return undefined
+  }
+}
+
+function findAutoPickerEntry(loader) {
+  try {
+    if (loader && typeof loader.resolve === 'function') {
+      const entry = loader.resolve('directory-picker')
+      if (entry && entry.options && entry.options.name === DIRECTORY_PICKER_AUTO_PACKAGE) return entry
     }
-    if (typeof onReady === 'function') {
-      try {
-        onReady()
-      } catch (err) {
-        log.warn?.(`directory picker surface setup failed: ${err && err.message}`)
+  } catch {
+    // 没有这个 id 时回落遍历
+  }
+  try {
+    if (loader && typeof loader.entries === 'function') {
+      for (const entry of loader.entries()) {
+        if (!entry || !entry.options) continue
+        if (entry.options.id === 'directory-picker' && entry.options.name === DIRECTORY_PICKER_AUTO_PACKAGE) return entry
       }
     }
+  } catch {
+    // 条目列表不可读时按不存在处理
   }
-  if (picker() === undefined) {
-    open()
-    return
-  }
-  // 已有选择器：等它随补丁禁用而注销；之后仍可能有别的提供者，open 里再确认一次
-  let opened = false
-  let off
-  const onService = (name, value) => {
-    if (opened || name !== 'directoryPicker' || value !== undefined) return
-    opened = true
-    try {
-      if (typeof off === 'function') off()
-    } catch {
-      // 监听器已随上下文释放
-    }
-    open()
-  }
-  if (typeof ctx.on === 'function') off = ctx.on('internal/service', onService)
+  return undefined
 }
 
 function hasPickerSurfaceEntry(loader) {
@@ -72,7 +98,7 @@ function hasPickerSurfaceEntry(loader) {
     if (!loader || typeof loader.entries !== 'function') return false
     for (const entry of loader.entries()) {
       if (!entry || entry.disabled) continue
-      if (entry.options && entry.options.name === PICKER_SURFACE_PACKAGE) return true
+      if (entry.options && entry.options.name === DIRECTORY_PICKER_SURFACE_PACKAGE) return true
     }
   } catch {
     // 条目列表不可读时按不存在处理
@@ -80,59 +106,123 @@ function hasPickerSurfaceEntry(loader) {
   return false
 }
 
-// DSH 0.2 没有常驻的目录选择器 surface 行（原本由 directory-picker-auto 动态挂载）。
-// 插件禁用 auto 后，在旧 directoryPicker 注销时按需补挂浏览式 surface。
-// DSH 0.3 的 web-app 补丁已始终加载该包，浏览器端由插件 client.js 负责目录流槽位桥接。
-function installPickerSurface(ctx, log) {
-  let started = false
-  return function ensurePickerSurface() {
-    if (started) return
-    started = true
-    let loader
+async function createLoaderEntry(loader, name) {
+  const id = await loader.create({ name })
+  try {
+    const entry = typeof loader.resolve === 'function' ? loader.resolve(id) : undefined
+    if (entry && entry.fiber && typeof entry.fiber.await === 'function') await entry.fiber.await()
+  } catch {
+    // 条目已创建但等待失败时仍保留 id，由清理阶段统一移除
+  }
+  return id
+}
+
+async function removeLoaderEntry(loader, id) {
+  if (!id) return
+  let entry
+  try {
+    entry = typeof loader.resolve === 'function' ? loader.resolve(id) : undefined
+  } catch {
+    entry = undefined
+  }
+  if (!entry) return
+  const disposal = entry.fiber && typeof entry.fiber.dispose === 'function' ? entry.fiber.dispose() : undefined
+  try {
+    if (typeof loader.remove === 'function') loader.remove(id)
+  } catch {
+    // 条目已随上下文释放
+  }
+  if (disposal && typeof disposal.then === 'function') {
     try {
-      loader = typeof ctx?.get === 'function' ? ctx.get('loader') : ctx?.loader
+      await disposal
     } catch {
-      loader = undefined
+      // 释放失败不阻塞恢复宿主选择器
     }
-    if (!loader || typeof loader.create !== 'function') return
-    if (hasPickerSurfaceEntry(loader)) return
+  }
+}
 
-    const mount = async () => {
-      if (hasPickerSurfaceEntry(loader)) return
-      const id = await loader.create({ name: PICKER_SURFACE_PACKAGE })
-      const cleanup = async () => {
-        try {
-          const entry = typeof loader.resolve === 'function' ? loader.resolve(id) : undefined
-          if (!entry) return
-          const disposal = entry.fiber && typeof entry.fiber.dispose === 'function' ? entry.fiber.dispose() : undefined
-          if (typeof loader.remove === 'function') loader.remove(id)
-          if (disposal && typeof disposal.then === 'function') await disposal
-        } catch {
-          // 条目已随上下文释放
-        }
-      }
-      try {
-        const entry = typeof loader.resolve === 'function' ? loader.resolve(id) : undefined
-        if (entry && entry.fiber && typeof entry.fiber.await === 'function') await entry.fiber.await()
-      } catch (cause) {
-        await cleanup()
-        throw cause
-      }
-      return cleanup
-    }
+function installDirectoryPickerTakeover(ctx, log) {
+  if (typeof ctx?.effect !== 'function') return
+  const loader = loaderOf(ctx)
+  if (!loader || typeof loader.create !== 'function') return
+  const autoEntry = findAutoPickerEntry(loader)
+  if (!autoEntry) return
+  const originalDisabled = Boolean(autoEntry.options && autoEntry.options.disabled)
+  const taken = !originalDisabled
 
-    if (typeof ctx.effect === 'function') {
+  const setup = async () => {
+    let restoreKind = null
+    let offInject = null
+    let backendId = null
+    let surfaceId = null
+    const restoreAuto = async () => {
+      if (!taken) return
       try {
-        const task = ctx.effect(mount, 'uumit-remote: directory picker surface')
-        if (task && typeof task.catch === 'function') {
-          task.catch((err) => log.warn?.(`directory picker surface failed: ${err && err.message}`))
-        }
+        await autoEntry.update({ disabled: originalDisabled })
       } catch (err) {
-        log.warn?.(`directory picker surface skipped: ${err && err.message}`)
+        log.warn?.(`directory picker restore failed: ${err && err.message}`)
       }
-      return
     }
-    Promise.resolve().then(mount).catch((err) => log.warn?.(`directory picker surface failed: ${err && err.message}`))
+    try {
+      if (taken) {
+        restoreKind = await waitForPickerKind(ctx)
+        await autoEntry.update({ disabled: true })
+        await waitForPickerGone(ctx)
+      }
+      if (typeof ctx.on === 'function') {
+        try {
+          offInject = ctx.on('webserver/index-inject', (table) => {
+            if (!Array.isArray(table)) return
+            if (!table.some((row) => row && row.kind === 'global' && row.name === DIRECTORY_PICKER_ADVERT_KEY)) {
+              table.push({ kind: 'global', name: DIRECTORY_PICKER_ADVERT_KEY, value: { kind: 'browse' } })
+            }
+            table.push({
+              kind: 'global',
+              name: DIRECTORY_PICKER_RESTORE_KEY,
+              value: { kind: restoreKind || 'browse' },
+            })
+          })
+        } catch {
+          offInject = null
+        }
+      }
+      backendId = await createLoaderEntry(loader, DIRECTORY_PICKER_BROWSE_PACKAGE)
+      if (!hasPickerSurfaceEntry(loader)) surfaceId = await createLoaderEntry(loader, DIRECTORY_PICKER_SURFACE_PACKAGE)
+    } catch (err) {
+      log.warn?.(`directory picker takeover failed: ${err && err.message}`)
+      if (surfaceId) await removeLoaderEntry(loader, surfaceId)
+      if (backendId) await removeLoaderEntry(loader, backendId)
+      if (typeof offInject === 'function') {
+        try {
+          offInject()
+        } catch {
+          // 监听器已释放
+        }
+      }
+      await restoreAuto()
+      return undefined
+    }
+    return async () => {
+      if (surfaceId) await removeLoaderEntry(loader, surfaceId)
+      if (backendId) await removeLoaderEntry(loader, backendId)
+      if (typeof offInject === 'function') {
+        try {
+          offInject()
+        } catch {
+          // 监听器已释放
+        }
+      }
+      await restoreAuto()
+    }
+  }
+
+  try {
+    const task = ctx.effect(setup, 'uumit-remote: directory picker takeover')
+    if (task && typeof task.catch === 'function') {
+      task.catch((err) => log.warn?.(`directory picker takeover failed: ${err && err.message}`))
+    }
+  } catch (err) {
+    log.warn?.(`directory picker takeover skipped: ${err && err.message}`)
   }
 }
 
@@ -412,12 +502,7 @@ function mountFull(ctx, config, compat, log) {
 
 export function apply(ctx, config = {}) {
   const log = loggerOf(ctx)
-  const ensurePickerSurface = installPickerSurface(ctx, log)
-  try {
-    releasePickerGate(ctx, log, ensurePickerSurface)
-  } catch (err) {
-    log.warn?.(`directory picker gate skipped: ${err && err.message}`)
-  }
+  installDirectoryPickerTakeover(ctx, log)
 
   const host = detectHost(ctx)
   const capabilities = probeCapabilities(ctx)

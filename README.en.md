@@ -44,7 +44,7 @@ The desktop app applies plugin changes live; if it asks for a restart (or report
 
 When the panel shows a new-version or incompatibility notice, click **Open plugin page** to let DSH update the plugin (rollback on failure), or copy the shown command. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
-DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.2.4`.
+DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.2.5`.
 
 If you use a registry mirror such as npmmirror and the install reports that no matching version was found, the mirror has not synced this release yet. Install straight from the official registry:
 
@@ -68,7 +68,7 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 2. The panel shows a QR code by default: scan it with WeChat to open the UUMit mini program, check the 4-digit confirmation code and confirm once. You can also click **Browser login**; after signing in to UUMit the binding completes automatically.
 3. A unique DeepSeek Harness address is created and bound automatically. It does not count toward the regular computer binding quota and can only be opened by you.
 4. Expand **More connection info** to change who can use it, and manage invite links, phone-number grants and revocations under **Me and people I invited**.
-5. **More actions → Invite & share** copies a personal UUMit registration message with your invite code and sign-up link, ready to send to a friend; friends who register and connect a computer can earn rewards under the current campaign rules.
+5. **More actions → Invite & share** opens a share dialog: generate an invite poster with a QR code (matching the UUMit web layout and using the campaign background library configured on the platform, with a built-in fallback if backgrounds are unavailable) and save it as PNG, or copy the invite link / invite message directly; friends who register through the link or poster and connect a computer can earn rewards under the current campaign rules.
 6. Open the **App URL** shown in the panel from anywhere. If you rename the address later on the UUMit website, the old URL stops working immediately and phones need to open the new URL and sign in once again.
 7. When you no longer need it, click **Disconnect**. The computer is removed from your UUMit devices.
 

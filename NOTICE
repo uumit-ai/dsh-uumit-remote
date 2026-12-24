@@ -12,5 +12,9 @@ following protocols. No source code from these projects is included:
 - yamux (https://github.com/hashicorp/yamux), Mozilla Public License 2.0:
   the stream multiplexing framing used by frp.
 
+This product includes a vendored copy of qrcode-generator
+(https://github.com/kazuhikoarase/qrcode-generator), MIT License,
+Copyright (c) 2009 Kazuhiko Arase, used to generate invite poster QR matrices.
+
 DeepSeek Harness is a product of its respective owners; this plugin is not
 affiliated with or endorsed by them.

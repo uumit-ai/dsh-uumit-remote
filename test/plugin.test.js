@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { createManagementHandler, ownerRejection, writeRejection } from '../src/ui/routes.js'
 import { executeAction, renderResult, connectCode, PARAMETERS, ACTIONS } from '../src/tool.js'
 import { localeFromAcceptLanguage, makeT, translate } from '../src/i18n.js'
+import { qrMatrix } from '../src/share/qr.js'
 import * as plugin from '../index.js'
 
 class StubAgent {
@@ -21,7 +22,27 @@ class StubAgent {
       desktopManagement: async (name) => ({ service: { name }, grants: [], invites: [] }),
       desktopUserInvite: async () => {
         this.calls.push(['userInvite'])
-        return { code: 'ABC123', invite_url: 'https://m.uumit.com/join?code=ABC123&invite_code=ABC123', reward: { enabled: true, invitee_amount_ut: '200.00' } }
+        return { code: 'ABC123', invite_url: 'https://m.uumit.com/join?code=ABC123&invite_code=ABC123&sid=sh_abc&channel=connector&foo=bar', reward: { enabled: true, invitee_amount_ut: '200.00' } }
+      },
+      invitePosterBackgrounds: async () => {
+        this.calls.push(['posterBackgrounds'])
+        return {
+          default_id: 'mountain',
+          backgrounds: [
+            { id: 'mountain', url: 'https://oss.example/mountain.jpg', tag: 'inspire', line1: '把时间，', line2: '交给值得的事', sub: 'UUMit', text_color: '#FFFFFF', sub_color: '#FFD9BF', accent_color: '#FF8A3D', scrim: 0.26, glow: 'dark', sort: 1, enabled: true },
+            { id: 'disabled', url: 'https://oss.example/disabled.jpg', enabled: false },
+            { id: '../secret', url: 'https://oss.example/secret.jpg', enabled: true },
+          ],
+        }
+      },
+      invitePosterBackgroundImage: async (id) => {
+        this.calls.push(['posterImage', id])
+        if (id === 'missing') {
+          const err = new Error('背景不存在')
+          err.httpStatus = 404
+          throw err
+        }
+        return { body: Buffer.from([0x89, 0x50, 0x4e, 0x47]), contentType: 'image/png', cacheControl: 'public, max-age=86400' }
       },
       desktopInvite: async (name, o) => {
         this.calls.push(['invite', name, o])
@@ -174,8 +195,27 @@ test('管理页：邀请、撤销授权、配对码格式错误与未知接口',
     const shareInv = await s.call('GET', '/uumit-remote/api/share-invite', { headers: cookie })
     assert.equal(shareInv.status, 200)
     assert.equal(shareInv.json.data.code, 'ABC123')
-    assert.match(shareInv.json.data.invite_url, /invite_code=ABC123/)
+    assert.equal(shareInv.json.data.invite_url, 'https://m.uumit.com/join?code=ABC123', '邀请链接只保留邀请码')
+    assert.deepEqual(shareInv.json.data.qr, qrMatrix('https://m.uumit.com/join?code=ABC123'), '二维码同样编码短链接')
     assert.ok(agent.calls.some((c) => c[0] === 'userInvite'))
+    const backgrounds = await s.call('GET', '/uumit-remote/api/share-poster/backgrounds', { headers: cookie })
+    assert.equal(backgrounds.status, 200)
+    assert.equal(backgrounds.json.data.default_id, 'mountain')
+    assert.deepEqual(backgrounds.json.data.backgrounds.map((b) => b.id), ['mountain'], '过滤禁用与非法 id，且不下发 OSS 直连地址')
+    assert.equal(backgrounds.json.data.backgrounds[0].url, undefined)
+    const image = await s.call('GET', '/uumit-remote/api/share-poster/background/mountain', { headers: cookie })
+    assert.equal(image.status, 200)
+    assert.equal(image.headers['content-type'], 'image/png')
+    assert.match(image.headers['cache-control'], /max-age=3600/)
+    const imageCached = await s.call('GET', '/uumit-remote/api/share-poster/background/mountain', { headers: cookie })
+    assert.equal(imageCached.status, 200)
+    assert.equal(agent.calls.filter((c) => c[0] === 'posterImage').length, 1, '背景图短时缓存')
+    const badImage = await s.call('GET', '/uumit-remote/api/share-poster/background/bad%20id', { headers: cookie })
+    assert.equal(badImage.status, 422)
+    const missingImage = await s.call('GET', '/uumit-remote/api/share-poster/background/missing', { headers: cookie })
+    assert.equal(missingImage.status, 404)
+    const remoteBg = await s.call('GET', '/uumit-remote/api/share-poster/backgrounds', { headers: { ...cookie, 'x-uumit-dsh-remote': '1' } })
+    assert.equal(remoteBg.status, 403)
     const inv = await s.call('POST', '/uumit-remote/api/invites', { headers: write, body: '{"expires_in_days":7,"max_uses":2}' })
     assert.equal(inv.json.data.invite_url, 'https://uumit.com/address/invite?t=x')
     const badInv = await s.call('POST', '/uumit-remote/api/invites', { headers: write, body: '{"expires_in_days":0,"max_uses":2}' })
@@ -361,18 +401,68 @@ test('Agent 工具参数是对象根 JSON Schema（DSH tools.register 不接受�
   assert.equal(PARAMETERS.additionalProperties, false)
 })
 
-test('目录选择器门：旧选择器注销后才提供，避免两个后端并发注册', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-'))
+test('目录选择器：插件启用时动态切到网页浏览后端，卸载时恢复宿主 auto 选择器', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-takeover-'))
+  const created = []
+  const removed = []
+  const autoUpdates = []
   const events = {}
-  const provided = []
-  const state = { picker: { native: true } }
+  let cleanup = null
+  let autoDisabled = false
+  let pickerSvc = { capability: () => ({ kind: 'native' }) }
+  const autoEntry = {
+    options: { id: 'directory-picker', name: '@deepseek-ai/dsh-host-directory-picker-auto' },
+    get disabled() { return autoDisabled },
+    update: async (opts) => {
+      autoUpdates.push({ ...opts })
+      if ('disabled' in opts) {
+        autoDisabled = Boolean(opts.disabled)
+        pickerSvc = opts.disabled ? undefined : { capability: () => ({ kind: 'native' }) }
+      }
+    },
+  }
+  const entries = [autoEntry]
+  const loader = {
+    entries: () => entries.slice(),
+    resolve: (id) => entries.find((entry) => entry.options.id === id),
+    create: async (spec) => {
+      const id = 'dyn-' + (created.length + 1)
+      created.push(spec)
+      entries.push({
+        options: { id, name: spec.name },
+        disabled: false,
+        fiber: { await: async () => {}, dispose: async () => {} },
+      })
+      if (spec.name === '@deepseek-ai/dsh-host-directory-picker-browse') {
+        pickerSvc = { capability: () => ({ kind: 'browse' }) }
+      }
+      return id
+    },
+    remove: (id) => {
+      const index = entries.findIndex((entry) => entry.options.id === id)
+      if (index >= 0) {
+        entries.splice(index, 1)
+        removed.push(id)
+      }
+    },
+  }
   const ctx = {
     logger: () => ({ info() {}, warn() {} }),
     webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
-    connection: { authenticatedUrl: (b) => b, requestRejection: () => undefined },
-    get: (name) => (name === 'directoryPicker' ? state.picker : undefined),
-    provide: (name, value) => {
-      provided.push([name, value])
+    connection: { requestRejection: () => undefined },
+    get: (name) => {
+      if (name === 'loader') return loader
+      if (name === 'directoryPicker') return pickerSvc
+      return undefined
+    },
+    effect: (fn) => {
+      const result = fn()
+      if (result && typeof result.then === 'function') {
+        return result.then((dispose) => {
+          cleanup = dispose
+          return dispose
+        })
+      }
       return () => {}
     },
     on: (ev, fn) => {
@@ -382,126 +472,99 @@ test('目录选择器门：旧选择器注销后才提供，避免两个后端�
   }
   try {
     const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
-    assert.equal(provided.length, 0, '旧选择器还在时不开门')
-    // 别的选择器重新注册不算解除
-    for (const fn of events['internal/service'] ?? []) fn('directoryPicker', state.picker)
-    assert.equal(provided.length, 0)
-    state.picker = undefined
-    for (const fn of events['internal/service'] ?? []) fn('directoryPicker', undefined)
-    assert.deepEqual(provided.map(([name]) => name), ['uumitRemotePickerGate'])
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    assert.deepEqual(autoUpdates[0], { disabled: true })
+    assert.deepEqual(created, [
+      { name: '@deepseek-ai/dsh-host-directory-picker-browse' },
+      { name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' },
+    ])
+    const table = []
+    for (const fn of events['webserver/index-inject'] ?? []) fn(table)
+    assert.ok(table.some((row) => row.name === '__DSH_DIRECTORY_PICKER_BACKEND__' && row.value.kind === 'browse'))
+    assert.ok(table.some((row) => row.name === '__UUMIT_DIRECTORY_PICKER_RESTORE__' && row.value.kind === 'native'))
+    assert.equal(typeof cleanup, 'function')
+    await cleanup()
+    assert.deepEqual(autoUpdates.at(-1), { disabled: false })
+    assert.equal(removed.length, 2)
     stop()
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
 })
 
-test('目录选择器门：启动时没有旧选择器就直接提供', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-'))
-  const provided = []
+test('目录选择器：0.3 已有常驻 surface 时只挂浏览后端，不重复挂 surface', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-surface-existing-'))
+  const created = []
+  let cleanup = null
+  let pickerSvc = { capability: () => ({ kind: 'native' }) }
+  let autoDisabled = false
+  const autoEntry = {
+    options: { id: 'directory-picker', name: '@deepseek-ai/dsh-host-directory-picker-auto' },
+    get disabled() { return autoDisabled },
+    update: async (opts) => {
+      if ('disabled' in opts) {
+        autoDisabled = Boolean(opts.disabled)
+        pickerSvc = opts.disabled ? undefined : { capability: () => ({ kind: 'native' }) }
+      }
+    },
+  }
+  const entries = [
+    autoEntry,
+    {
+      options: { id: 'ui-directory-picker-browse', name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' },
+      disabled: false,
+    },
+  ]
+  const loader = {
+    entries: () => entries.slice(),
+    resolve: (id) => entries.find((entry) => entry.options.id === id),
+    create: async (spec) => {
+      const id = 'dyn-' + (created.length + 1)
+      created.push(spec)
+      entries.push({ options: { id, name: spec.name }, disabled: false, fiber: { await: async () => {}, dispose: async () => {} } })
+      if (spec.name === '@deepseek-ai/dsh-host-directory-picker-browse') {
+        pickerSvc = { capability: () => ({ kind: 'browse' }) }
+      }
+      return id
+    },
+    remove: () => {},
+  }
   const ctx = {
     logger: () => ({ info() {}, warn() {} }),
     webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
-    connection: { authenticatedUrl: (b) => b, requestRejection: () => undefined },
-    get: () => undefined,
-    provide: (name, value) => {
-      provided.push([name, value])
+    connection: { requestRejection: () => undefined },
+    get: (name) => (name === 'loader' ? loader : name === 'directoryPicker' ? pickerSvc : undefined),
+    effect: (fn) => {
+      const result = fn()
+      if (result && typeof result.then === 'function') {
+        return result.then((dispose) => {
+          cleanup = dispose
+          return dispose
+        })
+      }
       return () => {}
     },
-  }
-  try {
-    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
-    assert.deepEqual(provided.map(([name]) => name), ['uumitRemotePickerGate'])
-    stop()
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
-})
-
-test('目录选择器 surface：旧宿主按需挂载 browse surface，已有常驻 surface 时不重复挂载', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-surface-'))
-  const create = async () => {
-    const created = []
-    let awaited = 0
-    let removed = 0
-    let cleanup = null
-    const entry = {
-      options: { name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' },
-      fiber: { await: async () => { awaited++ }, dispose: async () => {} },
-    }
-    const loader = {
-      entries: () => [],
-      create: async (spec) => {
-        created.push(spec)
-        return 'surface-1'
-      },
-      resolve: (id) => (id === 'surface-1' ? entry : undefined),
-      remove: () => { removed++ },
-    }
-    const ctx = {
-      logger: () => ({ info() {}, warn() {} }),
-      webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
-      connection: { requestRejection: () => undefined },
-      get: (name) => (name === 'loader' ? loader : undefined),
-      provide: () => () => {},
-      effect: (fn) => {
-        const result = fn()
-        if (result && typeof result.then === 'function') {
-          return result.then((dispose) => {
-            cleanup = dispose
-            return dispose
-          })
-        }
-        return () => {}
-      },
-      on: () => () => {},
-    }
-    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    assert.deepEqual(created, [{ name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' }])
-    assert.equal(awaited, 1)
-    assert.equal(typeof cleanup, 'function')
-    await cleanup()
-    assert.equal(removed, 1)
-    stop()
-  }
-  try {
-    await create()
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
-
-  const dir2 = mkdtempSync(join(tmpdir(), 'uumit-picker-surface-existing-'))
-  let created = 0
-  const loader = {
-    entries: () => [{ disabled: false, options: { name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' } }],
-    create: async () => { created++; return 'nope' },
-  }
-  const ctx2 = {
-    logger: () => ({ info() {}, warn() {} }),
-    webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
-    connection: { requestRejection: () => undefined },
-    get: (name) => (name === 'loader' ? loader : undefined),
-    provide: () => () => {},
     on: () => () => {},
   }
   try {
-    const stop = plugin.apply(ctx2, { home: join(dir2, 'state'), apiBase: 'http://127.0.0.1:9' })
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    assert.equal(created, 0)
+    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    await new Promise((resolve) => setTimeout(resolve, 80))
+    assert.deepEqual(created, [{ name: '@deepseek-ai/dsh-host-directory-picker-browse' }])
+    assert.equal(typeof cleanup, 'function')
+    await cleanup()
     stop()
   } finally {
-    rmSync(dir2, { recursive: true, force: true })
+    rmSync(dir, { recursive: true, force: true })
   }
 })
 
-test('清单补丁：浏览后端用 inject 等门，不再用会随状态翻转的 !!js 守卫', () => {
+test('清单补丁：只插入插件条目，不再静态禁用目录选择器或挂浏览后端', () => {
   const yml = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
   assert.doesNotMatch(yml, /!!js/, '旧的服务探测守卫会在实时启用时误报 failed to import')
-  assert.match(yml, /id: uumit-directory-picker-browse\s+name: '@deepseek-ai\/dsh-host-directory-picker-browse'\s+inject: \[uumitRemotePickerGate\]/)
-  assert.match(yml, /- id: directory-picker\s+disabled: true/)
-  assert.doesNotMatch(yml, /uumit-directory-picker-browse-ui|@deepseek-ai\/dsh-client-ui-directory-picker-browse/, '0.3 已常驻 surface，不能再插入同名包')
+  assert.match(yml, /- insert:\s+- id: uumit-remote\s+name: 'dsh-uumit-remote'/)
+  assert.doesNotMatch(yml, /-\s+id:\s+directory-picker/)
+  assert.doesNotMatch(yml, /uumit-directory-picker-browse|@deepseek-ai\/dsh-host-directory-picker-browse|@deepseek-ai\/dsh-client-ui-directory-picker-browse/)
 })
-
 
 test('插件入口降级：缺少入口 URL 能力时不崩溃，返回兼容原因与 503 操作拒绝', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'uumit-plugin-degraded-'))

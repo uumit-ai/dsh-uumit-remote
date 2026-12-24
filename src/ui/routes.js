@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url'
 import { LOCAL_ONLY_PREFIX, REMOTE_MARKER_HEADER } from '../proxy/gate.js'
 import { describeError } from '../agent.js'
 import { localeFromAcceptLanguage, makeT } from '../i18n.js'
+import { qrMatrix } from '../share/qr.js'
+import { normalizePosterBackgrounds, posterBackgroundIdValid } from '../share/poster.js'
+import { simplifyInviteUrl } from '../share/invite.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const MAX_BODY_BYTES = 16 * 1024
@@ -164,6 +167,26 @@ function unauthorizedPage(locale) {
 export function createManagementHandler({ agent, connection, log = {}, locale: localeSource }) {
   const files = Object.fromEntries(Object.entries(STATIC).map(([p, [file, type]]) => [p, { body: readFileSync(file), type }]))
 
+  // 运营底图可能每张几百 KB；短时缓存避免每次打开分享弹窗都回源一遍上游。
+  const backgroundCache = new Map()
+  const BACKGROUND_CACHE_TTL_MS = 10 * 60 * 1000
+  const BACKGROUND_CACHE_MAX = 12
+  async function posterBackgroundImage(id) {
+    const now = Date.now()
+    const cached = backgroundCache.get(id)
+    if (cached && now - cached.at < BACKGROUND_CACHE_TTL_MS) return cached
+    const image = await agent.api.invitePosterBackgroundImage(id)
+    const body = image && image.body ? Buffer.from(image.body) : null
+    const contentType = String((image && image.contentType) || '').split(';')[0].trim().toLowerCase()
+    if (!body || !body.length || !contentType.startsWith('image/')) {
+      throw Object.assign(new Error('海报背景图不可用'), { httpStatus: 502 })
+    }
+    while (backgroundCache.size >= BACKGROUND_CACHE_MAX) backgroundCache.delete(backgroundCache.keys().next().value)
+    const entry = { body, contentType, at: now }
+    backgroundCache.set(id, entry)
+    return entry
+  }
+
   const actions = {
     'GET /api/status': async () => agent.status(),
     'POST /api/pair/start': async () => agent.startPairing(),
@@ -185,7 +208,20 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
       return agent.status()
     },
     'GET /api/management': async () => agent.api.desktopManagement(requireService(agent)),
-    'GET /api/share-invite': async () => agent.api.desktopUserInvite(),
+    'GET /api/share-invite': async () => {
+      const data = await agent.api.desktopUserInvite()
+      if (!data || typeof data !== 'object' || !data.invite_url) return data
+      // 海报、文案与复制按钮统一使用只带邀请码的短链接
+      const simpleUrl = simplifyInviteUrl(data.invite_url, data.code)
+      const invite = simpleUrl && simpleUrl !== data.invite_url ? { ...data, invite_url: simpleUrl } : data
+      try {
+        return { ...invite, qr: qrMatrix(String(invite.invite_url)) }
+      } catch (err) {
+        log.warn?.(`invite poster qr failed: ${err && err.message}`)
+        return invite
+      }
+    },
+    'GET /api/share-poster/backgrounds': async () => normalizePosterBackgrounds(await agent.api.invitePosterBackgrounds()),
     'POST /api/exposure': async (body) => {
       const name = requireService(agent)
       if (!TIERS.has(body.tier)) throw Object.assign(new Error('tier'), { status: 422, code: 'VALIDATION_FAILED' })
@@ -251,6 +287,33 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
       const f = files[sub]
       res.writeHead(200, { 'content-type': f.type, 'cache-control': 'no-store', 'content-security-policy': PAGE_CSP, 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer' })
       res.end(f.body)
+      return
+    }
+    const backgroundMatch = req.method === 'GET' ? /^\/api\/share-poster\/background\/([^/]+)$/.exec(sub) : null
+    if (backgroundMatch) {
+      let backgroundId = ''
+      try {
+        backgroundId = decodeURIComponent(backgroundMatch[1])
+      } catch {
+        return fail(res, 422, { error_code: 'VALIDATION_FAILED', message: 'background id', data: null })
+      }
+      if (!posterBackgroundIdValid(backgroundId)) {
+        return fail(res, 422, { error_code: 'VALIDATION_FAILED', message: 'background id', data: null })
+      }
+      try {
+        const image = await posterBackgroundImage(backgroundId)
+        res.writeHead(200, {
+          'content-type': image.contentType,
+          'content-length': String(image.body.length),
+          'cache-control': 'private, max-age=3600',
+          'x-content-type-options': 'nosniff',
+          'referrer-policy': 'no-referrer',
+        })
+        res.end(image.body)
+      } catch (err) {
+        log.warn?.(`management GET ${sub} failed: ${err && err.message}`)
+        return fail(res, apiStatus(err), describeError(err))
+      }
       return
     }
     const action = actions[`${req.method} ${sub}`]

@@ -1,6 +1,6 @@
 {
   "name": "dsh-uumit-remote",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "在手机或其他电脑上远程打开这台 DeepSeek Harness，支持扫码配对、授权访问和邀请分享。",
   "keywords": [
     "deepseek-harness",

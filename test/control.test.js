@@ -19,7 +19,7 @@ function fakePlatform(handler) {
       calls.push(call)
       const out = handler(call, calls.length)
       res.writeHead(out.status || 200, { 'content-type': 'application/json', ...(out.headers || {}) })
-      res.end(typeof out.body === 'string' ? out.body : JSON.stringify(out.body))
+      res.end(Buffer.isBuffer(out.body) ? out.body : typeof out.body === 'string' ? out.body : JSON.stringify(out.body))
     })
   })
   return new Promise((resolve) =>
@@ -104,6 +104,44 @@ test('接口：主人自己的注册邀请使用设备鉴权 GET /desktop/invite
     assert.equal(p.calls[0].method, 'GET')
     assert.equal(p.calls[0].url, '/api/v1/agent-address/connector/desktop/invite')
     assert.equal(p.calls[0].headers.authorization, 'Device dvc_x')
+    api.close()
+  } finally {
+    p.close()
+  }
+})
+
+test('接口：海报背景库与背景图走公开接口，背景图返回二进制且非法 id 不发请求', async () => {
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  const p = await fakePlatform((c) => {
+    if (c.url === '/api/v1/invite/poster/backgrounds') {
+      return ok({ default_id: 'mountain', backgrounds: [{ id: 'mountain', url: 'https://oss.example/m.jpg', enabled: true }] })
+    }
+    if (c.url === '/api/v1/invite/poster/background/mountain') {
+      return { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' }, body: png }
+    }
+    return { status: 502, body: 'boom' }
+  })
+  try {
+    const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+    const list = await api.invitePosterBackgrounds()
+    assert.equal(list.default_id, 'mountain')
+    assert.equal(p.calls[0].url, '/api/v1/invite/poster/backgrounds')
+    assert.equal(p.calls[0].headers.authorization, undefined, '公开接口不带设备鉴权')
+    const image = await api.invitePosterBackgroundImage('mountain')
+    assert.ok(Buffer.isBuffer(image.body))
+    assert.deepEqual(image.body, png)
+    assert.equal(image.contentType, 'image/png')
+    assert.equal(image.cacheControl, 'public, max-age=86400')
+    assert.equal(p.calls[1].url, '/api/v1/invite/poster/background/mountain')
+    assert.equal(p.calls[1].headers.accept, 'image/*')
+    const bad = await api.invitePosterBackgroundImage('../secret').catch((e) => e)
+    assert.ok(bad instanceof APIError)
+    assert.equal(bad.httpStatus, 422)
+    assert.equal(p.calls.length, 2, '非法 id 不应发出上游请求')
+    const missing = await api.invitePosterBackgroundImage('missing').catch((e) => e)
+    assert.ok(missing instanceof APIError)
+    assert.equal(missing.httpStatus, 502)
+    assert.equal(p.calls.length, 3, '背景接口失败不重试，快速回退内置海报')
     api.close()
   } finally {
     p.close()

@@ -1,24 +1,10 @@
 # UUMit 远程访问（纯插件）：DSH 进程内连上 UUMit 通道，把 DSH 自己的网页开放给主人和被授权的人。
 # 本机管理页：<dsh web 地址>/uumit-remote/
-# 目录选择器固定为网页内浏览：远程访问者选目录时不在主人屏幕弹出原生对话框。
+# 目录选择器切换由插件宿主在启用期间动态完成，不在补丁里静态禁用 directory-picker，
+# 这样插件行被禁用时，宿主默认的原生/auto 选择器会自动恢复。
 # 条目 id 与 UUMit 客户端接管覆盖层相同，两者同时存在时按 id 合并为一份，不会重复加载。
-- id: directory-picker
-  disabled: true
 - insert:
     - id: uumit-remote
       name: 'dsh-uumit-remote'
       config:
         autoConnect: true
-    # 浏览后端不直接启动：它 inject 的 uumitRemotePickerGate 由 uumit-remote 提供，
-    # 而 uumit-remote 要等上面那行停掉的原生/auto 选择器真正注销后才提供。
-    # 插件管理器就地启用（HMR）时，禁用旧选择器的卸载是异步的；直接插入会与仍在注册的
-    # directoryPicker 撞 “service has been registered”，整次安装失败并回滚。
-    # 用条目上的 inject 等待是确定性的：旧服务一注销，它自己就会加载。
-    - id: uumit-directory-picker-browse
-      name: '@deepseek-ai/dsh-host-directory-picker-browse'
-      inject: [uumitRemotePickerGate]
-    # 浏览器端 surface 不再写死在这里：
-    # - DSH 0.3 的 web-app 补丁已始终加载 ui-directory-picker-browse / native，
-    #   插件 client.js 会把工作区目录流槽位接到网页内浏览工厂；
-    # - DSH 0.2 没有常驻 surface 行，由插件宿主在旧 directoryPicker 注销后按需挂载。
-    # 这样避免 0.3 下同名包出现两个活动 Loader 源导致 client-modules 冲突。

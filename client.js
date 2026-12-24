@@ -210,9 +210,37 @@ window.__ModuleLoader__.load({
         'host.current': '当前 DSH',
         'unavailable': '当前 DSH 环境无法运行远程访问插件，请更新插件后重试。',
         'share.noLink': '没有拿到邀请链接，请稍后再试。',
+        'share.qrMissing': '邀请链接已拿到，但海报二维码没有生成。请重启 DSH 或重新加载插件后重试。',
         'share.noClipboard': '当前环境不支持自动复制，请打开 UUMit 邀请页。',
         'share.copied': '已经复制邀请链接，快发送给您的好友吧',
         'share.copyFailed': '复制失败，请打开 UUMit 邀请页重试。',
+        'share.title': '邀请分享',
+        'share.subtitle': '保存带二维码的海报发给好友，或直接复制邀请链接',
+        'share.close': '关闭分享弹窗',
+        'share.generating': '正在生成海报…',
+        'share.posterFailed': '海报生成失败，请稍后重试',
+        'share.retry': '重试',
+        'share.posterAlt': '邀请海报',
+        'share.posterStyles': '海报样式',
+        'share.posterFormat': '1080 × 1140 PNG',
+        'share.inviteLink': '邀请链接',
+        'share.rewardLine': '好友完成注册，双方都可以获得奖励！',
+        'share.rewardNote': '奖励以当前活动规则为准，链接已带你的邀请码',
+        'share.savePoster': '保存海报',
+        'share.savedPoster': '已保存',
+        'share.posterSaved': '邀请海报已保存',
+        'share.copyLink': '复制邀请链接',
+        'share.linkCopied': '邀请链接已复制',
+        'share.copyText': '复制邀请文案（含插件介绍）',
+        'share.textCopied': '邀请文案已复制',
+        'share.posterBrandTag': 'AI 能力网络',
+        'share.posterInviteFrom': '来自 DSH 远程访问的邀请',
+        'share.posterHeadline': '加入 UUMit',
+        'share.posterHeadlineHighlight': '开启你的AI时代赚钱之旅',
+        'share.posterCodeLabel': '邀请码',
+        'promo.client': '下载 UUMit 客户端，一键发布本机应用到公网，自定义专属个性化网址！',
+        'promo.cta': '立即下载',
+        'promo.close': '关闭推广',
         'invite.head': '邀请你加入 UUMit，一起用 DeepSeek Harness 远程访问插件，在手机或其他电脑上打开电脑里的 DSH。',
         'invite.withReward': '用我的专属链接注册并连上电脑，可得 {amount} UT：{url}',
         'invite.plain': '用我的专属链接注册：{url}',
@@ -415,9 +443,37 @@ window.__ModuleLoader__.load({
         'host.current': 'Current DSH',
         'unavailable': 'This DSH environment cannot run the remote access plugin. Update the plugin and try again.',
         'share.noLink': 'No invite link was returned. Try again later.',
+        'share.qrMissing': 'The invite link is ready, but the poster QR code is missing. Restart DSH or reload the plugin and try again.',
         'share.noClipboard': 'This environment does not support automatic copying. Open the UUMit invite page.',
         'share.copied': 'Invite link copied. Send it to your friend!',
         'share.copyFailed': 'Copy failed. Open the UUMit invite page and try again.',
+        'share.title': 'Invite & share',
+        'share.subtitle': 'Save a poster with a QR code for friends, or copy the invite link',
+        'share.close': 'Close share dialog',
+        'share.generating': 'Generating poster…',
+        'share.posterFailed': 'Could not generate the poster. Please try again.',
+        'share.retry': 'Try again',
+        'share.posterAlt': 'Invite poster',
+        'share.posterStyles': 'Poster style',
+        'share.posterFormat': '1080 × 1140 PNG',
+        'share.inviteLink': 'Invite link',
+        'share.rewardLine': 'Both you and your friend get a reward once they complete sign-up!',
+        'share.rewardNote': 'Rewards follow the current campaign rules; the link includes your invite code',
+        'share.savePoster': 'Save poster',
+        'share.savedPoster': 'Saved',
+        'share.posterSaved': 'Invite poster saved',
+        'share.copyLink': 'Copy invite link',
+        'share.linkCopied': 'Invite link copied',
+        'share.copyText': 'Copy invite message (with plugin intro)',
+        'share.textCopied': 'Invite message copied',
+        'share.posterBrandTag': 'AI Capability Network',
+        'share.posterInviteFrom': 'An invitation from DSH Remote Access',
+        'share.posterHeadline': 'Join UUMit',
+        'share.posterHeadlineHighlight': 'Begin your AI-era earning journey',
+        'share.posterCodeLabel': 'Invite code',
+        'promo.client': 'Download the UUMit client to publish local apps to the public web in one click and claim your unique personalized URL.',
+        'promo.cta': 'Download now',
+        'promo.close': 'Dismiss promotion',
         'invite.head': 'Join me on UUMit to use the DeepSeek Harness remote access plugin and open my computer\'s DSH from a phone or another computer.',
         'invite.withReward': 'Sign up with my invite link and connect your computer to get {amount} UT: {url}',
         'invite.plain': 'Sign up with my invite link: {url}',
@@ -527,8 +583,8 @@ window.__ModuleLoader__.load({
       return 'zh-CN'
     }
 
-    var LIGHT = '--urm-line:#e6eaf0;--urm-card:#fbfcfe;--urm-surface:var(--dsw-alias-bg-layer-2,#fff);--urm-accent:#2563eb;--urm-accent-fill:#2563eb;--urm-accent-soft:#eff5ff;--urm-accent-line:#c7d9fd;--urm-title:#1e3a8a;--urm-ok:#16a34a;--urm-ok-soft:#e7f7ed;--urm-warn:#b45309;--urm-warn-soft:#fff6e5;--urm-bad:#dc2626;--urm-bad-fill:#dc2626;--urm-bad-soft:#fff5f5;--urm-bad-line:#fad4d4;--urm-hover:rgba(15,23,42,.04);--urm-radio-dot:#fff'
-    var DARK = '--urm-line:rgba(255,255,255,.1);--urm-card:rgba(255,255,255,.03);--urm-accent:#60a5fa;--urm-accent-fill:#3b82f6;--urm-accent-soft:rgba(96,165,250,.12);--urm-accent-line:rgba(96,165,250,.45);--urm-title:#93c5fd;--urm-ok:#4ade80;--urm-ok-soft:rgba(74,222,128,.12);--urm-warn:#fbbf24;--urm-warn-soft:rgba(251,191,36,.1);--urm-bad:#f87171;--urm-bad-fill:#ef4444;--urm-bad-soft:rgba(248,113,113,.07);--urm-bad-line:rgba(248,113,113,.3);--urm-hover:rgba(255,255,255,.06);--urm-radio-dot:var(--dsw-alias-bg-layer-2,#1b1f27)'
+    var LIGHT = '--urm-line:#e6eaf0;--urm-card:#fbfcfe;--urm-surface:var(--dsw-alias-bg-layer-2,#fff);--urm-accent:#2563eb;--urm-accent-fill:#2563eb;--urm-accent-soft:#eff5ff;--urm-accent-line:#c7d9fd;--urm-title:#1e3a8a;--urm-ok:#16a34a;--urm-ok-soft:#e7f7ed;--urm-warn:#b45309;--urm-warn-soft:#fff6e5;--urm-bad:#dc2626;--urm-bad-fill:#dc2626;--urm-bad-soft:#fff5f5;--urm-bad-line:#fad4d4;--urm-hover:rgba(15,23,42,.04);--urm-radio-dot:#fff;--urm-dialog-bg:#fff'
+    var DARK = '--urm-line:rgba(255,255,255,.1);--urm-card:rgba(255,255,255,.03);--urm-accent:#60a5fa;--urm-accent-fill:#3b82f6;--urm-accent-soft:rgba(96,165,250,.12);--urm-accent-line:rgba(96,165,250,.45);--urm-title:#93c5fd;--urm-ok:#4ade80;--urm-ok-soft:rgba(74,222,128,.12);--urm-warn:#fbbf24;--urm-warn-soft:rgba(251,191,36,.1);--urm-bad:#f87171;--urm-bad-fill:#ef4444;--urm-bad-soft:rgba(248,113,113,.07);--urm-bad-line:rgba(248,113,113,.3);--urm-hover:rgba(255,255,255,.06);--urm-radio-dot:var(--dsw-alias-bg-layer-2,#1b1f27);--urm-dialog-bg:#1b1f27'
 
     var CSS = [
       // 颜色变量：文字沿用 DSH 的语义变量；品牌蓝、状态色是 UUMit 自己的，深色模式跟随 DSH 的 body[data-ds-dark-theme]
@@ -605,6 +661,18 @@ window.__ModuleLoader__.load({
       '.urm .urm-mini-row .urm-link{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal}',
       '.urm .urm-mini-row .urm-btn{height:28px;width:28px;padding:0;background-color:transparent;border-color:transparent}',
       '.urm .urm-refresh-btn{height:34px;padding:0 14px;border-radius:10px;font-weight:500}',
+      '.urm .urm-promo{display:flex;align-items:center;gap:8px;margin-top:14px;padding:8px 8px 8px 14px;border:1px solid rgba(255,105,0,.22);border-radius:12px;background:linear-gradient(90deg,rgba(255,105,0,.09),rgba(255,105,0,.02));color:var(--urm-fg);transition:border-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-promo:hover{border-color:rgba(255,105,0,.45);box-shadow:0 2px 10px rgba(255,105,0,.10)}',
+      '.urm .urm-promo-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:var(--urm-fg);text-decoration:none}',
+      '.urm .urm-promo-link:focus-visible,.urm .urm-promo-close:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
+      '.urm .urm-promo-close{flex:none;width:26px;height:26px;padding:0;border:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--urm-muted);cursor:pointer;transition:background-color 120ms ease,color 120ms ease}',
+      '.urm .urm-promo-close:hover{background:var(--urm-hover);color:var(--urm-fg)}',
+      'body[data-ds-dark-theme] .urm .urm-promo{background:linear-gradient(90deg,rgba(255,138,61,.12),rgba(255,138,61,.03));border-color:rgba(255,138,61,.26)}',
+      '.urm .urm-promo-icon{flex:none;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff9a52,#ff6900);color:#fff;box-shadow:0 4px 10px rgba(255,105,0,.22)}',
+      '.urm .urm-promo-text{flex:1;min-width:0;font-size:12.5px;line-height:18px;color:var(--urm-fg)}',
+      '.urm .urm-promo-cta{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:600;color:#c2410c;white-space:nowrap}',
+      'body[data-ds-dark-theme] .urm .urm-promo-cta{color:#fdba74}',
+      '@media (max-width:520px){.urm .urm-promo{align-items:flex-start}.urm .urm-promo-link{flex-wrap:wrap}.urm .urm-promo-cta{margin-left:36px}}',
       '.urm .urm-actions-section{margin-top:20px}',
       '.urm .urm-section-title{margin:0 0 10px;font-size:15px;font-weight:600;line-height:22px;color:var(--urm-fg)}',
       '.urm .urm-actions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
@@ -727,6 +795,72 @@ window.__ModuleLoader__.load({
       '@media (max-width:720px){.urm .urm-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
       '@media (max-width:520px){.urm-head{padding:20px 18px 14px}.urm-body{padding:0 18px 18px}.urm-standalone{margin:0;border-radius:0;padding:24px 16px}.urm .urm-actions-grid{grid-template-columns:1fr}.urm .urm-foot{flex-direction:column;align-items:flex-start;margin:20px -18px 0;padding:14px 18px 0}}',
       '.urm-standalone .urm-foot{margin:20px 0 0;padding:14px 0 0}',
+      // 邀请分享海报弹窗
+      '.urm-share-overlay{z-index:1001}',
+      '.urm.urm-share-box{width:700px;outline:none;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow:auto;padding:22px 24px 24px;border-radius:20px;background:var(--urm-dialog-bg,#fff);border:1px solid var(--urm-line);box-shadow:var(--dsw-shadow-lv3,0 24px 64px rgba(15,23,42,.28));color:var(--urm-fg);box-sizing:border-box}',
+      '.urm .urm-share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}',
+      '.urm .urm-share-head h2{margin:0;font-size:17px;font-weight:600;line-height:24px;letter-spacing:-.01em;color:var(--urm-fg)}',
+      '.urm .urm-share-head p{margin:3px 0 0;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
+      '.urm .urm-share-close{flex:none;width:30px;height:30px;margin:-2px -4px 0 0;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:transparent;color:var(--urm-muted);cursor:pointer}',
+      '.urm .urm-share-close:hover{background:var(--urm-hover);color:var(--urm-fg)}',
+      '.urm .urm-share-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}',
+      '.urm .urm-share-poster{min-width:0}',
+      '.urm .urm-poster-frame{width:100%;border-radius:16px;overflow:hidden;background:#0b0d11;line-height:0;box-shadow:0 18px 42px rgba(15,23,42,.26),0 0 0 1px rgba(15,23,42,.06)}',
+      '.urm .urm-poster-frame canvas{display:block;width:100%;height:auto}',
+      '.urm .urm-share-styles{margin-top:13px}',
+      '.urm .urm-share-styles-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}',
+      '.urm .urm-share-styles-title{font-size:12px;font-weight:600;line-height:17px;color:var(--urm-fg)}',
+      '.urm .urm-share-styles-meta{font-size:10.5px;line-height:15px;color:var(--urm-faint);font-variant-numeric:tabular-nums}',
+      '.urm .urm-share-style-row{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;margin:-2px -2px 0}',
+      '.urm .urm-share-style{position:relative;flex:none;width:43px;height:64px;padding:0;border:1.5px solid var(--urm-line);border-radius:9px;overflow:hidden;background:var(--urm-surface);cursor:pointer;transition:border-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-share-style:hover{border-color:var(--urm-accent-line)}',
+      '.urm .urm-share-style[aria-pressed=true]{border-color:var(--urm-accent);box-shadow:0 0 0 2px var(--urm-accent-soft)}',
+      '.urm .urm-share-style img{display:block;width:100%;height:100%;object-fit:cover}',
+      '.urm .urm-share-style-check{position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--urm-accent-fill);color:#fff;display:none;align-items:center;justify-content:center}',
+      '.urm .urm-share-style[aria-pressed=true] .urm-share-style-check{display:inline-flex}',
+      '.urm .urm-share-side{display:flex;flex-direction:column;gap:14px;min-width:0}',
+      '.urm .urm-share-reward{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,105,0,.07);border:1px solid rgba(255,105,0,.20)}',
+      'body[data-ds-dark-theme] .urm .urm-share-reward{background:rgba(255,138,61,.10);border-color:rgba(255,138,61,.24)}',
+      '.urm .urm-share-reward-icon{flex:none;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#ff9a52,#ff6900);box-shadow:0 4px 10px rgba(255,105,0,.24)}',
+      '.urm .urm-share-reward-title{font-size:12.5px;font-weight:600;line-height:19px;color:var(--urm-fg)}',
+      '.urm .urm-share-reward-title em{font-style:normal;color:#c2410c;font-variant-numeric:tabular-nums}',
+      'body[data-ds-dark-theme] .urm .urm-share-reward-title em{color:#fdba74}',
+      '.urm .urm-share-reward-sub{margin-top:2px;font-size:11.5px;line-height:17px;color:var(--urm-muted)}',
+      '.urm .urm-share-field-label{display:block;margin-bottom:6px;font-size:12px;font-weight:600;line-height:17px;color:var(--urm-fg)}',
+      '.urm .urm-share-linkbox{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px 8px 11px;border:1px solid var(--urm-line);border-radius:11px;background:var(--urm-surface)}',
+      '.urm .urm-share-linkbox svg{flex:none;color:var(--urm-faint)}',
+      '.urm .urm-share-link{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal;font:500 12px/19px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--urm-fg);text-decoration:none}',
+      '.urm .urm-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}',
+      '.urm .urm-share-btn{height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--urm-line);border-radius:11px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,transform 80ms ease,filter 120ms ease}',
+      '.urm .urm-share-btn:hover:not(:disabled){border-color:var(--urm-accent-line);background-image:linear-gradient(var(--urm-hover),var(--urm-hover))}',
+      '.urm .urm-share-btn:active:not(:disabled){transform:translateY(1px)}',
+      '.urm .urm-share-btn.primary{background:var(--urm-accent-fill);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.18)}',
+      'body[data-ds-dark-theme] .urm .urm-share-btn.primary{box-shadow:0 6px 14px rgba(59,130,246,.22)}',
+      '.urm .urm-share-btn.primary:hover:not(:disabled){background-image:none;filter:brightness(.94);border-color:transparent}',
+      '.urm .urm-share-btn.ok{color:var(--urm-ok);border-color:rgba(22,163,74,.34)}',
+      '.urm .urm-share-btn.primary.ok{color:#fff}',
+      '.urm .urm-share-btn:disabled{opacity:.55;cursor:default}',
+      '.urm .urm-share-textbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:1px 0;border:none;background:transparent;color:var(--urm-accent);font:inherit;font-size:12px;font-weight:500;line-height:18px;cursor:pointer;text-align:left}',
+      '.urm .urm-share-textbtn:hover{text-decoration:underline;text-underline-offset:3px}',
+      '.urm .urm-share-textbtn.ok{color:var(--urm-ok)}',
+      '.urm .urm-share-notice{position:fixed;left:50%;bottom:28px;z-index:1002;max-width:calc(100vw - 40px);padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.92);color:#fff;font-size:12.5px;line-height:18px;font-weight:500;box-shadow:0 10px 24px rgba(15,23,42,.25);opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity 180ms ease,transform 180ms ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.urm .urm-share-notice.show{opacity:1;transform:translate(-50%,0)}',
+      '.urm .urm-share-notice.bad{background:var(--urm-bad-fill,#dc2626)}',
+      '.urm .urm-share-loading{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}',
+      '.urm .urm-share-skeleton{border-radius:16px;background:var(--urm-hover);border:1px solid var(--urm-line);min-height:264px}',
+      '.urm .urm-share-loading-side{display:flex;flex-direction:column;gap:12px}',
+      '.urm .urm-share-loading-line{height:14px;border-radius:7px;background:var(--urm-hover)}',
+      '.urm .urm-share-loading-line.w60{width:60%}',
+      '.urm .urm-share-loading-line.w80{width:80%}',
+      '.urm .urm-share-loading-status{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12.5px;color:var(--urm-muted)}',
+      '.urm .urm-share-spinner{width:14px;height:14px;border:2px solid var(--urm-line);border-top-color:var(--urm-accent);border-radius:50%;animation:urm-share-spin .8s linear infinite}',
+      '@keyframes urm-share-spin{to{transform:rotate(360deg)}}',
+      '.urm .urm-share-error{padding:20px 16px;border:1px dashed var(--urm-line);border-radius:14px;text-align:center;font-size:13px;line-height:20px;color:var(--urm-muted)}',
+      '.urm .urm-share-error p{margin:0 0 10px;color:var(--urm-fg)}',
+      '.urm .urm-share-error .urm-row{justify-content:center}',
+      '.urm .urm-share-box :focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
+      '.urm .urm-share-close,.urm .urm-share-style-check{corner-shape:round}',
+      '@media (max-width:640px){.urm.urm-share-box{padding:18px}.urm .urm-share-grid,.urm .urm-share-loading{grid-template-columns:1fr;gap:16px}.urm .urm-share-poster{max-width:240px;width:100%;margin:0 auto}}',
     ].join('\n')
 
     function ensureStyle() {
@@ -787,6 +921,12 @@ window.__ModuleLoader__.load({
       users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'],
       help: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.9.7-1.7 1.2-1.7 2.7', 'M12 17.2h.01'],
       info: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M12 11v5', 'M12 7.5h.01'],
+      close: ['M6 6l12 12', 'M18 6 6 18'],
+      download: ['M12 4v11', 'M7.5 10.5 12 15l4.5-4.5', 'M4.5 19.5h15'],
+      link: ['M9.5 14.5l5-5', 'M11.5 7.5l1.8-1.8a3.5 3.5 0 0 1 5 5l-1.8 1.8', 'M12.5 16.5l-1.8 1.8a3.5 3.5 0 0 1-5-5l1.8-1.8'],
+      text: ['M5 7h14', 'M5 12h14', 'M5 17h8'],
+      gift: ['M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9Z', 'M3 5.5h18V9H3z', 'M12 5.5V20', 'M12 5.5C10.5 2.5 6.5 3.2 8.2 5.5', 'M12 5.5c1.5-3 5.5-2.3 3.8 0'],
+      check: ['M5 12.5l4.2 4.2L19 7'],
     }
 
     function icon(name, size, cls) {
@@ -1085,6 +1225,210 @@ window.__ModuleLoader__.load({
       return head + tOr(t, 'invite.plain', { url: url })
     }
 
+    // --- 邀请分享海报：Canvas 绘制，版式对齐 Web3.0 InvitePosterDialog（1080×1140） ---
+    var POSTER_WIDTH = 1080
+    var POSTER_HEIGHT = 1140
+    var POSTER_PADDING = 96
+    var POSTER_CONTENT_WIDTH = POSTER_WIDTH - POSTER_PADDING * 2
+    var POSTER_FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif'
+    var POSTER_QR_SIZE = 320
+    var POSTER_QR_PADDING = 16
+    var POSTER_QR_BOX_X = POSTER_WIDTH - POSTER_PADDING - (POSTER_QR_SIZE + POSTER_QR_PADDING * 2)
+    var POSTER_QR_BOX_Y = POSTER_HEIGHT - POSTER_PADDING - (POSTER_QR_SIZE + POSTER_QR_PADDING * 2)
+    var POSTER_COLORS = {
+      bgTop: '#0B0D11',
+      bgBottom: '#17110D',
+      brand: '#FF6900',
+      warm: '#FFB27A',
+      white: '#FFFFFF',
+      divider: 'rgba(255,255,255,0.08)',
+    }
+
+    function posterRoundedRect(ctx, x, y, width, height, radius) {
+      var r = Math.min(radius, width / 2, height / 2)
+      ctx.beginPath()
+      ctx.moveTo(x + r, y)
+      ctx.lineTo(x + width - r, y)
+      ctx.quadraticCurveTo(x + width, y, x + width, y + r)
+      ctx.lineTo(x + width, y + height - r)
+      ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height)
+      ctx.lineTo(x + r, y + height)
+      ctx.quadraticCurveTo(x, y + height, x, y + height - r)
+      ctx.lineTo(x, y + r)
+      ctx.quadraticCurveTo(x, y, x + r, y)
+      ctx.closePath()
+    }
+
+    function posterFitFont(ctx, text, maxWidth, startSize, minSize, weight) {
+      var size = startSize
+      var w = weight || '700'
+      ctx.font = w + ' ' + size + 'px ' + POSTER_FONT
+      while (size > minSize && ctx.measureText(text).width > maxWidth) {
+        size -= 2
+        ctx.font = w + ' ' + size + 'px ' + POSTER_FONT
+      }
+      return size
+    }
+
+    function posterPaintBackground(ctx, image, background) {
+      if (image) {
+        // 等比裁切铺满
+        var scale = Math.max(POSTER_WIDTH / image.width, POSTER_HEIGHT / image.height)
+        var drawWidth = image.width * scale
+        var drawHeight = image.height * scale
+        ctx.drawImage(image, (POSTER_WIDTH - drawWidth) / 2, (POSTER_HEIGHT - drawHeight) / 2, drawWidth, drawHeight)
+      } else {
+        var gradient = ctx.createLinearGradient(0, 0, 0, POSTER_HEIGHT)
+        gradient.addColorStop(0, POSTER_COLORS.bgTop)
+        gradient.addColorStop(1, POSTER_COLORS.bgBottom)
+        ctx.fillStyle = gradient
+        ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT)
+        var glow = ctx.createRadialGradient(920, 220, 0, 920, 220, 360)
+        glow.addColorStop(0, 'rgba(255,105,0,0.20)')
+        glow.addColorStop(1, 'rgba(255,105,0,0)')
+        ctx.fillStyle = glow
+        ctx.fillRect(0, 0, POSTER_WIDTH, 700)
+      }
+      var scrim = background && typeof background.scrim === 'number' ? background.scrim : 0
+      if (scrim > 0) {
+        ctx.fillStyle = 'rgba(0,0,0,' + scrim + ')'
+        ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT)
+      }
+    }
+
+    /** 文字区柔光：深色底图压暗、浅色底图提亮，不出现卡片边界。 */
+    function posterPaintTextGlow(ctx, background) {
+      var light = !!(background && background.glow === 'light')
+      var rgb = light ? '255,255,255' : '0,0,0'
+      var strength = 0.62
+      var side = ctx.createLinearGradient(0, 0, POSTER_WIDTH * 0.62, POSTER_HEIGHT * 0.7)
+      side.addColorStop(0, 'rgba(' + rgb + ',' + strength + ')')
+      side.addColorStop(0.42, 'rgba(' + rgb + ',' + (strength * 0.5) + ')')
+      side.addColorStop(1, 'rgba(' + rgb + ',0)')
+      ctx.fillStyle = side
+      ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT)
+      var spot = ctx.createRadialGradient(360, 860, 0, 360, 860, 420)
+      spot.addColorStop(0, 'rgba(' + rgb + ',' + (strength * 0.85) + ')')
+      spot.addColorStop(1, 'rgba(' + rgb + ',0)')
+      ctx.fillStyle = spot
+      ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT)
+    }
+
+    function posterDrawQr(ctx, qr, x, y, size) {
+      var sizeN = qr.size
+      var cell = Math.floor(size / sizeN)
+      if (cell < 1) return
+      var offset = (size - cell * sizeN) / 2
+      ctx.fillStyle = '#0B1116'
+      for (var row = 0; row < sizeN; row += 1) {
+        var line = qr.rows[row]
+        for (var col = 0; col < sizeN; col += 1) {
+          if (line.charAt(col) === '1') ctx.fillRect(x + offset + col * cell, y + offset + row * cell, cell, cell)
+        }
+      }
+    }
+
+    /**
+     * 把邀请海报画到 canvas 上。
+     * @param {HTMLCanvasElement} canvas
+     * @param {{invite: object, qr: {size: number, rows: string[]}, background: object|null, backgroundImage: HTMLImageElement|null, labels: object, useConfigCopy: boolean}} options
+     */
+    function paintSharePoster(canvas, options) {
+      var ctx = canvas.getContext('2d')
+      if (!ctx) throw new Error('canvas_unavailable')
+      canvas.width = POSTER_WIDTH
+      canvas.height = POSTER_HEIGHT
+      var background = options.background || null
+      var labels = options.labels || {}
+      var invite = options.invite || {}
+      var code = String(invite.code || '').trim().toUpperCase()
+
+      posterPaintBackground(ctx, options.backgroundImage || null, background)
+      posterPaintTextGlow(ctx, background)
+
+      var textColor = (background && background.text_color) || POSTER_COLORS.white
+      var subColor = (background && background.sub_color) || POSTER_COLORS.warm
+      var accentColor = (background && background.accent_color) || POSTER_COLORS.brand
+
+      // 品牌栏
+      ctx.fillStyle = POSTER_COLORS.brand
+      ctx.beginPath()
+      ctx.arc(POSTER_PADDING + 17, 111, 17, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = textColor
+      ctx.font = '700 52px ' + POSTER_FONT
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'middle'
+      ctx.fillText('UUMit', POSTER_PADDING + 52, 113)
+      ctx.globalAlpha = 0.66
+      ctx.font = '400 28px ' + POSTER_FONT
+      ctx.textAlign = 'right'
+      ctx.fillText(labels.brandTag || '', POSTER_WIDTH - POSTER_PADDING, 113)
+      ctx.globalAlpha = 1
+      ctx.fillStyle = POSTER_COLORS.divider
+      ctx.fillRect(POSTER_PADDING, 190, POSTER_CONTENT_WIDTH, 2)
+
+      // 邀请来源与主标题
+      ctx.textAlign = 'left'
+      ctx.textBaseline = 'alphabetic'
+      if (labels.inviteFrom) {
+        ctx.fillStyle = subColor
+        posterFitFont(ctx, labels.inviteFrom, POSTER_CONTENT_WIDTH, 46, 28, '400')
+        ctx.fillText(labels.inviteFrom, POSTER_PADDING, 300)
+      }
+      var hasConfigCopy = options.useConfigCopy && background
+      var line1 = hasConfigCopy ? (background.line1 || labels.headline) : labels.headline
+      var line2 = hasConfigCopy ? (background.line2 || '') : labels.headlineHighlight
+      var sub = hasConfigCopy ? (background.sub || '') : ''
+      ctx.fillStyle = textColor
+      var size1 = posterFitFont(ctx, line1 || '', POSTER_CONTENT_WIDTH, 98, 46, '700')
+      ctx.fillText(line1 || '', POSTER_PADDING, 420)
+      if (line2) {
+        var size2 = posterFitFont(ctx, line2, POSTER_CONTENT_WIDTH, 98, 46, '700')
+        ctx.fillText(line2, POSTER_PADDING, 420 + Math.max(size1, size2) * 1.16)
+      }
+      if (sub) {
+        ctx.fillStyle = subColor
+        posterFitFont(ctx, sub, POSTER_CONTENT_WIDTH, 54, 32, '600')
+        ctx.fillText(sub, POSTER_PADDING, 660)
+      }
+
+      // 邀请码卡片（二维码左侧）
+      var codeBoxW = Math.min(400, POSTER_QR_BOX_X - POSTER_PADDING - 32)
+      var codeBoxH = 132
+      var codeBoxX = POSTER_QR_BOX_X - 32 - codeBoxW
+      var codeBoxY = POSTER_QR_BOX_Y + (POSTER_QR_SIZE + POSTER_QR_PADDING * 2 - codeBoxH) / 2
+      ctx.fillStyle = 'rgba(0,0,0,0.34)'
+      posterRoundedRect(ctx, codeBoxX, codeBoxY, codeBoxW, codeBoxH, 18)
+      ctx.fill()
+      ctx.textAlign = 'left'
+      ctx.globalAlpha = 0.72
+      ctx.fillStyle = textColor
+      ctx.font = '400 26px ' + POSTER_FONT
+      ctx.fillText(labels.codeLabel || '', codeBoxX + 24, codeBoxY + 44)
+      ctx.globalAlpha = 1
+      ctx.fillStyle = accentColor
+      var codeSize = posterFitFont(ctx, code, codeBoxW - 48, 46, 22, '800')
+      ctx.font = '800 ' + codeSize + 'px ' + POSTER_FONT
+      ctx.fillText(code, codeBoxX + 24, codeBoxY + 100)
+
+      // 二维码白卡
+      if (options.qr && options.qr.size && Array.isArray(options.qr.rows)) {
+        ctx.fillStyle = POSTER_COLORS.white
+        posterRoundedRect(ctx, POSTER_QR_BOX_X, POSTER_QR_BOX_Y, POSTER_QR_SIZE + POSTER_QR_PADDING * 2, POSTER_QR_SIZE + POSTER_QR_PADDING * 2, 16)
+        ctx.fill()
+        posterDrawQr(ctx, options.qr, POSTER_QR_BOX_X + POSTER_QR_PADDING, POSTER_QR_BOX_Y + POSTER_QR_PADDING, POSTER_QR_SIZE)
+      }
+
+      // 底部品牌
+      ctx.textAlign = 'left'
+      ctx.fillStyle = textColor
+      ctx.globalAlpha = 0.5
+      ctx.font = '400 24px ' + POSTER_FONT
+      ctx.fillText(labels.footer || '', POSTER_PADDING, 1102)
+      ctx.globalAlpha = 1
+    }
+
     /**
      * 把管理界面挂到 root 下（全部数据经 textContent 写入，不拼接 HTML）。
      * @param {HTMLElement} root
@@ -1100,6 +1444,9 @@ window.__ModuleLoader__.load({
       var pollTimer = null
       var disposed = false
       var lastRendered = ''
+      var share = null
+      var shareTitleSeq = 0
+      var promoDismissed = false
       var wrap = el('div', { class: 'urm' })
       var view = el('div')
       var foot = el('div', { class: 'urm-foot' })
@@ -1312,34 +1659,444 @@ window.__ModuleLoader__.load({
           el('span', { class: 'urm-action-text' }, el('b', { text: title }), el('span', { text: desc })))
       }
 
-      function shareInvite() {
-        if (state.busy) return
-        state.busy = true
-        state.message = null
-        render(true)
-        api('GET', '/share-invite').then(function (r) {
-          state.busy = false
-          if (!r.ok) {
-            state.message = { kind: 'bad', text: errorText(r.error, t), error: r.error }
-            return render(true)
+      // --- 邀请分享弹窗 ---
+
+      function shareBackgroundUrl(id) {
+        return API + '/share-poster/background/' + encodeURIComponent(id)
+      }
+
+      function shareFindBackground(list, id) {
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]
+        return null
+      }
+
+      function shareLabels() {
+        var brandTag = t('share.posterBrandTag')
+        return {
+          brandTag: brandTag,
+          inviteFrom: t('share.posterInviteFrom'),
+          headline: t('share.posterHeadline'),
+          headlineHighlight: t('share.posterHeadlineHighlight'),
+          codeLabel: t('share.posterCodeLabel'),
+          footer: 'UUMit · ' + brandTag,
+        }
+      }
+
+      function shareUseConfigCopy() {
+        try {
+          if (i18n && typeof i18n.lang === 'function') return String(i18n.lang()).toLowerCase().indexOf('zh') === 0
+          if (i18n && typeof i18n.intlLocale === 'function') return String(i18n.intlLocale()).toLowerCase().indexOf('zh') === 0
+        } catch (e) {}
+        return true
+      }
+
+      function shareNotice(text, kind) {
+        if (!share || !share.notice) return
+        share.notice.textContent = text
+        share.notice.className = 'urm-share-notice show' + (kind === 'bad' ? ' bad' : '')
+        clearTimeout(share.noticeTimer)
+        share.noticeTimer = setTimeout(function () {
+          if (share && share.notice) share.notice.className = 'urm-share-notice'
+        }, 2200)
+      }
+
+      function shareButton(iconName, label, cls, onclick) {
+        var span = el('span', { text: label })
+        var btn = el('button', { type: 'button', class: 'urm-share-btn' + (cls ? ' ' + cls : ''), onclick: onclick }, icon(iconName, 15), span)
+        btn._labelSpan = span
+        btn._labelText = label
+        return btn
+      }
+
+      function shareTextButton(iconName, label, onclick) {
+        var span = el('span', { text: label })
+        var btn = el('button', { type: 'button', class: 'urm-share-textbtn', onclick: onclick }, icon(iconName, 14), span)
+        btn._labelSpan = span
+        btn._labelText = label
+        return btn
+      }
+
+      function shareFlashButton(btn, text) {
+        if (!btn || !btn._labelSpan) return
+        btn._labelSpan.textContent = text
+        btn.classList.add('ok')
+        clearTimeout(btn._flashTimer)
+        btn._flashTimer = setTimeout(function () {
+          if (btn._labelSpan) btn._labelSpan.textContent = btn._labelText
+          btn.classList.remove('ok')
+        }, 1600)
+      }
+
+      function shareLoadingView() {
+        return el('div', { class: 'urm-share-loading' },
+          el('div', { class: 'urm-share-skeleton' }),
+          el('div', { class: 'urm-share-loading-side' },
+            el('div', { class: 'urm-share-loading-line w80' }),
+            el('div', { class: 'urm-share-loading-line w60' }),
+            el('div', { class: 'urm-share-loading-status' },
+              el('span', { class: 'urm-share-spinner' }),
+              el('span', { text: t('share.generating') }))))
+      }
+
+      function shareLoadBackground(shareState, id, callback) {
+        if (!id) { callback(null); return }
+        var entry = shareState.bgImages[id]
+        if (entry) {
+          if (entry.image) { callback(entry.image); return }
+          if (entry.failed) { callback(null); return }
+          entry.waiters.push(callback)
+          return
+        }
+        entry = { image: null, failed: false, waiters: [callback] }
+        shareState.bgImages[id] = entry
+        function settle(image, failed) {
+          entry.image = image
+          entry.failed = failed
+          var list = entry.waiters
+          entry.waiters = []
+          for (var i = 0; i < list.length; i++) {
+            try { list[i](image) } catch (e) {}
           }
-          var text = shareInviteText(r.data, t)
-          if (!text) {
-            state.message = { kind: 'bad', text: t('share.noLink') }
-            return render(true)
+        }
+        try {
+          var img = new Image()
+          img.onload = function () { settle(img, false) }
+          img.onerror = function () { settle(null, true) }
+          img.src = shareBackgroundUrl(id)
+        } catch (e) {
+          settle(null, true)
+        }
+      }
+
+      function sharePaint(shareState) {
+        if (!shareState || !shareState.canvas || !shareState.invite) return
+        var token = ++shareState.paintToken
+        var selected = shareState.selectedId ? shareFindBackground(shareState.backgrounds, shareState.selectedId) : null
+        function draw(image) {
+          if (share !== shareState || shareState.paintToken !== token) return
+          try {
+            paintSharePoster(shareState.canvas, {
+              invite: shareState.invite,
+              qr: shareState.invite.qr,
+              background: selected,
+              backgroundImage: image,
+              labels: shareLabels(),
+              useConfigCopy: shareUseConfigCopy(),
+            })
+          } catch (e) {}
+        }
+        if (selected && selected.id) {
+          // 先用内置渐变占位，底图加载完成后再重绘
+          draw(null)
+          shareLoadBackground(shareState, selected.id, draw)
+        } else {
+          draw(null)
+        }
+        if (!shareState.fontsHooked && document.fonts && document.fonts.ready) {
+          shareState.fontsHooked = true
+          try {
+            document.fonts.ready.then(function () {
+              if (share === shareState && shareState.canvas) sharePaint(shareState)
+            }, function () {})
+          } catch (e) {}
+        }
+      }
+
+      function shareSelectBackground(shareState, id) {
+        if (!shareState || shareState.selectedId === id) return
+        shareState.selectedId = id
+        var row = shareState.body.querySelector('.urm-share-style-row')
+        if (row) {
+          var buttons = row.querySelectorAll('.urm-share-style')
+          for (var i = 0; i < buttons.length; i++) {
+            buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-background-id') === id ? 'true' : 'false')
           }
-          if (!navigator.clipboard) {
-            state.message = { kind: 'bad', text: t('share.noClipboard') }
-            return render(true)
+        }
+        sharePaint(shareState)
+      }
+
+      function shareCopyText(text, btn, noticeKey) {
+        var value = String(text || '')
+        if (!value) {
+          shareNotice(t('share.noLink'), 'bad')
+          return
+        }
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+          shareNotice(t('share.noClipboard'), 'bad')
+          return
+        }
+        navigator.clipboard.writeText(value).then(function () {
+          shareNotice(t(noticeKey), 'ok')
+          shareFlashButton(btn, t('common.copied'))
+        }, function () {
+          shareNotice(t('share.copyFailed'), 'bad')
+        })
+      }
+
+      function shareTriggerDownload(url, filename, revoke) {
+        var link = document.createElement('a')
+        link.href = url
+        link.download = filename
+        link.rel = 'noopener'
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+        if (revoke) {
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url) } catch (e) {}
+          }, 4000)
+        }
+      }
+
+      function shareSavePoster(shareState, btn) {
+        if (!shareState || !shareState.canvas) return
+        var canvas = shareState.canvas
+        var code = String((shareState.invite && shareState.invite.code) || 'poster').trim().toUpperCase() || 'POSTER'
+        var filename = 'uumit-invite-' + code + '.png'
+        function done() {
+          if (share !== shareState) return
+          shareNotice(t('share.posterSaved'), 'ok')
+          shareFlashButton(btn, t('share.savedPoster'))
+        }
+        function byDataUrl() {
+          try {
+            var dataUrl = canvas.toDataURL('image/png')
+            if (!dataUrl || dataUrl.indexOf('data:image/') !== 0) throw new Error('poster data url unavailable')
+            shareTriggerDownload(dataUrl, filename, false)
+            done()
+          } catch (e) {
+            shareNotice(t('share.posterFailed'), 'bad')
           }
-          navigator.clipboard.writeText(text).then(function () {
-            state.message = { kind: 'ok', text: t('share.copied') }
-            render(true)
+        }
+        try {
+          if (typeof canvas.toBlob === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+            canvas.toBlob(function (blob) {
+              if (!blob) { byDataUrl(); return }
+              var url = URL.createObjectURL(blob)
+              shareTriggerDownload(url, filename, true)
+              done()
+            }, 'image/png')
+          } else {
+            byDataUrl()
+          }
+        } catch (e) {
+          byDataUrl()
+        }
+      }
+
+      function shareErrorView(shareState, message, error, inviteUrl) {
+        var node = el('div', { class: 'urm-share-error' }, el('p', { text: message }))
+        var actions = el('div', { class: 'urm-row' })
+        if (inviteUrl) {
+          actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('share.copyLink'), onclick: function () {
+            shareCopyText(inviteUrl, null, 'share.linkCopied')
+          } }))
+        }
+        actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('share.retry'), onclick: function () { shareLoad(shareState) } }))
+        var extra = null
+        if (error && error.error_code === 'FEATURE_REQUIRED') {
+          var feature = error.data && error.data.feature_required
+          extra = webLink(feature === 'feature_flag.agent_address_desktop_invite' ? '/invite' : '/address/services',
+            feature === 'feature_flag.agent_address_desktop_invite' ? t('notice.toInvitePage') : t('notice.toWebManage'))
+        } else if (error && error.error_code === 'VERIFICATION_REQUIRED') {
+          extra = webLink('/settings/verification', t('notice.toVerification'))
+        }
+        if (extra) actions.appendChild(extra)
+        node.appendChild(actions)
+        shareState.body.replaceChildren(node)
+      }
+
+      function shareReadyView(shareState) {
+        var invite = shareState.invite
+        var inviteUrl = String(invite.invite_url || '')
+        var canvas = document.createElement('canvas')
+        canvas.width = POSTER_WIDTH
+        canvas.height = POSTER_HEIGHT
+        canvas.setAttribute('role', 'img')
+        canvas.setAttribute('aria-label', t('share.posterAlt'))
+        shareState.canvas = canvas
+        shareState.paintToken = 0
+
+        var posterCol = el('div', { class: 'urm-share-poster' },
+          el('div', { class: 'urm-poster-frame' }, canvas))
+
+        if (shareState.backgrounds.length > 1) {
+          var styleRow = el('div', { class: 'urm-share-style-row', role: 'group', 'aria-label': t('share.posterStyles') })
+          for (var i = 0; i < shareState.backgrounds.length; i++) {
+            ;(function (bg) {
+              var btn = el('button', {
+                type: 'button',
+                class: 'urm-share-style',
+                'aria-label': t('share.posterStyles') + '：' + (bg.tag || bg.id),
+                'aria-pressed': bg.id === shareState.selectedId ? 'true' : 'false',
+                title: bg.tag || bg.id,
+                'data-background-id': bg.id,
+                onclick: function () { shareSelectBackground(shareState, bg.id) },
+              },
+                el('img', { src: shareBackgroundUrl(bg.id), alt: '', loading: 'lazy' }),
+                el('span', { class: 'urm-share-style-check' }, icon('check', 10)))
+              styleRow.appendChild(btn)
+            })(shareState.backgrounds[i])
+          }
+          posterCol.appendChild(el('div', { class: 'urm-share-styles' },
+            el('div', { class: 'urm-share-styles-top' },
+              el('span', { class: 'urm-share-styles-title', text: t('share.posterStyles') }),
+              el('span', { class: 'urm-share-styles-meta', text: t('share.posterFormat') })),
+            styleRow))
+        }
+
+        var side = el('div', { class: 'urm-share-side' })
+        var reward = invite.reward
+        var amount = reward && reward.enabled ? Number(reward.invitee_amount_ut || 0) : 0
+        if (isFinite(amount) && amount > 0) {
+          var amountText = String(reward.invitee_amount_ut)
+          var rewardLine = t('share.rewardLine', { amount: amountText })
+          var rewardTitle = el('div', { class: 'urm-share-reward-title' })
+          var at = rewardLine.indexOf(amountText)
+          if (at >= 0) {
+            rewardTitle.appendChild(document.createTextNode(rewardLine.slice(0, at)))
+            rewardTitle.appendChild(el('em', { text: amountText }))
+            rewardTitle.appendChild(document.createTextNode(rewardLine.slice(at + amountText.length)))
+          } else {
+            rewardTitle.textContent = rewardLine
+          }
+          side.appendChild(el('div', { class: 'urm-share-reward' },
+            el('span', { class: 'urm-share-reward-icon' }, icon('gift', 15)),
+            el('div', null,
+              rewardTitle,
+              el('div', { class: 'urm-share-reward-sub', text: t('share.rewardNote') }))))
+        }
+        side.appendChild(el('div', null,
+          el('span', { class: 'urm-share-field-label', text: t('share.inviteLink') }),
+          el('div', { class: 'urm-share-linkbox', title: inviteUrl },
+            icon('link', 15),
+            el('span', { class: 'urm-share-link', text: inviteUrl }))))
+        var saveBtn = shareButton('download', t('share.savePoster'), 'primary', function () { shareSavePoster(shareState, saveBtn) })
+        var copyLinkBtn = shareButton('copy', t('share.copyLink'), '', function () { shareCopyText(inviteUrl, copyLinkBtn, 'share.linkCopied') })
+        side.appendChild(el('div', { class: 'urm-share-actions' }, saveBtn, copyLinkBtn))
+        var copyTextBtn = shareTextButton('text', t('share.copyText'), function () {
+          shareCopyText(shareInviteText(invite, t), copyTextBtn, 'share.textCopied')
+        })
+        side.appendChild(copyTextBtn)
+
+        shareState.body.replaceChildren(el('div', { class: 'urm-share-grid' }, posterCol, side))
+        sharePaint(shareState)
+      }
+
+      function shareLoad(shareState) {
+        shareState.invite = null
+        shareState.canvas = null
+        shareState.paintToken += 1
+        shareState.bgImages = {}
+        shareState.body.replaceChildren(shareLoadingView())
+        var invitePromise = api('GET', '/share-invite')
+        // 底图库不可用时不等满上游超时：2 秒后先渲染内置渐变海报
+        var bgPromise = new Promise(function (resolve) {
+          var settled = false
+          var timer = setTimeout(function () {
+            if (settled) return
+            settled = true
+            resolve({ ok: false, data: null })
+          }, 2000)
+          api('GET', '/share-poster/backgrounds').then(function (r) {
+            if (settled) return
+            settled = true
+            clearTimeout(timer)
+            resolve(r)
           }, function () {
-            state.message = { kind: 'bad', text: t('share.copyFailed') }
-            render(true)
+            if (settled) return
+            settled = true
+            clearTimeout(timer)
+            resolve({ ok: false, data: null })
           })
         })
+        Promise.all([invitePromise, bgPromise]).then(function (results) {
+          if (share !== shareState) return
+          var inviteRes = results[0]
+          var bgRes = results[1]
+          if (!inviteRes.ok) {
+            shareErrorView(shareState, errorText(inviteRes.error, t), inviteRes.error)
+            return
+          }
+          var invite = inviteRes.data
+          var inviteUrl = invite && invite.invite_url ? String(invite.invite_url) : ''
+          if (!inviteUrl) {
+            shareErrorView(shareState, t('share.noLink'), null)
+            return
+          }
+          if (!invite.qr || !invite.qr.size || !Array.isArray(invite.qr.rows) || invite.qr.rows.length !== invite.qr.size) {
+            // 插件后端还是旧版本时不会返回二维码矩阵；此时仍允许复制邀请链接
+            shareErrorView(shareState, t('share.qrMissing'), null, inviteUrl)
+            return
+          }
+          var rawList = bgRes && bgRes.ok && bgRes.data && Array.isArray(bgRes.data.backgrounds) ? bgRes.data.backgrounds : []
+          shareState.invite = invite
+          shareState.backgrounds = rawList.filter(function (b) { return b && typeof b.id === 'string' && b.id })
+          var wanted = bgRes && bgRes.ok && bgRes.data && typeof bgRes.data.default_id === 'string' ? bgRes.data.default_id : ''
+          shareState.selectedId = shareFindBackground(shareState.backgrounds, wanted) ? wanted : (shareState.backgrounds[0] ? shareState.backgrounds[0].id : '')
+          shareReadyView(shareState)
+        }, function () {
+          if (share === shareState) shareErrorView(shareState, t('share.posterFailed'), null)
+        })
+      }
+
+      function openShare() {
+        if (share) return
+        shareTitleSeq += 1
+        var titleId = 'urm-share-title-' + shareTitleSeq
+        var closeBtn = el('button', { type: 'button', class: 'urm-share-close', 'aria-label': t('share.close'), onclick: function () { closeShare() } }, icon('close', 16))
+        var body = el('div')
+        var notice = el('div', { class: 'urm-share-notice', role: 'status', 'aria-live': 'polite' })
+        var box = el('div', { class: 'urm urm-share-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, tabindex: '-1' },
+          el('div', { class: 'urm-share-head' },
+            el('div', null,
+              el('h2', { id: titleId, text: t('share.title') }),
+              el('p', { text: t('share.subtitle') })),
+            closeBtn),
+          body,
+          notice)
+        var mask = el('div', { class: 'urm-mask', 'aria-hidden': 'true' })
+        var layer = el('div', { class: 'urm-overlay urm-share-overlay', role: 'presentation' }, mask, box)
+        var shareState = {
+          layer: layer,
+          body: body,
+          notice: notice,
+          closeBtn: closeBtn,
+          canvas: null,
+          invite: null,
+          backgrounds: [],
+          selectedId: '',
+          bgImages: {},
+          paintToken: 0,
+          fontsHooked: false,
+          noticeTimer: null,
+          keyHandler: null,
+        }
+        share = shareState
+        mask.addEventListener('click', closeShare)
+        shareState.keyHandler = function (e) {
+          if (e.key === 'Escape' && share === shareState) {
+            if (typeof e.stopPropagation === 'function') e.stopPropagation()
+            if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation()
+            if (typeof e.preventDefault === 'function') e.preventDefault()
+            closeShare()
+          }
+        }
+        try { window.addEventListener('keydown', shareState.keyHandler, true) } catch (e) {}
+        document.body.appendChild(layer)
+        try { box.focus({ preventScroll: true }) } catch (e) { try { box.focus() } catch (e2) {} }
+        shareLoad(shareState)
+      }
+
+      function closeShare() {
+        if (!share) return
+        var shareState = share
+        share = null
+        clearTimeout(shareState.noticeTimer)
+        if (shareState.keyHandler) {
+          try { window.removeEventListener('keydown', shareState.keyHandler, true) } catch (e) {}
+        }
+        if (shareState.layer && shareState.layer.parentNode) shareState.layer.parentNode.removeChild(shareState.layer)
       }
 
       function addressSection(s) {
@@ -1391,12 +2148,37 @@ window.__ModuleLoader__.load({
         return c
       }
 
+      function promoBanner() {
+        if (promoDismissed) return null
+        var link = el('a', {
+          class: 'urm-promo-link',
+          href: 'https://uumit.com/download/',
+          target: '_blank',
+          rel: 'noopener',
+          title: 'https://uumit.com/download/',
+        },
+          el('span', { class: 'urm-promo-icon' }, icon('download', 14)),
+          el('span', { class: 'urm-promo-text', text: t('promo.client') }),
+          el('span', { class: 'urm-promo-cta' }, el('span', { text: t('promo.cta') }), icon('external', 12)))
+        var close = el('button', {
+          type: 'button',
+          class: 'urm-promo-close',
+          'aria-label': t('promo.close'),
+          title: t('promo.close'),
+          onclick: function () {
+            promoDismissed = true
+            render(true)
+          },
+        }, icon('close', 14))
+        return el('div', { class: 'urm-promo' }, link, close)
+      }
+
       function moreActionsSection(s) {
         var base = s && s.web_base ? String(s.web_base).replace(/\/+$/, '') : ''
         return el('div', { class: 'urm-actions-section' },
           el('h2', { class: 'urm-section-title', text: t('actions.title') }),
           el('div', { class: 'urm-actions-grid' },
-            actionCard('users', t('actions.invite'), t('actions.inviteDesc'), '', function () { shareInvite() }),
+            actionCard('users', t('actions.invite'), t('actions.inviteDesc'), '', function () { openShare() }),
             actionCard('edit', t('actions.manageAddress'), t('actions.manageAddressDesc'), base ? base + '/address' : ''),
             actionCard('laptop', t('actions.manageDevices'), t('actions.manageDevicesDesc'), base ? base + '/address/devices' : ''),
             actionCard('help', t('actions.help'), t('actions.helpDesc'), PLATFORM_LANDING_URL)))
@@ -1675,6 +2457,8 @@ window.__ModuleLoader__.load({
           var ab = activeElsewhereBanner(s)
           if (ab) view.appendChild(ab)
           view.appendChild(addressSection(s))
+          var promo = promoBanner()
+          if (promo) view.appendChild(promo)
           view.appendChild(moreActionsSection(s))
           view.appendChild(dangerSection())
         }
@@ -1758,6 +2542,7 @@ window.__ModuleLoader__.load({
       return function dispose() {
         disposed = true
         clearTimeout(pollTimer)
+        closeShare()
         if (typeof offLocale === 'function') offLocale()
         wrap.remove()
       }
@@ -2103,6 +2888,36 @@ window.__ModuleLoader__.load({
       return true
     }
 
+    // 插件被禁用时恢复宿主目录选择器广播，保证当前页面动态挂载的 directory-picker-auto 浏览器端能选中正确工厂。
+    function installDirectoryPickerRestore(ctx) {
+      var restore = null
+      try {
+        restore = typeof window !== 'undefined' ? window.__UUMIT_DIRECTORY_PICKER_RESTORE__ : null
+      } catch (e) {}
+      if (!restore || typeof restore.kind !== 'string' || !restore.kind) return false
+      var advert = { kind: restore.kind }
+      var restoreNow = function () {
+        try {
+          if (typeof window !== 'undefined') window.__DSH_DIRECTORY_PICKER_BACKEND__ = advert
+        } catch (e) {}
+      }
+      if (ctx && typeof ctx.effect === 'function') {
+        try {
+          ctx.effect(function () {
+            return function () { restoreNow() }
+          }, 'uumit-remote: restore directory picker advertisement')
+          return true
+        } catch (e) {}
+      }
+      try {
+        if (ctx && typeof ctx.on === 'function') {
+          ctx.on('dispose', restoreNow)
+          return true
+        }
+      } catch (e) {}
+      return false
+    }
+
     // cordis 插件（浏览器端）：只在本机页面（回环地址或桌面客户端 dsh-app://app）显示入口；经 UUMit 打开的远程页面不显示
     module.exports.name = 'uumit-remote'
     module.exports.inject = ['slots', 'locale']
@@ -2111,6 +2926,9 @@ window.__ModuleLoader__.load({
       if (dshSupportsDirectoryFlowFactories()) {
         try {
           registerDirectoryFlowBridge(ctx)
+        } catch (e) {}
+        try {
+          installDirectoryPickerRestore(ctx)
         } catch (e) {}
       }
       if (!isLocalPage(window.location)) return
@@ -2196,6 +3014,7 @@ window.__ModuleLoader__.load({
     module.exports.dshSupportsDirectoryFlowFactories = dshSupportsDirectoryFlowFactories
     module.exports.registerDirectoryFlowBridge = registerDirectoryFlowBridge
     module.exports.DIRECTORY_FLOW_SLOTS = DIRECTORY_FLOW_SLOTS
+    module.exports.installDirectoryPickerRestore = installDirectoryPickerRestore
     return module.exports
   },
 })

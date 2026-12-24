@@ -8,6 +8,7 @@ const CONNECTOR_PREFIX = '/api/v1/agent-address/connector'
 const REQUEST_TIMEOUT_MS = 10_000
 const CONNECT_TIMEOUT_MS = 5_000
 const MAX_BODY_BYTES = 4 * 1024 * 1024
+const POSTER_IMAGE_MAX_BYTES = 8 * 1024 * 1024
 const RETRY_DELAYS_MS = [200, 400, 800]
 const DESKTOP_PAGE_LIMIT = 100
 const DESKTOP_MAX_PAGES = 10
@@ -218,6 +219,35 @@ export class PlatformClient {
     return this._do({ method: 'GET', path: '/desktop/invite', auth: true, retryNetwork: true })
   }
 
+  /** 公开的邀请海报背景库；失败由本地管理页回退内置海报，因此不重试、快速失败。 */
+  invitePosterBackgrounds() {
+    return this._do({
+      method: 'GET',
+      fullPath: '/api/v1/invite/poster/backgrounds',
+      retryNetwork: false,
+      noRetry: true,
+      timeoutMs: 6000,
+    })
+  }
+
+  /** 公开的海报背景图（后端同源回源 OSS）；返回二进制，不走平台 JSON 信封。 */
+  async invitePosterBackgroundImage(id) {
+    const safeId = String(id || '')
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(safeId)) {
+      throw new APIError({ httpStatus: 422, errorCode: 'VALIDATION_FAILED', message: 'invalid background id' })
+    }
+    return this._do({
+      method: 'GET',
+      fullPath: `/api/v1/invite/poster/background/${encodeURIComponent(safeId)}`,
+      accept: 'image/*',
+      raw: true,
+      maxBytes: POSTER_IMAGE_MAX_BYTES,
+      retryNetwork: false,
+      noRetry: true,
+      timeoutMs: 8000,
+    })
+  }
+
   desktopInvite(name, { expiresInDays, maxUses, note = null }) {
     return this._do({
       method: 'POST',
@@ -244,6 +274,7 @@ export class PlatformClient {
         return await this._once(call, payload)
       } catch (err) {
         if (!(err instanceof APIError)) throw err
+        if (call.noRetry) throw err
         if (!err.retryable || (err.network && !call.retryNetwork) || attempt >= RETRY_DELAYS_MS.length) throw err
         await this.sleep(err.retryAfterMs > 0 ? err.retryAfterMs : RETRY_DELAYS_MS[attempt])
       }
@@ -252,7 +283,7 @@ export class PlatformClient {
 
   async _once(call, payload) {
     const url = new URL((call.fullPath || CONNECTOR_PREFIX + call.path), this.base)
-    const headers = { accept: 'application/json' }
+    const headers = { accept: call.accept || 'application/json' }
     if (payload) {
       headers['content-type'] = 'application/json'
       headers['content-length'] = String(payload.length)
@@ -265,13 +296,15 @@ export class PlatformClient {
       if (!cred) throw new APIError({ httpStatus: 401, errorCode: ERR.DEVICE_CREDENTIAL_INVALID, message: 'no local device credential' })
       headers.authorization = `Device ${cred}`
     }
+    const maxBytes = call.maxBytes || MAX_BODY_BYTES
+    const requestTimeout = call.timeoutMs || REQUEST_TIMEOUT_MS
     const { status, resHeaders, raw } = await new Promise((resolve, reject) => {
       const req = this.transport.request(url, { method: call.method, headers, agent: this.agent }, (res) => {
         const chunks = []
         let size = 0
         res.on('data', (d) => {
           size += d.length
-          if (size > MAX_BODY_BYTES) {
+          if (size > maxBytes) {
             req.destroy(new Error('response too large'))
             return
           }
@@ -280,7 +313,7 @@ export class PlatformClient {
         res.on('end', () => resolve({ status: res.statusCode, resHeaders: res.headers, raw: Buffer.concat(chunks) }))
         res.on('error', reject)
       })
-      const overall = setTimeout(() => req.destroy(new Error('request timed out')), REQUEST_TIMEOUT_MS)
+      const overall = setTimeout(() => req.destroy(new Error('request timed out')), requestTimeout)
       req.on('socket', (sock) => {
         if (sock.connecting) {
           const t = setTimeout(() => req.destroy(new Error('connect timed out')), CONNECT_TIMEOUT_MS)
@@ -296,6 +329,21 @@ export class PlatformClient {
     })
     const traceId = String(resHeaders['x-trace-id'] || '')
     const retryAfter = retryAfterMs(resHeaders['retry-after'])
+    if (call.raw) {
+      if (status >= 200 && status < 300) {
+        return {
+          body: raw,
+          contentType: String(resHeaders['content-type'] || ''),
+          cacheControl: String(resHeaders['cache-control'] || ''),
+        }
+      }
+      throw new APIError({
+        httpStatus: status,
+        message: `platform binary request failed: http ${status}`,
+        retryAfterMs: retryAfter,
+        traceId,
+      })
+    }
     let env = null
     try {
       env = JSON.parse(raw.toString('utf8'))
