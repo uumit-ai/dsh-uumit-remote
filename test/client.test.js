@@ -12,13 +12,14 @@ const source = readFileSync(join(here, '..', 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
 
 // 按 DSH 浏览器端加载器的方式执行：脚本只登记工厂，工厂拿到 require 后返回 cordis 插件导出
-function load(hostname, requireFn = () => ({}), protocol = 'http:', storage) {
+function load(hostname, requireFn = () => ({}), protocol = 'http:', storage, bootVersion) {
   let registered = null
   const window = {
     location: { hostname, protocol },
     __ModuleLoader__: { load: (entry) => { registered = entry } },
   }
   if (storage) window.localStorage = storage
+  if (bootVersion) window.__DSH_BOOT__ = { release: { version: bootVersion }, rev: 'test', entries: [], batches: [] }
   vm.runInNewContext(source, { window })
   const requested = []
   const exports = registered.factory((name) => {
@@ -235,6 +236,67 @@ test('客户端更新/兼容诊断辅助：指纹、诊断文本、按宿主给�
   )
 })
 
+
+test('DSH 0.3 目录流桥接：注册 directory.browser 工厂与三个工作区目录流槽位，远程页面也生效', () => {
+  const fakeReact = { createElement: () => null, useState: (v) => [v, () => {}], useRef: () => ({}), useEffect: () => {}, useCallback: (f) => f, Fragment: 'f' }
+  for (const [host, protocol] of [['127.0.0.1', 'http:'], ['dsh--my-mac.uumit.cn', 'https:']]) {
+    const calls = []
+    const local = load(host, (name) => (name === 'react' ? fakeReact : { createPortal: () => null }), protocol, undefined, '0.3.0-rc.5')
+    assert.equal(local.exports.dshSupportsDirectoryFlowFactories(), true)
+    local.exports.apply({
+      slots: {
+        inject: (name, fn) => {
+          calls.push(['inject', name])
+          fn()
+        },
+        registerFactory: (spec, comp) => {
+          calls.push(['registerFactory', spec, comp])
+          return () => {}
+        },
+        register: (spec, comp) => {
+          calls.push(['register', spec, comp])
+          return () => {}
+        },
+      },
+    })
+    const factoryCall = calls.find((c) => c[0] === 'registerFactory' && c[1].name === 'directory.browser')
+    assert.ok(factoryCall, '需要注册 directory.browser 工厂')
+    assert.equal(factoryCall[1].scope, 'root')
+    const rendered = factoryCall[2]({
+      open: true,
+      busy: false,
+      onPicked() {},
+      onCancel() {},
+      onError() {},
+      surface: 'directory.browser.web',
+      renderFactorySlot: (name, props, opts) => ({ name, props, opts }),
+    })
+    assert.equal(rendered.name, 'directory.browser.web')
+    assert.deepEqual(plain(rendered.opts), { fallback: null })
+    assert.equal(rendered.props.open, true)
+    for (const slot of local.exports.DIRECTORY_FLOW_SLOTS) {
+      const reg = calls.find((c) => c[0] === 'register' && c[1].name === slot)
+      assert.ok(reg, '需要占用目录流槽位 ' + slot)
+      const out = reg[2]({
+        open: true,
+        busy: true,
+        onPicked() {},
+        onCancel() {},
+        onError() {},
+        renderFactorySlot: (name, props, opts) => ({ name, props, opts }),
+      })
+      assert.equal(out.name, 'directory.browser')
+      assert.equal(out.props.busy, true)
+      assert.deepEqual(plain(out.opts), { fallback: null })
+    }
+    if (host !== '127.0.0.1') {
+      assert.ok(!calls.some((c) => c[0] === 'register' && c[1].name === 'sidebar.footer.action'), '远程页面不显示侧栏入口')
+    }
+  }
+  const old = load('127.0.0.1', undefined, 'http:', undefined, '0.2.2-rc.1')
+  assert.equal(old.exports.dshSupportsDirectoryFlowFactories(), false)
+  assert.equal(load('127.0.0.1').exports.dshSupportsDirectoryFlowFactories(), false)
+})
 
 test('自动更新检查：取版本列表里最新的可安装稳定版本，跳过预发布/被弃用/不兼容', () => {
   const { exports } = load('127.0.0.1')

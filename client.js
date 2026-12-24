@@ -2029,10 +2029,90 @@ window.__ModuleLoader__.load({
       }
     }
 
+    // DSH 0.3 起目录选择器拆成「提供方工厂 + 工作区目录流槽位」两层：
+    // ui-workspace 只有在 sidebar.workspaces.directoryFlow 被占用时才显示「添加工作区」。
+    // 插件在补丁里禁用了 directory-picker-auto（避免远程访问者触发宿主原生目录框），
+    // 因此需要在这里补回它浏览器半侧的目录流桥接，并固定使用网页内浏览工厂。
+    var DIRECTORY_FLOW_SLOTS = [
+      'conversation.hero.workspace.directoryFlow',
+      'sidebar.workspaces.directoryFlow',
+      'workspace.picker.directoryFlow',
+    ]
+
+    function dshSupportsDirectoryFlowFactories() {
+      try {
+        var boot = typeof window !== 'undefined' ? window.__DSH_BOOT__ : null
+        var raw = boot && boot.release && boot.release.version
+        var m = /^v?(\d+)\.(\d+)/.exec(String(raw || ''))
+        if (!m) return false
+        var major = Number(m[1])
+        var minor = Number(m[2])
+        return major > 0 || minor >= 3
+      } catch (e) {
+        return false
+      }
+    }
+
+    function DirectoryFlowBridge(props) {
+      var p = props || {}
+      if (typeof p.renderFactorySlot !== 'function') return null
+      return p.renderFactorySlot(p.surface || 'directory.browser.web', {
+        open: p.open,
+        busy: p.busy,
+        onPicked: p.onPicked,
+        onCancel: p.onCancel,
+        onError: p.onError,
+      }, { fallback: null })
+    }
+
+    function DirectoryFlowOutletBridge(props) {
+      var p = props || {}
+      if (typeof p.renderFactorySlot !== 'function') return null
+      return p.renderFactorySlot('directory.browser', {
+        open: p.open,
+        busy: p.busy,
+        onPicked: p.onPicked,
+        onCancel: p.onCancel,
+        onError: p.onError,
+      }, { fallback: null })
+    }
+
+    function registerDirectoryFlowBridge(ctx) {
+      var slots = ctx && ctx.slots
+      if (!slots || typeof slots.registerFactory !== 'function' || typeof slots.register !== 'function' || typeof slots.inject !== 'function') return false
+      try {
+        slots.registerFactory({
+          name: 'directory.browser',
+          scope: 'root',
+          inject: function () { return { surface: 'directory.browser.web' } },
+        }, DirectoryFlowBridge)
+      } catch (e) {
+        return false
+      }
+      DIRECTORY_FLOW_SLOTS.forEach(function (name) {
+        try {
+          slots.inject(name, function () {
+            try {
+              return slots.register({ name: name }, DirectoryFlowOutletBridge)
+            } catch (e) {
+              return function () {}
+            }
+          })
+        } catch (e) {}
+      })
+      return true
+    }
+
     // cordis 插件（浏览器端）：只在本机页面（回环地址或桌面客户端 dsh-app://app）显示入口；经 UUMit 打开的远程页面不显示
     module.exports.name = 'uumit-remote'
     module.exports.inject = ['slots', 'locale']
     module.exports.apply = function apply(ctx) {
+      // 目录流槽位属于工作区基础能力，远程页面也必须占用，因此要在本机页面判断之前注册
+      if (dshSupportsDirectoryFlowFactories()) {
+        try {
+          registerDirectoryFlowBridge(ctx)
+        } catch (e) {}
+      }
       if (!isLocalPage(window.location)) return
       ensureStyle()
       var localeService = ctx && ctx.locale ? ctx.locale : null
@@ -2113,6 +2193,9 @@ window.__ModuleLoader__.load({
     module.exports.detectBrowserLocale = detectBrowserLocale
     module.exports.createStandaloneI18n = createStandaloneI18n
     module.exports.createDshI18n = createDshI18n
+    module.exports.dshSupportsDirectoryFlowFactories = dshSupportsDirectoryFlowFactories
+    module.exports.registerDirectoryFlowBridge = registerDirectoryFlowBridge
+    module.exports.DIRECTORY_FLOW_SLOTS = DIRECTORY_FLOW_SLOTS
     return module.exports
   },
 })

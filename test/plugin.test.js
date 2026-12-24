@@ -417,11 +417,89 @@ test('目录选择器门：启动时没有旧选择器就直接提供', () => {
   }
 })
 
+test('目录选择器 surface：旧宿主按需挂载 browse surface，已有常驻 surface 时不重复挂载', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-surface-'))
+  const create = async () => {
+    const created = []
+    let awaited = 0
+    let removed = 0
+    let cleanup = null
+    const entry = {
+      options: { name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' },
+      fiber: { await: async () => { awaited++ }, dispose: async () => {} },
+    }
+    const loader = {
+      entries: () => [],
+      create: async (spec) => {
+        created.push(spec)
+        return 'surface-1'
+      },
+      resolve: (id) => (id === 'surface-1' ? entry : undefined),
+      remove: () => { removed++ },
+    }
+    const ctx = {
+      logger: () => ({ info() {}, warn() {} }),
+      webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
+      connection: { requestRejection: () => undefined },
+      get: (name) => (name === 'loader' ? loader : undefined),
+      provide: () => () => {},
+      effect: (fn) => {
+        const result = fn()
+        if (result && typeof result.then === 'function') {
+          return result.then((dispose) => {
+            cleanup = dispose
+            return dispose
+          })
+        }
+        return () => {}
+      },
+      on: () => () => {},
+    }
+    const stop = plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    assert.deepEqual(created, [{ name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' }])
+    assert.equal(awaited, 1)
+    assert.equal(typeof cleanup, 'function')
+    await cleanup()
+    assert.equal(removed, 1)
+    stop()
+  }
+  try {
+    await create()
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+
+  const dir2 = mkdtempSync(join(tmpdir(), 'uumit-picker-surface-existing-'))
+  let created = 0
+  const loader = {
+    entries: () => [{ disabled: false, options: { name: '@deepseek-ai/dsh-client-ui-directory-picker-browse' } }],
+    create: async () => { created++; return 'nope' },
+  }
+  const ctx2 = {
+    logger: () => ({ info() {}, warn() {} }),
+    webServer: { getOrigin: () => 'http://127.0.0.1:3999', register: () => () => {} },
+    connection: { requestRejection: () => undefined },
+    get: (name) => (name === 'loader' ? loader : undefined),
+    provide: () => () => {},
+    on: () => () => {},
+  }
+  try {
+    const stop = plugin.apply(ctx2, { home: join(dir2, 'state'), apiBase: 'http://127.0.0.1:9' })
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    assert.equal(created, 0)
+    stop()
+  } finally {
+    rmSync(dir2, { recursive: true, force: true })
+  }
+})
+
 test('清单补丁：浏览后端用 inject 等门，不再用会随状态翻转的 !!js 守卫', () => {
   const yml = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
   assert.doesNotMatch(yml, /!!js/, '旧的服务探测守卫会在实时启用时误报 failed to import')
   assert.match(yml, /id: uumit-directory-picker-browse\s+name: '@deepseek-ai\/dsh-host-directory-picker-browse'\s+inject: \[uumitRemotePickerGate\]/)
   assert.match(yml, /- id: directory-picker\s+disabled: true/)
+  assert.doesNotMatch(yml, /uumit-directory-picker-browse-ui|@deepseek-ai\/dsh-client-ui-directory-picker-browse/, '0.3 已常驻 surface，不能再插入同名包')
 })
 
 

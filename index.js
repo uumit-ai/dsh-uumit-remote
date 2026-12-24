@@ -21,8 +21,9 @@ export const inject = ['webServer', 'connection']
 // `inject: [uumitRemotePickerGate]` 等本服务放行。只在旧选择器真正注销之后才提供，
 // 否则实时启用时两个后端并发注册，cordis 会报 “service has been registered”，整次安装失败。
 const PICKER_GATE = 'uumitRemotePickerGate'
+const PICKER_SURFACE_PACKAGE = '@deepseek-ai/dsh-client-ui-directory-picker-browse'
 
-function releasePickerGate(ctx, log) {
+function releasePickerGate(ctx, log, onReady) {
   if (typeof ctx?.get !== 'function' || typeof ctx?.provide !== 'function') return
   const picker = () => {
     try {
@@ -37,6 +38,13 @@ function releasePickerGate(ctx, log) {
       ctx.provide(PICKER_GATE, {})
     } catch (err) {
       log.warn?.(`directory picker gate not provided: ${err && err.message}`)
+    }
+    if (typeof onReady === 'function') {
+      try {
+        onReady()
+      } catch (err) {
+        log.warn?.(`directory picker surface setup failed: ${err && err.message}`)
+      }
     }
   }
   if (picker() === undefined) {
@@ -57,6 +65,75 @@ function releasePickerGate(ctx, log) {
     open()
   }
   if (typeof ctx.on === 'function') off = ctx.on('internal/service', onService)
+}
+
+function hasPickerSurfaceEntry(loader) {
+  try {
+    if (!loader || typeof loader.entries !== 'function') return false
+    for (const entry of loader.entries()) {
+      if (!entry || entry.disabled) continue
+      if (entry.options && entry.options.name === PICKER_SURFACE_PACKAGE) return true
+    }
+  } catch {
+    // 条目列表不可读时按不存在处理
+  }
+  return false
+}
+
+// DSH 0.2 没有常驻的目录选择器 surface 行（原本由 directory-picker-auto 动态挂载）。
+// 插件禁用 auto 后，在旧 directoryPicker 注销时按需补挂浏览式 surface。
+// DSH 0.3 的 web-app 补丁已始终加载该包，浏览器端由插件 client.js 负责目录流槽位桥接。
+function installPickerSurface(ctx, log) {
+  let started = false
+  return function ensurePickerSurface() {
+    if (started) return
+    started = true
+    let loader
+    try {
+      loader = typeof ctx?.get === 'function' ? ctx.get('loader') : ctx?.loader
+    } catch {
+      loader = undefined
+    }
+    if (!loader || typeof loader.create !== 'function') return
+    if (hasPickerSurfaceEntry(loader)) return
+
+    const mount = async () => {
+      if (hasPickerSurfaceEntry(loader)) return
+      const id = await loader.create({ name: PICKER_SURFACE_PACKAGE })
+      const cleanup = async () => {
+        try {
+          const entry = typeof loader.resolve === 'function' ? loader.resolve(id) : undefined
+          if (!entry) return
+          const disposal = entry.fiber && typeof entry.fiber.dispose === 'function' ? entry.fiber.dispose() : undefined
+          if (typeof loader.remove === 'function') loader.remove(id)
+          if (disposal && typeof disposal.then === 'function') await disposal
+        } catch {
+          // 条目已随上下文释放
+        }
+      }
+      try {
+        const entry = typeof loader.resolve === 'function' ? loader.resolve(id) : undefined
+        if (entry && entry.fiber && typeof entry.fiber.await === 'function') await entry.fiber.await()
+      } catch (cause) {
+        await cleanup()
+        throw cause
+      }
+      return cleanup
+    }
+
+    if (typeof ctx.effect === 'function') {
+      try {
+        const task = ctx.effect(mount, 'uumit-remote: directory picker surface')
+        if (task && typeof task.catch === 'function') {
+          task.catch((err) => log.warn?.(`directory picker surface failed: ${err && err.message}`))
+        }
+      } catch (err) {
+        log.warn?.(`directory picker surface skipped: ${err && err.message}`)
+      }
+      return
+    }
+    Promise.resolve().then(mount).catch((err) => log.warn?.(`directory picker surface failed: ${err && err.message}`))
+  }
 }
 
 // DSH 0.3 的 connection.admit() 内部会读取 connection.authentication，cordis 要求调用方上下文
@@ -335,8 +412,9 @@ function mountFull(ctx, config, compat, log) {
 
 export function apply(ctx, config = {}) {
   const log = loggerOf(ctx)
+  const ensurePickerSurface = installPickerSurface(ctx, log)
   try {
-    releasePickerGate(ctx, log)
+    releasePickerGate(ctx, log, ensurePickerSurface)
   } catch (err) {
     log.warn?.(`directory picker gate skipped: ${err && err.message}`)
   }

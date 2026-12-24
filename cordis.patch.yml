@@ -17,6 +17,8 @@
     - id: uumit-directory-picker-browse
       name: '@deepseek-ai/dsh-host-directory-picker-browse'
       inject: [uumitRemotePickerGate]
-    # 浏览器半边只是 UI，不注册服务，不需要等
-    - id: uumit-directory-picker-browse-ui
-      name: '@deepseek-ai/dsh-client-ui-directory-picker-browse'
+    # 浏览器端 surface 不再写死在这里：
+    # - DSH 0.3 的 web-app 补丁已始终加载 ui-directory-picker-browse / native，
+    #   插件 client.js 会把工作区目录流槽位接到网页内浏览工厂；
+    # - DSH 0.2 没有常驻 surface 行，由插件宿主在旧 directoryPicker 注销后按需挂载。
+    # 这样避免 0.3 下同名包出现两个活动 Loader 源导致 client-modules 冲突。
