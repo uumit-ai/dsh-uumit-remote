@@ -74,6 +74,13 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 
 The DSH agent can help too: the plugin registers the tool `uumit_remote_access` (show status, start connecting, tell you where to manage it). The agent cannot change who can use the app.
 
+## FAQ
+
+- **Can't see "Remote access" in the sidebar?** Make sure the plugin is enabled, then restart DSH once after installing or updating it. On `dsh web` you can also open the fallback page at `<dsh web address>/uumit-remote/`.
+- **Can the web and desktop versions connect at the same time?** They share local state and only one tunnel can be active; use **Connect from this DSH** in the other instance's panel to take over.
+- **Do I need the UUMit client?** No. The plugin connects to UUMit from inside the DSH process, downloads no other program, and opens no local port.
+- **Who can access it, and how do I revoke access?** Use **More connection info** to change who can use it and to manage invite links, phone-number grants and revocations. **Everyone** lets anonymous visitors use your terminal and files as you — choose it only if you understand the risk.
+
 ## Configuration
 
 Override the entry with `id: uumit-remote` in the profile's `cordis.patch.yml`. The whole entry is replaced, so omitted options go back to their defaults.
@@ -126,6 +133,8 @@ Layout: `client.js` browser half (sidebar entry, in-page panel), `src/frp/` frp 
 ## License
 
 [MIT](LICENSE). See [NOTICE](NOTICE).
+
+Links: [plugin page](https://uumit.com/dsh-remote/) · [GitHub repository](https://github.com/uumit-ai/dsh-uumit-remote) · [Compatibility](COMPATIBILITY.md) · [Changelog](CHANGELOG.md)
 
 ## Star History
 
