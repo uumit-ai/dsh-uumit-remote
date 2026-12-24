@@ -45,7 +45,7 @@ dsh plugin --profile desktop add dsh-uumit-remote
 
 更新插件：面板出现新版本/不兼容提示时，点「打开插件页」由 DSH 插件管理页完成更新（失败会自动恢复旧版）；也可以按页面提示复制更新命令。同一台电脑同时运行 Web 和桌面版时，共享 `$DSH_HOME/uumit-remote`，但同一时刻只有一个活跃隧道；另一个实例面板里点「在此 DSH 连接」即可接管。详见 [COMPATIBILITY.md](COMPATIBILITY.md)。
 
-DSH 用 pnpm 安装插件，pnpm 默认会跳过最近 24 小时内发布的版本。新版本发布后一天内，直接安装可能还会装到上一个版本；想马上用新版，可以写明版本号，例如 `dsh-uumit-remote@0.2.3`。
+DSH 用 pnpm 安装插件，pnpm 默认会跳过最近 24 小时内发布的版本。新版本发布后一天内，直接安装可能还会装到上一个版本；想马上用新版，可以写明版本号，例如 `dsh-uumit-remote@0.2.4`。
 
 使用 npmmirror 等镜像源时，如果提示找不到这个版本，说明镜像还没同步到新版本，可以直连官方源安装：
 
