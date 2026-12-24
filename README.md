@@ -77,6 +77,13 @@ dsh plugin --profile web remove dsh-uumit-remote
 
 也可以让 DSH 里的 Agent 帮忙：插件注册了工具 `uumit_remote_access`（查看状态、发起连接、告诉你在哪里管理）。Agent 不能替你改「谁能用」。
 
+## 常见问题
+
+- **侧栏看不到「远程访问」？** 确认插件已启用；安装或更新后重启一次 DSH。Web 版也可以直接打开 `<dsh web 地址>/uumit-remote/` 兜底页。
+- **Web 和桌面版能同时连接吗？** 两者共享本地状态，同一时间只有一个活跃隧道；在另一个实例的面板里点「在此 DSH 连接」即可接管。
+- **还需要安装 UUMit 客户端吗？** 不需要。插件在 DSH 进程内连接 UUMit 通道，不下载其他程序，也不在本机开放端口。
+- **谁能访问、怎么撤销？** 在「更多连接信息」里修改「谁能用」，并管理邀请链接、手机号授权与撤销。选择「所有人」时，匿名访问者可按你的身份使用终端和文件，请确认理解风险。
+
 ## 配置
 
 在 profile 的 `cordis.patch.yml` 里按 `id: uumit-remote` 覆盖（整条替换，没写的项回到默认）。
@@ -128,6 +135,8 @@ node test/e2e/qa-flow.mjs /tmp/dsh-qa-web.log /tmp/qa-stack.log
 ## 许可证
 
 [MIT](LICENSE)，另见 [NOTICE](NOTICE)。
+
+相关链接：[插件介绍页](https://uumit.com/dsh-remote/) · [GitHub 仓库](https://github.com/uumit-ai/dsh-uumit-remote) · [兼容性说明](COMPATIBILITY.md) · [更新日志](CHANGELOG.md)
 
 ## Star 走势
 
