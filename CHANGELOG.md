@@ -1,10 +1,11 @@
 # Changelog
 
-## 未发布
+## 0.2.2
 
 - 插件界面支持简体中文和英文，跟随 DeepSeek Harness 的界面语言（设置 → 通用 → 语言）自动切换；独立兜底页按浏览器语言选择。
 - 插件列表页的标题、描述和详情文档通过 `locale/*.json` 按语言展示。
 - Agent 工具 `uumit_remote_access` 的提示文案和 403 提示页按宿主或浏览器语言本地化。
+- README 底部增加 GitHub Star 走势图。
 
 ## 0.2.1
 
