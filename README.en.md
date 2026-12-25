@@ -6,7 +6,7 @@ A [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh) (DSH) plugi
 
 After installing, click **Remote access** next to the settings button at the bottom of the DSH sidebar. A panel opens inside DSH where you connect to UUMit. Then open the app URL (like `https://dsh--<your-computer>.<UUMit address domain>/`) and get the same DSH as on your computer: chats, terminal, files and settings all work, and settings are saved back to this computer. Expand **More connection info** to change who can use it and manage invites and grants.
 
-![The UUMit remote access panel inside DSH](assets/screenshot-1-panel-en.png)
+![The UUMit remote access panel inside DSH](assets/screenshot-panel-en.png)
 
 The plugin runs inside the DSH process and connects to the UUMit tunnel directly. It does not download or start any other program, and it does not open any port on your computer.
 

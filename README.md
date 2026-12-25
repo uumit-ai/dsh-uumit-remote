@@ -6,7 +6,7 @@
 
 装好插件后，点 DSH 侧栏底部设置按钮旁的「远程访问」，在 DSH 页面内弹出的面板里连接到 UUMit。之后打开应用网址（形如 `https://dsh--<你的电脑>.<UUMit 地址域名>/`），看到的就是和本机一样的 DSH：对话、终端、文件、设置都可以用，设置会写回这台电脑。点开「更多连接信息」可以修改谁能用，以及管理邀请与授权。
 
-![DSH 里的 UUMit 远程访问面板](assets/screenshot-1-panel.png)
+![DSH 里的 UUMit 远程访问面板](assets/screenshot-panel.png)
 
 插件运行在 DSH 自己的进程里，直接连 UUMit 的通道，不下载、不启动任何其他程序，也不在本机开放端口。
 
