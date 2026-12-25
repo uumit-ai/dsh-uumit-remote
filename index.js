@@ -417,6 +417,10 @@ function degradedAgent(compat, config, origin) {
     startPairing: unavailable,
     cancelPairing() {},
     pairWithCode: unavailable,
+    clientDownload: unavailable,
+    recordClientEvent() {
+      return false
+    },
     unpair: unavailable,
     goOnline: unavailable,
     refreshConfig: unavailable,

@@ -142,6 +142,14 @@ class FakeAPI {
     this.pollQueue = []
     this.config = baseConfig()
     this.registered = false
+    this.publicConfigsResult = {
+      'agent_address.connector_download_urls': {
+        macos: 'https://oss.example/UUMit-1.0.34-prod-macOS-AppleSilicon.dmg',
+        macos_intel: 'http://oss.example/not-https.dmg',
+        windows: '',
+      },
+      'agent_tunnel.latest_connector_version': 'v1.0.34',
+    }
   }
   async createPairRequest(body) {
     this.calls.push(['C01', body])
@@ -172,6 +180,15 @@ class FakeAPI {
   }
   async unpair() {
     this.calls.push(['C16'])
+  }
+  async publicConfigs() {
+    this.calls.push(['PUB'])
+    if (this.publicConfigsError) throw this.publicConfigsError
+    return this.publicConfigsResult
+  }
+  async reportEvents(events) {
+    this.calls.push(['EVENTS', events])
+    return { accepted: events.length, rejected: [] }
   }
   close() {}
 }
@@ -370,6 +387,51 @@ test('网页入口：正式环境内地版是 m.uumit.com（不是官网 uumit.c
   assert.equal(normalizeWebBase('https://uumit.io'), 'https://m.uumit.ai')
   assert.equal(normalizeWebBase('https://uumit.com/address/connect?code=ABCD'), 'https://m.uumit.com/address/connect?code=ABCD')
   assert.equal(normalizeWebBase(''), '')
+})
+
+test('客户端下载：按本机系统推荐、过滤非法地址并短时缓存', async () => {
+  const { agent, api, cleanup } = makeAgent()
+  try {
+    const info = await agent.clientDownload()
+    assert.equal(info.version, '1.0.34')
+    assert.equal(info.urls.macos, 'https://oss.example/UUMit-1.0.34-prod-macOS-AppleSilicon.dmg')
+    assert.ok(!('macos_intel' in info.urls), '非 https 地址被过滤')
+    assert.ok(!('windows' in info.urls), '空地址被过滤')
+    assert.equal(info.fallback_url, 'https://uumit.com/download/')
+    assert.ok(['macos', 'macos_intel', 'windows', 'linux', 'linux_arm64', null].includes(info.recommended))
+    const calls = api.calls.filter((c) => c[0] === 'PUB').length
+    assert.equal(calls, 1)
+    await agent.clientDownload()
+    assert.equal(api.calls.filter((c) => c[0] === 'PUB').length, calls, '缓存命中不重复请求')
+    await agent.clientDownload({ force: true })
+    assert.equal(api.calls.filter((c) => c[0] === 'PUB').length, calls + 1)
+  } finally {
+    cleanup()
+  }
+})
+
+test('客户端事件：界面事件进入本地队列并批量上报到连接器事件接口', async () => {
+  const { agent, api, cleanup } = makeAgent()
+  try {
+    await agent.pairWithCode('K7QXM2PA')
+    agent.recordClientEvent({
+      event: 'agent_address.download_clicked',
+      page: 'dsh_panel',
+      session_id: 'session-1',
+      properties: { platform: 'macos', version: '1.0.34', recommended: true, ch: 'dsh_plugin', token: 'secret' },
+    })
+    assert.equal(agent.recordClientEvent({ event: 'bad.event', properties: {} }), false)
+    await agent.events.flush()
+    const sent = api.calls.find((c) => c[0] === 'EVENTS')[1]
+    assert.equal(sent.length, 1)
+    assert.equal(sent[0].event, 'agent_address.download_clicked')
+    assert.equal(sent[0].session_id, 'session-1')
+    assert.equal(sent[0].app_version, '0.1.0')
+    assert.deepEqual(sent[0].properties, { platform: 'macos', version: '1.0.34', recommended: true, ch: 'dsh_plugin' })
+  } finally {
+    agent.stop()
+    cleanup()
+  }
 })
 
 

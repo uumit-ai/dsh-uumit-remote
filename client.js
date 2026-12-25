@@ -36,7 +36,7 @@ window.__ModuleLoader__.load({
         'guide.title': '两步开启远程访问',
         'guide.dismiss': '知道了',
         'guide.step1.title': '扫码连接',
-        'guide.step1.body': '：用微信扫码打开 UUMit，核对确认码后点确认；也可以点「浏览器登录」。',
+        'guide.step1.body': '：用手机扫码打开 UUMit，核对确认码后点确认；也可以点「浏览器登录」。',
         'guide.step2.title': '打开应用网址',
         'guide.step2.body': '：复制网址，在手机或其他电脑上打开这个 DSH。',
         'tier.private.name': '仅自己',
@@ -95,14 +95,15 @@ window.__ModuleLoader__.load({
         'notice.toWebManage': '到网页管理',
         'notice.toVerification': '去实名认证',
         'pair.title': '扫码连接这台电脑',
-        'pair.subtitle': '支持微信等 App',
+        'pair.subtitle': '用手机扫码确认，支持微信或其他 APP',
+        'pair.notConnected': '等待连接',
         'pair.generating': '正在生成二维码…',
         'pair.regenerate': '重新生成二维码',
         'pair.qrAlt': '扫码连接二维码',
         'pair.qrGenerating': '二维码生成中',
         'pair.waiting': '等待确认',
         'pair.codeLabel': '电脑上的确认码',
-        'pair.codeHint': '小程序里显示的确认码应和这里一致',
+        'pair.codeHint': '手机上显示的确认码应和这里一致',
         'pair.browserLogin': '浏览器登录',
         'pair.refreshQr': '刷新二维码',
         'pair.expires': '确认码在 {time} 前有效，过期会自动换一个。',
@@ -117,13 +118,17 @@ window.__ModuleLoader__.load({
         'status.rejected': '被拒绝',
         'status.rejectedDesc': '通道拒绝了这个应用：{reason}',
         'status.onlineDesc': '手机或其他电脑现在可以打开',
+        'hero.desc.online': '可在任意设备上访问此电脑',
         'device.thisComputer': '这台电脑',
-        'address.refreshTitle': '刷新状态并重新连接',
-        'address.appUrlLabel': '应用网址 · 在手机或其他电脑上用它打开',
+        'address.open': '打开',
         'address.openInBrowser': '在浏览器中打开',
         'address.legacyWarning': '这是旧路径形式的网址，DSH 需要独立网址才能完整使用，请到 UUMit 网页为这个应用开启独立网址。',
         'address.uumitAddress': 'UUMit 地址',
         'address.copyAddress': '复制地址',
+        'address.disconnect': '断开连接',
+        'address.disconnectConfirmTitle': '断开连接？',
+        'address.disconnectConfirmBody': '断开后，这台电脑会从你的 UUMit 设备中移除，之后需要重新连接才能远程使用。',
+        'address.disconnectConfirmOk': '断开',
         'address.connection': '连接方式',
         'address.transportWss': '经 443 端口（网络限制时自动切换）',
         'address.transportDirect': '加密直连',
@@ -169,12 +174,6 @@ window.__ModuleLoader__.load({
         'sharing.subtitle': '把这个应用分给指定的人：发邀请链接，或按手机号直接授权。',
         'sharing.activeInvites': '有效的邀请',
         'sharing.grantedPeople': '已授权的人',
-        'danger.title': '温馨提示',
-        'danger.body': '断开连接后，该设备将无法通过 UUMit 访问此 DSH。您可以稍后随时重新连接。',
-        'danger.disconnect': '断开连接',
-        'danger.disconnectTitle': '断开连接？',
-        'danger.disconnectBody': '断开后，这台电脑会从你的 UUMit 设备中移除，之后需要重新连接才能远程使用。',
-        'danger.disconnectOk': '断开',
         'update.openPlugin': '打开插件页',
         'update.openPluginWarn': '请点击 DSH 左侧栏顶部的「插件」，找到 UUMit 远程访问并更新。',
         'compat.incompatible': '当前 DSH 与远程访问插件不兼容',
@@ -200,11 +199,7 @@ window.__ModuleLoader__.load({
         'elsewhere.connect': '在此 DSH 连接',
         'footer.about': '关于插件',
         'footer.site': '官网',
-        'footer.github': 'GitHub 仓库',
-        'footer.plugin': '插件 {version}',
-        'footer.pluginHost': '插件 {version} · {host}',
-        'footer.pluginDsh': '插件 {version} · DSH {dsh}',
-        'footer.pluginHostDsh': '插件 {version} · {host} · DSH {dsh}',
+        'footer.github': 'GitHub',
         'host.desktop': 'DSH 桌面版',
         'host.web': 'DSH Web 版',
         'host.current': '当前 DSH',
@@ -238,9 +233,37 @@ window.__ModuleLoader__.load({
         'share.posterHeadline': '加入 UUMit',
         'share.posterHeadlineHighlight': '开启你的AI时代赚钱之旅',
         'share.posterCodeLabel': '邀请码',
-        'promo.client': '下载 UUMit 客户端，一键发布本机应用到公网，自定义专属个性化网址！',
+        'promo.client': '下载 UUMit 客户端，自定义上方专属个性化网址，还可以一键发布本机应用到公网！',
         'promo.cta': '立即下载',
         'promo.close': '关闭推广',
+        'download.title': '下载 UUMit 电脑客户端',
+        'download.subtitle': '装在你想远程使用的电脑上，出门也能用上面的 Agent 和应用。',
+        'download.recommended': '推荐给你的电脑',
+        'download.downloadFor': '下载 {name} 版',
+        'download.others': '其他版本',
+        'download.download': '下载',
+        'download.loading': '正在读取下载地址…',
+        'download.loadFailed': '下载地址暂时读不到，请稍后重试。',
+        'download.noneYet': '安装包正在准备中，稍后再试。',
+        'download.pickBelow': '没有识别到你的系统，请在下方选择。',
+        'download.sourceNote': '安装包来自 UUMit 官方下载地址',
+        'download.retry': '重试',
+        'download.fallback': '到网页下载',
+        'download.close': '关闭下载弹窗',
+        'download.toast.done': '{name} 安装包下载完成',
+        'download.toast.failed': '下载未完成或已取消，请重试',
+        'download.platform.macos.name': 'macOS（Apple 芯片）',
+        'download.platform.macos.desc': 'M1 及之后的 Mac',
+        'download.platform.macos_intel.name': 'macOS（Intel 芯片）',
+        'download.platform.macos_intel.desc': '2020 年及更早的 Intel 芯片 Mac',
+        'download.platform.windows.name': 'Windows',
+        'download.platform.windows.desc': 'Windows 10 / 11，64 位',
+        'download.platform.linux.name': 'Linux（x64）',
+        'download.platform.linux.desc': '常见的 Intel / AMD 服务器与电脑',
+        'download.platform.linux_arm64.name': 'Linux（ARM）',
+        'download.platform.linux_arm64.desc': '树莓派 4 / 5 与 ARM 服务器',
+        'download.platform.docker.name': 'Docker',
+        'download.platform.docker.desc': '用容器方式运行，适合 NAS 与服务器',
         'invite.head': '邀请你加入 UUMit，一起用 DeepSeek Harness 远程访问插件，在手机或其他电脑上打开电脑里的 DSH。',
         'invite.withReward': '用我的专属链接注册并连上电脑，可得 {amount} UT：{url}',
         'invite.plain': '用我的专属链接注册：{url}',
@@ -269,7 +292,7 @@ window.__ModuleLoader__.load({
         'guide.title': 'Turn on remote access in two steps',
         'guide.dismiss': 'Got it',
         'guide.step1.title': 'Connect by QR code',
-        'guide.step1.body': ': Scan the QR code with WeChat to open UUMit, check the confirmation code and confirm. You can also click "Browser login".',
+        'guide.step1.body': ': Scan the QR code with your phone to open UUMit, check the confirmation code and confirm. You can also click "Browser login".',
         'guide.step2.title': 'Open the app URL',
         'guide.step2.body': ': Copy the URL and open this DSH on your phone or another computer.',
         'tier.private.name': 'Only me',
@@ -328,14 +351,15 @@ window.__ModuleLoader__.load({
         'notice.toWebManage': 'Manage on website',
         'notice.toVerification': 'Verify identity',
         'pair.title': 'Connect this computer by QR code',
-        'pair.subtitle': 'Works with WeChat and other apps',
+        'pair.subtitle': 'Scan with your phone to confirm, works with WeChat and other apps',
+        'pair.notConnected': 'Waiting to connect',
         'pair.generating': 'Generating QR code…',
         'pair.regenerate': 'Regenerate QR code',
         'pair.qrAlt': 'Connect QR code',
         'pair.qrGenerating': 'Generating QR code',
         'pair.waiting': 'Waiting for confirmation',
         'pair.codeLabel': 'Confirmation code on this computer',
-        'pair.codeHint': 'The code shown in the mini program should match this one',
+        'pair.codeHint': 'The code shown on your phone should match this one',
         'pair.browserLogin': 'Browser login',
         'pair.refreshQr': 'Refresh QR code',
         'pair.expires': 'The code is valid until {time}. A new one is generated automatically after it expires.',
@@ -350,13 +374,17 @@ window.__ModuleLoader__.load({
         'status.rejected': 'Rejected',
         'status.rejectedDesc': 'The tunnel rejected this app: {reason}',
         'status.onlineDesc': 'Your phone or another computer can open it now',
+        'hero.desc.online': 'Access this computer from any device',
         'device.thisComputer': 'This computer',
-        'address.refreshTitle': 'Refresh status and reconnect',
-        'address.appUrlLabel': 'App URL · open it on your phone or another computer',
+        'address.open': 'Open',
         'address.openInBrowser': 'Open in browser',
         'address.legacyWarning': 'This is an old path-style URL. DSH needs a dedicated URL to work fully; enable a dedicated URL for this app on the UUMit website.',
         'address.uumitAddress': 'UUMit address',
         'address.copyAddress': 'Copy address',
+        'address.disconnect': 'Disconnect',
+        'address.disconnectConfirmTitle': 'Disconnect?',
+        'address.disconnectConfirmBody': 'After disconnecting, this computer is removed from your UUMit devices and must reconnect before remote access works again.',
+        'address.disconnectConfirmOk': 'Disconnect',
         'address.connection': 'Connection',
         'address.transportWss': 'Via port 443 (switches automatically if the network is restricted)',
         'address.transportDirect': 'Encrypted direct connection',
@@ -402,12 +430,6 @@ window.__ModuleLoader__.load({
         'sharing.subtitle': 'Share this app with specific people: send an invite link or grant access by phone number.',
         'sharing.activeInvites': 'Active invites',
         'sharing.grantedPeople': 'Granted people',
-        'danger.title': 'Heads up',
-        'danger.body': 'After disconnecting, this device can no longer access this DSH through UUMit. You can reconnect at any time.',
-        'danger.disconnect': 'Disconnect',
-        'danger.disconnectTitle': 'Disconnect?',
-        'danger.disconnectBody': 'After disconnecting, this computer is removed from your UUMit devices and must reconnect before remote access works again.',
-        'danger.disconnectOk': 'Disconnect',
         'update.openPlugin': 'Open plugin page',
         'update.openPluginWarn': 'Click "Plugins" at the top of the DSH sidebar, find UUMit Remote Access and update it.',
         'compat.incompatible': 'This DSH is not compatible with the remote access plugin',
@@ -433,11 +455,7 @@ window.__ModuleLoader__.load({
         'elsewhere.connect': 'Connect from this DSH',
         'footer.about': 'About plugin',
         'footer.site': 'Website',
-        'footer.github': 'GitHub repository',
-        'footer.plugin': 'Plugin {version}',
-        'footer.pluginHost': 'Plugin {version} · {host}',
-        'footer.pluginDsh': 'Plugin {version} · DSH {dsh}',
-        'footer.pluginHostDsh': 'Plugin {version} · {host} · DSH {dsh}',
+        'footer.github': 'GitHub',
         'host.desktop': 'DSH Desktop',
         'host.web': 'DSH Web',
         'host.current': 'Current DSH',
@@ -471,9 +489,37 @@ window.__ModuleLoader__.load({
         'share.posterHeadline': 'Join UUMit',
         'share.posterHeadlineHighlight': 'Begin your AI-era earning journey',
         'share.posterCodeLabel': 'Invite code',
-        'promo.client': 'Download the UUMit client to publish local apps to the public web in one click and claim your unique personalized URL.',
+        'promo.client': 'Download the UUMit client to customize your unique personalized URL above and publish local apps to the public web in one click!',
         'promo.cta': 'Download now',
         'promo.close': 'Dismiss promotion',
+        'download.title': 'Download the UUMit desktop app',
+        'download.subtitle': 'Install it on the computer you want to use remotely, such as one that stays on at home or work.',
+        'download.recommended': 'Recommended for your computer',
+        'download.downloadFor': 'Download for {name}',
+        'download.others': 'Other versions',
+        'download.download': 'Download',
+        'download.loading': 'Loading download links…',
+        'download.loadFailed': 'Download links are unavailable right now. Please try again later.',
+        'download.noneYet': 'Installers are being prepared. Please try again later.',
+        'download.pickBelow': "We couldn't detect your system. Pick a version below.",
+        'download.sourceNote': "Installers come from UUMit's official download host",
+        'download.retry': 'Try again',
+        'download.fallback': 'Open download page',
+        'download.close': 'Close download dialog',
+        'download.toast.done': '{name} installer download complete',
+        'download.toast.failed': 'Download did not finish or was cancelled. Please try again.',
+        'download.platform.macos.name': 'macOS (Apple silicon)',
+        'download.platform.macos.desc': 'M1 and later Macs',
+        'download.platform.macos_intel.name': 'macOS (Intel)',
+        'download.platform.macos_intel.desc': 'Intel Macs from 2020 and earlier',
+        'download.platform.windows.name': 'Windows',
+        'download.platform.windows.desc': 'Windows 10 / 11, 64-bit',
+        'download.platform.linux.name': 'Linux (x64)',
+        'download.platform.linux.desc': 'Typical Intel / AMD servers and PCs',
+        'download.platform.linux_arm64.name': 'Linux (ARM)',
+        'download.platform.linux_arm64.desc': 'Raspberry Pi 4 / 5 and ARM servers',
+        'download.platform.docker.name': 'Docker',
+        'download.platform.docker.desc': 'Run as a container on a NAS or server',
         'invite.head': 'Join me on UUMit to use the DeepSeek Harness remote access plugin and open my computer\'s DSH from a phone or another computer.',
         'invite.withReward': 'Sign up with my invite link and connect your computer to get {amount} UT: {url}',
         'invite.plain': 'Sign up with my invite link: {url}',
@@ -583,8 +629,8 @@ window.__ModuleLoader__.load({
       return 'zh-CN'
     }
 
-    var LIGHT = '--urm-line:#e6eaf0;--urm-card:#fbfcfe;--urm-surface:var(--dsw-alias-bg-layer-2,#fff);--urm-accent:#2563eb;--urm-accent-fill:#2563eb;--urm-accent-soft:#eff5ff;--urm-accent-line:#c7d9fd;--urm-title:#1e3a8a;--urm-ok:#16a34a;--urm-ok-soft:#e7f7ed;--urm-warn:#b45309;--urm-warn-soft:#fff6e5;--urm-bad:#dc2626;--urm-bad-fill:#dc2626;--urm-bad-soft:#fff5f5;--urm-bad-line:#fad4d4;--urm-hover:rgba(15,23,42,.04);--urm-radio-dot:#fff;--urm-dialog-bg:#fff'
-    var DARK = '--urm-line:rgba(255,255,255,.1);--urm-card:rgba(255,255,255,.03);--urm-accent:#60a5fa;--urm-accent-fill:#3b82f6;--urm-accent-soft:rgba(96,165,250,.12);--urm-accent-line:rgba(96,165,250,.45);--urm-title:#93c5fd;--urm-ok:#4ade80;--urm-ok-soft:rgba(74,222,128,.12);--urm-warn:#fbbf24;--urm-warn-soft:rgba(251,191,36,.1);--urm-bad:#f87171;--urm-bad-fill:#ef4444;--urm-bad-soft:rgba(248,113,113,.07);--urm-bad-line:rgba(248,113,113,.3);--urm-hover:rgba(255,255,255,.06);--urm-radio-dot:var(--dsw-alias-bg-layer-2,#1b1f27);--urm-dialog-bg:#1b1f27'
+    var LIGHT = '--urm-line:#e6eaf0;--urm-card:#fbfcfe;--urm-surface:var(--dsw-alias-bg-layer-2,#fff);--urm-accent:#2563eb;--urm-accent-fill:#2563eb;--urm-accent-soft:#eff5ff;--urm-accent-line:#c7d9fd;--urm-title:#1e3a8a;--urm-ok:#16a34a;--urm-ok-soft:#e7f7ed;--urm-warn:#b45309;--urm-warn-soft:#fff6e5;--urm-bad:#dc2626;--urm-bad-fill:#dc2626;--urm-bad-soft:#fff5f5;--urm-bad-line:#fad4d4;--urm-hover:rgba(15,23,42,.04);--urm-radio-dot:#fff;--urm-dialog-bg:#fff;--urm-hero-bg-1:#f6faff;--urm-hero-bg-2:#fcfdff;--urm-hero-border:#edf3ff;--urm-hero-glow:rgba(59,130,246,.12);--urm-promo-bg-1:rgba(37,99,235,.10);--urm-promo-bg-2:rgba(37,99,235,.03)'
+    var DARK = '--urm-line:rgba(255,255,255,.1);--urm-card:rgba(255,255,255,.03);--urm-accent:#60a5fa;--urm-accent-fill:#3b82f6;--urm-accent-soft:rgba(96,165,250,.12);--urm-accent-line:rgba(96,165,250,.45);--urm-title:#93c5fd;--urm-ok:#4ade80;--urm-ok-soft:rgba(74,222,128,.12);--urm-warn:#fbbf24;--urm-warn-soft:rgba(251,191,36,.1);--urm-bad:#f87171;--urm-bad-fill:#ef4444;--urm-bad-soft:rgba(248,113,113,.07);--urm-bad-line:rgba(248,113,113,.3);--urm-hover:rgba(255,255,255,.06);--urm-radio-dot:var(--dsw-alias-bg-layer-2,#1b1f27);--urm-dialog-bg:#1b1f27;--urm-hero-bg-1:rgba(59,130,246,.10);--urm-hero-bg-2:rgba(59,130,246,.03);--urm-hero-border:rgba(96,165,250,.18);--urm-hero-glow:rgba(59,130,246,.16);--urm-promo-bg-1:rgba(96,165,250,.16);--urm-promo-bg-2:rgba(96,165,250,.05)'
 
     var CSS = [
       // 颜色变量：文字沿用 DSH 的语义变量；品牌蓝、状态色是 UUMit 自己的，深色模式跟随 DSH 的 body[data-ds-dark-theme]
@@ -628,22 +674,31 @@ window.__ModuleLoader__.load({
       '.urm .urm-tile{width:56px;height:56px;border-radius:14px;background:var(--urm-accent-soft);color:var(--urm-accent);display:flex;align-items:center;justify-content:center}',
       '.urm .urm-cap{color:var(--urm-muted);font-size:13px;line-height:20px}',
       '.urm .urm-name{font-size:16px;font-weight:600;line-height:24px;margin-top:2px;word-break:break-all}',
-      // 已连接卡片：头部一行（图标、名称、状态、刷新），主体是应用网址，其余收进「更多连接信息」
-      '.urm .urm-head-row{display:flex;align-items:center;gap:14px}',
-      '.urm .urm-tile.urm-tile-sm{width:44px;height:44px;border-radius:12px}',
-      '.urm .urm-head-text{flex:1;min-width:0}',
-      '.urm .urm-title{font-size:16px;font-weight:600;line-height:24px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
-      '.urm .urm-status{display:flex;align-items:center;gap:6px;margin-top:1px;min-width:0;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
-      '.urm .urm-status>b{font-weight:500;color:var(--urm-fg)}',
-      '.urm .urm-status>b.ok{color:var(--urm-ok)}.urm .urm-status>b.warn{color:var(--urm-warn)}.urm .urm-status>b.bad{color:var(--urm-bad)}',
-      '.urm .urm-status>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      // 已连接首屏：抽象设备插画 + 状态、名称、访问说明、网址与打开按钮
+      '.urm .urm-hero{position:relative;display:flex;align-items:center;gap:20px;padding:22px 26px;border:1px solid var(--urm-hero-border);border-radius:18px;background:linear-gradient(135deg,var(--urm-hero-bg-1),var(--urm-hero-bg-2));overflow:hidden}',
+      '.urm .urm-hero::after{content:"";position:absolute;right:-46px;top:-76px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.09),rgba(96,165,250,0) 68%);pointer-events:none}',
+      'body[data-ds-dark-theme] .urm .urm-hero::after{background:radial-gradient(circle,rgba(59,130,246,.10),rgba(59,130,246,0) 68%)}',
+      '.urm .urm-hero-art{flex:none;display:flex;align-items:center;justify-content:center;width:160px;height:120px;border-radius:16px;background:radial-gradient(circle at 50% 55%,var(--urm-hero-glow),transparent 70%)}',
+      '.urm .urm-hero-ill{display:block;width:100%;height:100%;object-fit:contain}',
+      '.urm .urm-hero-main{flex:1;min-width:0;position:relative;z-index:1}',
+      '.urm .urm-hero-status{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
+      '.urm .urm-hero-status>b{font-weight:600;color:var(--urm-fg)}',
+      '.urm .urm-hero-status>b.ok{color:var(--urm-ok)}.urm .urm-hero-status>b.warn{color:var(--urm-warn)}.urm .urm-hero-status>b.bad{color:var(--urm-bad)}',
+      '.urm .urm-hero-title{margin-top:4px;font-size:21px;font-weight:700;line-height:29px;letter-spacing:-.01em;color:var(--urm-fg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      '.urm .urm-hero-desc{margin-top:2px;font-size:13.5px;line-height:20px;color:var(--urm-muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      '.urm .urm-hero-url-row{display:flex;align-items:center;gap:4px;margin-top:10px;min-width:0}',
+      '.urm .urm-hero-url{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal;font:500 13px/20px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--urm-muted);text-decoration:none}',
+      '.urm .urm-hero-url:hover{color:var(--urm-accent);text-decoration:underline;text-underline-offset:3px}',
+      '.urm .urm-hero-copy{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--urm-muted);cursor:pointer;transition:background-color 120ms ease,color 120ms ease}',
+      '.urm .urm-hero-copy:hover{background:var(--urm-surface);color:var(--urm-fg)}',
+      '.urm .urm-hero-copy.urm-copied{width:auto;padding:0 8px;gap:4px;background:var(--urm-ok-soft);color:var(--urm-ok);font:inherit;font-size:12px;font-weight:500;line-height:1;white-space:nowrap}',
+      '.urm .urm-hero-copy.urm-copied:hover{background:var(--urm-ok-soft);color:var(--urm-ok)}',
+      '.urm .urm-hero-open{flex:none;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;min-width:112px;padding:0 24px;border:none;border-radius:12px;background:var(--urm-accent-fill);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(37,99,235,.22);transition:filter 120ms ease,transform 80ms ease,opacity 120ms ease}',
+      '.urm .urm-hero-open:hover:not(:disabled){filter:brightness(.94)}',
+      '.urm .urm-hero-open:active:not(:disabled){transform:translateY(1px)}',
+      '.urm .urm-hero-open:disabled,.urm .urm-hero-open.is-disabled{opacity:.45;cursor:default;box-shadow:none;pointer-events:none}',
+      '.urm .urm-hero-open:focus-visible,.urm .urm-hero-copy:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
       '.urm .urm-btn.urm-icon-btn{width:32px;padding:0}',
-      '.urm .urm-field-label{margin:18px 0 8px;font-size:13px;line-height:20px;color:var(--urm-muted)}',
-      '.urm .urm-linkbox{display:flex;align-items:center;gap:2px;padding:4px 6px 4px 14px;border:1px solid var(--urm-line);border-radius:12px;background:var(--urm-surface)}',
-      '.urm .urm-linkbox .urm-link{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal;font:500 14px/22px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)}',
-      '.urm .urm-linkbox .urm-btn{height:34px;padding:0 10px;background-color:transparent;border-color:transparent;color:var(--urm-fg);font-size:12.5px}',
-      '.urm .urm-linkbox .urm-btn:hover:not(:disabled){background-image:linear-gradient(var(--urm-hover),var(--urm-hover));border-color:transparent}',
-      '.urm .urm-linkbox .urm-link-open{border-left:1px solid var(--urm-line);border-radius:0 8px 8px 0;padding-left:12px}',
       '.urm .urm-hint{margin-top:8px;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
       '.urm .urm-hint.warn{color:var(--urm-warn)}',
       '.urm .urm-more{margin-top:14px}',
@@ -652,7 +707,15 @@ window.__ModuleLoader__.load({
       '.urm .urm-more>summary::before{content:"";width:5px;height:5px;margin:0 2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform 120ms ease}',
       '.urm .urm-more[open]>summary::before{transform:rotate(45deg)}',
       '.urm .urm-more>summary:hover{color:var(--urm-fg)}',
+      '.urm .urm-more.urm-more-secondary{margin-top:12px}',
+      '.urm .urm-more-secondary>summary{font-size:12px;line-height:18px;color:var(--urm-faint)}',
+      '.urm .urm-more-secondary>summary:hover{color:var(--urm-muted)}',
       '.urm .urm-more-body{margin-top:8px;padding:2px 4px 2px 12px;border-radius:12px;background:var(--urm-hover)}',
+      '.urm .urm-more-disconnect{display:flex;justify-content:flex-end;margin-top:10px;padding-top:9px;border-top:1px solid var(--urm-line)}',
+      '.urm .urm-more-disconnect button{appearance:none;border:none;border-radius:4px;background:transparent;padding:0;font:inherit;font-size:12px;line-height:18px;color:var(--urm-faint);cursor:pointer}',
+      '.urm .urm-more-disconnect button:hover:not(:disabled){color:var(--urm-bad);text-decoration:underline;text-underline-offset:3px}',
+      '.urm .urm-more-disconnect button:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
+      '.urm .urm-more-disconnect button:disabled{opacity:.5;cursor:default}',
       '.urm .more-sub{margin-top:14px;padding-top:12px;border-top:1px solid var(--urm-line)}',
       '.urm .more-sub>h3:first-child{margin-top:0}',
       '.urm .more-sub .urm-tiers{margin-top:10px}', 
@@ -660,37 +723,31 @@ window.__ModuleLoader__.load({
       '.urm .urm-mini-row>span:first-child{color:var(--urm-muted)}',
       '.urm .urm-mini-row .urm-link{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal}',
       '.urm .urm-mini-row .urm-btn{height:28px;width:28px;padding:0;background-color:transparent;border-color:transparent}',
-      '.urm .urm-refresh-btn{height:34px;padding:0 14px;border-radius:10px;font-weight:500}',
-      '.urm .urm-promo{display:flex;align-items:center;gap:8px;margin-top:14px;padding:8px 8px 8px 14px;border:1px solid rgba(255,105,0,.22);border-radius:12px;background:linear-gradient(90deg,rgba(255,105,0,.09),rgba(255,105,0,.02));color:var(--urm-fg);transition:border-color 120ms ease,box-shadow 120ms ease}',
-      '.urm .urm-promo:hover{border-color:rgba(255,105,0,.45);box-shadow:0 2px 10px rgba(255,105,0,.10)}',
+      '.urm .urm-promo{position:relative;display:flex;align-items:center;gap:8px;margin-top:14px;padding:9px 8px 9px 12px;border:1px solid var(--urm-line);border-radius:14px;background:linear-gradient(90deg,var(--urm-promo-bg-1),var(--urm-promo-bg-2) 78%);color:var(--urm-fg);transition:border-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-promo-arrow{position:absolute;left:25%;bottom:calc(100% + 1px);width:40px;height:53px;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 4px rgba(37,99,235,.14))}',
+      '.urm .urm-promo:hover{border-color:var(--urm-accent-line);box-shadow:0 2px 10px rgba(37,99,235,.07)}',
       '.urm .urm-promo-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:var(--urm-fg);text-decoration:none}',
       '.urm .urm-promo-link:focus-visible,.urm .urm-promo-close:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
       '.urm .urm-promo-close{flex:none;width:26px;height:26px;padding:0;border:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--urm-muted);cursor:pointer;transition:background-color 120ms ease,color 120ms ease}',
       '.urm .urm-promo-close:hover{background:var(--urm-hover);color:var(--urm-fg)}',
-      'body[data-ds-dark-theme] .urm .urm-promo{background:linear-gradient(90deg,rgba(255,138,61,.12),rgba(255,138,61,.03));border-color:rgba(255,138,61,.26)}',
-      '.urm .urm-promo-icon{flex:none;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff9a52,#ff6900);color:#fff;box-shadow:0 4px 10px rgba(255,105,0,.22)}',
+      '.urm .urm-promo-icon{flex:none;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--urm-surface);border:1px solid var(--urm-accent-line);color:var(--urm-accent)}',
       '.urm .urm-promo-text{flex:1;min-width:0;font-size:12.5px;line-height:18px;color:var(--urm-fg)}',
-      '.urm .urm-promo-cta{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:600;color:#c2410c;white-space:nowrap}',
-      'body[data-ds-dark-theme] .urm .urm-promo-cta{color:#fdba74}',
-      '@media (max-width:520px){.urm .urm-promo{align-items:flex-start}.urm .urm-promo-link{flex-wrap:wrap}.urm .urm-promo-cta{margin-left:36px}}',
+      '.urm .urm-promo-cta{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:28px;padding:0 10px;border:1px solid var(--urm-accent-line);border-radius:999px;background:var(--urm-surface);font-size:12.5px;font-weight:600;color:var(--urm-accent);white-space:nowrap;transition:background-color 120ms ease,color 120ms ease,border-color 120ms ease}',
+      '.urm .urm-promo:hover .urm-promo-cta{background:var(--urm-accent-fill);border-color:transparent;color:#fff}',
+      '@media (max-width:520px){.urm .urm-promo{align-items:flex-start}.urm .urm-promo-link{flex-wrap:wrap}.urm .urm-promo-cta{margin-left:40px}}',
+      '@media (max-width:640px){.urm .urm-promo-arrow{display:none}}',
       '.urm .urm-actions-section{margin-top:20px}',
-      '.urm .urm-section-title{margin:0 0 10px;font-size:15px;font-weight:600;line-height:22px;color:var(--urm-fg)}',
-      '.urm .urm-actions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}',
-      '.urm .urm-action-card{display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:14px 16px;border:1px solid var(--urm-line);border-radius:14px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-section-title{margin:0 0 10px;font-size:16px;font-weight:600;line-height:24px;color:var(--urm-fg)}',
+      '.urm .urm-actions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}',
+      '.urm .urm-action-card{display:flex;align-items:center;gap:5px;min-width:0;width:100%;padding:12px 2px 12px 8px;border:1px solid var(--urm-line);border-radius:14px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease,box-shadow 120ms ease}',
       '.urm .urm-action-card:hover{border-color:var(--urm-accent-line);background-color:var(--urm-card);box-shadow:0 2px 8px rgba(15,23,42,.04)}',
       '.urm .urm-action-card:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
       '.urm .urm-action-card:disabled,.urm .urm-action-card.is-disabled{opacity:.5;cursor:default;pointer-events:none}',
-      '.urm .urm-action-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;color:var(--urm-accent)}',
-      '.urm .urm-action-text{display:flex;flex-direction:column;min-width:0;gap:2px}',
-      '.urm .urm-action-text b{font-size:13px;font-weight:600;line-height:20px;color:var(--urm-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.urm .urm-action-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--urm-accent)}',
+      '.urm .urm-action-text{flex:1;display:flex;flex-direction:column;min-width:0;gap:2px}',
+      '.urm .urm-action-text b{font-size:13.5px;font-weight:600;line-height:20px;color:var(--urm-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.urm .urm-action-text span{font-size:12px;line-height:18px;color:var(--urm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.urm .urm-info-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border:1px solid var(--urm-accent-line);border-radius:14px;background:var(--urm-accent-soft)}',
-      '.urm .urm-info-main{display:flex;align-items:flex-start;gap:10px;flex:1 1 360px;min-width:0}',
-      '.urm .urm-info-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;color:var(--urm-accent)}',
-      '.urm .urm-info-title{margin:0;font-size:14px;font-weight:600;line-height:22px;color:var(--urm-accent)}',
-      '.urm .urm-info-desc{margin:2px 0 0;font-size:13px;line-height:20px;color:var(--urm-fg)}',
-      '.urm .urm-info-action{flex:none;height:36px;padding:0 18px;border-color:var(--urm-accent-line);color:var(--urm-accent);background:var(--urm-surface);font-weight:500}',
-      '.urm .urm-info-action:hover:not(:disabled){background-color:var(--urm-surface);border-color:var(--urm-accent)}',
+      '.urm .urm-action-chevron{flex:none;display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;color:var(--urm-faint)}',
       // 选项卡片（保留样式）
       '.urm .urm-tiers{display:grid;gap:10px;margin-top:14px}',
       '.urm .urm-tier{position:relative;display:flex;gap:14px;align-items:center;border:1px solid var(--urm-line);border-radius:14px;padding:12px 16px;background:var(--urm-surface);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease}',
@@ -703,22 +760,38 @@ window.__ModuleLoader__.load({
       '.urm .urm-tier b{display:block;font-size:14px;font-weight:500;line-height:22px}',
       '.urm .urm-tier small{display:block;margin-top:1px;color:var(--urm-muted);font-size:12.5px;line-height:18px}',
       '.urm .urm-tier[data-disabled]{cursor:default;opacity:.6}',
-      // 断开：浅红卡片
-      '.urm .urm-card.urm-danger-card{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--urm-bad-soft);border-color:var(--urm-bad-line)}',
-      '.urm .urm-danger-card h2{color:var(--urm-bad)}',
-      '.urm .urm-danger-card .urm-danger-text{flex:1 1 260px;min-width:0}',
-      '.urm .urm-code-label{margin:16px 0 6px;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
-      '.urm .urm-code{font:700 30px/1.2 var(--dsw-font-mono,ui-monospace,Menlo,monospace);letter-spacing:.18em;text-align:center;color:var(--urm-title);background:var(--urm-accent-soft);border-radius:12px;padding:14px;font-variant-numeric:tabular-nums}',
-      '.urm .urm-code-sep{margin:0 .04em 0 -.06em;color:var(--urm-faint);font-weight:500;user-select:none}',
-      '.urm .urm-code+.urm-hint{margin:8px 0 16px}',
-      '.urm .qr-layout{display:grid;grid-template-columns:196px minmax(0,1fr);gap:24px;align-items:center;margin-top:16px}',
-      '.urm .qr-frame{width:196px;height:196px;padding:10px;border:1px solid var(--urm-line);border-radius:16px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.06)}',
+      // 未绑定/配对首屏：与已连接页一致的浅蓝卡片，左侧二维码、右侧确认码
+      '.urm .urm-pair-panel{position:relative;border:1px solid var(--urm-hero-border);border-radius:18px;padding:22px 24px;background:linear-gradient(135deg,var(--urm-hero-bg-1),var(--urm-hero-bg-2));overflow:hidden}',
+      '.urm .urm-pair-panel::after{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.09),rgba(96,165,250,0) 68%);pointer-events:none}',
+      'body[data-ds-dark-theme] .urm .urm-pair-panel::after{background:radial-gradient(circle,rgba(59,130,246,.10),rgba(59,130,246,0) 68%)}',
+      '.urm .urm-pair-layout{position:relative;z-index:1;display:grid;grid-template-columns:184px minmax(0,1fr);gap:26px;align-items:center}',
+      '.urm .urm-pair-side{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}',
+      '.urm .qr-frame{width:184px;height:184px;padding:10px;border:1px solid var(--urm-line);border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(37,99,235,.10)}',
       '.urm .qr-frame img{width:100%;height:100%;display:block;border-radius:8px}',
-      '.urm .qr-side{min-width:0}',
-      '.urm .urm-code.qr-code{font-size:26px;letter-spacing:.2em;padding:11px 12px}',
-      '.urm .qr-code+.urm-hint{margin:6px 0 0}',
       '.urm .qr-empty{display:flex;align-items:center;justify-content:center;text-align:center;height:100%}',
-      '@media (max-width:520px){.urm .qr-layout{grid-template-columns:1fr;justify-items:center;text-align:center}.urm .qr-side{display:flex;flex-direction:column;align-items:center}}',
+      '.urm .urm-pair-actions{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}',
+      '.urm .urm-pair-action{height:30px;padding:0 12px;border-radius:999px;font-size:12.5px}',
+      '.urm .urm-btn.urm-icon-btn.urm-pair-action{width:30px;padding:0}',
+      '.urm .urm-pair-main{min-width:0}',
+      '.urm .urm-pair-head{display:flex;align-items:center;gap:8px}',
+      '.urm .urm-pair-pill{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px;border-radius:999px;background:var(--urm-accent-soft);color:var(--urm-accent);font-size:12px;font-weight:600;line-height:1}',
+      '.urm .urm-pair-pill .urm-dot{width:6px;height:6px;background:var(--urm-accent);animation:urm-pair-pulse 1.8s ease-in-out infinite}',
+      '@keyframes urm-pair-pulse{0%,100%{opacity:1}50%{opacity:.35}}',
+      '@media (prefers-reduced-motion:reduce){.urm .urm-pair-pill .urm-dot{animation:none}}',
+      '.urm .urm-pair-title{margin:8px 0 0;font-size:21px;font-weight:700;line-height:29px;letter-spacing:-.01em;color:var(--urm-fg)}',
+      '.urm .urm-pair-sub{margin:2px 0 0;font-size:13.5px;line-height:20px;color:var(--urm-muted)}',
+      '.urm .urm-pair-code-wrap{margin-top:16px}',
+      '.urm .urm-code-label{margin:0 0 8px;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
+      '.urm .urm-code-boxes{display:flex;gap:8px}',
+      '.urm .urm-code-box{display:inline-flex;align-items:center;justify-content:center;width:44px;height:46px;border:1px solid var(--urm-accent-line);border-radius:10px;background:var(--urm-surface);color:var(--urm-title);font:700 22px/1 var(--dsw-font-mono,ui-monospace,Menlo,monospace);box-shadow:0 1px 2px rgba(37,99,235,.05)}',
+      '.urm .urm-pair-code-wrap .urm-hint{margin:8px 0 0}',
+      '.urm .urm-pair-foot{position:relative;z-index:1;margin-top:16px;padding-top:11px;border-top:1px solid var(--urm-line);font-size:12px;line-height:18px;color:var(--urm-faint)}',
+      '.urm .urm-pair-empty-layout{position:relative;z-index:1;display:flex;align-items:center;gap:24px}',
+      '.urm .urm-pair-empty-art{flex:none;width:158px;height:118px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:radial-gradient(circle at 50% 55%,var(--urm-hero-glow),transparent 70%)}',
+      '.urm .urm-pair-empty-ill{display:block;width:100%;height:100%;object-fit:contain}',
+      '.urm .urm-pair-empty-main{flex:1;min-width:0}',
+      '.urm .urm-pair-loading{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--urm-muted)}',
+      '@media (max-width:640px){.urm .urm-pair-layout{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px}.urm .urm-pair-head{justify-content:center}.urm .urm-pair-code-wrap{display:flex;flex-direction:column;align-items:center}.urm .urm-code-boxes{justify-content:center}.urm .urm-pair-foot{text-align:center}.urm .urm-pair-empty-layout{flex-wrap:wrap;justify-content:center;text-align:center}.urm .urm-pair-empty-main{flex:1 1 100%}}',
       '.urm input[type=text],.urm input[type=tel],.urm input[type=number]{height:32px;font:inherit;font-size:13px;color:var(--urm-fg);background:var(--urm-surface);border:1px solid var(--urm-line);border-radius:10px;padding:0 10px;outline:none}',
       '.urm input[type=text]:focus,.urm input[type=tel]:focus,.urm input[type=number]:focus{border-color:var(--urm-accent)}',
       '.urm input[type=number]{width:4.5em}',
@@ -782,15 +855,15 @@ window.__ModuleLoader__.load({
       '.urm-trigger .urm-label{font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.urm-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center}',
       '.urm-mask{position:absolute;inset:0;background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.3));backdrop-filter:var(--dsw-mask-blur,none)}',
-      '.urm-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:840px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:var(--dsw-shadow-lv3,0 16px 40px rgba(15,23,42,.18));color:var(--urm-fg)}',
+      '.urm-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:760px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:var(--dsw-shadow-lv3,0 16px 40px rgba(15,23,42,.18));color:var(--urm-fg)}',
       '.urm-head{display:flex;align-items:flex-start;gap:12px;padding:30px 36px 20px}',
       '.urm-titles{flex:1;min-width:0}',
-      '.urm-head h1,.urm-standalone h1{margin:0;font-size:26px;font-weight:700;line-height:34px;letter-spacing:-.01em;color:var(--urm-title)}',
+      '.urm-head h1,.urm-standalone h1{margin:0;font-size:26px;font-weight:700;line-height:34px;letter-spacing:-.01em;color:var(--urm-fg)}',
       '.urm-head p,.urm-standalone .sub{margin:4px 0 0;color:var(--urm-muted);font-size:14px;line-height:22px;font-weight:400}',
       '.urm-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:none;border-radius:50%;padding:0;background:transparent;color:var(--urm-muted);cursor:pointer}',
       '.urm-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05));color:var(--urm-fg)}',
       '.urm-body{overflow:auto;padding:0 36px 28px}',
-      '.urm-standalone{max-width:840px;margin:40px auto;padding:32px 32px 24px;border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px rgba(15,23,42,.06);color:var(--urm-fg)}',
+      '.urm-standalone{max-width:760px;margin:40px auto;padding:32px 32px 24px;border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px rgba(15,23,42,.06);color:var(--urm-fg)}',
       '.urm-standalone .sub{margin-bottom:22px}',
       '@media (max-width:720px){.urm .urm-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
       '@media (max-width:520px){.urm-head{padding:20px 18px 14px}.urm-body{padding:0 18px 18px}.urm-standalone{margin:0;border-radius:0;padding:24px 16px}.urm .urm-actions-grid{grid-template-columns:1fr}.urm .urm-foot{flex-direction:column;align-items:flex-start;margin:20px -18px 0;padding:14px 18px 0}}',
@@ -860,7 +933,34 @@ window.__ModuleLoader__.load({
       '.urm .urm-share-error .urm-row{justify-content:center}',
       '.urm .urm-share-box :focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
       '.urm .urm-share-close,.urm .urm-share-style-check{corner-shape:round}',
+      // 下载客户端弹窗
+      '.urm.urm-share-box.urm-download-box{width:600px}',
+      '.urm .urm-download-section{margin-top:16px}',
+      '.urm .urm-download-section:first-child{margin-top:0}',
+      '.urm .urm-download-section h3{margin:0 0 8px;font-size:12.5px;font-weight:600;line-height:18px;color:var(--urm-muted)}',
+      '.urm .urm-download-rec{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--urm-accent-line);border-radius:14px;background:var(--urm-accent-soft)}',
+      '.urm .urm-download-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--urm-surface);color:var(--urm-accent)}',
+      '.urm .urm-download-item-text{flex:1;min-width:0;text-align:left}',
+      '.urm .urm-download-item-text b{display:block;font-size:13.5px;font-weight:600;line-height:20px;color:var(--urm-fg)}',
+      '.urm .urm-download-item-text span{display:block;margin-top:1px;font-size:12px;line-height:17px;color:var(--urm-muted)}',
+      '.urm .urm-download-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}',
+      '.urm .urm-download-item{display:flex;align-items:flex-start;gap:8px;padding:10px 10px 10px 12px;border:1px solid var(--urm-line);border-radius:12px;background:var(--urm-surface)}',
+      '.urm .urm-download-item .urm-download-icon{width:26px;height:26px;border-radius:8px;background:var(--urm-hover);color:var(--urm-muted)}',
+      '.urm .urm-download-item-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}',
+      '.urm .urm-download-item-top{display:flex;align-items:center;gap:6px;min-width:0}',
+      '.urm .urm-download-item-title{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:20px;color:var(--urm-fg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      '.urm .urm-download-item-desc{display:block;font-size:11.5px;line-height:16px;color:var(--urm-muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      '.urm .urm-download-item.is-recommended{border-color:var(--urm-accent-line)}',
+      '.urm .urm-download-btn{flex:none;height:34px;padding:0 14px;border-radius:999px;font-size:12.5px}',
+      '.urm .urm-download-item .urm-download-btn{height:28px;padding:0 9px;gap:3px;font-size:12px}',
+      '.urm .urm-download-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--urm-line);font-size:12px;line-height:18px;color:var(--urm-muted)}',
+      '.urm .urm-download-fallback{color:var(--urm-accent);text-decoration:none;font-weight:500;white-space:nowrap}',
+      '.urm .urm-download-fallback:hover{text-decoration:underline;text-underline-offset:3px}',
+      '.urm .urm-download-box .urm-share-error{margin-top:4px}',
       '@media (max-width:640px){.urm.urm-share-box{padding:18px}.urm .urm-share-grid,.urm .urm-share-loading{grid-template-columns:1fr;gap:16px}.urm .urm-share-poster{max-width:240px;width:100%;margin:0 auto}}',
+      '@media (max-width:520px){.urm .urm-download-rec{flex-wrap:wrap}.urm .urm-download-rec .urm-download-btn{margin-left:52px}.urm .urm-download-foot{flex-wrap:wrap}}',
+      '@media (max-width:480px){.urm .urm-download-list{grid-template-columns:1fr}}',
+      '@media (max-width:640px){.urm .urm-hero{flex-wrap:wrap;gap:14px;padding:18px}.urm .urm-hero-art{width:104px;height:86px}.urm .urm-hero-open{width:100%}}',
     ].join('\n')
 
     function ensureStyle() {
@@ -923,18 +1023,35 @@ window.__ModuleLoader__.load({
       info: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M12 11v5', 'M12 7.5h.01'],
       close: ['M6 6l12 12', 'M18 6 6 18'],
       download: ['M12 4v11', 'M7.5 10.5 12 15l4.5-4.5', 'M4.5 19.5h15'],
+      monitor: ['M4 5h16a1 1 0 0 1 1 1v10H3V6a1 1 0 0 1 1-1Z', 'M8 20h8', 'M12 16v4'],
+      terminal: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z', 'M7 9l3 3-3 3', 'M12.5 15H17'],
+      cpu: ['M6 6h12v12H6z', 'M9 9h6v6H9z', 'M9 3v3', 'M15 3v3', 'M9 18v3', 'M15 18v3', 'M3 9h3', 'M3 15h3', 'M18 9h3', 'M18 15h3'],
+      box: ['M12 3l9 4.5v9L12 21l-9-4.5v-9L12 3Z', 'M3 7.5l9 4.5 9-4.5', 'M12 12v9'],
+      chevron: ['M9 6l6 6-6 6'],
       link: ['M9.5 14.5l5-5', 'M11.5 7.5l1.8-1.8a3.5 3.5 0 0 1 5 5l-1.8 1.8', 'M12.5 16.5l-1.8 1.8a3.5 3.5 0 0 1-5-5l1.8-1.8'],
       text: ['M5 7h14', 'M5 12h14', 'M5 17h8'],
       gift: ['M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9Z', 'M3 5.5h18V9H3z', 'M12 5.5V20', 'M12 5.5C10.5 2.5 6.5 3.2 8.2 5.5', 'M12 5.5c1.5-3 5.5-2.3 3.8 0'],
       check: ['M5 12.5l4.2 4.2L19 7'],
     }
 
+    // 平台品牌图标：来自 Iconify MDI（Pictogrammers Free License），使用填充路径渲染
+    var FILLED_ICONS = {
+      apple: ['M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47c-1.34.03-1.77-.79-3.29-.79c-1.53 0-2 .77-3.27.82c-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51c1.28-.02 2.5.87 3.29.87c.78 0 2.26-1.07 3.81-.91c.65.03 2.47.26 3.64 1.98c-.09.06-2.17 1.28-2.15 3.81c.03 3.02 2.65 4.03 2.68 4.04c-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5c.13 1.17-.34 2.35-1.04 3.19c-.69.85-1.83 1.51-2.95 1.42c-.15-1.15.41-2.35 1.05-3.11'],
+      windows: ['M3 12V6.75l6-1.32v6.48zm17-9v8.75l-10 .15V5.21zM3 13l6 .09v6.81l-6-1.15zm17 .25V22l-10-1.91V13.1z'],
+      linux: ['M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19c-.39.31-.75.29-1.14-.01c-.2-.16-1.53-.92-1.95-1.19c-.48-.31-.45-.7.08-.92c1.64-.69 3.28-.64 4.91.03c.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01c-.2-.88-.29-1.78-.7-2.61c-.73-1.58-2-2.4-3.84-2.47c-1.81.05-3.16.81-3.95 2.4c-.21.43-.36.88-.46 1.34c-.17.76-.32 1.55-.5 2.32c-.15.65-.45 1.21-.96 1.71c-1.61 1.57-2.9 3.37-3.88 5.35c-.14.29-.28.58-.37.88c-.19.66.29 1.12.99.96c.44-.09.88-.18 1.3-.31c.41-.15.57-.05.67.35c.65 2.15 2.07 3.66 4.24 4.5c4.12 1.56 8.93-.66 9.97-4.58c.07-.27.17-.37.47-.27c.46.14.93.24 1.4.35c.49.09.85-.16.92-.64c.03-.26-.06-.49-.16-.73'],
+      docker: ['M21.81 10.25c-.06-.04-.56-.43-1.64-.43c-.28 0-.56.03-.84.08c-.21-1.4-1.38-2.11-1.43-2.14l-.29-.17l-.18.27c-.24.36-.43.77-.51 1.19c-.2.8-.08 1.56.33 2.21c-.49.28-1.29.35-1.46.35H2.62c-.34 0-.62.28-.62.63c0 1.15.18 2.3.58 3.38c.45 1.19 1.13 2.07 2 2.61c.98.6 2.59.94 4.42.94c.79 0 1.61-.07 2.42-.22c1.12-.2 2.2-.59 3.19-1.16A8.3 8.3 0 0 0 16.78 16c1.05-1.17 1.67-2.5 2.12-3.65h.19c1.14 0 1.85-.46 2.24-.85c.26-.24.45-.53.59-.87l.08-.24zm-17.96.99h1.76c.08 0 .16-.07.16-.16V9.5c0-.08-.07-.16-.16-.16H3.85c-.09 0-.16.07-.16.16v1.58c.01.09.07.16.16.16m2.43 0h1.76c.08 0 .16-.07.16-.16V9.5c0-.08-.07-.16-.16-.16H6.28c-.09 0-.16.07-.16.16v1.58c.01.09.07.16.16.16m2.47 0h1.75c.1 0 .17-.07.17-.16V9.5c0-.08-.06-.16-.17-.16H8.75c-.08 0-.15.07-.15.16v1.58c0 .09.06.16.15.16m2.44 0h1.77c.08 0 .15-.07.15-.16V9.5c0-.08-.06-.16-.15-.16h-1.77c-.08 0-.15.07-.15.16v1.58c0 .09.07.16.15.16M6.28 9h1.76c.08 0 .16-.09.16-.18V7.25c0-.09-.07-.16-.16-.16H6.28c-.09 0-.16.06-.16.16v1.57c.01.09.07.18.16.18m2.47 0h1.75c.1 0 .17-.09.17-.18V7.25c0-.09-.06-.16-.17-.16H8.75c-.08 0-.15.06-.15.16v1.57c0 .09.06.18.15.18m2.44 0h1.77c.08 0 .15-.09.15-.18V7.25c0-.09-.07-.16-.15-.16h-1.77c-.08 0-.15.06-.15.16v1.57c0 .09.07.18.15.18m0-2.28h1.77c.08 0 .15-.07.15-.16V5c0-.1-.07-.17-.15-.17h-1.77c-.08 0-.15.06-.15.17v1.56c0 .08.07.16.15.16m2.46 4.52h1.76c.09 0 .16-.07.16-.16V9.5c0-.08-.07-.16-.16-.16h-1.76c-.08 0-.15.07-.15.16v1.58c0 .09.07.16.15.16'],
+    }
+
     function icon(name, size, cls) {
       var svg = document.createElementNS(SVG_NS, 'svg')
-      var attrs = { width: size || 16, height: size || 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }
+      var filled = Object.prototype.hasOwnProperty.call(FILLED_ICONS, name)
+      var paths = filled ? FILLED_ICONS[name] : ICONS[name] || []
+      var attrs = filled
+        ? { width: size || 16, height: size || 16, viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' }
+        : { width: size || 16, height: size || 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }
       Object.keys(attrs).forEach(function (k) { svg.setAttribute(k, String(attrs[k])) })
       if (cls) svg.setAttribute('class', cls)
-      ICONS[name].forEach(function (d) {
+      paths.forEach(function (d) {
         var path = document.createElementNS(SVG_NS, 'path')
         path.setAttribute('d', d)
         svg.appendChild(path)
@@ -956,6 +1073,16 @@ window.__ModuleLoader__.load({
     var UPDATE_DISMISS_KEY = 'uumit-remote.update-dismissed'
     var ONBOARDING_KEY = 'uumit-remote.onboarding-v2'
     var STATUS_POLL_MS = 30000
+    var DOWNLOAD_FALLBACK_URL = 'https://uumit.com/download/'
+    var DOWNLOAD_PLATFORMS = ['macos', 'macos_intel', 'windows', 'linux', 'linux_arm64', 'docker']
+    var DOWNLOAD_PLATFORM_ICONS = {
+      macos: 'apple',
+      macos_intel: 'apple',
+      windows: 'windows',
+      linux: 'linux',
+      linux_arm64: 'linux',
+      docker: 'docker',
+    }
     var VERSION_CHECK_TTL_MS = 6 * 60 * 60 * 1000
     var VERSION_CHECK_RETRY_MS = 30 * 60 * 1000
     // 首次使用引导的两步说明（面板引导卡片与插件启用引导共用）
@@ -1445,8 +1572,16 @@ window.__ModuleLoader__.load({
       var disposed = false
       var lastRendered = ''
       var share = null
+      var download = null
       var shareTitleSeq = 0
       var promoDismissed = false
+      var promoImpressionSent = false
+      var toastNode = null
+      var toastTimer = null
+      var downloadWatches = []
+      var telemetrySessionId = (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function')
+        ? crypto.randomUUID()
+        : 'dsh-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
       var wrap = el('div', { class: 'urm' })
       var view = el('div')
       var foot = el('div', { class: 'urm-foot' })
@@ -1456,6 +1591,83 @@ window.__ModuleLoader__.load({
       var offLocale = typeof i18n.subscribe === 'function'
         ? i18n.subscribe(function () { render(true) })
         : null
+
+      // 行为埋点：走本机插件接口转发到平台现有 client_events，不阻塞界面；遵循 Do Not Track
+      function trackEvent(event, page, properties) {
+        try {
+          if (typeof navigator !== 'undefined' && (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true)) return
+          void api('POST', '/client-events', {
+            event: event,
+            session_id: telemetrySessionId,
+            page: page,
+            properties: properties || {},
+          })
+        } catch (e) {}
+      }
+
+      function showToast(message, kind) {
+        if (!toastNode) {
+          toastNode = el('div', { class: 'urm-share-notice', role: 'status', 'aria-live': 'polite' })
+          wrap.appendChild(toastNode)
+        }
+        toastNode.textContent = message
+        toastNode.className = 'urm-share-notice show' + (kind === 'bad' ? ' bad' : '')
+        clearTimeout(toastTimer)
+        toastTimer = setTimeout(function () {
+          if (toastNode) toastNode.className = 'urm-share-notice'
+        }, 2600)
+      }
+
+      function makeDownloadToken() {
+        if (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function') return 'dl-' + crypto.randomUUID()
+        return 'dl-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12)
+      }
+
+      function stopDownloadWatch(state) {
+        if (!state) return
+        state.stopped = true
+        if (state.timer) clearTimeout(state.timer)
+        var index = downloadWatches.indexOf(state)
+        if (index >= 0) downloadWatches.splice(index, 1)
+      }
+
+      // 下载由浏览器原生接管，本机宿主记录下载流状态；这里轮询状态并在结束/失败时给用户提示
+      function watchDownload(platform, token) {
+        var state = { timer: null, stopped: false, startedAt: Date.now(), seen: false }
+        downloadWatches.push(state)
+        function poll() {
+          if (state.stopped || disposed) return
+          api('GET', '/client-download/status?token=' + encodeURIComponent(token)).then(function (r) {
+            if (state.stopped || disposed) return
+            var status = r && r.ok && r.data ? r.data.status : 'unknown'
+            if (status === 'completed') {
+              stopDownloadWatch(state)
+              showToast(t('download.toast.done', { name: downloadPlatformName(platform) }))
+              return
+            }
+            if (status === 'failed') {
+              stopDownloadWatch(state)
+              showToast(t('download.toast.failed'), 'bad')
+              return
+            }
+            if (status === 'downloading') state.seen = true
+            var elapsed = Date.now() - state.startedAt
+            if ((!state.seen && elapsed > 5000) || elapsed > 10 * 60 * 1000) {
+              stopDownloadWatch(state)
+              return
+            }
+            state.timer = setTimeout(poll, 600)
+          }, function () {
+            if (state.stopped || disposed) return
+            if (Date.now() - state.startedAt > 10000) {
+              stopDownloadWatch(state)
+              return
+            }
+            state.timer = setTimeout(poll, 1000)
+          })
+        }
+        state.timer = setTimeout(poll, 400)
+      }
 
       function webLink(path, text) {
         var base = state.status && state.status.web_base
@@ -1573,16 +1785,32 @@ window.__ModuleLoader__.load({
       }
 
       function unpairedView() {
-        return card('',
-          el('div', { class: 'urm-device urm-device-flush' },
-            el('div', { class: 'urm-tile' }, icon('laptop', 28)),
-            el('div', null,
-              el('h2', { text: t('pair.title') }),
-              el('p', { class: 'urm-muted', text: t('pair.subtitle') }),
+        return el('div', { class: 'urm-pair-panel urm-pair-panel-empty' },
+          el('div', { class: 'urm-pair-empty-layout' },
+            el('div', { class: 'urm-pair-empty-art' },
+              el('img', { class: 'urm-pair-empty-ill', src: '/uumit-remote/hero-device.png', alt: '', draggable: 'false' })),
+            el('div', { class: 'urm-pair-empty-main' },
+              el('div', { class: 'urm-pair-head' },
+                el('span', { class: 'urm-pair-pill' }, el('span', { class: 'urm-dot' }), t('pair.notConnected'))),
+              el('h2', { class: 'urm-pair-title', text: t('pair.title') }),
+              el('p', { class: 'urm-pair-sub', text: t('pair.subtitle') }),
               state.pairTrying
-                ? el('div', { class: 'urm-row urm-mt' }, el('span', { class: 'urm-spinner' }), el('span', { class: 'urm-muted', text: t('pair.generating') }))
+                ? el('div', { class: 'urm-pair-loading' }, el('span', { class: 'urm-share-spinner' }), el('span', { text: t('pair.generating') }))
                 : el('div', { class: 'urm-row urm-mt' },
                     el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy || updateBlocking(state.status), text: t('pair.regenerate'), onclick: function () { state.pairPaused = false; state.pairAutoTried = true; act('POST', '/pair/start') } })))))
+      }
+
+      function pairingCodeBoxes(code) {
+        var chars = String(code || '').replace(/\s+/g, '').toUpperCase().split('')
+        var boxes = el('div', {
+          class: 'urm-code-boxes',
+          role: 'text',
+          'aria-label': t('pair.codeLabel') + ' ' + (chars.join('') || '—'),
+        })
+        for (var i = 0; i < 4; i++) {
+          boxes.appendChild(el('span', { class: 'urm-code-box', text: chars[i] || '—' }))
+        }
+        return boxes
       }
 
       function pairingView(p) {
@@ -1592,23 +1820,23 @@ window.__ModuleLoader__.load({
           p.qr_data_url
             ? el('img', { src: p.qr_data_url, alt: t('pair.qrAlt') })
             : el('div', { class: 'qr-empty' }, el('span', { class: 'urm-muted', text: t('pair.qrGenerating') })))
-        return card('',
-          el('span', { class: 'urm-pill warn' }, el('span', { class: 'urm-dot warn' }), t('pair.waiting')),
-          el('div', { class: 'urm-device' },
-            el('div', { class: 'urm-tile' }, icon('laptop', 28)),
-            el('div', null,
-              el('h2', { text: t('pair.title') }),
-              el('p', { class: 'urm-muted', text: t('pair.subtitle') }))),
-          el('div', { class: 'qr-layout' },
-            qr,
-            el('div', { class: 'qr-side' },
-              el('div', { class: 'urm-code-label', text: t('pair.codeLabel') }),
-              el('div', { class: 'urm-code qr-code', text: code || '— — — —' }),
-              el('p', { class: 'urm-hint', text: t('pair.codeHint') }))),
-          el('div', { class: 'urm-row urm-mt' },
-            el('a', { class: 'urm-btn', href: p.verification_url, target: '_blank', rel: 'noopener' }, icon('external', 15), t('pair.browserLogin')),
-            el('button', { type: 'button', class: 'urm-btn urm-icon-btn', title: t('pair.refreshQr'), 'aria-label': t('pair.refreshQr'), onclick: function () { act('POST', '/pair/start') } }, icon('refresh', 15))),
-          el('p', { class: 'urm-muted urm-mt', text: t('pair.expires', { time: expires.toLocaleTimeString(i18nIntl(i18n)) }) }))
+        var actions = el('div', { class: 'urm-pair-actions' },
+          el('a', { class: 'urm-btn urm-pair-action', href: p.verification_url, target: '_blank', rel: 'noopener' }, icon('external', 14), el('span', { text: t('pair.browserLogin') })),
+          el('button', { type: 'button', class: 'urm-btn urm-icon-btn urm-pair-action', title: t('pair.refreshQr'), 'aria-label': t('pair.refreshQr'), onclick: function () { act('POST', '/pair/start') } }, icon('refresh', 15)))
+        return el('div', { class: 'urm-pair-panel' },
+          el('div', { class: 'urm-pair-layout' },
+            el('div', { class: 'urm-pair-side' }, qr, actions),
+            el('div', { class: 'urm-pair-main' },
+              el('div', { class: 'urm-pair-head' },
+                el('span', { class: 'urm-pair-pill' }, el('span', { class: 'urm-dot' }), t('pair.waiting'))),
+              el('h2', { class: 'urm-pair-title', text: t('pair.title') }),
+              el('p', { class: 'urm-pair-sub', text: t('pair.subtitle') }),
+              el('div', { class: 'urm-pair-code-wrap' },
+                el('div', { class: 'urm-code-label', text: t('pair.codeLabel') }),
+                pairingCodeBoxes(code),
+                el('p', { class: 'urm-hint', text: t('pair.codeHint') })))),
+          el('div', { class: 'urm-pair-foot' },
+            el('span', { text: t('pair.expires', { time: expires.toLocaleTimeString(i18nIntl(i18n)) }) })))
       }
 
       // 显示用：去掉协议与末尾斜杠，过长时保留开头和域名结尾，中间省略；复制、打开仍用完整网址
@@ -1656,7 +1884,8 @@ window.__ModuleLoader__.load({
         }
         return el(action ? 'button' : href ? 'a' : 'div', attrs,
           el('span', { class: 'urm-action-icon' }, icon(iconName, 22)),
-          el('span', { class: 'urm-action-text' }, el('b', { text: title }), el('span', { text: desc })))
+          el('span', { class: 'urm-action-text' }, el('b', { text: title }), el('span', { text: desc })),
+          el('span', { class: 'urm-action-chevron' }, icon('chevron', 12)))
       }
 
       // --- 邀请分享弹窗 ---
@@ -2099,28 +2328,274 @@ window.__ModuleLoader__.load({
         if (shareState.layer && shareState.layer.parentNode) shareState.layer.parentNode.removeChild(shareState.layer)
       }
 
+      // --- 下载客户端弹窗 ---
+
+      function downloadFileHref(platform) {
+        return API + '/client-download/file?platform=' + encodeURIComponent(platform)
+      }
+
+      function downloadPlatformName(key) {
+        return t('download.platform.' + key + '.name')
+      }
+
+      function downloadPlatformDesc(key) {
+        return t('download.platform.' + key + '.desc')
+      }
+
+      function downloadFallbackLink() {
+        return el('a', {
+          class: 'urm-download-fallback',
+          href: DOWNLOAD_FALLBACK_URL,
+          target: '_blank',
+          rel: 'noopener',
+          text: t('download.fallback'),
+          onclick: function () {
+            trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_fallback_click', target: 'web', ok: true })
+          },
+        })
+      }
+
+      function trackDownloadClick(platform, recommended) {
+        var info = download && download.data ? download.data : null
+        var urls = info && info.urls && typeof info.urls === 'object' ? info.urls : {}
+        var props = { platform: platform, recommended: recommended === true, ch: 'dsh_plugin' }
+        if (info && info.version) props.version = String(info.version)
+        trackEvent('agent_address.download_clicked', 'dsh_panel', props)
+        try {
+          var host = new URL(urls[platform], window.location.origin).hostname
+          if (host) trackEvent('agent_address.download_redirected', 'dsh_panel', { platform: platform, url_host: host })
+        } catch (e) {}
+      }
+
+      function downloadAction(platform, recommended) {
+        var anchor = el('a', {
+          class: 'urm-btn ' + (recommended ? 'urm-primary ' : '') + 'urm-download-btn',
+          href: downloadFileHref(platform),
+          download: true,
+          rel: 'noopener',
+          title: t('download.downloadFor', { name: downloadPlatformName(platform) }),
+          onclick: function (e) {
+            trackDownloadClick(platform, recommended)
+            if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) return
+            var token = makeDownloadToken()
+            anchor.setAttribute('href', downloadFileHref(platform) + '&token=' + encodeURIComponent(token))
+            watchDownload(platform, token)
+          },
+        }, icon('download', 14), el('span', { text: recommended ? t('download.downloadFor', { name: downloadPlatformName(platform) }) : t('download.download') }))
+        return anchor
+      }
+
+      function downloadInfoRow(platform, opts) {
+        return el('div', { class: 'urm-download-item' + (opts && opts.recommended ? ' is-recommended' : '') },
+          el('span', { class: 'urm-download-icon' }, icon(DOWNLOAD_PLATFORM_ICONS[platform] || 'laptop', 18)),
+          el('div', { class: 'urm-download-item-main' },
+            el('div', { class: 'urm-download-item-top' },
+              el('b', { class: 'urm-download-item-title', title: downloadPlatformName(platform), text: downloadPlatformName(platform) }),
+              downloadAction(platform, false)),
+            el('span', { class: 'urm-download-item-desc', title: downloadPlatformDesc(platform), text: downloadPlatformDesc(platform) })))
+      }
+
+      function downloadRenderBody(container, state) {
+        container.replaceChildren()
+        if (state && state.data) {
+          var data = state.data
+          var urls = data.urls && typeof data.urls === 'object' ? data.urls : {}
+          var hasAny = DOWNLOAD_PLATFORMS.some(function (k) { return !!urls[k] })
+          if (!hasAny) {
+            container.appendChild(el('div', { class: 'urm-share-error' },
+              el('p', { text: t('download.noneYet') }),
+              el('div', { class: 'urm-row' }, downloadFallbackLink())))
+            return
+          }
+          var recommended = data.recommended && urls[data.recommended] ? data.recommended : null
+          var recBody = recommended
+            ? el('div', { class: 'urm-download-rec' },
+                el('span', { class: 'urm-download-icon' }, icon(DOWNLOAD_PLATFORM_ICONS[recommended] || 'laptop', 22)),
+                el('span', { class: 'urm-download-item-text' },
+                  el('b', { text: downloadPlatformName(recommended) }),
+                  el('span', { text: downloadPlatformDesc(recommended) })),
+                downloadAction(recommended, true))
+            : el('p', { class: 'urm-muted', text: t('download.pickBelow') })
+          container.appendChild(el('section', { class: 'urm-download-section' },
+            el('h3', { text: t('download.recommended') }),
+            recBody))
+          // 推荐平台已单独展示，其余平台按两列排布，降低弹窗整体高度
+          var otherPlatforms = DOWNLOAD_PLATFORMS.filter(function (key) { return !!urls[key] && key !== recommended })
+          if (otherPlatforms.length) {
+            var list = el('div', { class: 'urm-download-list' })
+            otherPlatforms.forEach(function (key) {
+              list.appendChild(downloadInfoRow(key, { recommended: false }))
+            })
+            container.appendChild(el('section', { class: 'urm-download-section' },
+              el('h3', { text: t('download.others') }),
+              list))
+          }
+          container.appendChild(el('div', { class: 'urm-download-foot' },
+            el('span', { text: t('download.sourceNote') }),
+            downloadFallbackLink()))
+          return
+        }
+        if (state && state.error) {
+          container.appendChild(el('div', { class: 'urm-share-error' },
+            el('p', { text: t('download.loadFailed') }),
+            el('div', { class: 'urm-row' },
+              el('button', { type: 'button', class: 'urm-btn', text: t('download.retry'), onclick: function () {
+                trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_dialog_retry', target: 'retry', ok: true })
+                downloadLoad()
+              } }),
+              downloadFallbackLink())))
+          return
+        }
+        container.appendChild(el('div', { class: 'urm-share-loading-status' },
+          el('span', { class: 'urm-share-spinner' }),
+          el('span', { text: t('download.loading') })))
+      }
+
+      function downloadLoad() {
+        var current = download
+        if (!current) return
+        current.loadSeq += 1
+        var seq = current.loadSeq
+        current.data = null
+        current.error = null
+        downloadRenderBody(current.body, { loading: true })
+        api('GET', '/client-download').then(function (r) {
+          if (download !== current || seq !== current.loadSeq) return
+          if (!r.ok || !r.data) {
+            current.error = r.error || { error_code: 'DOWNLOAD_UNAVAILABLE' }
+            downloadRenderBody(current.body, { error: current.error })
+            return
+          }
+          current.data = r.data
+          downloadRenderBody(current.body, { data: current.data })
+        }, function () {
+          if (download !== current || seq !== current.loadSeq) return
+          current.error = { error_code: 'NETWORK_UNAVAILABLE' }
+          downloadRenderBody(current.body, { error: current.error })
+        })
+      }
+
+      function openDownload() {
+        if (download) return
+        trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_dialog_open', target: 'promo', ok: true })
+        var titleId = 'urm-download-title'
+        var closeBtn = el('button', { type: 'button', class: 'urm-share-close', 'aria-label': t('download.close'), onclick: function () { closeDownload('button') } }, icon('close', 16))
+        var body = el('div')
+        var box = el('div', { class: 'urm urm-share-box urm-download-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, tabindex: '-1' },
+          el('div', { class: 'urm-share-head' },
+            el('div', null,
+              el('h2', { id: titleId, text: t('download.title') }),
+              el('p', { text: t('download.subtitle') })),
+            closeBtn),
+          body)
+        var mask = el('div', { class: 'urm-mask', 'aria-hidden': 'true' })
+        var layer = el('div', { class: 'urm-overlay urm-share-overlay', role: 'presentation' }, mask, box)
+        var state = { layer: layer, body: body, closeBtn: closeBtn, loadSeq: 0, keyHandler: null }
+        download = state
+        mask.addEventListener('click', function () { closeDownload('mask') })
+        state.keyHandler = function (e) {
+          if (e.key === 'Escape' && download === state) {
+            if (typeof e.stopPropagation === 'function') e.stopPropagation()
+            if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation()
+            if (typeof e.preventDefault === 'function') e.preventDefault()
+            closeDownload('escape')
+          }
+        }
+        try { window.addEventListener('keydown', state.keyHandler, true) } catch (e) {}
+        document.body.appendChild(layer)
+        try { box.focus({ preventScroll: true }) } catch (e) { try { box.focus() } catch (e2) {} }
+        downloadLoad()
+      }
+
+      function closeDownload(reason) {
+        if (!download) return
+        var state = download
+        download = null
+        state.loadSeq += 1
+        if (reason) {
+          trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_dialog_close', target: reason, ok: true })
+        }
+        if (state.keyHandler) {
+          try { window.removeEventListener('keydown', state.keyHandler, true) } catch (e) {}
+        }
+        if (state.layer && state.layer.parentNode) state.layer.parentNode.removeChild(state.layer)
+      }
+
+      // 已连接首屏插画：随插件本地打包，不依赖外部资源
+      function heroIllustration() {
+        return el('img', { class: 'urm-hero-ill', src: '/uumit-remote/hero-device.png', alt: '', draggable: 'false' })
+      }
+
+      function heroCopyButton(url) {
+        var btn = el('button', { type: 'button', class: 'urm-hero-copy', title: t('address.copyAddress'), 'aria-label': t('address.copyAddress') }, icon('copy', 15))
+        var timer = null
+        function reset() {
+          btn.classList.remove('urm-copied')
+          btn.replaceChildren(icon('copy', 15))
+          btn.title = t('address.copyAddress')
+          btn.setAttribute('aria-label', t('address.copyAddress'))
+        }
+        btn.addEventListener('click', function () {
+          if (!navigator.clipboard) return
+          navigator.clipboard.writeText(url).then(function () {
+            clearTimeout(timer)
+            btn.classList.add('urm-copied')
+            btn.replaceChildren(icon('check', 14), el('span', { text: t('common.copied') }))
+            btn.title = t('common.copied')
+            btn.setAttribute('aria-label', t('common.copied'))
+            timer = setTimeout(reset, 1600)
+          })
+        })
+        return btn
+      }
+
+      function heroDesc(s, st) {
+        var svc = s.service
+        var tunnel = s.tunnel || {}
+        if (svc && svc.tier === 'disabled') return t('status.closedDesc')
+        if (svc && tunnel.state === 'online') return t('hero.desc.online')
+        return st && st[2] ? st[2] : ''
+      }
+
       function addressSection(s) {
         var d = s.device || {}
         var svc = s.service
-        var tunnel = s.tunnel || {}
         var st = connectionStatus(s)
-        var head = el('div', { class: 'urm-head-row' },
-          el('div', { class: 'urm-tile urm-tile-sm' }, icon('laptop', 24)),
-          el('div', { class: 'urm-head-text' },
-            el('div', { class: 'urm-title', title: d.device_name || '', text: d.device_name || t('device.thisComputer') }),
-            el('div', { class: 'urm-status' }, el('span', { class: 'urm-dot ' + st[0] }), el('b', { class: st[0], text: st[1] }), st[2] ? el('span', { title: st[2], text: ' · ' + st[2] }) : null)),
-          el('button', { type: 'button', class: 'urm-btn urm-refresh-btn', title: t('address.refreshTitle'), disabled: state.busy, onclick: function () { act('POST', '/reconnect') } }, icon('refresh', 15), el('span', { text: t('common.refresh') })))
-
-        var c = card('urm-device-card', head)
+        var desc = heroDesc(s, st)
+        var main = el('div', { class: 'urm-hero-main' },
+          el('div', { class: 'urm-hero-status' },
+            el('span', { class: 'urm-dot ' + st[0] }),
+            el('b', { class: st[0], text: st[1] })),
+          el('div', { class: 'urm-hero-title', title: d.device_name || '', text: d.device_name || t('device.thisComputer') }),
+          desc ? el('div', { class: 'urm-hero-desc', title: desc, text: desc }) : null)
         if (svc && svc.entry_url) {
-          c.appendChild(el('div', { class: 'urm-field-label', text: t('address.appUrlLabel') }))
-          c.appendChild(el('div', { class: 'urm-linkbox' },
-            el('a', { class: 'urm-link', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) }),
-            copyButton(svc.entry_url, t('common.copy')),
-            el('a', { class: 'urm-btn urm-link-action urm-link-open', href: svc.entry_url, target: '_blank', rel: 'noopener', title: t('address.openInBrowser') }, icon('external', 15), el('span', { text: t('address.openInBrowser') }))))
-          if (!svc.full_access) c.appendChild(el('p', { class: 'urm-hint warn', text: t('address.legacyWarning') }))
+          main.appendChild(el('div', { class: 'urm-hero-url-row' },
+            el('a', { class: 'urm-hero-url', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) }),
+            heroCopyButton(svc.entry_url)))
+          if (!svc.full_access) main.appendChild(el('p', { class: 'urm-hint warn', text: t('address.legacyWarning') }))
         }
+        var canOpen = !!(svc && svc.entry_url && svc.tier !== 'disabled')
+        var openBtn = canOpen
+          ? el('a', {
+              class: 'urm-hero-open',
+              href: svc.entry_url,
+              target: '_blank',
+              rel: 'noopener',
+              title: t('address.openInBrowser'),
+            }, icon('external', 15), el('span', { text: t('address.open') }))
+          : el('button', { type: 'button', class: 'urm-hero-open', disabled: true },
+              icon('external', 15), el('span', { text: t('address.open') }))
+        return el('div', { class: 'urm-hero' },
+          el('div', { class: 'urm-hero-art' }, heroIllustration()),
+          main,
+          openBtn)
+      }
 
+      // 次要连接信息与分享设置统一收进「更多连接信息」，放在操作入口之后
+      function moreInfoSection(s) {
+        var d = s.device || {}
+        var svc = s.service
+        var tunnel = s.tunnel || {}
         var moreBody = el('div', { class: 'urm-more-body' },
           el('div', { class: 'urm-mini-row' }, el('span', { text: t('address.uumitAddress') }),
             d.address ? el('a', { class: 'urm-link', href: d.address, target: '_blank', rel: 'noopener', title: d.address, text: shortURL(d.address) }) : el('span', { text: '—' }),
@@ -2134,7 +2609,18 @@ window.__ModuleLoader__.load({
           var stockNode = sharingBlock(s)
           if (stockNode) moreBody.appendChild(stockNode)
         }
-        var more = el('details', { class: 'urm-more', open: state.moreOpen },
+        moreBody.appendChild(el('div', { class: 'urm-more-disconnect' },
+          el('button', {
+            type: 'button',
+            disabled: state.busy,
+            text: t('address.disconnect'),
+            onclick: function () {
+              confirmDialog(t('address.disconnectConfirmTitle'), t('address.disconnectConfirmBody'), t('address.disconnectConfirmOk'), true).then(function (yes) {
+                if (yes) act('POST', '/unpair')
+              })
+            },
+          })))
+        var more = el('details', { class: 'urm-more urm-more-secondary', open: state.moreOpen },
           el('summary', { text: t('address.moreInfo') }),
           moreBody)
         more.addEventListener('toggle', function () {
@@ -2143,34 +2629,44 @@ window.__ModuleLoader__.load({
             loadManagement().then(function () { render(true) })
           }
         })
-
-        c.appendChild(more)
-        return c
+        return more
       }
 
-      function promoBanner() {
+      function promoBanner(s) {
         if (promoDismissed) return null
+        if (!promoImpressionSent) {
+          promoImpressionSent = true
+          trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'promo_impression', target: 'promo', ok: true })
+        }
         var link = el('a', {
           class: 'urm-promo-link',
-          href: 'https://uumit.com/download/',
-          target: '_blank',
-          rel: 'noopener',
-          title: 'https://uumit.com/download/',
+          href: DOWNLOAD_FALLBACK_URL,
+          title: t('promo.client'),
+          onclick: function (e) {
+            if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) return
+            if (e && typeof e.preventDefault === 'function') e.preventDefault()
+            openDownload()
+          },
         },
-          el('span', { class: 'urm-promo-icon' }, icon('download', 14)),
+          el('span', { class: 'urm-promo-icon' }, icon('download', 15)),
           el('span', { class: 'urm-promo-text', text: t('promo.client') }),
-          el('span', { class: 'urm-promo-cta' }, el('span', { text: t('promo.cta') }), icon('external', 12)))
+          el('span', { class: 'urm-promo-cta' }, el('span', { text: t('promo.cta') }), icon('download', 13)))
         var close = el('button', {
           type: 'button',
           class: 'urm-promo-close',
           'aria-label': t('promo.close'),
           title: t('promo.close'),
           onclick: function () {
+            trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'promo_dismiss', target: 'promo', ok: true })
             promoDismissed = true
             render(true)
           },
         }, icon('close', 14))
-        return el('div', { class: 'urm-promo' }, link, close)
+        // 有地址时用箭头从推广条指向上方应用地址
+        var arrow = s && s.service && s.service.entry_url
+          ? el('img', { class: 'urm-promo-arrow', src: '/uumit-remote/promo-arrow.png', alt: '', 'aria-hidden': 'true', draggable: 'false' })
+          : null
+        return el('div', { class: 'urm-promo' }, arrow, link, close)
       }
 
       function moreActionsSection(s) {
@@ -2282,18 +2778,6 @@ window.__ModuleLoader__.load({
           el('h3', { text: t('sharing.activeInvites') }), invites.childNodes.length ? invites : el('p', { class: 'urm-muted', text: t('common.none') }),
           byPhone,
           el('h3', { text: t('sharing.grantedPeople') }), grants.childNodes.length ? grants : el('p', { class: 'urm-muted', text: t('common.none') }))
-      }
-
-      function dangerSection() {
-        return el('div', { class: 'urm-info-banner' },
-          el('div', { class: 'urm-info-main' },
-            el('span', { class: 'urm-info-icon' }, icon('info', 18)),
-            el('div', null,
-              el('h2', { class: 'urm-info-title', text: t('danger.title') }),
-              el('p', { class: 'urm-info-desc', text: t('danger.body') }))),
-          el('button', { type: 'button', class: 'urm-btn urm-info-action', disabled: state.busy, text: t('danger.disconnect'), onclick: function () {
-            confirmDialog(t('danger.disconnectTitle'), t('danger.disconnectBody'), t('danger.disconnectOk'), true).then(function (yes) { if (yes) act('POST', '/unpair') })
-          } }))
       }
 
       function updateBlocking(s) {
@@ -2409,13 +2893,9 @@ window.__ModuleLoader__.load({
       }
 
       function footText(s) {
-        var host = s.host_kind || (s.compat && s.compat.host_kind) || ''
-        var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
-        var version = s.plugin_version
-        if (host && dsh && dsh !== 'unknown') return t('footer.pluginHostDsh', { version: version, host: hostLabel(host, t), dsh: dsh })
-        if (host) return t('footer.pluginHost', { version: version, host: hostLabel(host, t) })
-        if (dsh && dsh !== 'unknown') return t('footer.pluginDsh', { version: version, dsh: dsh })
-        return t('footer.plugin', { version: version })
+        // 左下角只保留简洁的插件版本号，宿主与 DSH 版本在更新/诊断场景再展示
+        var version = String((s && s.plugin_version) || '').replace(/^v/i, '')
+        return version ? 'v' + version : ''
       }
 
       // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
@@ -2457,10 +2937,10 @@ window.__ModuleLoader__.load({
           var ab = activeElsewhereBanner(s)
           if (ab) view.appendChild(ab)
           view.appendChild(addressSection(s))
-          var promo = promoBanner()
+          var promo = promoBanner(s)
           if (promo) view.appendChild(promo)
           view.appendChild(moreActionsSection(s))
-          view.appendChild(dangerSection())
+          view.appendChild(moreInfoSection(s))
         }
         setFoot(footText(s))
       }
@@ -2542,7 +3022,10 @@ window.__ModuleLoader__.load({
       return function dispose() {
         disposed = true
         clearTimeout(pollTimer)
+        downloadWatches.slice().forEach(stopDownloadWatch)
+        clearTimeout(toastTimer)
         closeShare()
+        closeDownload()
         if (typeof offLocale === 'function') offLocale()
         wrap.remove()
       }

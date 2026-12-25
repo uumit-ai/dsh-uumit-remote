@@ -130,6 +130,17 @@ export class PlatformClient {
     return this._do({ method: 'POST', path: '/pair', body, retryNetwork: false })
   }
 
+  /** 平台公开配置（无需登录）：读取电脑客户端安装包地址等公开信息。 */
+  publicConfigs() {
+    // 读取失败由面板提示重试或跳网页下载页，不在后台长时间重试
+    return this._do({ method: 'GET', fullPath: '/api/v1/public/configs', retryNetwork: false, noRetry: true, timeoutMs: 6000 })
+  }
+
+  /** 批量上报界面行为事件（连接器埋点接口，设备凭证鉴权，失败由上层层队列重试）。 */
+  reportEvents(events) {
+    return this._do({ method: 'POST', path: '/events', body: { events }, auth: true, noRetry: true, timeoutMs: 10000 })
+  }
+
   // --- 运行期 ---
 
   getConfig() {

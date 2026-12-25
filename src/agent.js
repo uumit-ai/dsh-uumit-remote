@@ -5,6 +5,14 @@ import net from 'node:net'
 import { APIError, ERR, PlatformClient, isCode, isCredentialRejected, normalizeAPIBase } from './control/api.js'
 import { deviceName, localFingerprint, reportedArch, reportedOS } from './control/device.js'
 import { serviceEntry, validServiceName } from './control/entry.js'
+import {
+  DOWNLOAD_CACHE_MS,
+  DOWNLOAD_FALLBACK_URL,
+  downloadPlatformFor,
+  normalizeDownloadUrls,
+  normalizeDownloadVersion,
+} from './control/download.js'
+import { ClientEvents } from './control/events.js'
 import { TunnelManager } from './tunnel.js'
 import { normalizePluginUpdate } from './compat/update.js'
 
@@ -126,6 +134,13 @@ export class RemoteAgent extends EventEmitter {
     this.apiBase = normalizeAPIBase(env.UUMIT_API_BASE || config.apiBase || settings.api_base || DEFAULT_API_BASE)
     this.clientFactory = clientFactory || ((base, credential) => new PlatformClient({ base, credential, userAgent: `uumit-dsh-remote/${version} (${reportedOS()}; ${reportedArch()})` }))
     this.api = this.clientFactory(this.apiBase, async () => this.creds?.deviceCredential || '')
+    this.events = new ClientEvents({
+      store,
+      version,
+      post: (batch) => this.api.reportEvents(batch),
+      log,
+      now,
+    })
     this.onWorkConnCb = onWorkConn
     const persisted = store.loadState()
     this.tunnel = (tunnelFactory || ((o) => new TunnelManager(o)))({
@@ -147,6 +162,7 @@ export class RemoteAgent extends EventEmitter {
     this.update = normalizePluginUpdate(this.config?.dsh_plugin_update || this.config?.plugin_update)
     this.pairing = null
     this.pairGen = 0
+    this.downloadCache = null
     this.lastError = null
     this.issue = null
     this.revoked = false
@@ -165,6 +181,7 @@ export class RemoteAgent extends EventEmitter {
       this._pollPairing(++this.pairGen)
     }
     if (this.creds && this.autoConnect) await this.goOnline()
+    if (this.creds) this.events?.flushSoon(500)
   }
 
   stop() {
@@ -173,6 +190,7 @@ export class RemoteAgent extends EventEmitter {
     this._stopTimers()
     this._releaseActive()
     this.tunnel.stop()
+    this.events?.stop()
     this.api.close?.()
   }
 
@@ -520,6 +538,28 @@ export class RemoteAgent extends EventEmitter {
   }
 
   // --- 配置与通道 ---
+
+  /** 记录插件界面行为事件，异步批量上报；不阻塞界面操作。 */
+  recordClientEvent(input) {
+    if (!this.events || !input || typeof input !== 'object') return false
+    return !!this.events.record(input.event, input)
+  }
+
+  /** 电脑客户端下载信息：按本机系统推荐平台，并读取平台公开配置中的各系统安装包地址；短时缓存。 */
+  async clientDownload(opts = {}) {
+    const force = opts && opts.force === true
+    const now = this.now()
+    if (!force && this.downloadCache && now - this.downloadCache.at < DOWNLOAD_CACHE_MS) return this.downloadCache.data
+    const configs = await this.api.publicConfigs()
+    const data = {
+      recommended: downloadPlatformFor(),
+      version: normalizeDownloadVersion(configs && configs['agent_tunnel.latest_connector_version']),
+      urls: normalizeDownloadUrls(configs && configs['agent_address.connector_download_urls']),
+      fallback_url: DOWNLOAD_FALLBACK_URL,
+    }
+    this.downloadCache = { at: now, data }
+    return data
+  }
 
   async refreshConfig() {
     if (!this.creds) return

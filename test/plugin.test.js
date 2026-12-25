@@ -52,6 +52,15 @@ class StubAgent {
       desktopLookupMember: async () => ({ found: false, is_self: false, person: null }),
     }
     this.st = { state: 'paired', service: { name: 'dsh', tier: 'private', entry_url: 'https://dsh--m.uumit.cn/' }, device: { address: 'https://m.uumit.cn' }, tunnel: { state: 'online' } }
+    this.downloadInfo = {
+      recommended: 'macos',
+      version: '1.0.34',
+      urls: {
+        macos: 'https://oss.example/UUMit-1.0.34-prod-macOS-AppleSilicon.dmg',
+        windows: '',
+      },
+      fallback_url: 'https://uumit.com/download/',
+    }
   }
   status() {
     return this.st
@@ -76,6 +85,15 @@ class StubAgent {
     throw e
   }
   async goOnline() {}
+  async clientDownload() {
+    this.calls.push(['clientDownload'])
+    if (this.downloadError) throw this.downloadError
+    return this.downloadInfo
+  }
+  recordClientEvent(ev) {
+    this.calls.push(['clientEvent', ev])
+    return true
+  }
 }
 
 async function serve(handler) {
@@ -229,6 +247,94 @@ test('管理页：邀请、撤销授权、配对码格式错误与未知接口',
     agent.svc = null
     const noSvc = await s.call('GET', '/uumit-remote/api/management', { headers: cookie })
     assert.equal(noSvc.json.error.error_code, 'SERVICE_NOT_REGISTERED')
+  } finally {
+    s.close()
+  }
+})
+
+test('管理页：客户端下载信息、同源流式下载、平台白名单与失败回退', async () => {
+  const agent = new StubAgent()
+  const streams = []
+  const s = await serve(createManagementHandler({
+    agent,
+    connection: authed,
+    downloadFile: async (url, _req, res, opts) => {
+      streams.push([url, opts.fallbackUrl])
+      res.writeHead(200, { 'content-type': 'application/octet-stream', 'content-disposition': 'attachment; filename="UUMit.dmg"' })
+      res.end('installer-bytes')
+    },
+  }))
+  try {
+    const info = await s.call('GET', '/uumit-remote/api/client-download', { headers: cookie })
+    assert.equal(info.status, 200)
+    assert.equal(info.json.data.recommended, 'macos')
+    assert.equal(info.json.data.version, '1.0.34')
+    assert.equal(info.json.data.urls.macos, 'https://oss.example/UUMit-1.0.34-prod-macOS-AppleSilicon.dmg')
+    assert.equal(info.json.data.fallback_url, 'https://uumit.com/download/')
+
+    const file = await s.call('GET', '/uumit-remote/api/client-download/file?platform=macos&token=dl-test-token-0001', { headers: cookie })
+    assert.equal(file.status, 200)
+    assert.equal(file.headers['content-disposition'], 'attachment; filename="UUMit.dmg"')
+    assert.equal(file.text, 'installer-bytes')
+    assert.deepEqual(streams, [['https://oss.example/UUMit-1.0.34-prod-macOS-AppleSilicon.dmg', 'https://uumit.com/download/']])
+    const streamEvent = agent.calls.find((c) => c[0] === 'clientEvent' && c[1] && c[1].properties && c[1].properties.action === 'download_stream')
+    assert.ok(streamEvent, '下载流结束会上报 ui.action')
+    assert.deepEqual(streamEvent[1].properties, { page: 'dsh_panel', action: 'download_stream', target: 'macos', ok: true })
+    const status = await s.call('GET', '/uumit-remote/api/client-download/status?token=dl-test-token-0001', { headers: cookie })
+    assert.equal(status.status, 200)
+    assert.equal(status.json.data.status, 'completed')
+    const unknown = await s.call('GET', '/uumit-remote/api/client-download/status?token=dl-never-seen-token', { headers: cookie })
+    assert.equal(unknown.json.data.status, 'unknown')
+    const badToken = await s.call('GET', '/uumit-remote/api/client-download/status?token=a%20b', { headers: cookie })
+    assert.equal(badToken.status, 422)
+
+    const unavailable = await s.call('GET', '/uumit-remote/api/client-download/file?platform=windows', { headers: cookie })
+    assert.equal(unavailable.status, 302)
+    assert.equal(unavailable.headers.location, 'https://uumit.com/download/')
+
+    const bad = await s.call('GET', '/uumit-remote/api/client-download/file?platform=evil', { headers: cookie })
+    assert.equal(bad.status, 404)
+    assert.equal(bad.json.error.error_code, 'DOWNLOAD_UNAVAILABLE')
+
+    const remote = await s.call('GET', '/uumit-remote/api/client-download', { headers: { ...cookie, 'x-uumit-dsh-remote': '1' } })
+    assert.equal(remote.status, 403)
+
+    agent.downloadError = new Error('boom')
+    const failedInfo = await s.call('GET', '/uumit-remote/api/client-download', { headers: cookie })
+    assert.equal(failedInfo.status, 502)
+    const failedFile = await s.call('GET', '/uumit-remote/api/client-download/file?platform=macos', { headers: cookie })
+    assert.equal(failedFile.status, 302)
+    assert.equal(failedFile.headers.location, 'https://uumit.com/download/')
+  } finally {
+    s.close()
+  }
+})
+
+test('管理页：前端行为事件只在本机写保护下转发给宿主队列', async () => {
+  const agent = new StubAgent()
+  const s = await serve(createManagementHandler({ agent, connection: authed }))
+  const payload = JSON.stringify({
+    event: 'ui.action',
+    page: 'dsh_panel',
+    session_id: 's1',
+    properties: { page: 'dsh_panel', action: 'download_dialog_open', target: 'promo', ok: true },
+  })
+  try {
+    const okRes = await s.call('POST', '/uumit-remote/api/client-events', { headers: write, body: payload })
+    assert.equal(okRes.status, 200)
+    const forwarded = agent.calls.find((c) => c[0] === 'clientEvent')
+    assert.equal(forwarded[1].event, 'ui.action')
+    assert.equal(forwarded[1].properties.action, 'download_dialog_open')
+    const noHeader = await s.call('POST', '/uumit-remote/api/client-events', {
+      headers: { ...cookie, 'content-type': 'application/json' },
+      body: payload,
+    })
+    assert.equal(noHeader.status, 403)
+    const remote = await s.call('POST', '/uumit-remote/api/client-events', {
+      headers: { ...write, 'x-uumit-dsh-remote': '1' },
+      body: payload,
+    })
+    assert.equal(remote.status, 403)
   } finally {
     s.close()
   }

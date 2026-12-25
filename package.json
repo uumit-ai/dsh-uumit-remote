@@ -1,6 +1,6 @@
 {
   "name": "dsh-uumit-remote",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "用手机或其他电脑，远程控制这台电脑上的 DeepSeek Harness（DSH）。在 DSH 侧栏点「远程访问」，微信扫码确认后即可连接；还能邀请指定的人访问，授权可随时撤销。",
   "keywords": [
     "deepseek-harness",
@@ -44,6 +44,8 @@
     "src/**/*.html",
     "src/**/*.css",
     "assets/icon-180.png",
+    "assets/hero-device.png",
+    "assets/promo-arrow.png",
     "assets/screenshot-1-panel.png",
     "assets/screenshot-1-panel-en.png",
     "locale/*.json",

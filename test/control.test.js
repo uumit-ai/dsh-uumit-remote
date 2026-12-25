@@ -110,6 +110,44 @@ test('接口：主人自己的注册邀请使用设备鉴权 GET /desktop/invite
   }
 })
 
+test('接口：平台公开配置无需设备凭证，读取客户端安装包地址', async () => {
+  const p = await fakePlatform(() => ok({
+    'agent_address.connector_download_urls': { macos: 'https://oss.example/UUMit.dmg' },
+    'agent_tunnel.latest_connector_version': '1.0.34',
+  }))
+  try {
+    const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+    const configs = await api.publicConfigs()
+    assert.equal(configs['agent_address.connector_download_urls'].macos, 'https://oss.example/UUMit.dmg')
+    assert.equal(configs['agent_tunnel.latest_connector_version'], '1.0.34')
+    assert.equal(p.calls[0].method, 'GET')
+    assert.equal(p.calls[0].url, '/api/v1/public/configs')
+    assert.equal(p.calls[0].headers.authorization, undefined, '公开配置接口不带设备凭证')
+    api.close()
+  } finally {
+    p.close()
+  }
+})
+
+test('接口：客户端行为事件走连接器 /events，带设备凭证且不自动重试', async () => {
+  const p = await fakePlatform(() => ok({ accepted: 1, rejected: [] }))
+  try {
+    const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+    const events = [
+      { event_id: '00000000-0000-4000-8000-000000000001', event: 'ui.action', occurred_at: '2026-01-01T00:00:00.000Z', properties: { action: 'x' } },
+    ]
+    const result = await api.reportEvents(events)
+    assert.deepEqual(result, { accepted: 1, rejected: [] })
+    assert.equal(p.calls[0].method, 'POST')
+    assert.equal(p.calls[0].url, '/api/v1/agent-address/connector/events')
+    assert.equal(p.calls[0].headers.authorization, 'Device dvc_x')
+    assert.deepEqual(p.calls[0].body, { events })
+    api.close()
+  } finally {
+    p.close()
+  }
+})
+
 test('接口：海报背景库与背景图走公开接口，背景图返回二进制且非法 id 不发请求', async () => {
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
   const p = await fakePlatform((c) => {

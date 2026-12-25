@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LOCAL_ONLY_PREFIX, REMOTE_MARKER_HEADER } from '../proxy/gate.js'
 import { describeError } from '../agent.js'
+import { DOWNLOAD_FALLBACK_URL, DOWNLOAD_PLATFORMS, streamDownload } from '../control/download.js'
 import { localeFromAcceptLanguage, makeT } from '../i18n.js'
 import { qrMatrix } from '../share/qr.js'
 import { normalizePosterBackgrounds, posterBackgroundIdValid } from '../share/poster.js'
@@ -14,6 +15,9 @@ const here = dirname(fileURLToPath(import.meta.url))
 const MAX_BODY_BYTES = 16 * 1024
 const TIERS = new Set(['disabled', 'private', 'granted', 'public'])
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const DOWNLOAD_TOKEN_RE = /^[A-Za-z0-9_-]{8,64}$/
+const DOWNLOAD_STATUS_TTL_MS = 10 * 60 * 1000
+const DOWNLOAD_STATUS_MAX = 50
 const PKG_ROOT = join(here, '..', '..')
 const STATIC = {
   '/': [join(here, 'static', 'index.html'), 'text/html; charset=utf-8'],
@@ -21,6 +25,9 @@ const STATIC = {
   '/standalone.css': [join(here, 'static', 'standalone.css'), 'text/css; charset=utf-8'],
   // 与 DSH 浏览器端同一份代码（dsh.client 的 ./client 导出）
   '/client.js': [join(PKG_ROOT, 'client.js'), 'text/javascript; charset=utf-8'],
+  // 已连接首屏插画：本地打包，独立兜底页 CSP 只允许 self/data
+  '/hero-device.png': [join(PKG_ROOT, 'assets', 'hero-device.png'), 'image/png'],
+  '/promo-arrow.png': [join(PKG_ROOT, 'assets', 'promo-arrow.png'), 'image/png'],
 }
 // client.js 运行时插入一个 <style> 元素，所以样式允许内联；脚本仍只允许同源文件
 const PAGE_CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
@@ -164,8 +171,23 @@ function unauthorizedPage(locale) {
  * @param {object} [o.log]
  * @param {{observe?: Function, get?: Function}} [o.locale]
  */
-export function createManagementHandler({ agent, connection, log = {}, locale: localeSource }) {
+export function createManagementHandler({ agent, connection, log = {}, locale: localeSource, downloadFile = streamDownload }) {
   const files = Object.fromEntries(Object.entries(STATIC).map(([p, [file, type]]) => [p, { body: readFileSync(file), type }]))
+  // 下载流状态：前端点击下载时带一次性 token，轮询本机状态用于展示「下载完成/未完成」
+  const downloadStatus = new Map()
+  function recordDownloadStatus(token, status) {
+    if (!token) return
+    const now = Date.now()
+    for (const [key, value] of downloadStatus) {
+      if (now - value.at > DOWNLOAD_STATUS_TTL_MS) downloadStatus.delete(key)
+    }
+    while (downloadStatus.size >= DOWNLOAD_STATUS_MAX && !downloadStatus.has(token)) {
+      const oldest = downloadStatus.keys().next().value
+      if (oldest === undefined) break
+      downloadStatus.delete(oldest)
+    }
+    downloadStatus.set(token, { status, at: now })
+  }
 
   // 运营底图可能每张几百 KB；短时缓存避免每次打开分享弹窗都回源一遍上游。
   const backgroundCache = new Map()
@@ -189,6 +211,11 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
 
   const actions = {
     'GET /api/status': async () => agent.status(),
+    'GET /api/client-download': async () => agent.clientDownload(),
+    'POST /api/client-events': async (body) => {
+      if (typeof agent.recordClientEvent === 'function') agent.recordClientEvent(body)
+      return null
+    },
     'POST /api/pair/start': async () => agent.startPairing(),
     'POST /api/pair/code': async (body) => {
       await agent.pairWithCode(body.code)
@@ -313,6 +340,68 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
       } catch (err) {
         log.warn?.(`management GET ${sub} failed: ${err && err.message}`)
         return fail(res, apiStatus(err), describeError(err))
+      }
+      return
+    }
+    if (req.method === 'GET' && sub === '/api/client-download/status') {
+      const token = String(url.searchParams.get('token') || '')
+      if (!DOWNLOAD_TOKEN_RE.test(token)) {
+        return fail(res, 422, { error_code: 'VALIDATION_FAILED', message: 'invalid download token', data: null })
+      }
+      const entry = downloadStatus.get(token)
+      return ok(res, { status: entry ? entry.status : 'unknown' })
+    }
+    if (req.method === 'GET' && sub === '/api/client-download/file') {
+      const platform = String(url.searchParams.get('platform') || '')
+      const tokenRaw = String(url.searchParams.get('token') || '')
+      const token = DOWNLOAD_TOKEN_RE.test(tokenRaw) ? tokenRaw : ''
+      if (!DOWNLOAD_PLATFORMS.includes(platform)) {
+        recordDownloadStatus(token, 'failed')
+        return fail(res, 404, { error_code: 'DOWNLOAD_UNAVAILABLE', message: 'platform unavailable', data: null })
+      }
+      const safeFallback = (value) => (typeof value === 'string' && /^https:\/\//.test(value) ? value : DOWNLOAD_FALLBACK_URL)
+      let info
+      try {
+        info = await agent.clientDownload()
+      } catch (err) {
+        log.warn?.(`client download info failed: ${err && err.message}`)
+        recordDownloadStatus(token, 'failed')
+        res.writeHead(302, { location: DOWNLOAD_FALLBACK_URL, 'cache-control': 'no-store' })
+        res.end()
+        return
+      }
+      const fallback = safeFallback(info && info.fallback_url)
+      const target = info && info.urls ? info.urls[platform] : ''
+      if (!target) {
+        recordDownloadStatus(token, 'failed')
+        res.writeHead(302, { location: fallback, 'cache-control': 'no-store' })
+        res.end()
+        return
+      }
+      recordDownloadStatus(token, 'downloading')
+      try {
+        const outcome = await downloadFile(target, req, res, { log, fallbackUrl: fallback })
+        const okOutcome = !(outcome && outcome.ok === false)
+        recordDownloadStatus(token, okOutcome ? 'completed' : 'failed')
+        if (typeof agent.recordClientEvent === 'function') {
+          agent.recordClientEvent({
+            event: 'ui.action',
+            page: 'dsh_panel',
+            properties: {
+              page: 'dsh_panel',
+              action: 'download_stream',
+              target: platform,
+              ok: okOutcome,
+            },
+          })
+        }
+      } catch (err) {
+        recordDownloadStatus(token, 'failed')
+        log.warn?.(`client download failed: ${err && err.message}`)
+        if (!res.headersSent) {
+          res.writeHead(302, { location: fallback, 'cache-control': 'no-store' })
+          res.end()
+        }
       }
       return
     }
