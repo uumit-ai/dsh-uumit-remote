@@ -42,7 +42,7 @@ dsh plugin --profile desktop add dsh-uumit-remote
 
 The desktop app applies plugin changes live; if it asks for a restart (or reports that applying failed), restart the app once. The entry and in-page directory browsing then take effect.
 
-When the panel shows a new-version or incompatibility notice, click **Open plugin page** to let DSH update the plugin (rollback on failure), or copy the shown command. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
+When the panel shows a new-version or incompatibility notice, click **Update now** to let the DSH plugin manager update the plugin in place (rolling back on failure); if the new version is already live the panel offers a page refresh, and if a DSH restart is required the panel says so. Hosts without in-place update keep **Open plugin page** and the command line as fallback. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.2.6`.
 
@@ -64,7 +64,7 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 
 ## Use
 
-1. Open DSH on this computer and click **Remote access** (a globe icon when the sidebar is collapsed) next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
+1. Open DSH on this computer and click the phone icon next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
 2. The panel shows a QR code by default: scan it with your phone to open UUMit, check the 4-digit confirmation code and confirm once. You can also click **Browser login**; after signing in to UUMit the binding completes automatically.
 3. A unique DeepSeek Harness address is created and bound automatically. It does not count toward the regular computer binding quota and can only be opened by you.
 4. Expand **More connection info** to change who can use it, and manage invite links, phone-number grants and revocations under **Me and people I invited**.
@@ -135,9 +135,12 @@ Layout: `client.js` browser half (sidebar entry, in-page panel), `src/frp/` frp 
 [MIT](LICENSE). See [NOTICE](NOTICE).
 
 Links: [plugin page](https://uumit.com/dsh-remote/) · [GitHub repository](https://github.com/uumit-ai/dsh-uumit-remote) · [Compatibility](COMPATIBILITY.md) · [Changelog](CHANGELOG.md)
+<<<<<<< HEAD
+=======
 
 ## Star History
 
 <a href="https://star-history.com/#uumit-ai/dsh-uumit-remote&Date">
   <img src="https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date" alt="GitHub star history for UUMit DSH Remote Access" />
 </a>
+>>>>>>> d8aa26f1ab6156de9f777b1b4b4b68552bdea3fb

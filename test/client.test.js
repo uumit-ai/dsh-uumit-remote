@@ -116,6 +116,94 @@ test('本机页面把入口注册到 sidebar.footer.action', () => {
   assert.deepEqual(local.requested, ['react', 'react-dom'])
 })
 
+test('展开态入口落位：借 settings.launcher 出口插进设置行，认不出时回退官方 slot 行', () => {
+  const { exports } = load('127.0.0.1')
+  const mark = exports.FOOTER_HOST_MARK
+
+  function makeRow(options = {}) {
+    const { mobileGroup = false } = options
+    const row = {
+      children: [],
+      insertBefore(node, next) {
+        const i = next ? row.children.indexOf(next) : -1
+        if (i >= 0) row.children.splice(i, 0, node)
+        else row.children.push(node)
+        node.parentElement = row
+        return node
+      },
+      querySelector(selector) {
+        if (mobileGroup && selector === '[data-dshm-footer-group]') return row.children.find((n) => n.mobileGroup) || null
+        return null
+      },
+    }
+    const seat = {}
+    const outlet = {
+      parentElement: row,
+      nextSibling: null,
+      closest(selector) {
+        if (selector === exports.FOOTER_SEAT_SELECTOR) return options.outsideSeat ? null : seat
+        return null
+      },
+    }
+    row.children.push(outlet)
+    if (mobileGroup) {
+      const group = { mobileGroup: true, parentElement: row, nextSibling: null }
+      row.children.push(group)
+    }
+    const doc = {
+      querySelector(selector) {
+        if (selector === exports.FOOTER_ANCHOR_SELECTOR) return options.missingAnchor ? null : outlet
+        return null
+      },
+      querySelectorAll(selector) {
+        if (selector === '[' + mark + ']') return options.stale || []
+        return []
+      },
+    }
+    return { row, outlet, doc }
+  }
+
+  function hostNode() {
+    return {
+      parentElement: null,
+      className: '',
+      attrs: {},
+      setAttribute(k, v) { this.attrs[k] = v },
+      remove() { this.removed = true; if (this.parentElement) this.parentElement.children = this.parentElement.children.filter((n) => n !== this) },
+    }
+  }
+
+  // 正常：插在 settings.launcher 出口之后
+  const a = makeRow()
+  const hostA = hostNode()
+  assert.equal(exports.ensureFooterHost(a.doc, hostA), true)
+  assert.equal(a.row.children[0], a.outlet)
+  assert.equal(a.row.children[1], hostA)
+  // 已在同一行时不重复搬动
+  assert.equal(exports.ensureFooterHost(a.doc, hostA), true)
+  assert.equal(a.row.children.length, 2)
+  // 有 dsh-mobile-plugin 的分组盒子时排到分组后面，不拆散它的手机+电脑
+  const b = makeRow({ mobileGroup: true })
+  const hostB = hostNode()
+  assert.equal(exports.ensureFooterHost(b.doc, hostB), true)
+  assert.equal(b.row.children[0], b.outlet)
+  assert.equal(b.row.children[1].mobileGroup, true)
+  assert.equal(b.row.children[2], hostB)
+  // 认不出出口 / 出口不在侧栏底部座位时，不插并返回 false（调用方退回 sidebar.footer.action）
+  assert.equal(exports.ensureFooterHost(makeRow({ missingAnchor: true }).doc, hostNode()), false)
+  const outside = makeRow({ outsideSeat: true })
+  assert.equal(exports.ensureFooterHost(outside.doc, hostNode()), false)
+  assert.equal(outside.row.children.length, 1)
+  // 清理同页残留的旧宿主节点，但保留当前节点
+  const stale = hostNode()
+  stale.parentElement = { children: [stale] }
+  const keep = hostNode()
+  const c = makeRow({ stale: [stale, keep] })
+  exports.dropStaleFooterHosts(c.doc, keep)
+  assert.equal(stale.removed, true)
+  assert.ok(!keep.removed)
+})
+
 test('面板连接码取 user_code（与客户端、网页一致），只保留字母数字，没有时退回确认码', () => {
   const { exports } = load('127.0.0.1')
   assert.equal(exports.pairingCode({ user_code: 'k7qx-m2pa', confirm_code: 'AB12' }), 'K7QXM2PA')
@@ -379,6 +467,76 @@ test('自动更新检查：DSH 插件管理器服务晚到时通知入口重新�
   await probe.check()
   assert.equal(fetches, 1)
   off()
+})
+
+test('插件内一键更新：调用插件管理器 updateBundle，透传 requestId，并转发进度事件', async () => {
+  const { exports } = load('127.0.0.1')
+  const probe = exports.createUpdateProbe()
+  assert.equal(probe.canUpdate(), false)
+  await assert.rejects(() => probe.applyUpdate('0.3.0', 'req-1'), /update_unavailable/)
+  const calls = []
+  probe.setUpdateRunner(async (version, options) => {
+    calls.push([version, options])
+    return { ok: true, value: { from: '0.2.0', to: version, step: 'install', result: { changed: true, application: 'applied', stage: 'install', target: 'dsh-uumit-remote' } } }
+  })
+  assert.equal(probe.canUpdate(), true)
+  const steps = []
+  const offProgress = probe.subscribeUpdateProgress((p) => steps.push(p.step))
+  probe.notifyUpdateProgress({ requestId: 'req-1', step: 'checking' })
+  probe.notifyUpdateProgress({ requestId: 'req-1', step: 'installing' })
+  assert.deepEqual(steps, ['checking', 'installing'])
+  offProgress()
+  probe.notifyUpdateProgress({ requestId: 'req-1', step: 'removing' })
+  assert.deepEqual(steps, ['checking', 'installing'])
+  const answer = await probe.applyUpdate('0.3.0', 'req-1')
+  assert.deepEqual(plain(calls), [['0.3.0', { requestId: 'req-1' }]])
+  assert.deepEqual(plain(exports.normalizeUpdateOutcome(answer, '0.3.0')), { kind: 'applied', version: '0.3.0' })
+  // 清缓存后再查会重新请求版本清单
+  let fetches = 0
+  probe.setFetcher(async () => {
+    fetches += 1
+    return { ok: true, value: { status: 'listed', installed: '0.2.0', versions: [{ version: '0.3.0', bundle: true, prerelease: false, tags: ['latest'] }] } }
+  })
+  assert.ok(await probe.check())
+  await probe.check()
+  assert.equal(fetches, 1)
+  probe.invalidate()
+  await probe.check()
+  assert.equal(fetches, 2)
+})
+
+test('一键更新结果归一化：applied / restart / 失败各形态', () => {
+  const { normalizeUpdateOutcome } = load('127.0.0.1').exports
+  assert.deepEqual(plain(normalizeUpdateOutcome({
+    ok: true, value: { from: '0.2.0', to: '0.3.0', step: 'install', result: { application: 'applied' } },
+  }, '0.3.0')), { kind: 'applied', version: '0.3.0' })
+  assert.deepEqual(plain(normalizeUpdateOutcome({
+    ok: true, value: { from: '0.2.0', to: '0.3.0', step: 'install', result: { application: 'restart-required', restartReason: 'no-hmr' } },
+  }, '0.3.0')), { kind: 'restart', version: '0.3.0', restartReason: 'no-hmr' })
+  assert.deepEqual(plain(normalizeUpdateOutcome({
+    ok: true, value: { from: '0.2.0', to: '0.3.0', step: 'check', result: { application: 'failed', error: { code: 'invalid-spec', diagnostic: 'dsh-uumit-remote is installed from a local path' } } },
+  }, '0.3.0')), { kind: 'error', version: '0.2.0', target: '0.3.0', reason: 'dsh-uumit-remote is installed from a local path', pendingBuilds: [] })
+  assert.deepEqual(plain(normalizeUpdateOutcome({
+    ok: true, value: {
+      from: '0.2.0', to: '0.3.0', step: 'install',
+      result: { application: 'failed', error: { code: 'operation-error', diagnostic: 'ERR_PNPM_FETCH_404' }, pendingBuilds: [] },
+      restore: { application: 'applied', version: '0.2.0' },
+    },
+  }, '0.3.0')), { kind: 'restored', version: '0.2.0', target: '0.3.0', reason: 'ERR_PNPM_FETCH_404' })
+  assert.deepEqual(plain(normalizeUpdateOutcome({
+    ok: true, value: {
+      from: '0.2.0', to: '0.3.0', step: 'install',
+      result: { application: 'failed', error: { code: 'operation-error', diagnostic: 'boom' } },
+      restore: { application: 'failed' },
+    },
+  }, '0.3.0')), { kind: 'broken', version: '0.2.0', target: '0.3.0', reason: 'boom' })
+  assert.deepEqual(plain(normalizeUpdateOutcome({
+    ok: true, value: { from: '0.2.0', to: '0.3.0', step: 'install', result: { application: 'cancelled' } },
+  }, '0.3.0')), { kind: 'cancelled', version: '0.2.0' })
+  assert.deepEqual(plain(normalizeUpdateOutcome({ ok: false, error: { message: 'gateway unavailable' } }, '0.3.0')), {
+    kind: 'error', version: '0.3.0', reason: 'gateway unavailable',
+  })
+  assert.deepEqual(plain(normalizeUpdateOutcome(null, '0.3.0')), { kind: 'error', version: '0.3.0', reason: '' })
 })
 
 test('更新来源合并：平台更新优先，平台没配置时用本地版本检查兜底', () => {

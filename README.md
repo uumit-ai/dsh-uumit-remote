@@ -4,7 +4,7 @@
 
 [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh)（DSH）插件：不用安装 UUMit 客户端，在手机或其他电脑上，通过 [UUMit](https://uumit.com) 打开这台电脑上的 DSH。
 
-装好插件后，点 DSH 侧栏底部设置按钮旁的「远程访问」，在 DSH 页面内弹出的面板里连接到 UUMit。之后打开应用网址（形如 `https://dsh--<你的电脑>.<UUMit 地址域名>/`），看到的就是和本机一样的 DSH：对话、终端、文件、设置都可以用，设置会写回这台电脑。点开「更多连接信息」可以修改谁能用，以及管理邀请与授权。
+装好插件后，点 DSH 侧栏底部设置按钮旁的手机图标，在 DSH 页面内弹出的面板里连接到 UUMit。之后打开应用网址（形如 `https://dsh--<你的电脑>.<UUMit 地址域名>/`），看到的就是和本机一样的 DSH：对话、终端、文件、设置都可以用，设置会写回这台电脑。点开「更多连接信息」可以修改谁能用，以及管理邀请与授权。
 
 ![DSH 里的 UUMit 远程访问面板](assets/screenshot-panel.png)
 
@@ -14,7 +14,7 @@
 ## 要求
 
 - `dsh web` 或 DSH 桌面版（DeepSeek Harness 最低支持 `0.2.1-rc.2`；已记录验证版本见 [COMPATIBILITY.md](COMPATIBILITY.md)。不设已验证上限，更新的 DSH 版本会尝试加载，缺少宿主能力时降级提示）。
-- 桌面版装好后，点桌面窗口侧栏底部设置按钮旁的「远程访问」，远程看到的就是这个桌面客户端（同一批会话、文件和设置）。
+- 桌面版装好后，点桌面窗口侧栏底部设置按钮旁的手机图标，远程看到的就是这个桌面客户端（同一批会话、文件和设置）。
 - Node.js 22.19 及以上（与 DSH 相同）。
 - 一个 UUMit 账号。
 
@@ -61,13 +61,13 @@ dsh plugin --profile web remove dsh-uumit-remote
 
 首次安装后在本机打开 DSH 时，如果这台电脑还没有连接到 UUMit，会自动打开面板并展示两步首次使用引导；在 DSH 插件页从插件列表启用本插件时，也会通过插件自身的启用引导展示同样的步骤。看过引导、已连接、兼容性降级或经 UUMit 打开的远程页面不会再自动弹出。
 
-插件会自动检查更新：本机页面会定时刷新状态，并通过 DSH 插件管理器的版本查询检查 npm 上的新版本（平台通过心跳下发更新提示时以平台为准）；检测到可用更新或需要更新时，侧栏底部的「远程访问」入口右上角会显示「可更新」小标签，点开面板可看到更新提示与「打开插件页」入口。点「暂不提醒」可隐藏该版本的更新提示。
+插件会自动检查更新：本机页面会定时刷新状态，并通过 DSH 插件管理器的版本查询检查 npm 上的新版本（平台通过心跳下发更新提示时以平台为准）；检测到可用更新时侧栏底部的入口右上角会显示「new」小标签，需要更新或不兼容时显示提示圆点。点开面板后可直接点「立即更新」通过 DSH 插件管理器完成更新：新版已就地生效时提示刷新页面即可，需要重启 DSH 时面板会明确提示，无需再跳转到插件页；当前 DSH 不支持直接更新时会保留「打开插件页」和命令行兜底。点「暂不提醒」可隐藏该版本的更新提示。
 
 插件是纯 JavaScript，没有运行时依赖，也不需要构建。浏览器端 `client.js` 直接写成 DSH 加载器要求的工厂格式，React 由 DSH 页面提供。
 
 ## 使用
 
-1. 在本机打开 DSH，点侧栏底部设置按钮旁的「远程访问」（侧栏收起时是一个地球图标），管理面板会在 DSH 页面内弹出，不会另开窗口。入口没有出现时，可以打开 `<dsh web 地址>/uumit-remote/` 兜底页。
+1. 在本机打开 DSH，点侧栏底部设置按钮旁的手机图标（展开和收起时都是手机图标），管理面板会在 DSH 页面内弹出，不会另开窗口。入口没有出现时，可以打开 `<dsh web 地址>/uumit-remote/` 兜底页。
 2. 面板默认展示二维码：用手机扫码打开 UUMit，核对 4 位确认码并点一次确认；也可以点「浏览器登录」，登录 UUMit 后自动完成绑定。
 3. 确认后会自动生成唯一的 DeepSeek Harness 地址并绑定，不占用普通电脑绑定台数额度；默认只有你自己能打开。
 4. 展开「更多连接信息」可以修改「谁能用」，并在「我和我邀请的人」下管理邀请链接、手机号授权和撤销授权。
@@ -137,9 +137,12 @@ node test/e2e/qa-flow.mjs /tmp/dsh-qa-web.log /tmp/qa-stack.log
 [MIT](LICENSE)，另见 [NOTICE](NOTICE)。
 
 相关链接：[插件介绍页](https://uumit.com/dsh-remote/) · [GitHub 仓库](https://github.com/uumit-ai/dsh-uumit-remote) · [兼容性说明](COMPATIBILITY.md) · [更新日志](CHANGELOG.md)
+<<<<<<< HEAD
+=======
 
 ## Star 走势
 
 <a href="https://star-history.com/#uumit-ai/dsh-uumit-remote&Date">
   <img src="https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date" alt="UUMit DSH Remote Access 的 GitHub Star 走势图" />
 </a>
+>>>>>>> d8aa26f1ab6156de9f777b1b4b4b68552bdea3fb

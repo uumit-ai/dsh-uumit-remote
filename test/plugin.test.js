@@ -380,7 +380,7 @@ test('Agent 工具：connect 返回确认码，status 说明谁能用，不提�
   assert.equal(en.who_can_use, 'Only me')
   assert.match(en.say, /Connected\. App URL:/)
   const manageEn = await executeAction(agent, 'http://127.0.0.1:3080', { action: 'manage' }, 'en')
-  assert.match(manageEn.say, /UUMit icon/)
+  assert.match(manageEn.say, /phone icon/)
 })
 
 test('插件入口：注册管理路由、首页注入与工具，释放时清理', async () => {
@@ -765,7 +765,7 @@ test('Agent 工具语言优先跟随 DSH 设置中的 locale.preference', async 
     plugin.apply(ctx, { home: join(dir, 'state'), apiBase: 'http://127.0.0.1:9' })
     assert.ok(tool)
     const res = await tool.execute({ action: 'manage' })
-    assert.match(res.say, /Click the UUMit icon/)
+    assert.match(res.say, /Click the phone icon/)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

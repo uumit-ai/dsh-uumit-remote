@@ -53,6 +53,8 @@ DSH 会允许加载插件，插件启动时：
 
 不因为“版本号未在已验证表里”就拒绝启动。
 
+侧栏入口的落位：插件先在官方 `sidebar.footer.action` slot 注册入口（窄条态与兜底都靠它），展开态再借 DSH 外壳的 `[data-slot="settings.launcher"]` 出口把手机图标放进设置/头像那一行（与 `dsh-mobile-plugin` 同一套 DOM 锚定做法），并用 `MutationObserver` 在外壳重建该行时补挂。`data-slot` 属于外壳内部 DOM，不是公开插件契约；认不出这个出口（旧版 DSH 或外壳改版）时会自动退回官方 slot 行渲染，入口不会消失。
+
 ### 3.3 平台下发的兼容/更新提示
 
 插件在心跳（`POST /status`）上报 `plugin_version`、`dsh_version`、`host_kind`（`web` / `desktop`）与 `node_version`，平台可按 `agent_address.dsh_plugin_compat` 返回 `dsh_plugin_update`：
@@ -61,9 +63,9 @@ DSH 会允许加载插件，插件启动时：
 - `update_required` / `unsupported`：插件暂停隧道并显示警告，需更新后恢复；
 - 平台没有配置或旧平台不返回该字段：不提示，不影响正常使用。
 
-插件更新优先通过 DSH 客户端提供的 `pluginNavigation.openBundle('dsh-uumit-remote')` 打开插件详情页；不可用时显示按宿主类型区分的命令/指引。
+插件更新优先在面板内直接完成：浏览器端调用 DSH 插件管理器的 `remote.pluginManager.updateBundle(PLUGIN_NAME, version, { requestId })`，监听 `plugin-manager/update-state` 展示检查/移除/安装/恢复步骤；结果按 `ChangeResult.application` 区分处理：`applied` 表示新版已就地生效（界面未自动更新时面板提供「刷新页面」），`restart-required` / `overridden` 提示重启 DSH 后生效，失败/恢复/取消会展示原因并保留重试。系统不强制刷新或重启用户页面。旧版 DSH 没有 `updateBundle` 时退回 `pluginNavigation.openBundle('dsh-uumit-remote')` 打开插件详情页，或显示按宿主类型区分的命令/指引。
 
-除平台下发外，本机页面还会自动调用 DSH 插件管理器的版本清单（`remote.pluginManager.listVersions`）检查 npm 新版本：平台未配置更新提示时以该结果兜底，选中规则与 DSH 插件页一致（可安装、未弃用、非预发布、兼容当前 DSH）。侧栏入口会定时刷新状态；检测到有可用更新或更新要求时在入口右上角显示小标签（可用更新为「可更新」，要求更新/不兼容为「需更新」），可在面板中「暂不提醒」。
+除平台下发外，本机页面还会自动调用 DSH 插件管理器的版本清单（`remote.pluginManager.listVersions`）检查 npm 新版本：平台未配置更新提示时以该结果兜底，选中规则与 DSH 插件页一致（可安装、未弃用、非预发布、兼容当前 DSH）。侧栏入口会定时刷新状态；检测到有可用更新时入口右上角显示「new」小标签，需要更新或不兼容时显示提示圆点，可在面板中「暂不提醒」。
 
 ## 4. Web 与桌面版差异
 
@@ -124,7 +126,8 @@ node scripts/check-compat.mjs
 - 0.2/0.3 认证与入口 URL 路径、桌面 `dsh-app://app` 页面判断；
 - 共享状态单活跃隧道、自动连接不抢占、手动接管与过期锁回收；
 - 平台更新提示（`update_available` / `update_required` / 隧道暂停）；
-- DSH 插件管理器版本查询兜底、两步首次使用引导、入口「可更新」标签与更新指纹/暂不提醒；
+- DSH 插件管理器版本查询兜底、面板内一键 `updateBundle` 更新与结果归一化、两步首次使用引导、入口更新「new」标签/提示圆点与更新指纹/暂不提醒；
+- 侧栏入口落位：`settings.launcher` 出口锚定、与 `dsh-mobile-plugin` 分组共存、认不出出口时回退官方 slot 行；
 - 打包白名单包含图标与截图文件、中文描述与插件清单校验。
 
 发布前矩阵（按声明线路挑代表版本，不逐 rc 回归）：

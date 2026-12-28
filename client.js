@@ -1,6 +1,7 @@
 // UUMit 远程访问 · DSH 浏览器端（dsh.client）。手写的加载器工厂格式，不需要构建：
 // 外层 window.__ModuleLoader__.load({ id, factory })，react / react-dom 由 DSH 页面经 require 提供。
-// 入口注册到侧栏底部 sidebar.footer.action（设置按钮旁），点击在 DSH 页面内弹出管理面板，不另开窗口。
+// 入口注册到侧栏底部 sidebar.footer.action，展开态再借外壳的 data-slot 出口落到设置/头像那一行
+// （认不出出口时退回 sidebar.footer.action 原位置）；点击在 DSH 页面内弹出管理面板，不另开窗口。
 // 管理面板是原生 DOM（mountManager），独立兜底页 /uumit-remote/ 复用同一份代码。
 window.__ModuleLoader__.load({
   id: 'dsh-uumit-remote',
@@ -23,6 +24,7 @@ window.__ModuleLoader__.load({
         'entry.title.needUpdate': 'UUMit 远程访问（需要更新）',
         'entry.badge.update': '可更新',
         'entry.badge.bad': '需更新',
+        'entry.badge.new': 'new',
         'panel.title': 'UUMit 远程访问',
         'panel.subtitle': '在手机或其他电脑上打开这个 DeepSeek Harness',
         'panel.close': '关闭',
@@ -192,6 +194,22 @@ window.__ModuleLoader__.load({
         'update.changelog': '更新日志',
         'update.dismiss': '暂不提醒',
         'update.copyCommand': '复制命令',
+        'update.now': '立即更新',
+        'update.running': '正在更新…',
+        'update.step.checking': '正在检查新版本…',
+        'update.step.removing': '正在移除旧版本…',
+        'update.step.installing': '正在安装新版本…',
+        'update.step.restoring': '正在恢复旧版本…',
+        'update.doneApplied': '已更新到 {version}，新版本已生效',
+        'update.doneAppliedDetail': '如果界面没有自动更新，请刷新页面。',
+        'update.refreshPage': '刷新页面',
+        'update.doneRestart': '已安装 {version}，重启 DSH 后生效',
+        'update.doneRestartDetail': '请完全退出并重新打开 DSH（Web 版重启 dsh web 后刷新页面）；当前页面还可以继续使用。',
+        'update.cancelled': '已取消更新',
+        'update.failedKeep': '无法更新到 {version}',
+        'update.failedRestored': '无法更新到 {target}，已恢复到 {version}',
+        'update.failedBroken': '无法更新到 {target}，旧版本 {version} 也未恢复，请到插件页重新安装',
+        'update.pendingBuilds': '新版需要确认运行构建脚本，请点击「打开插件页」完成更新',
         'elsewhere.title': '当前由 {host} 连接',
         'elsewhere.body': '同一台电脑的远程访问通道已由 {host}{detail} 使用。为避免同一个网址指向不确定的 DSH，当前实例保持空闲。',
         'elsewhere.detail': '（插件 {version}{dsh}）',
@@ -269,7 +287,7 @@ window.__ModuleLoader__.load({
         'invite.plain': '用我的专属链接注册：{url}',
         'standalone.title': 'UUMit 远程访问',
         'standalone.pageTitle': 'UUMit 远程访问 · DeepSeek Harness',
-        'standalone.subtitle': '在手机或其他电脑上打开这个 DeepSeek Harness。平时请点 DSH 侧栏底部设置按钮旁的「远程访问」。',
+        'standalone.subtitle': '在手机或其他电脑上打开这个 DeepSeek Harness。平时请点 DSH 侧栏底部设置按钮旁的手机图标。',
       },
       en: {
         'entry.label': 'Remote access',
@@ -279,6 +297,7 @@ window.__ModuleLoader__.load({
         'entry.title.needUpdate': 'UUMit Remote Access (Update required)',
         'entry.badge.update': 'Update',
         'entry.badge.bad': 'Update',
+        'entry.badge.new': 'new',
         'panel.title': 'UUMit Remote Access',
         'panel.subtitle': 'Open this DeepSeek Harness from your phone or another computer',
         'panel.close': 'Close',
@@ -448,6 +467,22 @@ window.__ModuleLoader__.load({
         'update.changelog': 'Changelog',
         'update.dismiss': 'Don\'t remind me',
         'update.copyCommand': 'Copy command',
+        'update.now': 'Update now',
+        'update.running': 'Updating…',
+        'update.step.checking': 'Checking the new version…',
+        'update.step.removing': 'Removing the old version…',
+        'update.step.installing': 'Installing the new version…',
+        'update.step.restoring': 'Restoring the old version…',
+        'update.doneApplied': 'Updated to {version} — the new version is live',
+        'update.doneAppliedDetail': 'If the interface did not update automatically, refresh the page.',
+        'update.refreshPage': 'Refresh page',
+        'update.doneRestart': '{version} installed; it takes effect after restarting DSH',
+        'update.doneRestartDetail': 'Quit and reopen DSH completely (for Web, restart dsh web and refresh the page); you can keep using this page for now.',
+        'update.cancelled': 'Update cancelled',
+        'update.failedKeep': 'Could not update to {version}',
+        'update.failedRestored': 'Could not update to {target}; restored {version}',
+        'update.failedBroken': 'Could not update to {target}, and {version} was not restored; reinstall from the Plugins page',
+        'update.pendingBuilds': 'The new version requires build-script approval; click "Open plugin page" to finish updating',
         'elsewhere.title': 'Currently connected by {host}',
         'elsewhere.body': 'The remote access tunnel on this computer is in use by {host}{detail}. To avoid the same URL pointing to an uncertain DSH, this instance stays idle.',
         'elsewhere.detail': ' (plugin {version}{dsh})',
@@ -525,7 +560,7 @@ window.__ModuleLoader__.load({
         'invite.plain': 'Sign up with my invite link: {url}',
         'standalone.title': 'UUMit Remote Access',
         'standalone.pageTitle': 'UUMit Remote Access · DeepSeek Harness',
-        'standalone.subtitle': 'Open this DeepSeek Harness from your phone or another computer. Normally click Remote access next to the settings button at the bottom of the DSH sidebar.',
+        'standalone.subtitle': 'Open this DeepSeek Harness from your phone or another computer. Normally click the phone icon next to the settings button at the bottom of the DSH sidebar.',
       },
     }
 
@@ -853,6 +888,13 @@ window.__ModuleLoader__.load({
       '.urm-trigger[data-wide=wide] .urm-badge{left:21px;right:auto;top:8px}',
       '.urm-trigger[data-wide=wide] .urm-badge.update,.urm-trigger[data-wide=wide] .urm-badge.bad{left:auto;right:4px;top:3px;width:auto;height:16px;padding:0 5px;font-size:10px;line-height:16px;box-shadow:none}',
       '.urm-trigger .urm-label{font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      // 展开态落到设置/头像那一行时的紧凑图标按钮（与 dsh-mobile-plugin 的底栏图标同尺寸）
+      // 与 dsh-mobile-plugin 的 .dshm_footerGroup 同款外框，让同排两个入口视觉成组
+      '.urm-footer-host{flex:none;display:inline-flex;align-items:center;gap:2px;padding:1px 2px;border:1px solid var(--dsw-alias-settings-card-stroke,rgba(0,0,0,.1));border-radius:var(--dsw-radius-md,10px)}',
+      '.urm-trigger[data-wide=footer]{width:28px;height:28px;border-radius:var(--dsw-radius-sm,8px)}',
+      '.urm-trigger[data-wide=footer] .urm-badge{top:2px;right:0;width:6px;height:6px;padding:0;min-width:0;box-shadow:none}',
+      '.urm-trigger[data-wide=footer] .urm-badge.update{top:-5px;right:-4px;width:auto;height:13px;padding:0 4px;display:inline-flex;align-items:center;border-radius:999px;font-size:9px;font-weight:700;line-height:13px;letter-spacing:.01em;box-shadow:none}',
+      '.urm-trigger[data-wide=footer] .urm-badge.bad{top:2px;right:0;width:6px;height:6px;padding:0;font-size:0;line-height:0}',
       '.urm-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center}',
       '.urm-mask{position:absolute;inset:0;background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.3));backdrop-filter:var(--dsw-mask-blur,none)}',
       '.urm-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:760px;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:var(--dsw-shadow-lv3,0 16px 40px rgba(15,23,42,.18));color:var(--urm-fg)}',
@@ -1177,6 +1219,42 @@ window.__ModuleLoader__.load({
       }
     }
 
+    /**
+     * 把 DSH 插件管理器 updateBundle 的应答收敛成面板要展示的结果：
+     * applied=新版已就地生效；restart=已装好但需重启；error/restored/broken/cancelled=失败。
+     * 形状对齐 @deepseek-ai/dsh-plugin-manager 的 PluginUpdateResult，旧宿主缺字段时按失败处理。
+     */
+    function normalizeUpdateOutcome(answer, target) {
+      var version = target || ''
+      function reasonOf(error) {
+        if (!error) return ''
+        var value = error.diagnostic || error.message || error.code || ''
+        return String(value || '').trim()
+      }
+      if (!answer || answer.ok !== true) {
+        return { kind: 'error', version: version, reason: reasonOf(answer && answer.error) }
+      }
+      var value = answer.value && typeof answer.value === 'object' ? answer.value : {}
+      var result = value.result && typeof value.result === 'object' ? value.result : {}
+      var to = value.to || version
+      var from = value.from || ''
+      var application = result.application || ''
+      if (application === 'applied') return { kind: 'applied', version: to }
+      if (application === 'restart-required' || application === 'overridden') {
+        return { kind: 'restart', version: to, restartReason: result.restartReason || '' }
+      }
+      if (application === 'cancelled') return { kind: 'cancelled', version: from || version }
+      var reason = reasonOf(result.error)
+      var pendingBuilds = Array.isArray(result.pendingBuilds) ? result.pendingBuilds : []
+      var restore = value.restore && typeof value.restore === 'object' ? value.restore : null
+      if (value.step === 'install' && restore) {
+        var restored = restore.application !== 'failed' && restore.application !== 'cancelled'
+        if (restored) return { kind: 'restored', version: restore.version || from, target: to, reason: reason }
+        return { kind: 'broken', version: from, target: to, reason: reason }
+      }
+      return { kind: 'error', version: from || version, target: to, reason: reason, pendingBuilds: pendingBuilds }
+    }
+
     // 平台下发的更新/兼容提示优先；平台未配置时用 DSH 插件管理器自带版本检查兜底。
     function mergeStatusUpdate(status, localUpdate) {
       if (!status) return status
@@ -1213,13 +1291,20 @@ window.__ModuleLoader__.load({
     /** 自动检查更新：优先问 DSH 插件管理器的远程版本清单，带内存缓存与失败退避。 */
     function createUpdateProbe() {
       var fetcher = null
+      var updateRunner = null
       var cached = null
       var lastChecked = 0
       var inflight = null
       var listeners = []
+      var progressListeners = []
       function notify() {
         listeners.slice().forEach(function (fn) {
           try { fn() } catch (e) {}
+        })
+      }
+      function notifyProgress(progress) {
+        progressListeners.slice().forEach(function (fn) {
+          try { fn(progress) } catch (e) {}
         })
       }
       function run() {
@@ -1249,6 +1334,33 @@ window.__ModuleLoader__.load({
             var i = listeners.indexOf(fn)
             if (i >= 0) listeners.splice(i, 1)
           }
+        },
+        subscribeUpdateProgress: function (fn) {
+          if (typeof fn !== 'function') return function () {}
+          progressListeners.push(fn)
+          return function () {
+            var i = progressListeners.indexOf(fn)
+            if (i >= 0) progressListeners.splice(i, 1)
+          }
+        },
+        notifyUpdateProgress: notifyProgress,
+        setUpdateRunner: function (fn) {
+          updateRunner = typeof fn === 'function' ? fn : null
+          notify()
+        },
+        canUpdate: function () {
+          return typeof updateRunner === 'function'
+        },
+        applyUpdate: function (version, requestId) {
+          if (typeof updateRunner !== 'function') return Promise.reject(new Error('update_unavailable'))
+          var options = {}
+          if (requestId) options.requestId = requestId
+          return Promise.resolve().then(function () { return updateRunner(version, options) })
+        },
+        invalidate: function () {
+          cached = null
+          lastChecked = 0
+          inflight = null
         },
         check: function () {
           if (!fetcher) return Promise.resolve(null)
@@ -1567,7 +1679,7 @@ window.__ModuleLoader__.load({
       var o = opts || {}
       var i18n = o.i18n || createStandaloneI18n()
       function t(key, params) { return i18nT(i18n, key, params) }
-      var state = { status: null, localUpdate: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide }
+      var state = { status: null, localUpdate: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide, updateRun: null, updateOutcome: null }
       var pollTimer = null
       var disposed = false
       var lastRendered = ''
@@ -2795,6 +2907,149 @@ window.__ModuleLoader__.load({
         render(true)
       }
 
+      function updateTarget(u) {
+        return (u && (u.target_version || u.latest_compatible || u.latest)) || ''
+      }
+
+      function canInlineUpdate(s) {
+        if (typeof o.applyUpdate !== 'function') return false
+        if (typeof o.canUpdate === 'function') {
+          try {
+            if (!o.canUpdate()) return false
+          } catch (e) {
+            return false
+          }
+        }
+        var u = s && s.update
+        return !!(u && u.state !== 'ok' && updateTarget(u))
+      }
+
+      function makeRequestId() {
+        try {
+          if (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+        } catch (e) {}
+        return 'uumit-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
+      }
+
+      function updateStepText(step) {
+        var key = 'update.step.' + (step || 'checking')
+        var label = t(key)
+        return label === key ? t('update.running') : label
+      }
+
+      function updateFailureText(outcome, target) {
+        var kind = outcome && outcome.kind
+        if (kind === 'cancelled') return t('update.cancelled')
+        var reason = outcome && outcome.reason ? '：' + outcome.reason : ''
+        if (kind === 'restored') return t('update.failedRestored', { target: outcome.target || target, version: outcome.version }) + reason
+        if (kind === 'broken') return t('update.failedBroken', { target: outcome.target || target, version: outcome.version }) + reason
+        if (outcome && outcome.pendingBuilds && outcome.pendingBuilds.length) return t('update.pendingBuilds') + reason
+        return t('update.failedKeep', { version: (outcome && (outcome.target || outcome.version)) || target }) + reason
+      }
+
+      function runUpdate(version) {
+        if (!version || (state.updateRun && state.updateRun.phase === 'running')) return
+        if (typeof o.applyUpdate !== 'function') {
+          openPlugin()
+          return
+        }
+        var requestId = makeRequestId()
+        state.updateRun = { phase: 'running', target: version, requestId: requestId, step: 'checking' }
+        state.updateOutcome = null
+        state.message = null
+        render(true)
+        var offProgress = null
+        if (typeof o.subscribeUpdateProgress === 'function') {
+          try {
+            offProgress = o.subscribeUpdateProgress(function (progress) {
+              if (!progress || !state.updateRun || state.updateRun.requestId !== progress.requestId) return
+              var step = progress.step || ''
+              if (!step || state.updateRun.step === step) return
+              state.updateRun.step = step
+              render(true)
+            })
+          } catch (e) {
+            offProgress = null
+          }
+        }
+        var stopProgress = function () {
+          if (typeof offProgress === 'function') {
+            try { offProgress() } catch (e) {}
+          }
+          offProgress = null
+        }
+        Promise.resolve()
+          .then(function () { return o.applyUpdate(version, requestId) })
+          .then(function (answer) {
+            stopProgress()
+            if (disposed) return
+            handleUpdateAnswer(answer, version)
+          }, function (error) {
+            stopProgress()
+            if (disposed) return
+            handleUpdateAnswer({ ok: false, error: { message: error && error.message ? error.message : String(error) } }, version)
+          })
+      }
+
+      function handleUpdateAnswer(answer, version) {
+        var outcome = normalizeUpdateOutcome(answer, version)
+        if (typeof o.invalidateUpdate === 'function') {
+          try { o.invalidateUpdate() } catch (e) {}
+        }
+        if (outcome.kind === 'applied') {
+          state.updateRun = null
+          state.updateOutcome = outcome
+          state.localUpdate = null
+          render(true)
+          refreshLocalUpdate(true)
+          return
+        }
+        if (outcome.kind === 'restart') {
+          state.updateRun = null
+          state.updateOutcome = outcome
+          render(true)
+          refreshLocalUpdate(true)
+          return
+        }
+        state.updateRun = null
+        state.updateOutcome = null
+        state.message = { kind: outcome.kind === 'cancelled' ? 'warn' : 'bad', text: updateFailureText(outcome, version) }
+        render(true)
+        refreshLocalUpdate(true)
+      }
+
+      function updateOutcomeBanner(s) {
+        var outcome = state.updateOutcome
+        if (!outcome) return null
+        if (outcome.kind === 'applied') {
+          var actions = el('div', { class: 'urm-update-actions' },
+            el('button', {
+              type: 'button',
+              class: 'urm-btn urm-primary',
+              text: t('update.refreshPage'),
+              onclick: function () {
+                try { window.location.reload() } catch (e) {}
+              },
+            }))
+          return el('div', { class: 'urm-banner urm-update-banner info' },
+            el('div', { class: 'urm-update-main' },
+              el('span', { class: 'urm-update-icon' }, icon('update', 15)),
+              el('div', { class: 'urm-update-copy' },
+                el('div', { class: 'urm-update-title', text: t('update.doneApplied', { version: outcome.version || '' }) }),
+                el('div', { class: 'urm-update-meta', text: t('update.doneAppliedDetail') }))),
+            actions)
+        }
+        if (outcome.kind === 'restart') {
+          return el('div', { class: 'urm-banner urm-update-banner warn' },
+            el('div', { class: 'urm-update-main' },
+              el('span', { class: 'urm-update-icon' }, icon('warning', 15)),
+              el('div', { class: 'urm-update-copy' },
+                el('div', { class: 'urm-update-title', text: t('update.doneRestart', { version: outcome.version || '' }) }),
+                el('div', { class: 'urm-update-meta', text: t('update.doneRestartDetail') }))))
+        }
+        return null
+      }
+
       function compatBanner(s) {
         var c = s && s.compat
         if (!c || !c.level || c.level === 'ok') return null
@@ -2821,6 +3076,18 @@ window.__ModuleLoader__.load({
       }
 
       function updateBanner(s) {
+        if (state.updateOutcome && (state.updateOutcome.kind === 'applied' || state.updateOutcome.kind === 'restart')) return null
+        if (state.updateRun && state.updateRun.phase === 'running') {
+          var runningTarget = state.updateRun.target || updateTarget(s && s.update)
+          var runningMain = el('div', { class: 'urm-update-main' },
+            el('span', { class: 'urm-update-icon' }, el('span', { class: 'urm-share-spinner' })),
+            el('div', { class: 'urm-update-copy' },
+              el('div', { class: 'urm-update-title', text: t('update.running') + (runningTarget ? ' · ' + runningTarget : '') }),
+              el('div', { class: 'urm-update-meta', text: updateStepText(state.updateRun.step) })))
+          var runningActions = el('div', { class: 'urm-update-actions' },
+            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: true, text: t('update.running') }))
+          return el('div', { class: 'urm-banner urm-update-banner info' }, runningMain, runningActions)
+        }
         var u = s && s.update
         if (!u || u.state === 'ok') return null
         var fp = updateFingerprint(s)
@@ -2830,11 +3097,12 @@ window.__ModuleLoader__.load({
         var titleBase = dismissible ? t('update.titleAvailable')
           : u.state === 'update_required' ? t('update.titleRequired')
             : t('update.titleUnsupported')
-        var target = u.target_version || u.latest_compatible || u.latest || ''
+        var target = updateTarget(u)
+        var inline = canInlineUpdate(s)
         var title = target ? titleBase + ' · ' + target : titleBase
         var hostKind = s.host_kind || u.host_kind || ''
         var dsh = s.dsh_version || (s.compat && s.compat.dsh_version) || ''
-        var command = updateInstruction(s)
+        var command = inline ? '' : updateInstruction(s)
         var metaParts = []
         if (hostKind) metaParts.push(hostLabel(hostKind, t))
         if (dsh) metaParts.push('DSH ' + dsh)
@@ -2845,7 +3113,7 @@ window.__ModuleLoader__.load({
         if (command) {
           if (summary) meta.appendChild(el('span', { text: summary + ' · ' }))
           meta.appendChild(el('span', null, t('update.cliPrefix'), el('code', { text: command, title: command })))
-        } else if (hostKind === 'desktop') {
+        } else if (hostKind === 'desktop' && !inline) {
           meta.appendChild(el('span', { text: summary ? summary + ' · ' + t('update.desktopSuffix') : t('update.desktopSuffix') }))
         } else if (summary) {
           meta.appendChild(el('span', { text: summary }))
@@ -2855,8 +3123,13 @@ window.__ModuleLoader__.load({
           el('div', { class: 'urm-update-copy' },
             el('div', { class: 'urm-update-title', text: title }),
             meta))
-        var actions = el('div', { class: 'urm-update-actions' },
-          el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
+        var actions = el('div', { class: 'urm-update-actions' })
+        if (inline) {
+          actions.appendChild(el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.now'), onclick: function () { runUpdate(target) } }))
+          actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('update.openPlugin'), onclick: openPlugin }))
+        } else {
+          actions.appendChild(el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
+        }
         if (command) actions.appendChild(copyButton(command, t('update.copyCommand')))
         if (u.changelog_url) actions.appendChild(el('a', { class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 14), t('update.changelog')))
         if (dismissible) actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('update.dismiss'), onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
@@ -2901,7 +3174,7 @@ window.__ModuleLoader__.load({
       // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
       function render(force) {
         if (disposed) return
-        var key = JSON.stringify([state.status, state.localUpdate, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide, i18nIntl(i18n)])
+        var key = JSON.stringify([state.status, state.localUpdate, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide, state.updateRun, state.updateOutcome, i18nIntl(i18n)])
         if (!force && key === lastRendered) return
         var active = document.activeElement
         if (!force && active && wrap.contains(active) && active.tagName === 'INPUT' && active.type !== 'radio') return
@@ -2918,6 +3191,8 @@ window.__ModuleLoader__.load({
         noticeView().forEach(function (n) { view.appendChild(n) })
         var cb = compatBanner(s)
         if (cb) view.appendChild(cb)
+        var ob = updateOutcomeBanner(s)
+        if (ob) view.appendChild(ob)
         var ub = updateBanner(s)
         if (ub) view.appendChild(ub)
         if (s.compat && s.compat.level && s.compat.level !== 'ok') {
@@ -3042,7 +3317,48 @@ window.__ModuleLoader__.load({
       return h === 'localhost' || h === '::1' || /^127\.\d+\.\d+\.\d+$/.test(h)
     }
 
-    var ICON_PATH = 'M8 1.6a6.4 6.4 0 1 0 0 12.8A6.4 6.4 0 0 0 8 1.6Zm0 0c1.6 1.7 2.4 3.9 2.4 6.4S9.6 12.7 8 14.4M8 1.6C6.4 3.3 5.6 5.5 5.6 8s.8 4.7 2.4 6.4M2 6h12M2 10h12'
+    // 手机图标（16 画布描边）：远程访问的入口提示「用手机打开这台 DSH」。
+    var ICON_PATH = 'M6 1.73h4A1.87 1.87 0 0 1 11.87 3.6v8.8a1.87 1.87 0 0 1-1.87 1.87H6a1.87 1.87 0 0 1-1.87-1.87V3.6A1.87 1.87 0 0 1 6 1.73ZM6.93 2.93h2.14M7.33 12.93h1.34'
+    // 展开态落位借外壳设置那一行的 data-slot 出口（与 dsh-mobile-plugin 同一套做法）；
+    // 外壳没给这一行留插件 slot，所以认不出出口时必须退回 sidebar.footer.action 自己那一行。
+    var FOOTER_ANCHOR_SELECTOR = '[data-slot="settings.launcher"]'
+    var FOOTER_SEAT_SELECTOR = '[data-slot="sidebar.settings"]'
+    var FOOTER_HOST_MARK = 'data-uumit-remote-footer'
+    var FOOTER_HOST_CLASS = 'urm-footer-host'
+    // 同排可能已有 dsh-mobile-plugin 的手机/电脑图标分组，认它的记号把我们的图标排到分组后面。
+    var MOBILE_FOOTER_GROUP_SELECTOR = '[data-dshm-footer-group]'
+
+    function dropStaleFooterHosts(doc, keep) {
+      if (!doc || typeof doc.querySelectorAll !== 'function') return
+      var stale = null
+      try {
+        stale = doc.querySelectorAll('[' + FOOTER_HOST_MARK + ']')
+      } catch (e) {
+        return
+      }
+      for (var i = 0; i < stale.length; i++) {
+        var node = stale[i]
+        if (node && node !== keep && node.parentElement && typeof node.remove === 'function') node.remove()
+      }
+    }
+
+    // 把入口宿主节点挂到侧栏底部设置那一行（紧跟 settings.launcher 出口，或其后的手机插件分组）。
+    // 返回是否真落在该行里；认不出出口/座位时返回 false，由调用方退回官方 slot 行。
+    function ensureFooterHost(doc, node) {
+      if (!doc || !node || typeof doc.querySelector !== 'function') return false
+      var outlet = doc.querySelector(FOOTER_ANCHOR_SELECTOR)
+      if (!outlet) return false
+      var row = outlet.parentElement
+      if (!row || typeof row.insertBefore !== 'function') return false
+      // 只认侧栏底部那个座位里的 launcher，避免设置弹窗或未来别处的同名出口把入口插错位置
+      if (typeof outlet.closest === 'function' && outlet.closest(FOOTER_SEAT_SELECTOR) === null) return false
+      if (node.parentElement === row) return true
+      var next = outlet.nextSibling
+      var mobileGroup = typeof row.querySelector === 'function' ? row.querySelector(MOBILE_FOOTER_GROUP_SELECTOR) : null
+      if (mobileGroup && mobileGroup.parentElement === row) next = mobileGroup.nextSibling
+      row.insertBefore(node, next)
+      return true
+    }
     // 供 DSH 插件页启用引导打开本插件的远程访问面板
     var entryOpeners = []
     var pendingOpenRequest = false
@@ -3122,6 +3438,18 @@ window.__ModuleLoader__.load({
       var probeUpdate = probe && typeof probe.check === 'function'
         ? function () { return probe.check() }
         : undefined
+      var applyUpdate = probe && typeof probe.applyUpdate === 'function'
+        ? function (version, requestId) { return probe.applyUpdate(version, requestId) }
+        : undefined
+      var canUpdate = probe && typeof probe.canUpdate === 'function'
+        ? function () { return probe.canUpdate() }
+        : undefined
+      var subscribeUpdateProgress = probe && typeof probe.subscribeUpdateProgress === 'function'
+        ? function (fn) { return probe.subscribeUpdateProgress(fn) }
+        : undefined
+      var invalidateUpdate = probe && typeof probe.invalidate === 'function'
+        ? function () { return probe.invalidate() }
+        : undefined
 
       function Icon(props) {
         return h('svg', { width: props.size, height: props.size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' },
@@ -3138,7 +3466,17 @@ window.__ModuleLoader__.load({
         var bodyRef = React.useRef(null)
         React.useEffect(function () {
           if (!bodyRef.current) return undefined
-          return mountManager(bodyRef.current, { onStatus: props.onStatus, openPluginPage: props.openPluginPage, guide: props.guide, probeUpdate: props.probeUpdate, i18n: locale })
+          return mountManager(bodyRef.current, {
+            onStatus: props.onStatus,
+            openPluginPage: props.openPluginPage,
+            guide: props.guide,
+            probeUpdate: props.probeUpdate,
+            applyUpdate: props.applyUpdate,
+            canUpdate: props.canUpdate,
+            subscribeUpdateProgress: props.subscribeUpdateProgress,
+            invalidateUpdate: props.invalidateUpdate,
+            i18n: locale,
+          })
         }, [])
         React.useEffect(function () {
           var onKey = function (e) {
@@ -3173,6 +3511,12 @@ window.__ModuleLoader__.load({
         var setGuide = g[1]
         var tickState = React.useState(0)
         var setLocaleTick = tickState[1]
+        var hostState = React.useState(null)
+        var footerHost = hostState[0]
+        var setFooterHost = hostState[1]
+        var anchoredState = React.useState(true)
+        var anchored = anchoredState[0]
+        var setAnchored = anchoredState[1]
         var autoChecked = React.useRef(false)
         var statusRef = React.useRef(null)
         var close = React.useCallback(function () { setOpen(false) }, [])
@@ -3269,6 +3613,59 @@ window.__ModuleLoader__.load({
             if (i >= 0) entryOpeners.splice(i, 1)
           }
         }, [])
+        // 展开态：把图标按钮落到设置/头像那一行（host 由 DOM 创建，按钮经 portal 渲染进去，
+        // 保留 React 状态与事件）。外壳整棵重建这一行时节点会掉线，靠 MutationObserver 补回去。
+        // 窄条或认不出出口时不插，退回官方 sidebar.footer.action 行渲染原入口。
+        React.useEffect(function () {
+          if (!wide || typeof document === 'undefined') {
+            setFooterHost(null)
+            setAnchored(false)
+            return undefined
+          }
+          var doc = document
+          var node = doc.createElement('span')
+          node.className = FOOTER_HOST_CLASS
+          node.setAttribute(FOOTER_HOST_MARK, '')
+          try {
+            dropStaleFooterHosts(doc, node)
+          } catch (e) {}
+          setFooterHost(node)
+          var attached = false
+          function check() {
+            var ok = false
+            try {
+              ok = ensureFooterHost(doc, node)
+            } catch (e) {
+              ok = false
+            }
+            if (ok !== attached) {
+              attached = ok
+              setAnchored(ok)
+            }
+          }
+          check()
+          var Observer = typeof window !== 'undefined' ? window.MutationObserver : undefined
+          var observer = null
+          var frame = 0
+          if (typeof Observer === 'function' && doc.body) {
+            observer = new Observer(function () {
+              if (frame !== 0) return
+              var raf = typeof requestAnimationFrame === 'function'
+                ? requestAnimationFrame
+                : function (fn) { return setTimeout(fn, 16) }
+              frame = raf(function () {
+                frame = 0
+                check()
+              })
+            })
+            observer.observe(doc.body, { childList: true, subtree: true })
+          }
+          return function () {
+            if (observer !== null) observer.disconnect()
+            if (frame !== 0 && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(frame)
+            if (typeof node.remove === 'function' && node.parentElement) node.remove()
+          }
+        }, [wide])
         var openFromUser = function () {
           var current = statusRef.current
           if (current && shouldAutoOpenOnboarding(current)) {
@@ -3283,17 +3680,29 @@ window.__ModuleLoader__.load({
         var tone = look.tone
         var title = look.title
         var badgeText = badgeLabel(tone, t)
+        var compact = wide && anchored
+        var trigger = h('button', {
+          type: 'button',
+          className: 'urm-trigger',
+          'data-wide': compact ? 'footer' : (wide ? 'wide' : 'rail'),
+          title: title,
+          'aria-label': title,
+          'aria-expanded': open,
+          onClick: openFromUser,
+        }, h(Icon, { size: compact ? 20 : (wide ? 16 : 18) }), wide && !compact ? h('span', { className: 'urm-label' }, t('entry.label')) : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }, compact ? (tone === 'update' ? t('entry.badge.new') : null) : (badgeText || null)) : null)
         return h(React.Fragment, null,
-          h('button', {
-            type: 'button',
-            className: 'urm-trigger',
-            'data-wide': wide ? 'wide' : 'rail',
-            title: title,
-            'aria-label': title,
-            'aria-expanded': open,
-            onClick: openFromUser,
-          }, h(Icon, { size: wide ? 16 : 18 }), wide ? h('span', { className: 'urm-label' }, t('entry.label')) : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }, badgeText || null) : null),
-          open ? ReactDOM.createPortal(h(Panel, { onClose: close, onStatus: onStatus, openPluginPage: openPluginPage, guide: guide, probeUpdate: probeUpdate }), document.body) : null)
+          compact ? (footerHost ? ReactDOM.createPortal(trigger, footerHost) : null) : trigger,
+          open ? ReactDOM.createPortal(h(Panel, {
+            onClose: close,
+            onStatus: onStatus,
+            openPluginPage: openPluginPage,
+            guide: guide,
+            probeUpdate: probeUpdate,
+            applyUpdate: applyUpdate,
+            canUpdate: canUpdate,
+            subscribeUpdateProgress: subscribeUpdateProgress,
+            invalidateUpdate: invalidateUpdate,
+          }), document.body) : null)
       }
     }
 
@@ -3439,6 +3848,22 @@ window.__ModuleLoader__.load({
             if (pm && typeof pm.listVersions === 'function') {
               probe.setFetcher(function () { return pm.listVersions(PLUGIN_NAME, {}) })
             }
+            if (pm && typeof pm.updateBundle === 'function') {
+              probe.setUpdateRunner(function (version, options) { return pm.updateBundle(PLUGIN_NAME, version, options) })
+            }
+            var remote = scope && scope.remote
+            if (remote && typeof remote.$on === 'function') {
+              try {
+                var offProgress = remote.$on('plugin-manager/update-state', function (progress) { probe.notifyUpdateProgress(progress) })
+                if (typeof offProgress === 'function') {
+                  if (typeof ctx.effect === 'function') {
+                    try { ctx.effect(function () { return offProgress }, 'uumit-remote: update progress') } catch (e) {}
+                  } else if (typeof ctx.on === 'function') {
+                    try { ctx.on('dispose', offProgress) } catch (e) {}
+                  }
+                }
+              } catch (e) {}
+            }
           })
         } catch (e) {}
       }
@@ -3472,9 +3897,15 @@ window.__ModuleLoader__.load({
     }
     module.exports.mountManager = mountManager
     module.exports.isLocalPage = isLocalPage
+    module.exports.ensureFooterHost = ensureFooterHost
+    module.exports.dropStaleFooterHosts = dropStaleFooterHosts
+    module.exports.FOOTER_ANCHOR_SELECTOR = FOOTER_ANCHOR_SELECTOR
+    module.exports.FOOTER_SEAT_SELECTOR = FOOTER_SEAT_SELECTOR
+    module.exports.FOOTER_HOST_MARK = FOOTER_HOST_MARK
     module.exports.pairingCode = pairingCode
     module.exports.updateFingerprint = updateFingerprint
     module.exports.pluginUpdateFromVersionList = pluginUpdateFromVersionList
+    module.exports.normalizeUpdateOutcome = normalizeUpdateOutcome
     module.exports.mergeStatusUpdate = mergeStatusUpdate
     module.exports.entryPresentation = entryPresentation
     module.exports.badgeLabel = badgeLabel
