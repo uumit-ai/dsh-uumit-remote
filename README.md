@@ -68,7 +68,7 @@ dsh plugin --profile web remove dsh-uumit-remote
 ## 使用
 
 1. 在本机打开 DSH，点侧栏底部设置按钮旁的手机图标（展开和收起时都是手机图标），管理面板会在 DSH 页面内弹出，不会另开窗口。入口没有出现时，可以打开 `<dsh web 地址>/uumit-remote/` 兜底页。
-2. 面板默认展示二维码：用手机扫码打开 UUMit，核对 4 位确认码并点一次确认；也可以点「浏览器登录」，登录 UUMit 后自动完成绑定。
+2. 面板默认展示二维码：用微信扫码关注「UUMit」服务号后自动完成注册 / 登录并连接这台电脑；也可以点「浏览器登录」，按网页提示核对 4 位确认码并点一次确认。
 3. 确认后会自动生成唯一的 DeepSeek Harness 地址并绑定，不占用普通电脑绑定台数额度；默认只有你自己能打开。
 4. 展开「更多连接信息」可以修改「谁能用」，并在「我和我邀请的人」下管理邀请链接、手机号授权和撤销授权。
 5. 「更多操作 → 邀请分享」会打开分享弹窗：可以生成带二维码的邀请海报（版式与 UUMit 网页端一致，使用运营配置的背景图库，底图不可用时回退内置样式）并保存为 PNG，或直接复制邀请链接 / 邀请文案；好友通过链接或海报扫码注册并连上电脑后可按当前活动规则获得奖励。
@@ -137,12 +137,7 @@ node test/e2e/qa-flow.mjs /tmp/dsh-qa-web.log /tmp/qa-stack.log
 [MIT](LICENSE)，另见 [NOTICE](NOTICE)。
 
 相关链接：[插件介绍页](https://uumit.com/dsh-remote/) · [GitHub 仓库](https://github.com/uumit-ai/dsh-uumit-remote) · [兼容性说明](COMPATIBILITY.md) · [更新日志](CHANGELOG.md)
-<<<<<<< HEAD
-=======
 
 ## Star 走势
 
-<a href="https://star-history.com/#uumit-ai/dsh-uumit-remote&Date">
-  <img src="https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date" alt="UUMit DSH Remote Access 的 GitHub Star 走势图" />
-</a>
->>>>>>> d8aa26f1ab6156de9f777b1b4b4b68552bdea3fb
+[![UUMit DSH Remote Access 的 GitHub Star 走势图](https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date)](https://star-history.com/#uumit-ai/dsh-uumit-remote&Date)

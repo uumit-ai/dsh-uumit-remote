@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LOCAL_ONLY_PREFIX, REMOTE_MARKER_HEADER } from '../proxy/gate.js'
 import { describeError } from '../agent.js'
+import { reportJourney, withJourney } from '../control/journey.js'
 import { DOWNLOAD_FALLBACK_URL, DOWNLOAD_PLATFORMS, streamDownload } from '../control/download.js'
 import { localeFromAcceptLanguage, makeT } from '../i18n.js'
 import { qrMatrix } from '../share/qr.js'
@@ -213,6 +214,7 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
     'GET /api/status': async () => agent.status(),
     'GET /api/client-download': async () => agent.clientDownload(),
     'POST /api/client-events': async (body) => {
+      if (body.journey === true) return reportJourney(agent, body)
       if (typeof agent.recordClientEvent === 'function') agent.recordClientEvent(body)
       return null
     },
@@ -223,6 +225,10 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
     },
     'POST /api/pair/cancel': async () => {
       agent.cancelPairing()
+      return agent.status()
+    },
+    'POST /api/retry-register': async () => {
+      if (typeof agent.retryRegisterService === 'function') return agent.retryRegisterService()
       return agent.status()
     },
     'POST /api/unpair': async () => {
@@ -383,18 +389,7 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
         const outcome = await downloadFile(target, req, res, { log, fallbackUrl: fallback })
         const okOutcome = !(outcome && outcome.ok === false)
         recordDownloadStatus(token, okOutcome ? 'completed' : 'failed')
-        if (typeof agent.recordClientEvent === 'function') {
-          agent.recordClientEvent({
-            event: 'ui.action',
-            page: 'dsh_panel',
-            properties: {
-              page: 'dsh_panel',
-              action: 'download_stream',
-              target: platform,
-              ok: okOutcome,
-            },
-          })
-        }
+        // 下载流状态只回给本机。界面在获准后用原点击关联，不单独上报未授权的下载。
       } catch (err) {
         recordDownloadStatus(token, 'failed')
         log.warn?.(`client download failed: ${err && err.message}`)
@@ -414,7 +409,11 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
         if (w) return fail(res, w, { error_code: 'LOCAL_OWNER_REQUIRED', message: '请求来源不被接受', data: null })
         body = await readJSON(req)
       }
-      return ok(res, await action(body))
+      // 仅透传已获准且会话仍然匹配的操作，其他请求正常执行但不附带分析关联号。
+      const session = agent.events?.sessionId
+      const headers = session && req.headers['x-uumit-journey']?.startsWith('dsh.' + session + '.')
+        ? req.headers : {}
+      return ok(res, await withJourney(headers, () => action(body)))
     } catch (err) {
       if (err && err.code && !err.errorCode) return fail(res, err.status || 409, { error_code: err.code, message: err.message, data: null })
       log.warn?.(`management ${req.method} ${sub} failed: ${err && err.message}`)

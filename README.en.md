@@ -65,7 +65,7 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 ## Use
 
 1. Open DSH on this computer and click the phone icon next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
-2. The panel shows a QR code by default: scan it with your phone to open UUMit, check the 4-digit confirmation code and confirm once. You can also click **Browser login**; after signing in to UUMit the binding completes automatically.
+2. The panel shows a QR code by default: scan it with WeChat and follow the UUMit service account to register or sign in and connect this computer automatically. You can also click **Browser login** and confirm the 4-digit code shown on your phone on the web page.
 3. A unique DeepSeek Harness address is created and bound automatically. It does not count toward the regular computer binding quota and can only be opened by you.
 4. Expand **More connection info** to change who can use it, and manage invite links, phone-number grants and revocations under **Me and people I invited**.
 5. **More actions → Invite & share** opens a share dialog: generate an invite poster with a QR code (matching the UUMit web layout and using the campaign background library configured on the platform, with a built-in fallback if backgrounds are unavailable) and save it as PNG, or copy the invite link / invite message directly; friends who register through the link or poster and connect a computer can earn rewards under the current campaign rules.
@@ -135,12 +135,7 @@ Layout: `client.js` browser half (sidebar entry, in-page panel), `src/frp/` frp 
 [MIT](LICENSE). See [NOTICE](NOTICE).
 
 Links: [plugin page](https://uumit.com/dsh-remote/) · [GitHub repository](https://github.com/uumit-ai/dsh-uumit-remote) · [Compatibility](COMPATIBILITY.md) · [Changelog](CHANGELOG.md)
-<<<<<<< HEAD
-=======
 
 ## Star History
 
-<a href="https://star-history.com/#uumit-ai/dsh-uumit-remote&Date">
-  <img src="https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date" alt="GitHub star history for UUMit DSH Remote Access" />
-</a>
->>>>>>> d8aa26f1ab6156de9f777b1b4b4b68552bdea3fb
+[![GitHub star history for UUMit DSH Remote Access](https://api.star-history.com/svg?repos=uumit-ai/dsh-uumit-remote&type=Date)](https://star-history.com/#uumit-ai/dsh-uumit-remote&Date)

@@ -38,7 +38,7 @@ window.__ModuleLoader__.load({
         'guide.title': '两步开启远程访问',
         'guide.dismiss': '知道了',
         'guide.step1.title': '扫码连接',
-        'guide.step1.body': '：用手机扫码打开 UUMit，核对确认码后点确认；也可以点「浏览器登录」。',
+        'guide.step1.body': '：用微信扫码关注 UUMit 服务号即可自动连接；也可以点「浏览器登录」。',
         'guide.step2.title': '打开应用网址',
         'guide.step2.body': '：复制网址，在手机或其他电脑上打开这个 DSH。',
         'tier.private.name': '仅自己',
@@ -97,18 +97,18 @@ window.__ModuleLoader__.load({
         'notice.toWebManage': '到网页管理',
         'notice.toVerification': '去实名认证',
         'pair.title': '扫码连接这台电脑',
-        'pair.subtitle': '用手机扫码确认，支持微信或其他 APP',
+        'pair.subtitle': '用微信扫码关注 UUMit 服务号即可连接',
         'pair.notConnected': '等待连接',
         'pair.generating': '正在生成二维码…',
         'pair.regenerate': '重新生成二维码',
         'pair.qrAlt': '扫码连接二维码',
         'pair.qrGenerating': '二维码生成中',
-        'pair.waiting': '等待确认',
+        'pair.waiting': '等待扫码',
         'pair.codeLabel': '电脑上的确认码',
-        'pair.codeHint': '手机上显示的确认码应和这里一致',
+        'pair.codeHint': '浏览器登录确认时，手机上显示的确认码应和这里一致',
         'pair.browserLogin': '浏览器登录',
         'pair.refreshQr': '刷新二维码',
-        'pair.expires': '确认码在 {time} 前有效，过期会自动换一个。',
+        'pair.expires': '二维码在 {time} 前有效，过期会自动换一个。',
         'status.paused': '已暂停',
         'status.pausedDesc': '地址已在 UUMit 上暂停',
         'status.registering': '正在登记',
@@ -119,8 +119,13 @@ window.__ModuleLoader__.load({
         'status.closedDesc': '应用在 UUMit 上已关闭',
         'status.rejected': '被拒绝',
         'status.rejectedDesc': '通道拒绝了这个应用：{reason}',
+        'status.registerFailed': '登记应用失败',
+        'status.registerFailedDesc': 'DSH 应用还没有登记到 UUMit，请重试或到 UUMit 网页管理。',
+        'status.retryRegister': '重新登记',
         'status.onlineDesc': '手机或其他电脑现在可以打开',
         'hero.desc.online': '可在任意设备上访问此电脑',
+        'connectedGuide.pill': '连接成功',
+        'connectedGuide.dismiss': '知道了',
         'device.thisComputer': '这台电脑',
         'address.open': '打开',
         'address.openInBrowser': '在浏览器中打开',
@@ -251,8 +256,8 @@ window.__ModuleLoader__.load({
         'share.posterHeadline': '加入 UUMit',
         'share.posterHeadlineHighlight': '开启你的AI时代赚钱之旅',
         'share.posterCodeLabel': '邀请码',
-        'promo.client': '下载 UUMit 客户端，自定义上方专属个性化网址，还可以一键发布本机应用到公网！',
-        'promo.cta': '立即下载',
+        'promo.client': '下载 UUMit 电脑客户端：管理多台电脑、自定义专属网址，还能发布本机应用到公网',
+        'promo.cta': '下载客户端',
         'promo.close': '关闭推广',
         'download.title': '下载 UUMit 电脑客户端',
         'download.subtitle': '装在你想远程使用的电脑上，出门也能用上面的 Agent 和应用。',
@@ -270,6 +275,8 @@ window.__ModuleLoader__.load({
         'download.close': '关闭下载弹窗',
         'download.toast.done': '{name} 安装包下载完成',
         'download.toast.failed': '下载未完成或已取消，请重试',
+        'download.failedBody': '可以直接重试，或改用网页下载。',
+        'download.retryDownload': '重试下载',
         'download.platform.macos.name': 'macOS（Apple 芯片）',
         'download.platform.macos.desc': 'M1 及之后的 Mac',
         'download.platform.macos_intel.name': 'macOS（Intel 芯片）',
@@ -311,7 +318,7 @@ window.__ModuleLoader__.load({
         'guide.title': 'Turn on remote access in two steps',
         'guide.dismiss': 'Got it',
         'guide.step1.title': 'Connect by QR code',
-        'guide.step1.body': ': Scan the QR code with your phone to open UUMit, check the confirmation code and confirm. You can also click "Browser login".',
+        'guide.step1.body': ': Scan the QR code with WeChat and follow the UUMit service account to connect. You can also click "Browser login".',
         'guide.step2.title': 'Open the app URL',
         'guide.step2.body': ': Copy the URL and open this DSH on your phone or another computer.',
         'tier.private.name': 'Only me',
@@ -370,18 +377,18 @@ window.__ModuleLoader__.load({
         'notice.toWebManage': 'Manage on website',
         'notice.toVerification': 'Verify identity',
         'pair.title': 'Connect this computer by QR code',
-        'pair.subtitle': 'Scan with your phone to confirm, works with WeChat and other apps',
+        'pair.subtitle': 'Scan with WeChat and follow the UUMit service account to connect',
         'pair.notConnected': 'Waiting to connect',
         'pair.generating': 'Generating QR code…',
         'pair.regenerate': 'Regenerate QR code',
         'pair.qrAlt': 'Connect QR code',
         'pair.qrGenerating': 'Generating QR code',
-        'pair.waiting': 'Waiting for confirmation',
+        'pair.waiting': 'Waiting for scan',
         'pair.codeLabel': 'Confirmation code on this computer',
-        'pair.codeHint': 'The code shown on your phone should match this one',
+        'pair.codeHint': 'When you use Browser login, the code shown on your phone should match this one',
         'pair.browserLogin': 'Browser login',
         'pair.refreshQr': 'Refresh QR code',
-        'pair.expires': 'The code is valid until {time}. A new one is generated automatically after it expires.',
+        'pair.expires': 'The QR code is valid until {time}. A new one is generated automatically after it expires.',
         'status.paused': 'Paused',
         'status.pausedDesc': 'The address is paused on UUMit',
         'status.registering': 'Registering',
@@ -392,8 +399,13 @@ window.__ModuleLoader__.load({
         'status.closedDesc': 'This app is turned off on UUMit',
         'status.rejected': 'Rejected',
         'status.rejectedDesc': 'The tunnel rejected this app: {reason}',
+        'status.registerFailed': 'App registration failed',
+        'status.registerFailedDesc': 'The DSH app has not been registered on UUMit yet. Retry or manage it on the UUMit website.',
+        'status.retryRegister': 'Retry registration',
         'status.onlineDesc': 'Your phone or another computer can open it now',
         'hero.desc.online': 'Access this computer from any device',
+        'connectedGuide.pill': 'Connected',
+        'connectedGuide.dismiss': 'Got it',
         'device.thisComputer': 'This computer',
         'address.open': 'Open',
         'address.openInBrowser': 'Open in browser',
@@ -524,8 +536,8 @@ window.__ModuleLoader__.load({
         'share.posterHeadline': 'Join UUMit',
         'share.posterHeadlineHighlight': 'Begin your AI-era earning journey',
         'share.posterCodeLabel': 'Invite code',
-        'promo.client': 'Download the UUMit client to customize your unique personalized URL above and publish local apps to the public web in one click!',
-        'promo.cta': 'Download now',
+        'promo.client': 'Get the UUMit desktop app to manage multiple computers, customize your URL, and publish local apps to the web.',
+        'promo.cta': 'Download app',
         'promo.close': 'Dismiss promotion',
         'download.title': 'Download the UUMit desktop app',
         'download.subtitle': 'Install it on the computer you want to use remotely, such as one that stays on at home or work.',
@@ -543,6 +555,8 @@ window.__ModuleLoader__.load({
         'download.close': 'Close download dialog',
         'download.toast.done': '{name} installer download complete',
         'download.toast.failed': 'Download did not finish or was cancelled. Please try again.',
+        'download.failedBody': 'Retry the download or use the download page instead.',
+        'download.retryDownload': 'Retry download',
         'download.platform.macos.name': 'macOS (Apple silicon)',
         'download.platform.macos.desc': 'M1 and later Macs',
         'download.platform.macos_intel.name': 'macOS (Intel)',
@@ -835,6 +849,16 @@ window.__ModuleLoader__.load({
       '.urm .urm-list li:first-child{border-top:none}',
       '.urm .urm-notice{border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:13px;line-height:20px;background:var(--urm-accent-soft);color:var(--urm-fg);word-break:break-all}',
       '.urm .urm-card .urm-notice{margin:14px 0 0}',
+      // 连接成功提示条：单行横条，状态 + 地址 + 轻量操作
+      '.urm .urm-connected-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px 10px 8px 14px;margin:0 0 14px;border:1px solid var(--urm-accent-line);border-radius:12px;background:var(--urm-accent-soft);font-size:13px;line-height:20px}',
+      '.urm .urm-connected-bar-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 220px}',
+      '.urm .urm-connected-bar-status{display:inline-flex;align-items:center;gap:5px;flex:none;color:var(--urm-ok);font-weight:600;white-space:nowrap}',
+      '.urm .urm-connected-bar-url{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 12.5px/20px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--urm-muted)}',
+      '.urm .urm-connected-bar-close:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
+      '.urm .urm-connected-bar-close{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin-left:2px;border:none;border-radius:50%;background:transparent;color:var(--urm-muted);cursor:pointer;transition:background-color 120ms ease,color 120ms ease}',
+      '.urm .urm-connected-bar-close:hover{background:var(--urm-surface);color:var(--urm-fg)}',
+      '.urm .urm-download-notice{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}',
+      '.urm .urm-download-notice .urm-row{margin-top:0}',
       '.urm .urm-notice.bad{background:var(--urm-bad-soft);color:var(--urm-bad)}.urm .urm-notice.warn{background:var(--urm-warn-soft);color:var(--urm-warn)}.urm .urm-notice.ok{background:var(--urm-ok-soft);color:var(--urm-ok)}',
       '.urm .urm-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin:20px -36px 0;padding:14px 36px 0;border-top:1px solid var(--urm-line);color:var(--urm-muted);font-size:12px;line-height:18px}',
       '.urm .urm-foot-meta{white-space:normal;word-break:break-word}',
@@ -1114,6 +1138,7 @@ window.__ModuleLoader__.load({
     var GITHUB_URL = 'https://github.com/uumit-ai/dsh-uumit-remote'
     var UPDATE_DISMISS_KEY = 'uumit-remote.update-dismissed'
     var ONBOARDING_KEY = 'uumit-remote.onboarding-v2'
+    var CONNECTED_GUIDE_KEY = 'uumit-remote.connected-guide-v1'
     var STATUS_POLL_MS = 30000
     var DOWNLOAD_FALLBACK_URL = 'https://uumit.com/download/'
     var DOWNLOAD_PLATFORMS = ['macos', 'macos_intel', 'windows', 'linux', 'linux_arm64', 'docker']
@@ -1133,7 +1158,6 @@ window.__ModuleLoader__.load({
       ['guide.step2.title', 'guide.step2.body'],
     ]
     var memoryPrefs = {}
-
     function readPref(key) {
       try {
         if (window.localStorage) {
@@ -1181,6 +1205,14 @@ window.__ModuleLoader__.load({
       if (!status || status.state !== 'unpaired') return false
       if (status.compat && status.compat.level && status.compat.level !== 'ok') return false
       return !hasSeenOnboarding()
+    }
+
+    function hasSeenConnectedGuide() {
+      return readPref(CONNECTED_GUIDE_KEY) === '1'
+    }
+
+    function markConnectedGuideSeen() {
+      writePref(CONNECTED_GUIDE_KEY, '1')
     }
 
     function updateFingerprint(s) {
@@ -1433,8 +1465,13 @@ window.__ModuleLoader__.load({
       return ''
     }
 
-    function api(method, path, body) {
+    function api(method, path, body, operation) {
       var opts = { method: method, headers: { accept: 'application/json' }, credentials: 'same-origin' }
+      if (operation && operation.keepalive) opts.keepalive = true
+      if (operation && operation.session) {
+        opts.headers['x-uumit-journey'] = 'dsh.' + operation.session + '.' + operation.id
+        opts.headers['x-trace-id'] = operation.trace
+      }
       var lang = pageLocale()
       if (lang) opts.headers['x-uumit-locale'] = String(lang)
       if (method === 'POST') {
@@ -1449,6 +1486,183 @@ window.__ModuleLoader__.load({
       }, function () {
         return { ok: false, error: { error_code: 'NETWORK_UNAVAILABLE', message: '' } }
       })
+    }
+
+    // 会话由本机插件生成，绑定前匿名；解绑后丢弃未发送的事件。
+    function panelJourney(entry, panelEntry) {
+      var enabled = false, device = '', session = '', page = '', view = '', seq = 0
+      var queue = [], timer = null, generation = 0, busy = false, failures = 0
+      var click = null, pairing = null, tunnel = '', service = '', statusError = false
+      function usable() {
+        return typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function'
+      }
+      function clear() {
+        generation++
+        enabled = busy = statusError = false
+        session = page = view = tunnel = service = ''
+        seq = failures = 0
+        click = pairing = null
+        queue = []
+        clearTimeout(timer)
+        timer = null
+      }
+      function allowed() {
+        return enabled && usable()
+      }
+      function attach(status) {
+        device = status && status.device ? String(status.device.device_id || '') : ''
+        var usage = status && status.usage
+        var next = usage && usage.session_id || ''
+        if (next === session) {
+          if (!next) entry = null
+          return
+        }
+        clear()
+        enabled = !!next && usable()
+        session = next
+        if (!enabled) entry = null
+      }
+      function fresh(action) {
+        if (!allowed() || !session) return null
+        if (!view) view = crypto.randomUUID()
+        return { session: session, view: view, page: page, action: action, id: crypto.randomUUID(), trace: crypto.randomUUID() }
+      }
+      function schedule() {
+        if (timer || busy || !queue.length || !allowed()) return
+        timer = setTimeout(flush, failures ? 30000 : 1000)
+      }
+      function flush() {
+        clearTimeout(timer)
+        timer = null
+        if (busy || !queue.length || !allowed()) return
+        var epoch = generation
+        // 按事件发生时的归属分批。同一面板在配对后重试匿名批次也不能使用新凭证。
+        var owner = queue[0].owner, count = 1
+        while (count < 20 && count < queue.length && queue[count].owner === owner) count++
+        var batch = queue.splice(0, count)
+        var events = batch.map(function (row) { return row.item })
+        busy = true
+        api('POST', '/client-events', { journey: true, device_id: owner, events: events }, { keepalive: true }).then(function (res) {
+          if (generation !== epoch) return
+          busy = false
+          if (!res.ok && res.error && res.error.error_code === 'NETWORK_UNAVAILABLE' && ++failures <= 2) {
+            queue = batch.concat(queue).slice(0, 100)
+          } else failures = 0
+          schedule()
+        })
+      }
+      function emit(op, stage, result, reason, details) {
+        if (!op || !allowed() || op.session !== session || !op.page) return
+        var item = {
+          event: stage === 'visible' ? 'dsh.page_view' : stage === 'click' || stage === 'focus' ? 'dsh.action' : 'dsh.result',
+          event_id: crypto.randomUUID(), session_id: session, occurred_at: new Date().toISOString(), page: op.page,
+          properties: {
+            consent: true, page_view_id: op.view, action_id: op.id, trace_id: op.trace,
+            action: op.action, stage: stage, result: result, reason: reason || 'none', sequence: ++seq,
+            entry: panelEntry(), platform: details && details.platform,
+            duration_ms: details && details.duration_ms, method: details && details.method,
+          },
+        }
+        queue.push({ owner: device, item: item })
+        if (queue.length > 100) queue.shift()
+        schedule()
+      }
+      function show(name) {
+        if (!allowed() || !name || page === name) return
+        page = name
+        view = crypto.randomUUID()
+        if (entry) {
+          // 首次安装自动展开和主动点击分开；当前面板里刚同意时不回填之前的入口。
+          emit(fresh(entry), 'click', 'requested')
+          entry = null
+        }
+        emit(fresh('panel'), 'visible', 'shown')
+      }
+      function bind(node) {
+        // 每个表单字段在本次挂载首次获得焦点时记录一次，不访问输入值。
+        node.addEventListener('focusin', function (event) {
+          if (!allowed() || !event.target || !event.target.getAttribute) return
+          var field = event.target.getAttribute('data-j-field')
+          if (!field) return
+          event.target.removeAttribute('data-j-field')
+          emit(fresh(field), 'focus', 'shown')
+        })
+        node.addEventListener('click', function (event) {
+          if (!allowed() || !event.target || !event.target.closest) return
+          var target = event.target.closest('[data-j-id]')
+          if (!target || !node.contains(target)) return
+          var current = fresh(target.getAttribute('data-j-id'))
+          if (!current) return
+          click = current
+          emit(current, 'click', 'requested', 'none', { platform: target.getAttribute('data-j-platform') })
+          if (current.action === 'pair_open' || current.action === 'pair_refresh' || current.action === 'pair_start') pairing = current
+          // 点击处理器需要在本次事件分派内取快照；网络回调不得使用后来的点击。
+          setTimeout(function () { if (click === current) click = null }, 0)
+        }, true)
+      }
+      function response(op, r) {
+        var code = r.error && r.error.error_code
+        var reason = ({
+          NETWORK_UNAVAILABLE: 'network', VALIDATION_FAILED: 'invalid', PAIR_CODE_INVALID: 'invalid',
+          PAIR_CODE_EXPIRED: 'expired', FEATURE_REQUIRED: 'feature', VERIFICATION_REQUIRED: 'verification',
+          RATE_LIMITED: 'rate_limited', FORBIDDEN: 'rejected', LOCAL_OWNER_REQUIRED: 'rejected',
+          SERVICE_NOT_REGISTERED: 'unavailable', ALREADY_PAIRED: 'conflict',
+        })[code]
+        var result = r.ok ? 'success' : 'failed'
+        if (r.ok && op && op.action === 'member_search' && r.data) {
+          result = r.data.is_self ? 'self' : r.data.found && r.data.person ? 'found' : 'empty'
+        }
+        emit(op, 'response', result, r.ok ? 'none' : reason || 'other')
+      }
+      function observe(s) {
+        if (!allowed() || !s) return
+        if (statusError) {
+          emit(fresh('status'), 'response', 'success')
+          statusError = false
+        }
+        if (s.state === 'pairing' && !pairing) {
+          pairing = fresh('pair_complete')
+          emit(pairing, 'device', 'pending')
+        }
+        if (s.state === 'unpaired' && pairing && s.last_error) {
+          var expired = s.last_error.error_code === 'PAIRING_EXPIRED'
+          var denied = s.last_error.error_code === 'PAIRING_DENIED'
+          emit(pairing, 'device', expired ? 'timeout' : 'failed', expired ? 'expired' : denied ? 'rejected' : 'other')
+          pairing = null
+        }
+        if (s.state !== 'paired') return
+        if (pairing) {
+          emit(pairing, 'device', 'success')
+          pairing = null
+        }
+        var nextTunnel = s.tunnel && s.tunnel.state
+        if (nextTunnel && nextTunnel !== tunnel) {
+          tunnel = nextTunnel
+          var transport = ['connecting', 'online', 'offline'].indexOf(tunnel) >= 0 ? tunnel : tunnel === 'stopped' ? 'disabled' : 'unknown'
+          var cause = { network_unavailable: 'network', revoked: 'rejected', server_unavailable: 'unavailable' }[s.tunnel.reason]
+          emit(fresh('tunnel'), 'transport', transport, cause || 'none')
+        }
+        var nextService = !s.service ? 'unavailable' : s.paused ? 'paused' : s.service.tier === 'disabled' ? 'disabled' : s.service.status === 'active' ? 'active' : 'pending'
+        if (service !== nextService) {
+          service = nextService
+          emit(fresh('service'), 'access', service)
+        }
+      }
+      return {
+        allowed: allowed, bind: bind, attach: attach,
+        flush: flush, clear: clear, show: show, emit: emit, observe: observe, response: response,
+        confirmed: function (op, answer) {
+          emit(op, 'confirmation', answer ? 'success' : 'cancelled')
+          if (answer && op && op.session === session) {
+            click = op
+            setTimeout(function () { if (click === op) click = null }, 0)
+          }
+        },
+        operation: function (fallback) { return allowed() ? click || fresh(fallback) : null },
+        statusFailed: function (r) {
+          if (allowed() && !statusError) { statusError = true; response(fresh('status'), r) }
+        },
+      }
     }
 
     /** 生成邀请好友注册 UUMit 的分享文案；链接需由平台返回（带个人邀请码与分享归因）。 */
@@ -1679,7 +1893,7 @@ window.__ModuleLoader__.load({
       var o = opts || {}
       var i18n = o.i18n || createStandaloneI18n()
       function t(key, params) { return i18nT(i18n, key, params) }
-      var state = { status: null, localUpdate: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide, updateRun: null, updateOutcome: null }
+      var state = { status: null, localUpdate: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide, connectedGuide: !hasSeenConnectedGuide(), panelOpenedAt: Date.now(), panelClosedSent: false, guideShownTracked: false, updateRun: null, updateOutcome: null }
       var pollTimer = null
       var disposed = false
       var lastRendered = ''
@@ -1691,10 +1905,9 @@ window.__ModuleLoader__.load({
       var toastNode = null
       var toastTimer = null
       var downloadWatches = []
-      var telemetrySessionId = (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function')
-        ? crypto.randomUUID()
-        : 'dsh-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10)
+      var journey = panelJourney(o.entry, panelEntry)
       var wrap = el('div', { class: 'urm' })
+      journey.bind(wrap)
       var view = el('div')
       var foot = el('div', { class: 'urm-foot' })
       wrap.appendChild(view)
@@ -1704,17 +1917,23 @@ window.__ModuleLoader__.load({
         ? i18n.subscribe(function () { render(true) })
         : null
 
-      // 行为埋点：走本机插件接口转发到平台现有 client_events，不阻塞界面；遵循 Do Not Track
-      function trackEvent(event, page, properties) {
+      function panelEntry() {
         try {
-          if (typeof navigator !== 'undefined' && (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true)) return
-          void api('POST', '/client-events', {
-            event: event,
-            session_id: telemetrySessionId,
-            page: page,
-            properties: properties || {},
-          })
-        } catch (e) {}
+          var path = window.location && window.location.pathname ? String(window.location.pathname) : ''
+          return path.indexOf('/uumit-remote') === 0 ? 'standalone' : 'panel'
+        } catch (e) {
+          return 'panel'
+        }
+      }
+
+      // 页面打开和状态切换统一在实际渲染时记录；卸载与 pagehide 共用一个关闭回执。
+      function trackPanelClosed(reason) {
+        if (state.panelClosedSent || !journey.allowed()) return
+        state.panelClosedSent = true
+        journey.emit(journey.operation('panel_close'), 'dialog', 'closed', 'none', {
+          duration_ms: Math.max(0, Date.now() - state.panelOpenedAt), method: reason,
+        })
+        journey.flush()
       }
 
       function showToast(message, kind) {
@@ -1744,7 +1963,8 @@ window.__ModuleLoader__.load({
       }
 
       // 下载由浏览器原生接管，本机宿主记录下载流状态；这里轮询状态并在结束/失败时给用户提示
-      function watchDownload(platform, token) {
+      function watchDownload(platform, token, recommended) {
+        var op = journey.operation('download_other')
         var state = { timer: null, stopped: false, startedAt: Date.now(), seen: false }
         downloadWatches.push(state)
         function poll() {
@@ -1753,18 +1973,26 @@ window.__ModuleLoader__.load({
             if (state.stopped || disposed) return
             var status = r && r.ok && r.data ? r.data.status : 'unknown'
             if (status === 'completed') {
+              journey.emit(op, 'stream', 'success', 'none', { platform: platform, duration_ms: Date.now() - state.startedAt })
               stopDownloadWatch(state)
+              if (download && download.lastToken === token) {
+                download.notice = null
+                renderDownloadNotice()
+              }
               showToast(t('download.toast.done', { name: downloadPlatformName(platform) }))
               return
             }
             if (status === 'failed') {
+              journey.emit(op, 'stream', 'failed', 'other', { platform: platform, duration_ms: Date.now() - state.startedAt })
               stopDownloadWatch(state)
+              setDownloadFailure(platform, token, recommended)
               showToast(t('download.toast.failed'), 'bad')
               return
             }
             if (status === 'downloading') state.seen = true
             var elapsed = Date.now() - state.startedAt
             if ((!state.seen && elapsed > 5000) || elapsed > 10 * 60 * 1000) {
+              journey.emit(op, 'stream', r && !r.ok ? 'timeout' : 'unknown', r && !r.ok ? 'network' : 'unavailable', { platform: platform, duration_ms: elapsed })
               stopDownloadWatch(state)
               return
             }
@@ -1772,6 +2000,7 @@ window.__ModuleLoader__.load({
           }, function () {
             if (state.stopped || disposed) return
             if (Date.now() - state.startedAt > 10000) {
+              journey.emit(op, 'stream', 'timeout', 'network', { platform: platform, duration_ms: Date.now() - state.startedAt })
               stopDownloadWatch(state)
               return
             }
@@ -1784,15 +2013,23 @@ window.__ModuleLoader__.load({
       function webLink(path, text) {
         var base = state.status && state.status.web_base
         if (!base) return null
-        return el('a', { class: 'urm-link', href: base + path, target: '_blank', rel: 'noopener', text: text })
+        return el('a', { 'data-j-id': 'manage_web', class: 'urm-link', href: base + path, target: '_blank', rel: 'noopener', text: text })
       }
 
       function act(method, path, body, after) {
         if (state.busy) return
+        var op = journey.operation({
+          '/pair/start': 'pair_start', '/pair/cancel': 'pair_cancel', '/reconnect': 'reconnect',
+          '/unpair': 'unpair', '/exposure': 'exposure_' + (body && body.tier),
+          '/invites': 'invite_create', '/invites/revoke': 'invite_revoke', '/members/lookup': 'member_search',
+          '/grants': 'grant_create', '/grants/revoke': 'grant_revoke',
+        }[path] || 'management')
+        if (path === '/unpair') journey.flush()
         state.busy = true
         state.message = null
         render(true)
-        return api(method, path, body).then(function (r) {
+        return api(method, path, body, op).then(function (r) {
+          journey.response(op, r)
           state.busy = false
           if (!r.ok) state.message = { kind: 'bad', text: errorText(r.error, t), error: r.error }
           if (r.ok && after) after(r.data)
@@ -1801,8 +2038,10 @@ window.__ModuleLoader__.load({
       }
 
       function confirmDialog(title, body, okText, danger) {
+        var op = journey.operation('confirm')
         return new Promise(function (resolve) {
           var done = function (yes) {
+            journey.confirmed(op, yes)
             layer.remove()
             resolve(yes)
           }
@@ -1811,15 +2050,29 @@ window.__ModuleLoader__.load({
               el('h2', { text: title }),
               el('p', { class: 'urm-muted', text: body }),
               el('div', { class: 'urm-row urm-mt' },
-                el('button', { type: 'button', class: 'urm-btn', text: t('common.cancel'), onclick: function () { done(false) } }),
-                el('button', { type: 'button', class: 'urm-btn ' + (danger ? 'urm-danger-fill' : 'urm-primary'), text: okText || t('common.confirm'), onclick: function () { done(true) } }))))
+                el('button', { 'data-j-id': 'cancel', type: 'button', class: 'urm-btn', text: t('common.cancel'), onclick: function () { done(false) } }),
+                el('button', { type: 'button', 'data-j-id': 'confirm', class: 'urm-btn ' + (danger ? 'urm-danger-fill' : 'urm-primary'), text: okText || t('common.confirm'), onclick: function () { done(true) } }))))
           wrap.appendChild(layer)
         })
       }
 
+      function clipboard(text, done, fail) {
+        var op = journey.operation('copy_link')
+        function rejected(reason) {
+          journey.emit(op, 'clipboard', 'failed', reason)
+          if (fail) fail(reason)
+        }
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') return rejected('unsupported')
+        try {
+          navigator.clipboard.writeText(text).then(function () {
+            journey.emit(op, 'clipboard', 'success')
+            done()
+          }, function () { rejected('rejected') })
+        } catch (e) { rejected('rejected') }
+      }
+
       function copy(text, btn, label) {
-        if (!navigator.clipboard) return
-        navigator.clipboard.writeText(text).then(function () {
+        clipboard(text, function () {
           var span = btn && btn.querySelector('span')
           if (!span) {
             state.message = { kind: 'ok', text: t('common.copied') }
@@ -1832,7 +2085,7 @@ window.__ModuleLoader__.load({
       }
 
       function copyButton(text, label) {
-        var btn = el('button', { type: 'button', class: 'urm-btn' }, icon('copy', 15), el('span', { text: label || t('common.copy') }))
+        var btn = el('button', { 'data-j-id': label ? 'copy_link' : 'invite_copy', type: 'button', class: 'urm-btn' }, icon('copy', 15), el('span', { text: label || t('common.copy') }))
         btn.addEventListener('click', function () { copy(text, btn, label) })
         return btn
       }
@@ -1847,13 +2100,12 @@ window.__ModuleLoader__.load({
       }
 
       function iconButton(name, label, onclick) {
-        return el('button', { type: 'button', class: 'urm-btn urm-icon-btn', title: label, 'aria-label': label, onclick: onclick }, icon(name, 15))
+        return el('button', { type: 'button', 'data-j-id': 'copy_address', class: 'urm-btn urm-icon-btn', title: label, 'aria-label': label, onclick: onclick }, icon(name, 15))
       }
 
       function iconCopy(text, label) {
         var btn = iconButton('copy', label, function () {
-          if (!navigator.clipboard) return
-          navigator.clipboard.writeText(text).then(function () {
+          clipboard(text, function () {
             btn.title = t('common.copied')
             btn.classList.add('urm-copied')
             setTimeout(function () { btn.title = label; btn.classList.remove('urm-copied') }, 1500)
@@ -1893,7 +2145,53 @@ window.__ModuleLoader__.load({
           el('h2', { text: t('guide.title') }),
           steps,
           el('div', { class: 'urm-row urm-mt' },
-            el('button', { type: 'button', class: 'urm-btn', text: t('guide.dismiss'), onclick: function () { state.guide = false; render(true) } })))
+            el('button', { 'data-j-id': 'guide_dismiss', type: 'button', class: 'urm-btn', text: t('guide.dismiss'), onclick: function () { state.guide = false; render(true) } })))
+      }
+
+      function registerIssueBanner(s) {
+        if (!s || s.state !== 'paired' || s.service) return null
+        var desc = s.issue === 'limit_reached' ? t('status.limitReached')
+          : s.issue === 'feature_unavailable' ? t('status.featureUnavailable')
+            : t('status.registerFailedDesc')
+        return el('div', { class: 'urm-banner warn urm-register-banner' },
+          el('h2', null, icon('warning', 16), t('status.registerFailed')),
+          el('p', { text: desc }),
+          el('div', { class: 'urm-actions' },
+            el('button', {
+              type: 'button',
+              class: 'urm-btn urm-primary',
+              disabled: state.busy,
+              'data-j-id': 'service_retry', text: t('status.retryRegister'),
+              onclick: function () {
+                act('POST', '/retry-register')
+              },
+            })))
+      }
+
+      function connectedGuideCard(s) {
+        if (!state.connectedGuide) return null
+        if (!s || s.state !== 'paired' || !s.service || s.service.tier === 'disabled') return null
+        if (!s.tunnel || s.tunnel.state !== 'online' || !s.service.entry_url) return null
+        if (!state.guideShownTracked) {
+          state.guideShownTracked = true
+          journey.emit(journey.operation('connected_guide'), 'dialog', 'shown')
+        }
+        return el('div', { class: 'urm-connected-bar' },
+          el('span', { class: 'urm-connected-bar-main' },
+            el('span', { class: 'urm-connected-bar-status' }, icon('check', 14), el('span', { text: t('connectedGuide.pill') })),
+            el('span', { class: 'urm-connected-bar-url', title: s.service.entry_url, text: shortURL(s.service.entry_url) })),
+          el('button', {
+            type: 'button',
+            class: 'urm-connected-bar-close',
+            'data-j-id': 'connected_dismiss',
+            'aria-label': t('connectedGuide.dismiss'),
+            title: t('connectedGuide.dismiss'),
+            onclick: function () {
+              state.connectedGuide = false
+              markConnectedGuideSeen()
+              render(true)
+            },
+          }, icon('close', 14)))
       }
 
       function unpairedView() {
@@ -1909,7 +2207,17 @@ window.__ModuleLoader__.load({
               state.pairTrying
                 ? el('div', { class: 'urm-pair-loading' }, el('span', { class: 'urm-share-spinner' }), el('span', { text: t('pair.generating') }))
                 : el('div', { class: 'urm-row urm-mt' },
-                    el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy || updateBlocking(state.status), text: t('pair.regenerate'), onclick: function () { state.pairPaused = false; state.pairAutoTried = true; act('POST', '/pair/start') } })))))
+                    el('button', {
+                      'data-j-id': 'pair_start', type: 'button',
+                      class: 'urm-btn urm-primary',
+                      disabled: state.busy || updateBlocking(state.status),
+                      text: t('pair.regenerate'),
+                      onclick: function () {
+                        state.pairPaused = false
+                        state.pairAutoTried = true
+                        act('POST', '/pair/start')
+                      },
+                    })))))
       }
 
       function pairingCodeBoxes(code) {
@@ -1933,8 +2241,21 @@ window.__ModuleLoader__.load({
             ? el('img', { src: p.qr_data_url, alt: t('pair.qrAlt') })
             : el('div', { class: 'qr-empty' }, el('span', { class: 'urm-muted', text: t('pair.qrGenerating') })))
         var actions = el('div', { class: 'urm-pair-actions' },
-          el('a', { class: 'urm-btn urm-pair-action', href: p.verification_url, target: '_blank', rel: 'noopener' }, icon('external', 14), el('span', { text: t('pair.browserLogin') })),
-          el('button', { type: 'button', class: 'urm-btn urm-icon-btn urm-pair-action', title: t('pair.refreshQr'), 'aria-label': t('pair.refreshQr'), onclick: function () { act('POST', '/pair/start') } }, icon('refresh', 15)))
+          el('a', {
+            'data-j-id': 'pair_open', class: 'urm-btn urm-pair-action',
+            href: p.verification_url,
+            target: '_blank',
+            rel: 'noopener',
+          }, icon('external', 14), el('span', { text: t('pair.browserLogin') })),
+          el('button', {
+            'data-j-id': 'pair_refresh', type: 'button',
+            class: 'urm-btn urm-icon-btn urm-pair-action',
+            title: t('pair.refreshQr'),
+            'aria-label': t('pair.refreshQr'),
+            onclick: function () {
+              act('POST', '/pair/start')
+            },
+          }, icon('refresh', 15)))
         return el('div', { class: 'urm-pair-panel' },
           el('div', { class: 'urm-pair-layout' },
             el('div', { class: 'urm-pair-side' }, qr, actions),
@@ -1963,10 +2284,10 @@ window.__ModuleLoader__.load({
         var svc = s.service
         if (s.paused) return ['warn', t('status.paused'), t('status.pausedDesc')]
         if (!svc) {
-          return ['warn', t('status.registering'),
-            s.issue === 'limit_reached' ? t('status.limitReached')
-              : s.issue === 'feature_unavailable' ? t('status.featureUnavailable')
-                : t('status.registeringDesc')]
+          if (s.issue === 'limit_reached') return ['warn', t('status.registering'), t('status.limitReached')]
+          if (s.issue === 'feature_unavailable') return ['warn', t('status.registering'), t('status.featureUnavailable')]
+          if (s.issue === 'register_failed') return ['bad', t('status.registerFailed'), t('status.registerFailedDesc')]
+          return ['warn', t('status.registering'), t('status.registeringDesc')]
         }
         if (svc.tier === 'disabled') return ['', t('status.closed'), t('status.closedDesc')]
         var proxy = s.device ? (tunnel.proxies || {})[s.device.handle + '--' + svc.name] : null
@@ -1981,6 +2302,7 @@ window.__ModuleLoader__.load({
 
       function actionCard(iconName, title, desc, href, action) {
         var attrs = {
+          'data-j-id': { users: 'share_open', edit: 'manage_address', laptop: 'manage_devices', help: 'help' }[iconName],
           class: 'urm-action-card' + (action || href ? '' : ' is-disabled'),
           title: action || href ? title : undefined,
           'aria-disabled': action || href ? undefined : 'true',
@@ -2043,7 +2365,7 @@ window.__ModuleLoader__.load({
 
       function shareButton(iconName, label, cls, onclick) {
         var span = el('span', { text: label })
-        var btn = el('button', { type: 'button', class: 'urm-share-btn' + (cls ? ' ' + cls : ''), onclick: onclick }, icon(iconName, 15), span)
+        var btn = el('button', { type: 'button', 'data-j-id': iconName === 'download' ? 'share_save' : 'share_copy_link', class: 'urm-share-btn' + (cls ? ' ' + cls : ''), onclick: onclick }, icon(iconName, 15), span)
         btn._labelSpan = span
         btn._labelText = label
         return btn
@@ -2051,7 +2373,7 @@ window.__ModuleLoader__.load({
 
       function shareTextButton(iconName, label, onclick) {
         var span = el('span', { text: label })
-        var btn = el('button', { type: 'button', class: 'urm-share-textbtn', onclick: onclick }, icon(iconName, 14), span)
+        var btn = el('button', { type: 'button', 'data-j-id': 'share_copy_text', class: 'urm-share-textbtn', onclick: onclick }, icon(iconName, 14), span)
         btn._labelSpan = span
         btn._labelText = label
         return btn
@@ -2159,18 +2481,15 @@ window.__ModuleLoader__.load({
       function shareCopyText(text, btn, noticeKey) {
         var value = String(text || '')
         if (!value) {
+          journey.emit(journey.operation('share_copy_link'), 'clipboard', 'failed', 'unavailable')
           shareNotice(t('share.noLink'), 'bad')
           return
         }
-        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
-          shareNotice(t('share.noClipboard'), 'bad')
-          return
-        }
-        navigator.clipboard.writeText(value).then(function () {
+        clipboard(value, function () {
           shareNotice(t(noticeKey), 'ok')
           shareFlashButton(btn, t('common.copied'))
-        }, function () {
-          shareNotice(t('share.copyFailed'), 'bad')
+        }, function (reason) {
+          shareNotice(t(reason === 'unsupported' ? 'share.noClipboard' : 'share.copyFailed'), 'bad')
         })
       }
 
@@ -2190,12 +2509,15 @@ window.__ModuleLoader__.load({
       }
 
       function shareSavePoster(shareState, btn) {
+        var op = journey.operation('share_save')
         if (!shareState || !shareState.canvas) return
         var canvas = shareState.canvas
         var code = String((shareState.invite && shareState.invite.code) || 'poster').trim().toUpperCase() || 'POSTER'
         var filename = 'uumit-invite-' + code + '.png'
         function done() {
           if (share !== shareState) return
+          // 浏览器已收到保存请求，无法由页面确认文件是否已落盘。
+          journey.emit(op, 'poster', 'requested')
           shareNotice(t('share.posterSaved'), 'ok')
           shareFlashButton(btn, t('share.savedPoster'))
         }
@@ -2206,6 +2528,7 @@ window.__ModuleLoader__.load({
             shareTriggerDownload(dataUrl, filename, false)
             done()
           } catch (e) {
+            journey.emit(op, 'poster', 'failed', 'unsupported')
             shareNotice(t('share.posterFailed'), 'bad')
           }
         }
@@ -2229,11 +2552,11 @@ window.__ModuleLoader__.load({
         var node = el('div', { class: 'urm-share-error' }, el('p', { text: message }))
         var actions = el('div', { class: 'urm-row' })
         if (inviteUrl) {
-          actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('share.copyLink'), onclick: function () {
+          actions.appendChild(el('button', { 'data-j-id': 'share_copy_link', type: 'button', class: 'urm-btn', text: t('share.copyLink'), onclick: function () {
             shareCopyText(inviteUrl, null, 'share.linkCopied')
           } }))
         }
-        actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('share.retry'), onclick: function () { shareLoad(shareState) } }))
+        actions.appendChild(el('button', { 'data-j-id': 'share_retry', type: 'button', class: 'urm-btn', text: t('share.retry'), onclick: function () { shareLoad(shareState) } }))
         var extra = null
         if (error && error.error_code === 'FEATURE_REQUIRED') {
           var feature = error.data && error.data.feature_required
@@ -2267,7 +2590,7 @@ window.__ModuleLoader__.load({
             ;(function (bg) {
               var btn = el('button', {
                 type: 'button',
-                class: 'urm-share-style',
+                'data-j-id': 'share_background', class: 'urm-share-style',
                 'aria-label': t('share.posterStyles') + '：' + (bg.tag || bg.id),
                 'aria-pressed': bg.id === shareState.selectedId ? 'true' : 'false',
                 title: bg.tag || bg.id,
@@ -2330,7 +2653,8 @@ window.__ModuleLoader__.load({
         shareState.paintToken += 1
         shareState.bgImages = {}
         shareState.body.replaceChildren(shareLoadingView())
-        var invitePromise = api('GET', '/share-invite')
+        var op = journey.operation('share_load')
+        var invitePromise = api('GET', '/share-invite', null, op)
         // 底图库不可用时不等满上游超时：2 秒后先渲染内置渐变海报
         var bgPromise = new Promise(function (resolve) {
           var settled = false
@@ -2354,6 +2678,7 @@ window.__ModuleLoader__.load({
         Promise.all([invitePromise, bgPromise]).then(function (results) {
           if (share !== shareState) return
           var inviteRes = results[0]
+          journey.response(op, inviteRes)
           var bgRes = results[1]
           if (!inviteRes.ok) {
             shareErrorView(shareState, errorText(inviteRes.error, t), inviteRes.error)
@@ -2362,10 +2687,12 @@ window.__ModuleLoader__.load({
           var invite = inviteRes.data
           var inviteUrl = invite && invite.invite_url ? String(invite.invite_url) : ''
           if (!inviteUrl) {
+            journey.emit(op, 'poster', 'failed', 'unavailable')
             shareErrorView(shareState, t('share.noLink'), null)
             return
           }
           if (!invite.qr || !invite.qr.size || !Array.isArray(invite.qr.rows) || invite.qr.rows.length !== invite.qr.size) {
+            journey.emit(op, 'poster', 'failed', 'unsupported')
             // 插件后端还是旧版本时不会返回二维码矩阵；此时仍允许复制邀请链接
             shareErrorView(shareState, t('share.qrMissing'), null, inviteUrl)
             return
@@ -2376,8 +2703,12 @@ window.__ModuleLoader__.load({
           var wanted = bgRes && bgRes.ok && bgRes.data && typeof bgRes.data.default_id === 'string' ? bgRes.data.default_id : ''
           shareState.selectedId = shareFindBackground(shareState.backgrounds, wanted) ? wanted : (shareState.backgrounds[0] ? shareState.backgrounds[0].id : '')
           shareReadyView(shareState)
+          journey.emit(op, 'poster', 'shown')
         }, function () {
-          if (share === shareState) shareErrorView(shareState, t('share.posterFailed'), null)
+          if (share === shareState) {
+            journey.emit(op, 'poster', 'failed', 'other')
+            shareErrorView(shareState, t('share.posterFailed'), null)
+          }
         })
       }
 
@@ -2385,7 +2716,7 @@ window.__ModuleLoader__.load({
         if (share) return
         shareTitleSeq += 1
         var titleId = 'urm-share-title-' + shareTitleSeq
-        var closeBtn = el('button', { type: 'button', class: 'urm-share-close', 'aria-label': t('share.close'), onclick: function () { closeShare() } }, icon('close', 16))
+        var closeBtn = el('button', { 'data-j-id': 'share_close', type: 'button', class: 'urm-share-close', 'aria-label': t('share.close'), onclick: function () { closeShare() } }, icon('close', 16))
         var body = el('div')
         var notice = el('div', { class: 'urm-share-notice', role: 'status', 'aria-live': 'polite' })
         var box = el('div', { class: 'urm urm-share-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, tabindex: '-1' },
@@ -2425,6 +2756,8 @@ window.__ModuleLoader__.load({
         }
         try { window.addEventListener('keydown', shareState.keyHandler, true) } catch (e) {}
         document.body.appendChild(layer)
+        journey.bind(layer)
+        journey.show('share')
         try { box.focus({ preventScroll: true }) } catch (e) { try { box.focus() } catch (e2) {} }
         shareLoad(shareState)
       }
@@ -2433,6 +2766,10 @@ window.__ModuleLoader__.load({
         if (!share) return
         var shareState = share
         share = null
+        if (!disposed) {
+          journey.emit(journey.operation('share_close'), 'dialog', 'closed')
+          journey.show(state.status && state.status.state)
+        }
         clearTimeout(shareState.noticeTimer)
         if (shareState.keyHandler) {
           try { window.removeEventListener('keydown', shareState.keyHandler, true) } catch (e) {}
@@ -2446,6 +2783,56 @@ window.__ModuleLoader__.load({
         return API + '/client-download/file?platform=' + encodeURIComponent(platform)
       }
 
+      function downloadFileHrefWithToken(platform, token) {
+        return downloadFileHref(platform) + '&token=' + encodeURIComponent(token)
+      }
+
+      function renderDownloadNotice() {
+        if (!download || !download.noticeBox) return
+        var box = download.noticeBox
+        var notice = download.notice
+        box.replaceChildren()
+        if (!notice) return
+        box.appendChild(el('div', { class: 'urm-notice urm-download-notice' },
+          el('span', { text: t('download.failedBody') }),
+          el('div', { class: 'urm-row urm-mt' },
+            el('button', {
+              type: 'button',
+              class: 'urm-btn urm-primary',
+              'data-j-id': 'download_repeat', 'data-j-platform': notice.platform, text: t('download.retryDownload'),
+              onclick: function () { retryDownload(notice.platform, notice.recommended) },
+            }),
+            downloadFallbackLink())))
+      }
+
+      function setDownloadFailure(platform, token, recommended) {
+        if (!download) return
+        if (download.lastToken && download.lastToken !== token) return
+        download.notice = { platform: platform, token: token, recommended: recommended === true }
+        journey.emit(journey.operation('download_failure'), 'dialog', 'shown', 'none', { platform: platform })
+        renderDownloadNotice()
+      }
+
+      function retryDownload(platform, recommended) {
+        var token = makeDownloadToken()
+        var link = el('a', {
+          href: downloadFileHrefWithToken(platform, token),
+          download: true,
+          rel: 'noopener',
+        })
+        try {
+          document.body.appendChild(link)
+          link.click()
+          document.body.removeChild(link)
+        } catch (e) {}
+        if (download) {
+          download.notice = null
+          download.lastToken = token
+          renderDownloadNotice()
+        }
+        watchDownload(platform, token, recommended === true)
+      }
+
       function downloadPlatformName(key) {
         return t('download.platform.' + key + '.name')
       }
@@ -2456,42 +2843,31 @@ window.__ModuleLoader__.load({
 
       function downloadFallbackLink() {
         return el('a', {
-          class: 'urm-download-fallback',
+          'data-j-id': 'download_fallback', class: 'urm-download-fallback',
           href: DOWNLOAD_FALLBACK_URL,
           target: '_blank',
           rel: 'noopener',
           text: t('download.fallback'),
-          onclick: function () {
-            trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_fallback_click', target: 'web', ok: true })
-          },
         })
-      }
-
-      function trackDownloadClick(platform, recommended) {
-        var info = download && download.data ? download.data : null
-        var urls = info && info.urls && typeof info.urls === 'object' ? info.urls : {}
-        var props = { platform: platform, recommended: recommended === true, ch: 'dsh_plugin' }
-        if (info && info.version) props.version = String(info.version)
-        trackEvent('agent_address.download_clicked', 'dsh_panel', props)
-        try {
-          var host = new URL(urls[platform], window.location.origin).hostname
-          if (host) trackEvent('agent_address.download_redirected', 'dsh_panel', { platform: platform, url_host: host })
-        } catch (e) {}
       }
 
       function downloadAction(platform, recommended) {
         var anchor = el('a', {
-          class: 'urm-btn ' + (recommended ? 'urm-primary ' : '') + 'urm-download-btn',
+          'data-j-platform': platform, 'data-j-id': recommended ? 'download_recommended' : 'download_other', class: 'urm-btn ' + (recommended ? 'urm-primary ' : '') + 'urm-download-btn',
           href: downloadFileHref(platform),
           download: true,
           rel: 'noopener',
           title: t('download.downloadFor', { name: downloadPlatformName(platform) }),
           onclick: function (e) {
-            trackDownloadClick(platform, recommended)
             if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) return
             var token = makeDownloadToken()
-            anchor.setAttribute('href', downloadFileHref(platform) + '&token=' + encodeURIComponent(token))
-            watchDownload(platform, token)
+            anchor.setAttribute('href', downloadFileHrefWithToken(platform, token))
+            if (download) {
+              download.lastToken = token
+              download.notice = null
+              renderDownloadNotice()
+            }
+            watchDownload(platform, token, recommended === true)
           },
         }, icon('download', 14), el('span', { text: recommended ? t('download.downloadFor', { name: downloadPlatformName(platform) }) : t('download.download') }))
         return anchor
@@ -2551,8 +2927,7 @@ window.__ModuleLoader__.load({
           container.appendChild(el('div', { class: 'urm-share-error' },
             el('p', { text: t('download.loadFailed') }),
             el('div', { class: 'urm-row' },
-              el('button', { type: 'button', class: 'urm-btn', text: t('download.retry'), onclick: function () {
-                trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_dialog_retry', target: 'retry', ok: true })
+              el('button', { 'data-j-id': 'download_retry', type: 'button', class: 'urm-btn', text: t('download.retry'), onclick: function () {
                 downloadLoad()
               } }),
               downloadFallbackLink())))
@@ -2571,8 +2946,10 @@ window.__ModuleLoader__.load({
         current.data = null
         current.error = null
         downloadRenderBody(current.body, { loading: true })
-        api('GET', '/client-download').then(function (r) {
+        var op = journey.operation('download_load')
+        api('GET', '/client-download', null, op).then(function (r) {
           if (download !== current || seq !== current.loadSeq) return
+          journey.response(op, r)
           if (!r.ok || !r.data) {
             current.error = r.error || { error_code: 'DOWNLOAD_UNAVAILABLE' }
             downloadRenderBody(current.body, { error: current.error })
@@ -2589,20 +2966,21 @@ window.__ModuleLoader__.load({
 
       function openDownload() {
         if (download) return
-        trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_dialog_open', target: 'promo', ok: true })
         var titleId = 'urm-download-title'
-        var closeBtn = el('button', { type: 'button', class: 'urm-share-close', 'aria-label': t('download.close'), onclick: function () { closeDownload('button') } }, icon('close', 16))
+        var closeBtn = el('button', { 'data-j-id': 'download_close', type: 'button', class: 'urm-share-close', 'aria-label': t('download.close'), onclick: function () { closeDownload('button') } }, icon('close', 16))
         var body = el('div')
+        var noticeBox = el('div')
         var box = el('div', { class: 'urm urm-share-box urm-download-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, tabindex: '-1' },
           el('div', { class: 'urm-share-head' },
             el('div', null,
               el('h2', { id: titleId, text: t('download.title') }),
               el('p', { text: t('download.subtitle') })),
             closeBtn),
+          noticeBox,
           body)
         var mask = el('div', { class: 'urm-mask', 'aria-hidden': 'true' })
         var layer = el('div', { class: 'urm-overlay urm-share-overlay', role: 'presentation' }, mask, box)
-        var state = { layer: layer, body: body, closeBtn: closeBtn, loadSeq: 0, keyHandler: null }
+        var state = { layer: layer, body: body, noticeBox: noticeBox, notice: null, lastToken: '', closeBtn: closeBtn, loadSeq: 0, keyHandler: null }
         download = state
         mask.addEventListener('click', function () { closeDownload('mask') })
         state.keyHandler = function (e) {
@@ -2615,6 +2993,8 @@ window.__ModuleLoader__.load({
         }
         try { window.addEventListener('keydown', state.keyHandler, true) } catch (e) {}
         document.body.appendChild(layer)
+        journey.bind(layer)
+        journey.show('download')
         try { box.focus({ preventScroll: true }) } catch (e) { try { box.focus() } catch (e2) {} }
         downloadLoad()
       }
@@ -2623,10 +3003,11 @@ window.__ModuleLoader__.load({
         if (!download) return
         var state = download
         download = null
-        state.loadSeq += 1
-        if (reason) {
-          trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'download_dialog_close', target: reason, ok: true })
+        if (!disposed) {
+          journey.emit(journey.operation('download_close'), 'dialog', 'closed', 'none', { method: reason })
+          journey.show('paired')
         }
+        state.loadSeq += 1
         if (state.keyHandler) {
           try { window.removeEventListener('keydown', state.keyHandler, true) } catch (e) {}
         }
@@ -2639,7 +3020,7 @@ window.__ModuleLoader__.load({
       }
 
       function heroCopyButton(url) {
-        var btn = el('button', { type: 'button', class: 'urm-hero-copy', title: t('address.copyAddress'), 'aria-label': t('address.copyAddress') }, icon('copy', 15))
+        var btn = el('button', { type: 'button', 'data-j-id': 'copy_address', class: 'urm-hero-copy', title: t('address.copyAddress'), 'aria-label': t('address.copyAddress') }, icon('copy', 15))
         var timer = null
         function reset() {
           btn.classList.remove('urm-copied')
@@ -2648,8 +3029,7 @@ window.__ModuleLoader__.load({
           btn.setAttribute('aria-label', t('address.copyAddress'))
         }
         btn.addEventListener('click', function () {
-          if (!navigator.clipboard) return
-          navigator.clipboard.writeText(url).then(function () {
+          clipboard(url, function () {
             clearTimeout(timer)
             btn.classList.add('urm-copied')
             btn.replaceChildren(icon('check', 14), el('span', { text: t('common.copied') }))
@@ -2682,14 +3062,14 @@ window.__ModuleLoader__.load({
           desc ? el('div', { class: 'urm-hero-desc', title: desc, text: desc }) : null)
         if (svc && svc.entry_url) {
           main.appendChild(el('div', { class: 'urm-hero-url-row' },
-            el('a', { class: 'urm-hero-url', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) }),
+            el('a', { 'data-j-id': 'open_remote', class: 'urm-hero-url', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) }),
             heroCopyButton(svc.entry_url)))
           if (!svc.full_access) main.appendChild(el('p', { class: 'urm-hint warn', text: t('address.legacyWarning') }))
         }
         var canOpen = !!(svc && svc.entry_url && svc.tier !== 'disabled')
         var openBtn = canOpen
           ? el('a', {
-              class: 'urm-hero-open',
+              'data-j-id': 'open_remote', class: 'urm-hero-open',
               href: svc.entry_url,
               target: '_blank',
               rel: 'noopener',
@@ -2710,7 +3090,7 @@ window.__ModuleLoader__.load({
         var tunnel = s.tunnel || {}
         var moreBody = el('div', { class: 'urm-more-body' },
           el('div', { class: 'urm-mini-row' }, el('span', { text: t('address.uumitAddress') }),
-            d.address ? el('a', { class: 'urm-link', href: d.address, target: '_blank', rel: 'noopener', title: d.address, text: shortURL(d.address) }) : el('span', { text: '—' }),
+            d.address ? el('a', { 'data-j-id': 'open_device', class: 'urm-link', href: d.address, target: '_blank', rel: 'noopener', title: d.address, text: shortURL(d.address) }) : el('span', { text: '—' }),
             d.address ? iconCopy(d.address, t('address.copyAddress')) : el('span')),
           el('div', { class: 'urm-mini-row' }, el('span', { text: t('address.connection') }),
             el('span', { text: tunnel.state === 'online' ? (tunnel.transport === 'wss' ? t('address.transportWss') : t('address.transportDirect')) : '—' }), el('span')),
@@ -2725,7 +3105,7 @@ window.__ModuleLoader__.load({
           el('button', {
             type: 'button',
             disabled: state.busy,
-            text: t('address.disconnect'),
+            'data-j-id': 'unpair', text: t('address.disconnect'),
             onclick: function () {
               confirmDialog(t('address.disconnectConfirmTitle'), t('address.disconnectConfirmBody'), t('address.disconnectConfirmOk'), true).then(function (yes) {
                 if (yes) act('POST', '/unpair')
@@ -2733,7 +3113,7 @@ window.__ModuleLoader__.load({
             },
           })))
         var more = el('details', { class: 'urm-more urm-more-secondary', open: state.moreOpen },
-          el('summary', { text: t('address.moreInfo') }),
+          el('summary', { 'data-j-id': 'details', text: t('address.moreInfo') }),
           moreBody)
         more.addEventListener('toggle', function () {
           state.moreOpen = more.open
@@ -2748,10 +3128,10 @@ window.__ModuleLoader__.load({
         if (promoDismissed) return null
         if (!promoImpressionSent) {
           promoImpressionSent = true
-          trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'promo_impression', target: 'promo', ok: true })
+          journey.emit(journey.operation('promo_view'), 'dialog', 'shown')
         }
         var link = el('a', {
-          class: 'urm-promo-link',
+          'data-j-id': 'download_open', class: 'urm-promo-link',
           href: DOWNLOAD_FALLBACK_URL,
           title: t('promo.client'),
           onclick: function (e) {
@@ -2765,11 +3145,10 @@ window.__ModuleLoader__.load({
           el('span', { class: 'urm-promo-cta' }, el('span', { text: t('promo.cta') }), icon('download', 13)))
         var close = el('button', {
           type: 'button',
-          class: 'urm-promo-close',
+          'data-j-id': 'promo_dismiss', class: 'urm-promo-close',
           'aria-label': t('promo.close'),
           title: t('promo.close'),
           onclick: function () {
-            trackEvent('ui.action', 'dsh_panel', { page: 'dsh_panel', action: 'promo_dismiss', target: 'promo', ok: true })
             promoDismissed = true
             render(true)
           },
@@ -2798,7 +3177,7 @@ window.__ModuleLoader__.load({
         var list = el('div', { class: 'urm-tiers', role: 'radiogroup', 'aria-label': t('tier.aria') })
         TIER_ORDER.forEach(function (tier) {
           var on = svc.tier === tier
-          var input = el('input', { type: 'radio', name: 'urm-tier', value: tier, checked: on, disabled: state.busy })
+          var input = el('input', { 'data-j-id': 'exposure_' + tier, type: 'radio', name: 'urm-tier', value: tier, checked: on, disabled: state.busy })
           var label = el('label', { class: 'urm-tier' + (on ? ' on' : ''), 'data-disabled': state.busy && !on },
             input, el('span', { class: 'urm-radio', 'aria-hidden': 'true' }),
             el('span', { class: 'urm-tier-text' }, el('b', { text: t('tier.' + tier + '.name') }), el('small', { text: t('tier.' + tier + '.desc') })))
@@ -2836,12 +3215,12 @@ window.__ModuleLoader__.load({
             el('p', { class: 'urm-muted', text: t('sharing.reading') }))
         }
         var defs = m.invite_defaults || { expires_in_days: 7, max_expires_in_days: 30, max_uses: 1, max_uses_cap: 10 }
-        var days = el('input', { type: 'number', min: '1', max: String(defs.max_expires_in_days), value: String(defs.expires_in_days), 'aria-label': t('sharing.daysAria') })
-        var uses = el('input', { type: 'number', min: '1', max: String(defs.max_uses_cap), value: String(defs.max_uses), 'aria-label': t('sharing.usesAria') })
+        var days = el('input', { 'data-j-field': 'invite_days', type: 'number', min: '1', max: String(defs.max_expires_in_days), value: String(defs.expires_in_days), 'aria-label': t('sharing.daysAria') })
+        var uses = el('input', { 'data-j-field': 'invite_uses', type: 'number', min: '1', max: String(defs.max_uses_cap), value: String(defs.max_uses), 'aria-label': t('sharing.usesAria') })
         var inviteBox = el('div', null,
           el('h3', { text: t('sharing.inviteLink') }),
           el('div', { class: 'urm-row' }, t('sharing.validPrefix'), days, t('sharing.validMiddle'), uses, t('sharing.validSuffix'),
-            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: t('sharing.generate'), onclick: function () {
+            el('button', { 'data-j-id': 'invite_create', type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: t('sharing.generate'), onclick: function () {
               act('POST', '/invites', { expires_in_days: Number(days.value), max_uses: Number(uses.value) }, function (data) { state.invite = data })
             } })))
         if (state.invite && state.invite.invite_url) {
@@ -2857,28 +3236,28 @@ window.__ModuleLoader__.load({
               max: i.max_uses,
               date: new Date(i.expires_at).toLocaleDateString(i18nIntl(i18n)),
             })),
-            i.service_name ? el('button', { class: 'urm-btn urm-danger', text: t('sharing.revoke'), onclick: function () { act('POST', '/invites/revoke', { invite_id: i.invite_id }) } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
+            i.service_name ? el('button', { 'data-j-id': 'invite_revoke', class: 'urm-btn urm-danger', text: t('sharing.revoke'), onclick: function () { act('POST', '/invites/revoke', { invite_id: i.invite_id }) } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
         })
         var grants = el('ul', { class: 'urm-list' })
         ;(m.grants || []).filter(function (g) { return g.status === 'active' }).forEach(function (g) {
           var p = g.grantee || {}
           grants.appendChild(el('li', null,
             el('span', null, (p.nickname || p.masked_phone || g.grantee_user_id) + (g.service_name ? '' : t('sharing.grantScopeSuffix'))),
-            g.service_name ? el('button', { class: 'urm-btn urm-danger', text: t('sharing.revokeGrant'), onclick: function () {
+            g.service_name ? el('button', { 'data-j-id': 'grant_revoke', class: 'urm-btn urm-danger', text: t('sharing.revokeGrant'), onclick: function () {
               confirmDialog(t('sharing.revokeGrantTitle'), t('sharing.revokeGrantBody'), t('sharing.revokeGrantOk'), true).then(function (yes) { if (yes) act('POST', '/grants/revoke', { grant_id: g.grant_id }) })
             } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
         })
         var byPhone = null
         if (m.features && m.features.grant_by_contact) {
-          var phone = el('input', { type: 'tel', placeholder: t('sharing.phonePlaceholder'), 'aria-label': t('sharing.phoneAria') })
+          var phone = el('input', { 'data-j-field': 'member_contact', type: 'tel', placeholder: t('sharing.phonePlaceholder'), 'aria-label': t('sharing.phoneAria') })
           var found = state.lookup
           byPhone = el('div', null, el('h3', { text: t('sharing.byPhone') }),
-            el('div', { class: 'urm-row' }, phone, el('button', { class: 'urm-btn', text: t('sharing.search'), onclick: function () {
+            el('div', { class: 'urm-row' }, phone, el('button', { 'data-j-id': 'member_search', class: 'urm-btn', text: t('sharing.search'), onclick: function () {
               act('POST', '/members/lookup', { phone: phone.value }, function (data) { state.lookup = data })
             } })),
             found ? (found.found && !found.is_self && found.person
               ? el('div', { class: 'urm-row urm-mt' }, (found.person.nickname || '') + ' ' + (found.person.masked_phone || ''),
-                el('button', { class: 'urm-btn urm-primary', text: t('sharing.grantUse'), onclick: function () {
+                el('button', { 'data-j-id': 'grant_create', class: 'urm-btn urm-primary', text: t('sharing.grantUse'), onclick: function () {
                   act('POST', '/grants', { user_id: found.person.user_id }, function () { state.lookup = null })
                 } }))
               : el('p', { class: 'urm-muted urm-mt', text: found.is_self ? t('sharing.selfAccount') : t('sharing.notFound') })) : null)
@@ -2949,7 +3328,9 @@ window.__ModuleLoader__.load({
 
       function runUpdate(version) {
         if (!version || (state.updateRun && state.updateRun.phase === 'running')) return
+        var op = journey.operation('update_start')
         if (typeof o.applyUpdate !== 'function') {
+          journey.emit(op, 'update', 'unavailable', 'unsupported')
           openPlugin()
           return
         }
@@ -2983,16 +3364,17 @@ window.__ModuleLoader__.load({
           .then(function (answer) {
             stopProgress()
             if (disposed) return
-            handleUpdateAnswer(answer, version)
+            handleUpdateAnswer(answer, version, op)
           }, function (error) {
             stopProgress()
             if (disposed) return
-            handleUpdateAnswer({ ok: false, error: { message: error && error.message ? error.message : String(error) } }, version)
+            handleUpdateAnswer({ ok: false, error: { message: error && error.message ? error.message : String(error) } }, version, op)
           })
       }
 
-      function handleUpdateAnswer(answer, version) {
+      function handleUpdateAnswer(answer, version, op) {
         var outcome = normalizeUpdateOutcome(answer, version)
+        journey.emit(op, 'update', outcome.kind === 'applied' ? 'success' : outcome.kind === 'restart' ? 'pending' : outcome.kind === 'cancelled' ? 'cancelled' : 'failed')
         if (typeof o.invalidateUpdate === 'function') {
           try { o.invalidateUpdate() } catch (e) {}
         }
@@ -3026,7 +3408,7 @@ window.__ModuleLoader__.load({
             el('button', {
               type: 'button',
               class: 'urm-btn urm-primary',
-              text: t('update.refreshPage'),
+              'data-j-id': 'update_close', text: t('update.refreshPage'),
               onclick: function () {
                 try { window.location.reload() } catch (e) {}
               },
@@ -3070,7 +3452,7 @@ window.__ModuleLoader__.load({
           el('p', { text: detail || t('compat.detailFallback') }),
           el('p', { class: 'urm-muted', text: t('compat.paused') }))
         var actions = el('div', { class: 'urm-actions' },
-          el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
+          el('button', { 'data-j-id': 'update_open', type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
         node.appendChild(actions)
         return node
       }
@@ -3125,14 +3507,14 @@ window.__ModuleLoader__.load({
             meta))
         var actions = el('div', { class: 'urm-update-actions' })
         if (inline) {
-          actions.appendChild(el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.now'), onclick: function () { runUpdate(target) } }))
-          actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('update.openPlugin'), onclick: openPlugin }))
+          actions.appendChild(el('button', { 'data-j-id': 'update_start', type: 'button', class: 'urm-btn urm-primary', text: t('update.now'), onclick: function () { runUpdate(target) } }))
+          actions.appendChild(el('button', { 'data-j-id': 'update_open', type: 'button', class: 'urm-btn', text: t('update.openPlugin'), onclick: openPlugin }))
         } else {
-          actions.appendChild(el('button', { type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
+          actions.appendChild(el('button', { 'data-j-id': 'update_open', type: 'button', class: 'urm-btn urm-primary', text: t('update.openPlugin'), onclick: openPlugin }))
         }
         if (command) actions.appendChild(copyButton(command, t('update.copyCommand')))
-        if (u.changelog_url) actions.appendChild(el('a', { class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 14), t('update.changelog')))
-        if (dismissible) actions.appendChild(el('button', { type: 'button', class: 'urm-btn', text: t('update.dismiss'), onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
+        if (u.changelog_url) actions.appendChild(el('a', { 'data-j-id': 'update_notes', class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 14), t('update.changelog')))
+        if (dismissible) actions.appendChild(el('button', { 'data-j-id': 'update_dismiss', type: 'button', class: 'urm-btn', text: t('update.dismiss'), onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
         return el('div', { class: 'urm-banner urm-update-banner ' + tone }, main, actions)
       }
 
@@ -3148,21 +3530,21 @@ window.__ModuleLoader__.load({
           el('h2', null, icon('warning', 16), t('elsewhere.title', { host: label })),
           el('p', { text: t('elsewhere.body', { host: label, detail: detail }) }),
           el('div', { class: 'urm-actions' },
-            el('button', { type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: t('elsewhere.connect'), onclick: function () { act('POST', '/reconnect') } })))
+            el('button', { 'data-j-id': 'reconnect', type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: t('elsewhere.connect'), onclick: function () { act('POST', '/reconnect') } })))
       }
 
       // 页脚：版本信息 + 平台落地页、官网、文档与隐私链接（新标签页打开）
-      function footerLink(href, text) {
-        return el('a', { class: 'urm-foot-link', href: href, target: '_blank', rel: 'noopener', title: href }, el('span', { text: text }), icon('external', 12))
+      function footerLink(href, text, action) {
+        return el('a', { 'data-j-id': action, class: 'urm-foot-link', href: href, target: '_blank', rel: 'noopener', title: href }, el('span', { text: text }), icon('external', 12))
       }
 
       function setFoot(text) {
         foot.replaceChildren(
           el('span', { class: 'urm-foot-meta', text: text }),
           el('span', { class: 'urm-foot-links' },
-            footerLink(PLATFORM_LANDING_URL, t('footer.about')),
-            footerLink(SITE_HOME_URL, t('footer.site')),
-            footerLink(GITHUB_URL, t('footer.github'))))
+            footerLink(PLATFORM_LANDING_URL, t('footer.about'), 'footer_about'),
+            footerLink(SITE_HOME_URL, t('footer.site'), 'footer_site'),
+            footerLink(GITHUB_URL, t('footer.github'), 'footer_github')))
       }
 
       function footText(s) {
@@ -3196,10 +3578,13 @@ window.__ModuleLoader__.load({
         var ub = updateBanner(s)
         if (ub) view.appendChild(ub)
         if (s.compat && s.compat.level && s.compat.level !== 'ok') {
+          journey.show('blocked')
           // 兼容性问题时不展示常规配对/管理操作，只保留原因与诊断
           setFoot(footText(s))
           return
         }
+        journey.show(share ? 'share' : download ? 'download' : s.state)
+        journey.observe(s)
         if (s.state === 'unavailable') {
           view.appendChild(card('', el('p', { class: 'urm-muted', text: t('unavailable') })))
         } else if (s.state === 'unpaired') {
@@ -3211,6 +3596,10 @@ window.__ModuleLoader__.load({
         else {
           var ab = activeElsewhereBanner(s)
           if (ab) view.appendChild(ab)
+          var rib = registerIssueBanner(s)
+          if (rib) view.appendChild(rib)
+          var cg = connectedGuideCard(s)
+          if (cg) view.appendChild(cg)
           view.appendChild(addressSection(s))
           var promo = promoBanner(s)
           if (promo) view.appendChild(promo)
@@ -3227,7 +3616,9 @@ window.__ModuleLoader__.load({
           state.managementError = null
           return Promise.resolve()
         }
-        return api('GET', '/management').then(function (r) {
+        var op = journey.operation('management')
+        return api('GET', '/management', null, op).then(function (r) {
+          journey.response(op, r)
           state.management = r.ok ? r.data : null
           state.managementError = r.ok ? null : r.error
         })
@@ -3251,12 +3642,14 @@ window.__ModuleLoader__.load({
         return api('GET', '/status').then(function (r) {
           if (disposed) return
           if (!r.ok) {
+            journey.statusFailed(r)
             state.message = { kind: 'bad', text: errorText(r.error, t), error: r.error }
             render(force)
             return
           }
           var prevTier = state.status && state.status.service && state.status.service.tier
           state.status = r.data
+          journey.attach(r.data)
           if (o.onStatus) o.onStatus(r.data)
           var s = r.data
           var badCompat = s && s.compat && s.compat.level && s.compat.level !== 'ok'
@@ -3292,10 +3685,20 @@ window.__ModuleLoader__.load({
         }, fast ? 2000 : 10000)
       }
 
+      var onPageHide = function () { trackPanelClosed('pagehide') }
+      try {
+        if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('pagehide', onPageHide)
+      } catch (e) {}
       render(true)
       refresh(true).then(schedule)
       return function dispose() {
         disposed = true
+        trackPanelClosed('unmount')
+        try {
+          if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') window.removeEventListener('pagehide', onPageHide)
+        } catch (e) {}
+        journey.flush()
+        journey.clear()
         clearTimeout(pollTimer)
         downloadWatches.slice().forEach(stopDownloadWatch)
         clearTimeout(toastTimer)
@@ -3468,6 +3871,7 @@ window.__ModuleLoader__.load({
           if (!bodyRef.current) return undefined
           return mountManager(bodyRef.current, {
             onStatus: props.onStatus,
+            entry: props.entry,
             openPluginPage: props.openPluginPage,
             guide: props.guide,
             probeUpdate: props.probeUpdate,
@@ -3518,6 +3922,7 @@ window.__ModuleLoader__.load({
         var anchored = anchoredState[0]
         var setAnchored = anchoredState[1]
         var autoChecked = React.useRef(false)
+        var journeyEntry = React.useRef(null)
         var statusRef = React.useRef(null)
         var close = React.useCallback(function () { setOpen(false) }, [])
         var onStatus = React.useCallback(function (next) {
@@ -3551,6 +3956,7 @@ window.__ModuleLoader__.load({
               markOnboardingSeen()
               openTimer = setTimeout(function () {
                 if (!alive) return
+                journeyEntry.current = null
                 setGuide(true)
                 setOpen(true)
               }, 350)
@@ -3599,6 +4005,7 @@ window.__ModuleLoader__.load({
         React.useEffect(function () {
           // 注册外部打开面板的入口：DSH 插件页启用引导里的「开始连接」会调用
           var opener = function () {
+            journeyEntry.current = 'panel_guide'
             markOnboardingSeen()
             setGuide(false)
             setOpen(true)
@@ -3667,6 +4074,7 @@ window.__ModuleLoader__.load({
           }
         }, [wide])
         var openFromUser = function () {
+          journeyEntry.current = 'panel_sidebar'
           var current = statusRef.current
           if (current && shouldAutoOpenOnboarding(current)) {
             markOnboardingSeen()
@@ -3694,6 +4102,7 @@ window.__ModuleLoader__.load({
           compact ? (footerHost ? ReactDOM.createPortal(trigger, footerHost) : null) : trigger,
           open ? ReactDOM.createPortal(h(Panel, {
             onClose: close,
+            entry: journeyEntry.current,
             onStatus: onStatus,
             openPluginPage: openPluginPage,
             guide: guide,
@@ -3918,6 +4327,8 @@ window.__ModuleLoader__.load({
     module.exports.hasSeenOnboarding = hasSeenOnboarding
     module.exports.markOnboardingSeen = markOnboardingSeen
     module.exports.shouldAutoOpenOnboarding = shouldAutoOpenOnboarding
+    module.exports.hasSeenConnectedGuide = hasSeenConnectedGuide
+    module.exports.markConnectedGuideSeen = markConnectedGuideSeen
     module.exports.LOCALE_NS = LOCALE_NS
     module.exports.I18N = I18N
     module.exports.makeT = makeT

@@ -1,5 +1,6 @@
 // Agent 工具 uumit_remote_access：查看状态、发起连接、给出本机管理页地址。
 // 不提供修改「谁能用」的动作：可见范围只由主人在管理页或 Web3.0 选择。
+import { randomUUID } from 'node:crypto'
 import { LOCAL_ONLY_PREFIX } from './proxy/gate.js'
 import { normalizeLocale, translate } from './i18n.js'
 
@@ -83,7 +84,50 @@ function summarize(s, origin, t) {
   return out
 }
 
+// 工具调用不是界面点击。仅从已获准的本机进程读取随机会话，绝不读取或转发对话与调用参数。
+function toolReceipt(agent, action) {
+  const source = agent.events
+  if (!source || !ACTIONS.includes(action)) return null
+  const startedAt = Date.now()
+  const ids = {
+    page_view_id: randomUUID(), trace_id: randomUUID(), action_id: randomUUID(),
+  }
+  function send(result) {
+    if (source !== agent.events || source.stopped) return
+    const requested = result === 'requested'
+    const item = {
+      event: requested ? 'dsh.action' : 'dsh.result',
+      event_id: randomUUID(), occurred_at: new Date().toISOString(),
+      page: 'tool', anonymous_id: source.anonymousId, session_id: source.sessionId,
+      properties: {
+        ...ids, action: 'tool_' + action, stage: requested ? 'tool' : 'response',
+        result, reason: result === 'failed' ? 'other' : 'none',
+        consent: true, sequence: requested ? 1 : 2, duration_ms: Math.max(0, Date.now() - startedAt),
+      },
+    }
+    // 投递失败不改变工具返回值，也不在撤回后重试。
+    try {
+      const report = agent.creds ? agent.api.reportEvents([item]) : agent.api.reportPluginEvents([item])
+      Promise.resolve(report).catch(() => {})
+    } catch {}
+  }
+  send('requested')
+  return send
+}
+
 export async function executeAction(agent, origin, args, locale) {
+  const send = toolReceipt(agent, args?.action)
+  const response = await runAction(agent, origin, args, locale)
+  if (send) {
+    if (!response.ok) send('failed')
+    else if (response.action === 'connect') {
+      send(response.state === 'pairing' ? 'pending' : response.state === 'paired' ? 'paired' : 'unavailable')
+    } else send('success')
+  }
+  return response
+}
+
+async function runAction(agent, origin, args, locale) {
   const resolved = typeof locale === 'function' ? locale() : locale
   const lang = normalizeLocale(resolved || 'zh')
   const t = (key, params) => translate(lang, key, params)

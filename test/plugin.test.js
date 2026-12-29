@@ -1,10 +1,12 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import http from 'node:http'
+import { randomUUID } from 'node:crypto'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createManagementHandler, ownerRejection, writeRejection } from '../src/ui/routes.js'
+import { journeyHeaders, withJourney } from '../src/control/journey.js'
 import { executeAction, renderResult, connectCode, PARAMETERS, ACTIONS } from '../src/tool.js'
 import { localeFromAcceptLanguage, makeT, translate } from '../src/i18n.js'
 import { qrMatrix } from '../src/share/qr.js'
@@ -278,8 +280,7 @@ test('管理页：客户端下载信息、同源流式下载、平台白名单�
     assert.equal(file.text, 'installer-bytes')
     assert.deepEqual(streams, [['https://oss.example/UUMit-1.0.34-prod-macOS-AppleSilicon.dmg', 'https://uumit.com/download/']])
     const streamEvent = agent.calls.find((c) => c[0] === 'clientEvent' && c[1] && c[1].properties && c[1].properties.action === 'download_stream')
-    assert.ok(streamEvent, '下载流结束会上报 ui.action')
-    assert.deepEqual(streamEvent[1].properties, { page: 'dsh_panel', action: 'download_stream', target: 'macos', ok: true })
+    assert.equal(streamEvent, undefined, '本机下载不绕过界面授权发送明细')
     const status = await s.call('GET', '/uumit-remote/api/client-download/status?token=dl-test-token-0001', { headers: cookie })
     assert.equal(status.status, 200)
     assert.equal(status.json.data.status, 'completed')
@@ -308,6 +309,79 @@ test('管理页：客户端下载信息、同源流式下载、平台白名单�
   } finally {
     s.close()
   }
+})
+
+test('插件明细仅允许本机当前绑定、明确授权、固定动作与随机关联号', async () => {
+  const agent = new StubAgent()
+  const device = randomUUID()
+  agent.st.device.device_id = device
+  const sent = []
+  agent.api.reportEvents = async (batch) => {
+    sent.push(...batch)
+    return { accepted: batch.length }
+  }
+  const server = await serve(createManagementHandler({ agent, connection: authed }))
+  const event = {
+    event: 'dsh.action', session_id: randomUUID(), event_id: randomUUID(),
+    page: 'paired', occurred_at: new Date().toISOString(),
+    properties: {
+      consent: true, action: 'open_remote', sequence: 1, stage: 'click',
+      result: 'requested', reason: 'none',
+      page_view_id: randomUUID(), trace_id: randomUUID(), action_id: randomUUID(),
+    },
+  }
+  const post = (item, deviceId = device, headers = write) => server.call('POST', '/uumit-remote/api/client-events', {
+    headers, body: JSON.stringify({ journey: true, device_id: deviceId, events: [item] }),
+  })
+  try {
+    await post(event)
+    assert.equal(sent.length, 0, '未授权时即使请求自称已同意也不能上报')
+    agent.events = { sessionId: event.session_id, anonymousId: randomUUID() }
+    await post(event, randomUUID())
+    await post({ ...event, properties: { ...event.properties, consent: false } })
+    await post({ ...event, properties: { ...event.properties, action: 'arbitrary' } })
+    await post({ ...event, session_id: 'invalid' })
+    assert.equal((await post(event, device, cookie)).status, 403)
+    assert.equal(sent.length, 0)
+    await post({ ...event, properties: { ...event.properties, text: 'secret' }, user_id: 'untrusted' })
+    assert.deepEqual(sent, [{ ...event, anonymous_id: agent.events.anonymousId }])
+    const anonymous = []
+    agent.api.reportPluginEvents = async (batch) => {
+      anonymous.push(...batch)
+      return { accepted: batch.length }
+    }
+    const before = {
+      ...event, event_id: randomUUID(), page: 'pairing',
+      properties: { ...event.properties, action: 'pair_start' },
+    }
+    await post(before, '')
+    assert.deepEqual(anonymous, [{ ...before, anonymous_id: agent.events.anonymousId }])
+    assert.equal(sent.length, 1, '绑定前同会话的重试仍走匿名接口')
+    agent.events = null
+    await post(event)
+    assert.equal(sent.length, 1, '撤回后本地旧面板不能继续投递')
+  } finally {
+    server.close()
+  }
+})
+
+test('并发控制动作不串号，心跳、收集与公共请求不带身份关联头', async () => {
+  const headers = () => ({
+    'x-uumit-journey': 'dsh.' + randomUUID() + '.' + randomUUID(),
+    'x-trace-id': randomUUID(),
+  })
+  const control = { path: '/desktop/services/dsh/exposure', auth: true }
+  await Promise.all([headers(), headers()].map((source) => withJourney(source, async () => {
+    await Promise.resolve()
+    assert.deepEqual(journeyHeaders(control), {
+      'X-UUMit-Journey': source['x-uumit-journey'], 'X-Trace-Id': source['x-trace-id'],
+    })
+    for (const path of ['/events', '/status', '/config', '/plugin-events']) {
+      assert.deepEqual(journeyHeaders({ auth: true, path }), {})
+    }
+    assert.deepEqual(journeyHeaders({ fullPath: '/api/v1/public/configs' }), {})
+  })))
+  assert.deepEqual(journeyHeaders(control), {})
 })
 
 test('管理页：前端行为事件只在本机写保护下转发给宿主队列', async () => {
@@ -353,6 +427,24 @@ test('宿主侧文案：中英文 key 一致，Accept-Language 归一与回退',
   assert.equal(localeFromAcceptLanguage('zh-CN,zh;q=0.9,en;q=0.8'), 'zh')
   assert.equal(localeFromAcceptLanguage('en-US,en;q=0.9'), 'en')
   assert.equal(localeFromAcceptLanguage('fr-FR'), null)
+})
+
+test('工具调用与界面点击分开，绑定前仅在允许后记录工具状态，不带连接码或参数', async () => {
+  const agent = new StubAgent()
+  agent.st = { state: 'unpaired' }
+  const sent = []
+  agent.api.reportPluginEvents = async (batch) => { sent.push(...batch) }
+  await executeAction(agent, null, { action: 'status' })
+  assert.equal(sent.length, 0)
+  agent.events = { sessionId: randomUUID(), anonymousId: randomUUID() }
+  await executeAction(agent, null, { action: 'connect', note: 'private-text' })
+  assert.deepEqual(sent.map((item) => item.properties.result), ['requested', 'pending'])
+  assert.equal(sent[0].properties.action_id, sent[1].properties.action_id)
+  assert.ok(sent.every((item) => item.page === 'tool' && item.properties.action === 'tool_connect'))
+  assert.doesNotMatch(JSON.stringify(sent), /AB12|private-text|verification_url/)
+  agent.events = null
+  await executeAction(agent, null, { action: 'manage' })
+  assert.equal(sent.length, 2)
 })
 
 test('Agent 工具：connect 返回确认码，status 说明谁能用，不提供改范围的动作', async () => {

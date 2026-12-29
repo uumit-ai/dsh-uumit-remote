@@ -33,6 +33,41 @@ test('客户端事件：只保留白名单属性，丢弃未知字段与敏感�
   })
   assert.deepEqual(sanitizeEventProps('unknown.event', { a: 1 }), {})
   assert.deepEqual(sanitizeEventProps('ui.action', null), {})
+  assert.deepEqual(sanitizeEventProps('plugin.started', {
+    plugin_version: '0.2.6',
+    host_kind: 'desktop',
+    dsh_version: '0.3.0',
+    node_version: '22.19.0',
+    os: 'macos',
+    token: 'secret',
+  }), {
+    plugin_version: '0.2.6',
+    host_kind: 'desktop',
+    dsh_version: '0.3.0',
+    node_version: '22.19.0',
+    os: 'macos',
+  })
+  assert.deepEqual(sanitizeEventProps('pairing.approved', { pairing_kind: 'browser_confirm', duration_ms: 1234, extra: true }), {
+    pairing_kind: 'browser_confirm',
+    duration_ms: 1234,
+  })
+  assert.deepEqual(sanitizeEventProps('service.registered', { ok: false, error_code: 'TUNNEL_UNAVAILABLE', duration_ms: 120 }), {
+    ok: false,
+    error_code: 'TUNNEL_UNAVAILABLE',
+    duration_ms: 120,
+  })
+  assert.deepEqual(sanitizeEventProps('plugin.panel_closed', { duration_ms: 5000, panel_state: 'paired', entry: 'panel', reason: 'unmount', secret: 'x' }), {
+    duration_ms: 5000,
+    panel_state: 'paired',
+    entry: 'panel',
+    reason: 'unmount',
+  })
+  assert.deepEqual(sanitizeEventProps('plugin.panel_state_changed', { from_state: 'unpaired', to_state: 'pairing', entry: 'panel' }), {
+    from_state: 'unpaired',
+    to_state: 'pairing',
+    entry: 'panel',
+  })
+  assert.deepEqual(sanitizeEventProps('plugin.connected_guide_clicked', { target: 'copy', foo: 1 }), { target: 'copy' })
 })
 
 test('客户端事件：入队持久化、字段补全、批量发送后清理队列', async () => {
@@ -42,6 +77,7 @@ test('客户端事件：入队持久化、字段补全、批量发送后清理�
   const events = new ClientEvents({
     store,
     version: '1.2.3',
+    anonymousId: 'install-abc',
     post: async (batch) => {
       posted.push(batch)
       return { accepted: batch.length, rejected: [] }
@@ -63,6 +99,7 @@ test('客户端事件：入队持久化、字段补全、批量发送后清理�
     assert.equal(ev.occurred_at, '2026-01-02T03:04:05.000Z')
     assert.equal(ev.app_version, '1.2.3')
     assert.equal(ev.connector_version, '1.2.3')
+    assert.equal(ev.anonymous_id, 'install-abc')
     assert.equal(typeof ev.platform, 'string')
     assert.equal(typeof ev.arch, 'string')
     assert.deepEqual(ev.properties, { platform: 'macos', version: '1.0.34', recommended: true, ch: 'dsh_plugin' })

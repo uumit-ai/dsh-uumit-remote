@@ -3,6 +3,7 @@
 import http from 'node:http'
 import https from 'node:https'
 import { randomBytes } from 'node:crypto'
+import { journeyHeaders } from './journey.js'
 
 const CONNECTOR_PREFIX = '/api/v1/agent-address/connector'
 const REQUEST_TIMEOUT_MS = 10_000
@@ -139,6 +140,11 @@ export class PlatformClient {
   /** 批量上报界面行为事件（连接器埋点接口，设备凭证鉴权，失败由上层层队列重试）。 */
   reportEvents(events) {
     return this._do({ method: 'POST', path: '/events', body: { events }, auth: true, noRetry: true, timeoutMs: 10000 })
+  }
+
+  /** 配对前匿名上报安装/配对事件（仅预配对白名单事件，要求事件带 anonymous_id）。 */
+  reportPluginEvents(events) {
+    return this._do({ method: 'POST', path: '/plugin-events', body: { events }, noRetry: true, timeoutMs: 10000 })
   }
 
   // --- 运行期 ---
@@ -294,7 +300,7 @@ export class PlatformClient {
 
   async _once(call, payload) {
     const url = new URL((call.fullPath || CONNECTOR_PREFIX + call.path), this.base)
-    const headers = { accept: call.accept || 'application/json' }
+    const headers = { accept: call.accept || 'application/json', ...journeyHeaders(call) }
     if (payload) {
       headers['content-type'] = 'application/json'
       headers['content-length'] = String(payload.length)

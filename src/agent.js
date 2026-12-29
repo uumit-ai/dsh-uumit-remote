@@ -134,13 +134,7 @@ export class RemoteAgent extends EventEmitter {
     this.apiBase = normalizeAPIBase(env.UUMIT_API_BASE || config.apiBase || settings.api_base || DEFAULT_API_BASE)
     this.clientFactory = clientFactory || ((base, credential) => new PlatformClient({ base, credential, userAgent: `uumit-dsh-remote/${version} (${reportedOS()}; ${reportedArch()})` }))
     this.api = this.clientFactory(this.apiBase, async () => this.creds?.deviceCredential || '')
-    this.events = new ClientEvents({
-      store,
-      version,
-      post: (batch) => this.api.reportEvents(batch),
-      log,
-      now,
-    })
+    this.events = null
     this.onWorkConnCb = onWorkConn
     const persisted = store.loadState()
     this.tunnel = (tunnelFactory || ((o) => new TunnelManager(o)))({
@@ -154,10 +148,16 @@ export class RemoteAgent extends EventEmitter {
     this.tunnel.on('wrongNode', () => this.refreshConfig().catch(() => {}))
     this.tunnel.on('online', ({ transport }) => {
       this.transport = transport
+      this._trackTunnelOnline(transport)
       this.reportStatus().catch(() => {})
     })
-    this.tunnel.on('status', () => this.emit('change'))
+    this.tunnel.on('status', () => {
+      this._trackTunnelConnecting()
+      this.emit('change')
+    })
     this.creds = store.loadCredentials()
+    // 使用分析固定开启，不提供开关
+    this._enableUsage()
     this.config = this.creds ? store.loadConfig() : null
     this.update = normalizePluginUpdate(this.config?.dsh_plugin_update || this.config?.plugin_update)
     this.pairing = null
@@ -167,6 +167,10 @@ export class RemoteAgent extends EventEmitter {
     this.issue = null
     this.revoked = false
     this.registering = false
+    this.startedEventSent = false
+    this.pairingStartedAt = null
+    this.tunnelConnectStartedAt = null
+    this.tunnelConnectedSent = false
     this.timers = []
     this.stopped = false
     this.transport = 'tls'
@@ -175,13 +179,98 @@ export class RemoteAgent extends EventEmitter {
   // --- 生命周期 ---
 
   async init() {
+    if (this.events && !this.startedEventSent) {
+      this.startedEventSent = true
+      let firstRun = false
+      try {
+        const marker = typeof this.store.readJSON === 'function' ? this.store.readJSON('telemetryFirstRun') : null
+        if (!marker || !marker.at) {
+          firstRun = true
+          if (typeof this.store.writeJSON === 'function') {
+            this.store.writeJSON('telemetryFirstRun', { at: new Date(this.now()).toISOString() })
+          }
+        }
+      } catch {
+        // 本地标记读写失败时仍照常上报，不阻塞启动
+      }
+      this._recordLifecycleEvent('plugin.started', {
+        plugin_version: this.version,
+        host_kind: this.hostKind,
+        dsh_version: this.dshVersion,
+        node_version: process.versions.node,
+        os: reportedOS(),
+        first_run: firstRun,
+      })
+    }
     const pending = this.store.loadPairing()
     if (!this.creds && pending && Date.parse(pending.expires_at) > this.now()) {
       this.pairing = pending
       this._pollPairing(++this.pairGen)
     }
     if (this.creds && this.autoConnect) await this.goOnline()
-    if (this.creds) this.events?.flushSoon(500)
+    // 配对前已尝试匿名投递的事件保持匿名，配对后新增事件走设备接口。
+    this.events?.flushSoon(500)
+  }
+
+  // 使用分析固定开启：未绑定时匿名上报，绑定后按设备归属上报。
+  _enableUsage() {
+    if (this.events) return
+    // 记录首次匿名投递过的队列项。响应丢失后即使配对成功，重试也不能改用设备身份。
+    const anonymous = new WeakSet()
+    const source = new ClientEvents({
+      version: this.version, log: this.log, now: this.now, anonymousId: randomUUID(),
+      post: async (batch) => {
+        if (this.events !== source || source.stopped) return { accepted: 0 }
+        const device = this.creds?.deviceId
+        const pending = [], paired = []
+        for (const item of batch) {
+          if (!device) anonymous.add(item)
+          const target = anonymous.has(item) ? pending : paired
+          target.push({ ...item, properties: { ...item.properties, consent: true } })
+        }
+        const result = pending.length ? await this.api.reportPluginEvents(pending) : { accepted: 0 }
+        if (!paired.length || this.events !== source || source.stopped || device !== this.creds?.deviceId) return result
+        const response = await this.api.reportEvents(paired)
+        return { accepted: (result?.accepted || 0) + (response?.accepted || 0) }
+      },
+    })
+    this.events = source
+  }
+
+  usageState() {
+    return { enabled: !!this.events, session_id: this.events?.sessionId || null }
+  }
+
+  /** 记录插件生命周期埋点；埋点失败不影响业务。 */
+  _recordLifecycleEvent(event, properties = {}) {
+    try {
+      this.events?.record(event, { properties })
+    } catch {
+      // 埋点是旁路，失败只忽略
+    }
+  }
+
+  _trackTunnelConnecting() {
+    if (this.tunnelConnectStartedAt != null) return
+    try {
+      if (this.tunnel.status().state === 'connecting') this.tunnelConnectStartedAt = this.now()
+    } catch {
+      // 状态读取失败时不记录耗时
+    }
+  }
+
+  _trackTunnelOnline(transport) {
+    const entry = this.tunnelConnectedSent ? 'reconnect' : 'paired'
+    const properties = {
+      transport: transport === 'wss' ? 'wss' : 'tls',
+      entry,
+    }
+    if (this.tunnelConnectStartedAt != null) {
+      properties.connect_ms = Math.max(0, this.now() - this.tunnelConnectStartedAt)
+    }
+    this.tunnelConnectStartedAt = null
+    this.tunnelConnectedSent = true
+    this._recordLifecycleEvent('plugin.tunnel_connected', properties)
   }
 
   stop() {
@@ -346,7 +435,25 @@ export class RemoteAgent extends EventEmitter {
   /** 发起浏览器确认，立即返回链接与确认码；结果在后台轮询。 */
   async startPairing() {
     if (this.creds) throw Object.assign(new Error('this computer is already connected'), { code: 'ALREADY_PAIRED' })
-    const started = await this.api.createPairRequest(this._pairRequestBody(localFingerprint(this.store)))
+    this.pairingStartedAt = this.now()
+    this._recordLifecycleEvent('pairing.started', {
+      pairing_kind: 'browser_confirm',
+      entry: 'browser_confirm',
+    })
+    let started
+    try {
+      started = await this.api.createPairRequest(this._pairRequestBody(localFingerprint(this.store)))
+    } catch (err) {
+      this._recordLifecycleEvent('pairing.denied', {
+        pairing_kind: 'browser_confirm',
+        reason:
+          err instanceof APIError
+            ? err.errorCode || (err.network ? 'network' : `HTTP_${err.httpStatus}`)
+            : 'error',
+      })
+      this.pairingStartedAt = null
+      throw err
+    }
     this.pairing = {
       device_code: started.device_code,
       user_code: started.user_code,
@@ -358,6 +465,9 @@ export class RemoteAgent extends EventEmitter {
     }
     this.store.savePairing(this.pairing)
     this.lastError = null
+    this._recordLifecycleEvent('pairing.qr_shown', {
+      expires_in: Math.max(0, Number(started.expires_in) || 0),
+    })
     this.log.info?.('pairing request started')
     this._pollPairing(++this.pairGen)
     this.emit('change')
@@ -412,6 +522,14 @@ export class RemoteAgent extends EventEmitter {
         const web = originOf(this.pairing.verification_url)
         this.pairing = null
         this.store.remove('pairing')
+        this._recordLifecycleEvent('pairing.approved', {
+          pairing_kind: 'browser_confirm',
+          duration_ms:
+            this.pairingStartedAt != null
+              ? Math.max(0, this.now() - this.pairingStartedAt)
+              : 0,
+        })
+        this.pairingStartedAt = null
         try {
           await this._saveResult(res.pairing, web)
         } catch (err) {
@@ -424,11 +542,21 @@ export class RemoteAgent extends EventEmitter {
       }
       if (res.status === 'denied') {
         this.lastError = { error_code: 'PAIRING_DENIED', message: '在网页上选择了「不是我」', data: null, retryable: false }
+        this._recordLifecycleEvent('pairing.denied', {
+          pairing_kind: 'browser_confirm',
+          reason: 'denied',
+        })
+        this.pairingStartedAt = null
         this.cancelPairing()
         return
       }
       if (renewed) {
         this.lastError = { error_code: 'PAIRING_EXPIRED', message: '确认请求已过期', data: null, retryable: true }
+        this._recordLifecycleEvent('pairing.expired', {
+          pairing_kind: 'browser_confirm',
+          reason: 'expired',
+        })
+        this.pairingStartedAt = null
         this.cancelPairing()
         return
       }
@@ -446,7 +574,11 @@ export class RemoteAgent extends EventEmitter {
           interval: pollInterval(started.interval),
         }
         interval = Math.max(this.pollMinMs, this.pairing.interval * 1000)
+        this.pairingStartedAt = this.now()
         this.store.savePairing(this.pairing)
+        this._recordLifecycleEvent('pairing.qr_shown', {
+          expires_in: Math.max(0, Number(started.expires_in) || 0),
+        })
         this.emit('change')
       } catch (err) {
         this.lastError = describeError(err)
@@ -460,7 +592,18 @@ export class RemoteAgent extends EventEmitter {
   async pairWithCode(raw) {
     if (this.creds) throw Object.assign(new Error('this computer is already connected'), { code: 'ALREADY_PAIRED' })
     const code = normalizePairCode(raw)
-    if (!code) throw Object.assign(new Error('配对码是 8 位字母或数字'), { code: 'PAIR_CODE_FORMAT' })
+    if (!code) {
+      this._recordLifecycleEvent('pairing.denied', {
+        pairing_kind: 'pair_code',
+        reason: 'invalid_format',
+      })
+      throw Object.assign(new Error('配对码是 8 位字母或数字'), { code: 'PAIR_CODE_FORMAT' })
+    }
+    this.pairingStartedAt = this.now()
+    this._recordLifecycleEvent('pairing.started', {
+      pairing_kind: 'pair_code',
+      entry: 'pair_code',
+    })
     const body = { ...this._pairRequestBody(localFingerprint(this.store)), pair_code: code }
     delete body.detected_apps
     delete body.runtime
@@ -468,14 +611,44 @@ export class RemoteAgent extends EventEmitter {
     try {
       res = await this.api.pairWithCode(body)
     } catch (err) {
-      if (!(err instanceof APIError) || !err.network) throw err
+      if (!(err instanceof APIError) || !err.network) {
+        this._recordLifecycleEvent('pairing.denied', {
+          pairing_kind: 'pair_code',
+          reason:
+            err instanceof APIError
+              ? err.errorCode || `HTTP_${err.httpStatus}`
+              : 'error',
+        })
+        this.pairingStartedAt = null
+        throw err
+      }
       try {
         res = await this.api.pairWithCode(body)
       } catch (err2) {
-        if (isCode(err2, ERR.PAIR_CODE_INVALID)) throw Object.assign(new Error('结果不确定：请到网页「我的设备」确认这台电脑是否已连接'), { code: 'PAIR_RESULT_UNKNOWN' })
+        if (isCode(err2, ERR.PAIR_CODE_INVALID)) {
+          this._recordLifecycleEvent('pairing.denied', {
+            pairing_kind: 'pair_code',
+            reason: 'pair_code_invalid',
+          })
+          this.pairingStartedAt = null
+          throw Object.assign(new Error('结果不确定：请到网页「我的设备」确认这台电脑是否已连接'), { code: 'PAIR_RESULT_UNKNOWN' })
+        }
+        this._recordLifecycleEvent('pairing.denied', {
+          pairing_kind: 'pair_code',
+          reason: 'error',
+        })
+        this.pairingStartedAt = null
         throw err2
       }
     }
+    this._recordLifecycleEvent('pairing.approved', {
+      pairing_kind: 'pair_code',
+      duration_ms:
+        this.pairingStartedAt != null
+          ? Math.max(0, this.now() - this.pairingStartedAt)
+          : 0,
+    })
+    this.pairingStartedAt = null
     this.pairGen++
     this.pairing = null
     this.store.remove('pairing')
@@ -521,10 +694,16 @@ export class RemoteAgent extends EventEmitter {
     this.tunnel.stop()
     this._stopTimers()
     this._releaseActive()
+    this.events?.stop()
+    this.events = null
+    this._enableUsage()
     this.store.clearPairing()
     this.creds = null
     this.config = null
     this.issue = null
+    this.pairingStartedAt = null
+    this.tunnelConnectStartedAt = null
+    this.tunnelConnectedSent = false
     this.emit('change')
   }
 
@@ -599,14 +778,31 @@ export class RemoteAgent extends EventEmitter {
   async _registerService() {
     if (this.registering || !this.config) return
     this.registering = true
+    let registered = false
+    const startedAt = this.now()
     try {
       await this.api.registerService(this.config.handle, { name: this.serviceName, kind: 'http', title: SERVICE_TITLE })
       this.issue = null
+      registered = true
+      this._recordLifecycleEvent('service.registered', {
+        ok: true,
+        duration_ms: Math.max(0, this.now() - startedAt),
+      })
       this.log.info?.(`service ${this.serviceName} registered`)
       const cfg = await this.api.getConfig()
       this.store.saveConfig(cfg)
       this.config = this.store.loadConfig()
     } catch (err) {
+      const errorCode =
+        err instanceof APIError
+          ? err.errorCode || (err.network ? 'NETWORK_UNAVAILABLE' : `HTTP_${err.httpStatus}`)
+          : 'INTERNAL'
+      // 登记成功后的配置刷新失败不能再记一次登记失败。
+      if (!registered) this._recordLifecycleEvent('service.registered', {
+        ok: false,
+        error_code: errorCode,
+        duration_ms: Math.max(0, this.now() - startedAt),
+      })
       if (isCredentialRejected(err)) return this._markRevoked('register')
       if (isCode(err, ERR.SERVICE_LIMIT_REACHED)) this.issue = 'limit_reached'
       else if (isCode(err, ERR.FEATURE_REQUIRED)) this.issue = 'feature_unavailable'
@@ -616,6 +812,18 @@ export class RemoteAgent extends EventEmitter {
     } finally {
       this.registering = false
     }
+  }
+
+  /** 面板手动重试登记 DSH 应用；成功时配置已随登记流程刷新。 */
+  async retryRegisterService() {
+    if (!this.creds) return this.status()
+    if (this.service()) {
+      await this.refreshConfig()
+      return this.status()
+    }
+    await this._registerService()
+    this.emit('change')
+    return this.status()
   }
 
   /** 当前应用的访问规则；不在代理表里时返回 null。 */
@@ -771,6 +979,7 @@ export class RemoteAgent extends EventEmitter {
     return {
       state,
       revoked: this.revoked,
+      usage: this.usageState(),
       plugin_version: this.version,
       host_kind: this.hostKind,
       dsh_version: this.dshVersion,

@@ -424,6 +424,9 @@ function degradedAgent(compat, config, origin) {
     unpair: unavailable,
     goOnline: unavailable,
     refreshConfig: unavailable,
+    async retryRegisterService() {
+      return this.status()
+    },
     async reportStatus() {},
     stop() {},
   }

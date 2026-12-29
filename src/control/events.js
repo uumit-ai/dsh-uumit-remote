@@ -8,6 +8,24 @@ export const PLUGIN_EVENT_PROPS = Object.freeze({
   'ui.action': Object.freeze(['page', 'action', 'target', 'ok', 'method']),
   'agent_address.download_clicked': Object.freeze(['platform', 'version', 'recommended', 'ch']),
   'agent_address.download_redirected': Object.freeze(['platform', 'url_host']),
+  // 全流程生命周期埋点：安装启用 → 配对 → 隧道上线 → 服务登记
+  'plugin.started': Object.freeze(['plugin_version', 'host_kind', 'dsh_version', 'node_version', 'os', 'first_run']),
+  'plugin.entry_clicked': Object.freeze(['panel_state', 'trigger']),
+  'plugin.panel_opened': Object.freeze(['panel_state', 'entry']),
+  'plugin.panel_state_changed': Object.freeze(['from_state', 'to_state', 'entry']),
+  'plugin.panel_closed': Object.freeze(['duration_ms', 'panel_state', 'entry', 'reason']),
+  'pairing.started': Object.freeze(['pairing_kind', 'entry']),
+  'pairing.qr_shown': Object.freeze(['expires_in']),
+  'pairing.regenerate_clicked': Object.freeze(['source']),
+  'pairing.browser_login_clicked': Object.freeze(['source']),
+  'pairing.approved': Object.freeze(['duration_ms', 'pairing_kind']),
+  'pairing.denied': Object.freeze(['reason', 'pairing_kind']),
+  'pairing.expired': Object.freeze(['reason', 'pairing_kind']),
+  'plugin.tunnel_connected': Object.freeze(['connect_ms', 'transport', 'entry']),
+  'service.registered': Object.freeze(['ok', 'error_code', 'duration_ms']),
+  'service.retry_clicked': Object.freeze(['issue']),
+  'plugin.connected_guide_shown': Object.freeze(['has_url']),
+  'plugin.connected_guide_clicked': Object.freeze(['target']),
 })
 
 const MAX_QUEUE = 200
@@ -43,13 +61,14 @@ export function sanitizeEventProps(event, properties) {
 }
 
 export class ClientEvents {
-  constructor({ store, version = '', post, log = {}, now = Date.now, randomUUID = defaultUUID, flushDelayMs = DEFAULT_FLUSH_DELAY_MS, retryDelayMs = DEFAULT_RETRY_DELAY_MS } = {}) {
+  constructor({ store, version = '', post, log = {}, now = Date.now, randomUUID = defaultUUID, anonymousId = '', flushDelayMs = DEFAULT_FLUSH_DELAY_MS, retryDelayMs = DEFAULT_RETRY_DELAY_MS } = {}) {
     this.store = store
     this.version = version
     this.post = post
     this.log = log
     this.now = now
     this.uuid = randomUUID
+    this.anonymousId = shortText(anonymousId, 64) || ''
     this.flushDelayMs = flushDelayMs
     this.retryDelayMs = retryDelayMs
     this.sessionId = randomUUID()
@@ -124,6 +143,7 @@ export class ClientEvents {
       connector_version: this.version,
       properties: sanitizeEventProps(event, opts.properties),
     }
+    if (this.anonymousId) entry.anonymous_id = this.anonymousId
     const page = shortText(opts.page, 64)
     if (page) entry.page = page
     this.queue.push(entry)

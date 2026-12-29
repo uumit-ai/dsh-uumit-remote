@@ -190,6 +190,10 @@ class FakeAPI {
     this.calls.push(['EVENTS', events])
     return { accepted: events.length, rejected: [] }
   }
+  async reportPluginEvents(events) {
+    this.calls.push(['PLUGIN_EVENTS', events])
+    return { accepted: events.length, rejected: [] }
+  }
   close() {}
 }
 
@@ -410,6 +414,21 @@ test('客户端下载：按本机系统推荐、过滤非法地址并短时缓�
   }
 })
 
+test('统计固定开启，无需授权开关', async () => {
+  const { agent, api, cleanup } = makeAgent()
+  try {
+    await agent.init()
+    assert.ok(agent.events)
+    assert.equal(agent.status().usage.enabled, true)
+    assert.ok(agent.status().usage.session_id)
+    assert.equal(typeof agent.setUsage, 'undefined')
+    assert.equal(agent.recordClientEvent({ event: 'plugin.started' }), true)
+  } finally {
+    agent.stop()
+    cleanup()
+  }
+})
+
 test('客户端事件：界面事件进入本地队列并批量上报到连接器事件接口', async () => {
   const { agent, api, cleanup } = makeAgent()
   try {
@@ -423,11 +442,122 @@ test('客户端事件：界面事件进入本地队列并批量上报到连接�
     assert.equal(agent.recordClientEvent({ event: 'bad.event', properties: {} }), false)
     await agent.events.flush()
     const sent = api.calls.find((c) => c[0] === 'EVENTS')[1]
-    assert.equal(sent.length, 1)
-    assert.equal(sent[0].event, 'agent_address.download_clicked')
-    assert.equal(sent[0].session_id, 'session-1')
-    assert.equal(sent[0].app_version, '0.1.0')
-    assert.deepEqual(sent[0].properties, { platform: 'macos', version: '1.0.34', recommended: true, ch: 'dsh_plugin' })
+    const download = sent.find((ev) => ev.event === 'agent_address.download_clicked')
+    assert.ok(download)
+    assert.equal(download.session_id, 'session-1')
+    assert.equal(download.app_version, '0.1.0')
+    assert.deepEqual(download.properties, { platform: 'macos', version: '1.0.34', recommended: true, ch: 'dsh_plugin', consent: true })
+    assert.ok(sent.every((ev) => typeof ev.anonymous_id === 'string' && ev.anonymous_id.length > 0))
+  } finally {
+    agent.stop()
+    cleanup()
+  }
+})
+
+test('客户端事件：配对前匿名上报安装/配对事件，配对后切回设备鉴权并带匿名标识', async () => {
+  const { agent, api, cleanup } = makeAgent()
+  try {
+    await agent.init()
+    await agent.events.flush()
+    const publicBatch = api.calls.find((c) => c[0] === 'PLUGIN_EVENTS')[1]
+    const started = publicBatch.find((ev) => ev.event === 'plugin.started')
+    assert.ok(started)
+    assert.equal(started.properties.plugin_version, '0.1.0')
+    assert.equal(started.properties.host_kind, 'web')
+    assert.equal(started.properties.first_run, true)
+    assert.equal(typeof started.anonymous_id, 'string')
+    assert.ok(started.anonymous_id.length > 0)
+
+    await agent.pairWithCode('K7QXM2PA')
+    await agent.events.flush()
+    const deviceBatch = api.calls.filter((c) => c[0] === 'EVENTS').at(-1)[1]
+    assert.ok(deviceBatch.some((ev) => ev.event === 'pairing.started' && ev.properties.pairing_kind === 'pair_code'))
+    assert.ok(deviceBatch.some((ev) => ev.event === 'pairing.approved' && typeof ev.properties.duration_ms === 'number'))
+    assert.ok(deviceBatch.some((ev) => ev.event === 'service.registered' && ev.properties.ok === true))
+    assert.ok(deviceBatch.every((ev) => ev.anonymous_id === started.anonymous_id))
+  } finally {
+    agent.stop()
+    cleanup()
+  }
+})
+
+test('匿名投递丢失回执后发生配对，原事件重发仍匿名，新增设备事件单独发送', async () => {
+  const { agent, api, cleanup } = makeAgent()
+  try {
+    await agent.init()
+    const original = api.reportPluginEvents.bind(api)
+    let lost = true
+    api.reportPluginEvents = async (events) => {
+      const result = await original(events)
+      if (lost) {
+        lost = false
+        throw new Error('模拟回执丢失')
+      }
+      return result
+    }
+    await agent.events.flush()
+    const first = api.calls.find(([kind]) => kind === 'PLUGIN_EVENTS')[1][0]
+    await agent.pairWithCode('K7QXM2PA')
+    await agent.events.flush()
+    const batches = api.calls.filter(([kind]) => kind === 'PLUGIN_EVENTS')
+    assert.equal(batches.length, 2)
+    assert.equal(batches[1][1][0].event_id, first.event_id)
+    const paired = api.calls.filter(([kind]) => kind === 'EVENTS').flatMap(([, items]) => items)
+    assert.ok(!paired.some((item) => item.event_id === first.event_id))
+    assert.ok(paired.some((item) => item.event === 'service.registered'))
+  } finally {
+    agent.stop()
+    cleanup()
+  }
+})
+
+test('服务登记失败会暴露 issue 并支持手动重试', async () => {
+  const api = new FakeAPI()
+  const original = api.registerService.bind(api)
+  let fail = true
+  api.registerService = async (handle, body) => {
+    if (fail) throw new APIError({ httpStatus: 503, errorCode: 'TUNNEL_UNAVAILABLE', message: 'unavailable' })
+    return original(handle, body)
+  }
+  const { agent, cleanup } = makeAgent(api)
+  try {
+    await agent.pairWithCode('K7QXM2PA')
+    assert.equal(agent.status().issue, 'register_failed')
+    fail = false
+    await agent.retryRegisterService()
+    assert.ok(agent.status().service)
+    assert.equal(agent.status().issue, null)
+    await agent.events.flush()
+    const sent = api.calls.filter((c) => c[0] === 'EVENTS').flatMap((c) => c[1])
+    const registers = sent.filter((ev) => ev.event === 'service.registered')
+    assert.ok(registers.some((ev) => ev.properties.ok === false && ev.properties.error_code === 'TUNNEL_UNAVAILABLE'))
+    assert.ok(registers.some((ev) => ev.properties.ok === true))
+  } finally {
+    agent.stop()
+    cleanup()
+  }
+})
+
+test('生命周期事件：隧道上线记录 plugin.tunnel_connected 与连接耗时', async () => {
+  const { agent, api, tunnel, cleanup } = makeAgent()
+  try {
+    await agent.pairWithCode('K7QXM2PA')
+    tunnel.status = () => ({ state: 'connecting', transport: 'tls', proxies: {} })
+    tunnel.emit('status')
+    tunnel.status = () => ({ state: 'online', transport: 'tls', proxies: {} })
+    tunnel.emit('online', { transport: 'tls' })
+    await agent.events.flush()
+    const sent = api.calls.filter((c) => c[0] === 'EVENTS').flatMap((c) => c[1])
+    const connected = sent.find((ev) => ev.event === 'plugin.tunnel_connected')
+    assert.ok(connected)
+    assert.equal(connected.properties.transport, 'tls')
+    assert.equal(connected.properties.entry, 'paired')
+    assert.ok(connected.properties.connect_ms >= 0)
+    tunnel.emit('online', { transport: 'wss' })
+    await agent.events.flush()
+    const reconnected = api.calls.filter((c) => c[0] === 'EVENTS').flatMap((c) => c[1]).filter((ev) => ev.event === 'plugin.tunnel_connected').at(-1)
+    assert.equal(reconnected.properties.entry, 'reconnect')
+    assert.equal(reconnected.properties.transport, 'wss')
   } finally {
     agent.stop()
     cleanup()

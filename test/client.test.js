@@ -222,7 +222,7 @@ test('中英文字典完整且与缺失 key 回退一致；浏览器语言自动
   }
   assert.equal(exports.makeT('zh')('entry.label'), '远程访问')
   assert.equal(exports.makeT('en')('entry.label'), 'Remote access')
-  assert.equal(exports.makeT('en')('pair.expires', { time: '10:00' }), 'The code is valid until 10:00. A new one is generated automatically after it expires.')
+  assert.equal(exports.makeT('en')('pair.expires', { time: '10:00' }), 'The QR code is valid until 10:00. A new one is generated automatically after it expires.')
   // 未提供的语言与缺失 key 回退到英文，再回退到 key 本身
   assert.equal(exports.makeT('ja')('entry.label'), 'Remote access')
   assert.equal(exports.makeT('en')('unknown.key'), 'unknown.key')
@@ -618,4 +618,18 @@ test('首次安装引导：未连接且首次加载时自动弹；标记后刷�
   const second = load('127.0.0.1', () => ({}), 'http:', storage).exports
   assert.equal(second.hasSeenOnboarding(), true)
   assert.equal(second.shouldAutoOpenOnboarding({ state: 'unpaired', compat: { level: 'ok' } }), false)
+})
+
+test('连接成功后首次使用引导只提示一次', () => {
+  const data = {}
+  const storage = {
+    getItem: (k) => (Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null),
+    setItem: (k, v) => { data[k] = String(v) },
+  }
+  const first = load('127.0.0.1', () => ({}), 'http:', storage).exports
+  assert.equal(first.hasSeenConnectedGuide(), false)
+  first.markConnectedGuideSeen()
+  assert.equal(first.hasSeenConnectedGuide(), true)
+  const second = load('127.0.0.1', () => ({}), 'http:', storage).exports
+  assert.equal(second.hasSeenConnectedGuide(), true)
 })
