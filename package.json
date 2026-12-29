@@ -1,6 +1,6 @@
 {
   "name": "dsh-uumit-remote",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "用手机、平板或其他电脑，远程连接你这台电脑上的 DeepSeek Harness（DSH）！",
   "keywords": [
     "deepseek-harness",
