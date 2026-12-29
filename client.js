@@ -901,22 +901,24 @@ window.__ModuleLoader__.load({
       '.urm .urm-radio,.urm .urm-dot,.urm .urm-pill,.urm .urm-btn.urm-lg,.urm-trigger,.urm-trigger .urm-badge,.urm-close{corner-shape:round}',
       '@media (max-width:520px){.urm .urm-device{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.urm .urm-tile{width:44px;height:44px;border-radius:12px}.urm .urm-card{padding:16px}}',
       // 侧栏入口与弹窗外壳（与参考插件和官方设置弹窗同一套几何与变量）
-      '.urm-trigger{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:none;border-radius:50%;padding:0;background:transparent;color:var(--dsw-alias-label-secondary,#656d76);cursor:pointer;transition:background-color 120ms ease,color 120ms ease,box-shadow 120ms ease}',
+      '.urm-trigger{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border:none;border-radius:999px;padding:0;background:transparent;color:var(--dsw-alias-label-secondary,#656d76);cursor:pointer;transition:background-color 120ms ease,color 120ms ease,box-shadow 120ms ease}',
       '.urm-trigger[data-wide=wide]{flex:1 1 auto;justify-content:flex-start;width:auto;min-width:0;border-radius:999px;gap:8px;padding:0 10px;color:var(--dsw-alias-label-primary,#1f2328)}',
+      '.urm-trigger .urm-trigger-icons{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none}',
+      '.urm-trigger .urm-trigger-icons svg{flex:none}',
       '.urm-trigger:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05));color:var(--dsw-alias-label-primary,#1f2328)}',
       '.urm-trigger:active{background:var(--dsw-alias-interactive-bg-active,rgba(0,0,0,.08))}',
       '.urm-trigger:focus-visible{outline:none;box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-2,#fff),0 0 0 4px var(--dsw-alias-brand-primary,#0969da)}',
       '.urm-trigger .urm-badge{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-success-primary,#1a7f37);box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-1,#f6f8fa)}',
       '.urm-trigger .urm-badge.warn{background:var(--dsw-alias-state-warn-primary,#d97706)}',
       '.urm-trigger .urm-badge.update,.urm-trigger .urm-badge.bad{top:-2px;right:-4px;width:auto;height:16px;padding:0 5px;display:inline-flex;align-items:center;border-radius:999px;background:var(--dsw-alias-state-error-primary,#dc2626);color:#fff;font-size:10px;font-weight:600;line-height:16px;white-space:nowrap;box-shadow:0 0 0 2px var(--dsw-alias-bg-layer-1,#f6f8fa);pointer-events:none}',
-      '.urm-trigger[data-wide=wide] .urm-badge{left:21px;right:auto;top:8px}',
+      '.urm-trigger[data-wide=wide] .urm-badge{left:39px;right:auto;top:8px}',
       '.urm-trigger[data-wide=wide] .urm-badge.update,.urm-trigger[data-wide=wide] .urm-badge.bad{left:auto;right:4px;top:3px;width:auto;height:16px;padding:0 5px;font-size:10px;line-height:16px;box-shadow:none}',
       '.urm-trigger .urm-label{font-size:14px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       // 展开态落到设置/头像那一行时的紧凑图标按钮（与 dsh-mobile-plugin 的底栏图标同尺寸）
       // 与 dsh-mobile-plugin 的 .dshm_footerGroup 同款外框，让同排两个入口视觉成组
       '.urm-footer-host{flex:none;display:inline-flex;align-items:center;gap:2px;padding:1px 2px;border:1px solid var(--dsw-alias-settings-card-stroke,rgba(0,0,0,.1));border-radius:var(--dsw-radius-md,10px)}',
-      '.urm-trigger[data-wide=footer]{width:28px;height:28px;border-radius:var(--dsw-radius-sm,8px)}',
-      '.urm-trigger[data-wide=footer] .urm-badge{top:2px;right:0;width:6px;height:6px;padding:0;min-width:0;box-shadow:none}',
+      '.urm-trigger[data-wide=footer]{width:48px;height:28px;border-radius:var(--dsw-radius-sm,8px)}',
+      '.urm-trigger[data-wide=footer] .urm-badge{top:1px;right:-2px;width:6px;height:6px;padding:0;min-width:0;box-shadow:none}',
       '.urm-trigger[data-wide=footer] .urm-badge.update{top:-5px;right:-4px;width:auto;height:13px;padding:0 4px;display:inline-flex;align-items:center;border-radius:999px;font-size:9px;font-weight:700;line-height:13px;letter-spacing:.01em;box-shadow:none}',
       '.urm-trigger[data-wide=footer] .urm-badge.bad{top:2px;right:0;width:6px;height:6px;padding:0;font-size:0;line-height:0}',
       '.urm-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center}',
@@ -3720,8 +3722,13 @@ window.__ModuleLoader__.load({
       return h === 'localhost' || h === '::1' || /^127\.\d+\.\d+\.\d+$/.test(h)
     }
 
-    // 手机图标（16 画布描边）：远程访问的入口提示「用手机打开这台 DSH」。
+    // 手机 + 电脑图标（16 画布描边）：远程访问入口表示手机、电脑都能打开这台 DSH。
     var ICON_PATH = 'M6 1.73h4A1.87 1.87 0 0 1 11.87 3.6v8.8a1.87 1.87 0 0 1-1.87 1.87H6a1.87 1.87 0 0 1-1.87-1.87V3.6A1.87 1.87 0 0 1 6 1.73ZM6.93 2.93h2.14M7.33 12.93h1.34'
+    var MONITOR_PATHS = [
+      'M2.2 3.1h11.6a.9.9 0 0 1 .9.9v6.1a.9.9 0 0 1-.9.9H2.2a.9.9 0 0 1-.9-.9V4a.9.9 0 0 1 .9-.9Z',
+      'M8 11v1.9',
+      'M5.4 12.9h5.2',
+    ]
     // 展开态落位借外壳设置那一行的 data-slot 出口（与 dsh-mobile-plugin 同一套做法）；
     // 外壳没给这一行留插件 slot，所以认不出出口时必须退回 sidebar.footer.action 自己那一行。
     var FOOTER_ANCHOR_SELECTOR = '[data-slot="settings.launcher"]'
@@ -3857,6 +3864,13 @@ window.__ModuleLoader__.load({
       function Icon(props) {
         return h('svg', { width: props.size, height: props.size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' },
           h('path', { d: ICON_PATH, stroke: 'currentColor', strokeWidth: 1.2, strokeLinecap: 'round', strokeLinejoin: 'round' }))
+      }
+
+      function MonitorIcon(props) {
+        return h('svg', { width: props.size, height: props.size, viewBox: '0 0 16 16', fill: 'none', 'aria-hidden': 'true' },
+          MONITOR_PATHS.map(function (d, i) {
+            return h('path', { key: i, d: d, stroke: 'currentColor', strokeWidth: 1.2, strokeLinecap: 'round', strokeLinejoin: 'round' })
+          }))
       }
 
       function CloseIcon() {
@@ -4089,6 +4103,7 @@ window.__ModuleLoader__.load({
         var title = look.title
         var badgeText = badgeLabel(tone, t)
         var compact = wide && anchored
+        var iconSize = compact ? 20 : (wide ? 16 : 17)
         var trigger = h('button', {
           type: 'button',
           className: 'urm-trigger',
@@ -4097,7 +4112,7 @@ window.__ModuleLoader__.load({
           'aria-label': title,
           'aria-expanded': open,
           onClick: openFromUser,
-        }, h(Icon, { size: compact ? 20 : (wide ? 16 : 18) }), wide && !compact ? h('span', { className: 'urm-label' }, t('entry.label')) : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }, compact ? (tone === 'update' ? t('entry.badge.new') : null) : (badgeText || null)) : null)
+        }, h('span', { className: 'urm-trigger-icons' }, h(Icon, { size: iconSize }), h(MonitorIcon, { size: iconSize })), wide && !compact ? h('span', { className: 'urm-label' }, t('entry.label')) : null, tone ? h('span', { className: 'urm-badge' + (tone === 'ok' ? '' : ' ' + tone), 'aria-hidden': 'true' }, compact ? (tone === 'update' ? t('entry.badge.new') : null) : (badgeText || null)) : null)
         return h(React.Fragment, null,
           compact ? (footerHost ? ReactDOM.createPortal(trigger, footerHost) : null) : trigger,
           open ? ReactDOM.createPortal(h(Panel, {

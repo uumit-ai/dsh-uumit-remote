@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "UUMit 远程访问",
-    "description": "用手机、平板或其他电脑，远程连接你这台电脑上的 DeepSeek Harness（DSH）！",
+    "description": "用手机、平板和其他电脑上远程控制电脑上的 DeepSeek Harness（DSH）。微信扫码连接后，在手机浏览器里继续对话。支持跨设备远程访问，也可邀请同事远程协作，随时撤销授权。",
     "detail": "README.md"
   }
 }

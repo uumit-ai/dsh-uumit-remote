@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "UUMit Remote Access",
-    "description": "Connect to the DeepSeek Harness (DSH) on this computer remotely from your phone, tablet or another computer!",
+    "description": "Remotely control the DeepSeek Harness (DSH) on your computer from your phone, tablet or another computer. Connect by scanning a WeChat QR code, then keep the conversation going in your mobile browser. Supports cross-device remote access, and you can invite colleagues to collaborate remotely and revoke access at any time.",
     "detail": "README.en.md"
   }
 }
