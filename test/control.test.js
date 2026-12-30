@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PlatformClient, APIError, normalizeAPIBase, isCredentialRejected } from '../src/control/api.js'
 import { Store } from '../src/control/store.js'
-import { fingerprint, deviceName, FINGERPRINT_PREFIX } from '../src/control/device.js'
+import { fingerprint, deviceName, localRenameIdeas, FINGERPRINT_PREFIX } from '../src/control/device.js'
 import { serviceEntry, validServiceName } from '../src/control/entry.js'
 
 function fakePlatform(handler) {
@@ -104,6 +104,58 @@ test('接口：主人自己的注册邀请使用设备鉴权 GET /desktop/invite
     assert.equal(p.calls[0].method, 'GET')
     assert.equal(p.calls[0].url, '/api/v1/agent-address/connector/desktop/invite')
     assert.equal(p.calls[0].headers.authorization, 'Device dvc_x')
+    api.close()
+  } finally {
+    p.close()
+  }
+})
+
+test('模型导入预检使用当前设备，只读且不签发凭据', async () => {
+  const p = await fakePlatform(() => ok({ allowed: false, required_level: 3 }))
+  const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+  try {
+    assert.deepEqual(await api.desktopModelAccess(), { allowed: false, required_level: 3 })
+    assert.equal(p.calls.length, 1)
+    assert.equal(p.calls[0].method, 'GET')
+    assert.equal(p.calls[0].url, '/api/v1/agent-address/connector/desktop/model-access')
+    assert.equal(p.calls[0].headers.authorization, 'Device dvc_x')
+  } finally {
+    api.close()
+    p.close()
+  }
+})
+
+test('接口：DSH 模型 Key 通过设备凭证幂等领取 POST /desktop/model-key', async () => {
+  const p = await fakePlatform(() => ok({ token: 'pat_once', token_prefix: 'pat_once', key_id: 'key-1' }))
+  try {
+    const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+    const result = await api.desktopModelKey()
+    assert.equal(result.token, 'pat_once')
+    assert.equal(p.calls[0].method, 'POST')
+    assert.equal(p.calls[0].url, '/api/v1/agent-address/connector/desktop/model-key')
+    assert.match(p.calls[0].headers['idempotency-key'], /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/)
+    assert.equal(p.calls[0].headers.authorization, 'Device dvc_x')
+    api.close()
+  } finally {
+    p.close()
+  }
+})
+
+test('接口：DSH 设备凭证读取最小资料、每日签到和精简余额', async () => {
+  const p = await fakePlatform(() => ok({ nickname: '测试用户', reward_ut: '10', available_ut: '100' }))
+  try {
+    const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+    await api.desktopMe()
+    await api.desktopDailyCheckin()
+    await api.desktopWalletSummary()
+    assert.deepEqual(
+      p.calls.map((call) => [call.method, call.url, call.headers.authorization]),
+      [
+        ['GET', '/api/v1/agent-address/connector/desktop/me', 'Device dvc_x'],
+        ['POST', '/api/v1/agent-address/connector/desktop/daily-box/checkin', 'Device dvc_x'],
+        ['GET', '/api/v1/agent-address/connector/desktop/wallet-summary', 'Device dvc_x'],
+      ],
+    )
     api.close()
   } finally {
     p.close()
@@ -237,6 +289,19 @@ test('设备指纹前缀与电脑名', () => {
   assert.equal(deviceName('x'.repeat(80)).length, 64)
   assert.equal(deviceName('', { UUMIT_DEVICE_NAME: '工作电脑' }), '工作电脑')
   assert.match(deviceName('', {}), / · DSH$/)
+})
+
+test('本机域名推荐按用户名和系统生成，跳过系统账号、邮箱、过长或不适用的名字', () => {
+  assert.deepEqual(localRenameIdeas('Jensen.Wang', 'darwin').slice(0, 3), ['jensen', 'jensen-mac', 'jensen-ai'])
+  assert.deepEqual(localRenameIdeas('Wang', 'win32').slice(0, 3), ['wang', 'wang-pc', 'wang-ai'])
+  for (const name of ['', 'root', 'ADMIN', '小王', 'alice.wang@example.org', '12345', 'longusername']) {
+    assert.deepEqual(localRenameIdeas(name, 'darwin'), ['my-mac', 'my-desk', 'work-mac', 'my-ai'])
+  }
+  for (const name of ['work', 'jensenwang', 'wang', 'guest', 'jensen', 'dev_team']) {
+    const ideas = localRenameIdeas(name, 'linux')
+    assert.equal(new Set(ideas).size, 4)
+    assert.ok(ideas.every(value => /^[a-z][a-z0-9-]{1,8}[a-z0-9]$/.test(value)))
+  }
 })
 
 test('应用入口：独立网址与旧路径', () => {

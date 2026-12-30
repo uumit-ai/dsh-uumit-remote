@@ -75,7 +75,7 @@ DSH 会允许加载插件，插件启动时：
 | 运行 runtime | 启动 `dsh web` 的 CLI/runtime | App 内置 runtime |
 | 页面入口 | 回环 `http(s)` 地址 | Electron 窗口 `dsh-app://app`（由主进程代转到本机 Host） |
 | 认证 | DSH token / 启动凭据 | 桌面认证 + 启动凭据 |
-| 目录选择器 | 网页内浏览 | 原生选择器会被补丁禁用，改用网页内浏览 |
+| 目录选择器 | 网页内浏览 | 原生选择器会被补丁禁用，改用网页内浏览（DSH 0.4 起宿主已原生注册，插件不再接管） |
 | 安装/更新入口 | `dsh plugin --profile web add ...` 或 Web 设置页 | App 左侧栏顶部「插件」页（或版本一致的桌面自带 CLI，先退出 App） |
 | 本地状态 | 共享 `$DSH_HOME/uumit-remote/` | 共享 `$DSH_HOME/uumit-remote/` |
 

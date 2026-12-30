@@ -1,6 +1,7 @@
 // Agent 工具 uumit_remote_access：查看状态、发起连接、给出本机管理页地址。
 // 不提供修改「谁能用」的动作：可见范围只由主人在管理页或 Web3.0 选择。
 import { randomUUID } from 'node:crypto'
+import { retryIndexes } from './control/events.js'
 import { LOCAL_ONLY_PREFIX } from './proxy/gate.js'
 import { normalizeLocale, translate } from './i18n.js'
 
@@ -105,11 +106,19 @@ function toolReceipt(agent, action) {
         consent: true, sequence: requested ? 1 : 2, duration_ms: Math.max(0, Date.now() - startedAt),
       },
     }
-    // 投递失败不改变工具返回值，也不在撤回后重试。
-    try {
-      const report = agent.creds ? agent.api.reportEvents([item]) : agent.api.reportPluginEvents([item])
-      Promise.resolve(report).catch(() => {})
-    } catch {}
+    // 只重试本次事件，避免异步切换设备后改投另一账号。
+    const owner = agent.creds?.deviceId
+    async function deliver(remaining) {
+      if (source !== agent.events || source.stopped || (owner && owner !== agent.creds?.deviceId)) return
+      try {
+        const reply = await (owner ? agent.api.reportEvents([item]) : agent.api.reportPluginEvents([item]))
+        if (!retryIndexes(reply, 1).length) return
+      } catch (err) {
+        if (err?.httpStatus >= 400 && err.httpStatus < 500 && err.httpStatus !== 429) return
+      }
+      if (remaining) setTimeout(() => void deliver(remaining - 1), 30000).unref?.()
+    }
+    void deliver(2)
   }
   send('requested')
   return send

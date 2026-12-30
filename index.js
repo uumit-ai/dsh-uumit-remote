@@ -25,6 +25,16 @@ const DIRECTORY_PICKER_SURFACE_PACKAGE = '@deepseek-ai/dsh-client-ui-directory-p
 const DIRECTORY_PICKER_ADVERT_KEY = '__DSH_DIRECTORY_PICKER_BACKEND__'
 const DIRECTORY_PICKER_RESTORE_KEY = '__UUMIT_DIRECTORY_PICKER_RESTORE__'
 
+/** DSH 0.2/0.3 需要由插件切到网页浏览后端；0.4 起由宿主原生注册，继续接管会重复占用服务。 */
+export function dshNeedsDirectoryPickerTakeover(host) {
+  const version = String(host?.dshVersion || '')
+  const match = /^v?(\d+)\.(\d+)/.exec(version)
+  if (!match) return true
+  const major = Number(match[1])
+  const minor = Number(match[2])
+  return major === 0 && minor < 4
+}
+
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 function currentDirectoryPicker(ctx) {
@@ -509,9 +519,8 @@ function mountFull(ctx, config, compat, log) {
 
 export function apply(ctx, config = {}) {
   const log = loggerOf(ctx)
-  installDirectoryPickerTakeover(ctx, log)
-
   const host = detectHost(ctx)
+  if (dshNeedsDirectoryPickerTakeover(host)) installDirectoryPickerTakeover(ctx, log)
   const capabilities = probeCapabilities(ctx)
   const compat = evaluateCompatibility({ pkg: PACKAGE, host, capabilities })
   if (compat.level !== 'ok') return mountDegraded(ctx, config, compat, log)

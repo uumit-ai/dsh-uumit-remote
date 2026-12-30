@@ -12,9 +12,10 @@ import {
   normalizeDownloadUrls,
   normalizeDownloadVersion,
 } from './control/download.js'
-import { ClientEvents } from './control/events.js'
+import { ClientEvents, retryIndexes } from './control/events.js'
 import { TunnelManager } from './tunnel.js'
 import { normalizePluginUpdate } from './compat/update.js'
+import { qrSvgDataUrl } from './share/qr.js'
 
 export const DEFAULT_API_BASE = 'https://api.uumit.com'
 
@@ -159,6 +160,7 @@ export class RemoteAgent extends EventEmitter {
     // 使用分析固定开启，不提供开关
     this._enableUsage()
     this.config = this.creds ? store.loadConfig() : null
+    this.benefitVerifiedAt = null
     this.update = normalizePluginUpdate(this.config?.dsh_plugin_update || this.config?.plugin_update)
     this.pairing = null
     this.pairGen = 0
@@ -216,22 +218,28 @@ export class RemoteAgent extends EventEmitter {
   _enableUsage() {
     if (this.events) return
     // 记录首次匿名投递过的队列项。响应丢失后即使配对成功，重试也不能改用设备身份。
-    const anonymous = new WeakSet()
+    const owners = new WeakMap()
     const source = new ClientEvents({
       version: this.version, log: this.log, now: this.now, anonymousId: randomUUID(),
       post: async (batch) => {
         if (this.events !== source || source.stopped) return { accepted: 0 }
         const device = this.creds?.deviceId
         const pending = [], paired = []
-        for (const item of batch) {
-          if (!device) anonymous.add(item)
-          const target = anonymous.has(item) ? pending : paired
-          target.push({ ...item, properties: { ...item.properties, consent: true } })
+        batch.forEach((item, index) => {
+          if (!owners.has(item)) owners.set(item, device)
+          if (!owners.get(item)) pending.push(index)
+          else if (owners.get(item) === device) paired.push(index)
+        })
+        const reply = { accepted: 0, retry: [] }
+        for (const group of [pending, paired]) {
+          if (!group.length || this.events !== source || source.stopped) continue
+          if (group === paired && device !== this.creds?.deviceId) continue
+          const rows = group.map(i => ({ ...batch[i], properties: { ...batch[i].properties, consent: true } }))
+          const result = group === pending ? await this.api.reportPluginEvents(rows) : await this.api.reportEvents(rows)
+          reply.accepted += result?.accepted || 0
+          for (const i of retryIndexes(result, rows.length)) reply.retry.push(group[i])
         }
-        const result = pending.length ? await this.api.reportPluginEvents(pending) : { accepted: 0 }
-        if (!paired.length || this.events !== source || source.stopped || device !== this.creds?.deviceId) return result
-        const response = await this.api.reportEvents(paired)
-        return { accepted: (result?.accepted || 0) + (response?.accepted || 0) }
+        return reply
       },
     })
     this.events = source
@@ -672,6 +680,7 @@ export class RemoteAgent extends EventEmitter {
     this.store.saveConfig(config)
     this.creds = this.store.loadCredentials()
     this.config = this.store.loadConfig()
+    this.benefitVerifiedAt = this.now()
     this.lastError = null
     this.log.info?.(`paired as device ${result.device_id} (handle ${result.handle})`)
     this.emit('change')
@@ -700,6 +709,7 @@ export class RemoteAgent extends EventEmitter {
     this.store.clearPairing()
     this.creds = null
     this.config = null
+    this.benefitVerifiedAt = null
     this.issue = null
     this.pairingStartedAt = null
     this.tunnelConnectStartedAt = null
@@ -762,6 +772,7 @@ export class RemoteAgent extends EventEmitter {
     this.store.saveSettings({ address: cfg.address, handle: cfg.handle, edition: cfg.edition })
     const prevInterval = this.config?.serving_report_interval_sec
     this.config = this.store.loadConfig()
+    this.benefitVerifiedAt = this.now()
     const nextUpdate = normalizePluginUpdate(this.config?.dsh_plugin_update || this.config?.plugin_update)
     if (nextUpdate) this.update = nextUpdate
     if (prevInterval !== this.config.serving_report_interval_sec && this.timers.length) this._scheduleReport()
@@ -792,6 +803,7 @@ export class RemoteAgent extends EventEmitter {
       const cfg = await this.api.getConfig()
       this.store.saveConfig(cfg)
       this.config = this.store.loadConfig()
+      this.benefitVerifiedAt = this.now()
     } catch (err) {
       const errorCode =
         err instanceof APIError
@@ -952,7 +964,12 @@ export class RemoteAgent extends EventEmitter {
       }
       this.emit('change')
     }
-    if (ack && ack.config_version && ack.config_version !== this.config.config_version) await this.refreshConfig()
+    if (ack?.config_version && ack.config_version !== this.config.config_version) {
+      this.benefitVerifiedAt = null
+      await this.refreshConfig()
+    } else if (ack?.config_version) {
+      this.benefitVerifiedAt = this.now()
+    }
   }
 
   /** 网页入口：环境变量 > 确认链接的来源 > 按平台入口推导（与 UUMit 连接器相同）。 */
@@ -967,12 +984,25 @@ export class RemoteAgent extends EventEmitter {
     return productionWebBase(settings.edition || this.config?.edition)
   }
 
+  // 旧快照仅维持隧道。签到与模型必须有近期服务端确认，且未超过体验截止时间。
+  benefitFeatures() {
+    const flags = this.config?.client_features
+    if (!flags?.dsh_model_market) return flags || null
+    const now = this.now()
+    const valid = !!this.creds && this.benefitVerifiedAt !== null &&
+      now >= this.benefitVerifiedAt && now - this.benefitVerifiedAt < 90000 &&
+      Date.parse(this.config.dsh_valid_until) > now
+    return { ...flags, dsh_model_market: valid }
+  }
+
   // --- 管理页视图 ---
 
   status() {
     const settings = this.store.loadSettings()
     const s = this.service()
     const rule = this.rule()
+    const entryUrl = rule?.entry?.entryURL || null
+    const entryQrDataUrl = entryUrl ? qrSvgDataUrl(entryUrl) : null
     let state = 'unpaired'
     if (this.creds) state = 'paired'
     else if (this.pairing) state = 'pairing'
@@ -1007,11 +1037,13 @@ export class RemoteAgent extends EventEmitter {
             tier: s.tier,
             status: s.status,
             host_alias_enabled: !!s.host_alias_enabled,
-            entry_url: rule?.entry?.entryURL || null,
+            entry_url: entryUrl,
+            entry_qr_data_url: entryQrDataUrl,
             full_access: !!rule?.entry?.aliasHost,
           }
         : null,
       paused: !!this.config?.paused,
+      client_features: this.benefitFeatures(),
       tunnel: this.creds ? this.tunnel.status() : null,
       issue: this.issue,
       last_error: this.lastError,

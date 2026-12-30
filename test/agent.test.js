@@ -277,6 +277,8 @@ test('编排：浏览器确认 → 批准后保存凭证、登记应用、按档
     assert.equal(last.d.fallbackPort, 443)
     const st = agent.status()
     assert.equal(st.service.entry_url, 'https://dsh--my-mac.uumit.cn/')
+    assert.match(st.service.entry_qr_data_url, /^data:image\/svg\+xml;charset=utf-8,/)
+    assert.match(decodeURIComponent(st.service.entry_qr_data_url.split(',')[1]), /<svg[^>]+shape-rendering="crispEdges"/)
     // 确认页在官网域名上时，网页入口按正式网页 m.uumit.com 保存
     assert.equal(st.web_base, 'https://m.uumit.com')
     assert.ok(!JSON.stringify(st).includes('dvc_secret') && !JSON.stringify(st).includes('tunnel-secret'))
@@ -581,6 +583,15 @@ test('上报与状态：携带插件版本、DSH 版本、宿主类型与兼容�
     assert.equal(st.host_kind, 'desktop')
     assert.equal(st.dsh_version, '0.3.0-rc.2')
     assert.deepEqual(st.compat, compat)
+    api.config.client_features = { dsh_model_market: true }
+    api.config.dsh_valid_until = new Date(agent.now() + 3600000).toISOString()
+    await agent.refreshConfig()
+    assert.deepEqual(agent.status().client_features, { dsh_model_market: true })
+    agent.benefitVerifiedAt -= 91000
+    assert.equal(agent.status().client_features.dsh_model_market, false)
+    api.config.dsh_valid_until = new Date(agent.now() - 100).toISOString()
+    await agent.refreshConfig()
+    assert.equal(agent.status().client_features.dsh_model_market, false)
   } finally {
     cleanup()
   }

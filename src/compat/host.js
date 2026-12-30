@@ -1,6 +1,6 @@
 // 宿主识别：DSH Web/CLI 与桌面 App 使用同一套插件接口，但 runtime 版本和运行环境可能不同。
 // 这里只读取本插件自己的包清单和宿主公开路径，不 import 任何宿主包。
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -46,6 +46,20 @@ function versionFromRequire(baseFile) {
 function versionFromArgv(argv) {
   const entry = argv && argv[1]
   if (!entry) return null
+  // npm 全局命令通常是 bin/dsh 软链接，直接向上找会漏掉 lib/node_modules 下的宿主。
+  try {
+    const file = realpathSync(entry)
+    if (file !== entry) {
+      const version = versionFromEntry(file)
+      if (version) return version
+    }
+  } catch {
+    // 宿主可能使用虚拟入口，保留原路径的解析方式。
+  }
+  return versionFromEntry(entry)
+}
+
+function versionFromEntry(entry) {
   let dir = dirname(String(entry))
   for (let i = 0; i < 8; i++) {
     const pkg = readJSON(join(dir, 'package.json'))

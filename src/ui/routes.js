@@ -6,11 +6,13 @@ import { fileURLToPath } from 'node:url'
 import { LOCAL_ONLY_PREFIX, REMOTE_MARKER_HEADER } from '../proxy/gate.js'
 import { describeError } from '../agent.js'
 import { reportJourney, withJourney } from '../control/journey.js'
+import { localRenameIdeas } from '../control/device.js'
 import { DOWNLOAD_FALLBACK_URL, DOWNLOAD_PLATFORMS, streamDownload } from '../control/download.js'
 import { localeFromAcceptLanguage, makeT } from '../i18n.js'
-import { qrMatrix } from '../share/qr.js'
+import { qrMatrix, qrSvgDataUrl } from '../share/qr.js'
 import { normalizePosterBackgrounds, posterBackgroundIdValid } from '../share/poster.js'
 import { simplifyInviteUrl } from '../share/invite.js'
+import { createModelCatalogCache, modelGatewayBaseURL } from '../models.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const MAX_BODY_BYTES = 16 * 1024
@@ -27,8 +29,11 @@ const STATIC = {
   // 与 DSH 浏览器端同一份代码（dsh.client 的 ./client 导出）
   '/client.js': [join(PKG_ROOT, 'client.js'), 'text/javascript; charset=utf-8'],
   // 已连接首屏插画：本地打包，独立兜底页 CSP 只允许 self/data
+  '/app-download.svg': [join(PKG_ROOT, 'assets', 'app-download.svg'), 'image/svg+xml'],
   '/hero-device.png': [join(PKG_ROOT, 'assets', 'hero-device.png'), 'image/png'],
   '/promo-arrow.png': [join(PKG_ROOT, 'assets', 'promo-arrow.png'), 'image/png'],
+  '/invite-mascot.webp': [join(PKG_ROOT, 'assets', 'invite-mascot.webp'), 'image/webp'],
+  '/checkin-mascot.webp': [join(PKG_ROOT, 'assets', 'checkin-mascot.webp'), 'image/webp'],
 }
 // client.js 运行时插入一个 <style> 元素，所以样式允许内联；脚本仍只允许同源文件
 const PAGE_CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
@@ -174,6 +179,7 @@ function unauthorizedPage(locale) {
  */
 export function createManagementHandler({ agent, connection, log = {}, locale: localeSource, downloadFile = streamDownload }) {
   const files = Object.fromEntries(Object.entries(STATIC).map(([p, [file, type]]) => [p, { body: readFileSync(file), type }]))
+  const modelCatalog = createModelCatalogCache()
   // 下载流状态：前端点击下载时带一次性 token，轮询本机状态用于展示「下载完成/未完成」
   const downloadStatus = new Map()
   function recordDownloadStatus(token, status) {
@@ -210,8 +216,93 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
     return entry
   }
 
+  function requireBenefit() {
+    const status = agent.status()
+    if (status.state !== 'paired' || status.client_features?.dsh_model_market !== true) {
+      throw Object.assign(new Error('当前未开放签到与模型广场'), { status: 403, code: 'FEATURE_REQUIRED' })
+    }
+    return status
+  }
+
+  async function withCurrentDevice(body, call) {
+    const deviceId = requireBenefit().device?.device_id
+    if (!deviceId || body?.device_id !== deviceId) {
+      throw Object.assign(new Error('绑定设备已变化，请刷新'), { status: 409, code: 'DEVICE_CHANGED' })
+    }
+    const result = await call()
+    if (requireBenefit().device?.device_id !== deviceId) {
+      throw Object.assign(new Error('绑定设备已变化，请刷新'), { status: 409, code: 'DEVICE_CHANGED' })
+    }
+    return result
+  }
+
+  // 建议只随本机管理页的状态返回，不写入设备配置、平台上报或工具输出。
+  const renameIdeas = localRenameIdeas()
   const actions = {
-    'GET /api/status': async () => agent.status(),
+    'GET /api/status': async () => {
+      const status = agent.status()
+      return status.state === 'paired' && status.service?.full_access
+        ? { ...status, rename_ideas: renameIdeas }
+        : status
+    },
+    // 从 Web 改名返回时只读取当前设备配置，不接管其他宿主的隧道。
+    'POST /api/refresh-address': async (body) => {
+      const current = agent.status()
+      if (!current.device?.device_id || current.device.device_id !== body?.device_id || !current.service) {
+        throw Object.assign(new Error('绑定设备已变化，请刷新'), { status: 409, code: 'DEVICE_CHANGED' })
+      }
+      await agent.refreshConfig()
+      return { refreshed: true }
+    },
+    'GET /api/features': async () => {
+      const status = agent.status()
+      return {
+        dsh_model_market: status?.client_features?.dsh_model_market === true,
+      }
+    },
+    'GET /api/models': async (_body, url) => {
+      const status = requireBenefit()
+      const refresh = url && typeof url.searchParams?.get === 'function' && url.searchParams.get('refresh') === '1'
+      const apiBase = status?.api_base || 'https://api.uumit.com'
+      return {
+        models: await modelCatalog.get(apiBase, { refresh }),
+        usage: status.usage,
+        device_id: status.device?.device_id,
+        web_base: status?.web_base || null,
+        model_gateway_url: modelGatewayBaseURL(apiBase),
+      }
+    },
+    'POST /api/models/access': async (body) => {
+      return withCurrentDevice(body, () => agent.api.desktopModelAccess())
+    },
+    'POST /api/models/key': async (body) => {
+      if (typeof agent.api?.desktopModelKey !== 'function') {
+        throw Object.assign(new Error('当前插件版本不支持领取模型 Key'), {
+          status: 503,
+          code: 'PLUGIN_UNAVAILABLE',
+        })
+      }
+      return withCurrentDevice(body, () => agent.api.desktopModelKey())
+    },
+    'GET /api/account/profile': async () => {
+      if (typeof agent.api?.desktopMe !== 'function') {
+        throw Object.assign(new Error('当前插件版本不支持读取账号资料'), { status: 503, code: 'PLUGIN_UNAVAILABLE' })
+      }
+      return agent.api.desktopMe()
+    },
+    'POST /api/account/checkin': async (body) => {
+      if (typeof agent.api?.desktopDailyCheckin !== 'function') {
+        throw Object.assign(new Error('当前插件版本不支持每日签到'), { status: 503, code: 'PLUGIN_UNAVAILABLE' })
+      }
+      return withCurrentDevice(body, () => agent.api.desktopDailyCheckin())
+    },
+    'GET /api/account/wallet': async () => {
+      requireBenefit()
+      if (typeof agent.api?.desktopWalletSummary !== 'function') {
+        throw Object.assign(new Error('当前插件版本不支持查询余额'), { status: 503, code: 'PLUGIN_UNAVAILABLE' })
+      }
+      return agent.api.desktopWalletSummary()
+    },
     'GET /api/client-download': async () => agent.clientDownload(),
     'POST /api/client-events': async (body) => {
       if (body.journey === true) return reportJourney(agent, body)
@@ -244,7 +335,7 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
     'GET /api/share-invite': async () => {
       const data = await agent.api.desktopUserInvite()
       if (!data || typeof data !== 'object' || !data.invite_url) return data
-      // 海报、文案与复制按钮统一使用只带邀请码的短链接
+      // 海报、文案与复制按钮统一保留 DSH 邀请归因
       const simpleUrl = simplifyInviteUrl(data.invite_url, data.code)
       const invite = simpleUrl && simpleUrl !== data.invite_url ? { ...data, invite_url: simpleUrl } : data
       try {
@@ -283,7 +374,15 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
       const uses = Number(body.max_uses)
       if (!Number.isInteger(days) || days < 1 || !Number.isInteger(uses) || uses < 1) throw Object.assign(new Error('邀请参数不对'), { status: 422, code: 'VALIDATION_FAILED' })
       const note = body.note ? String(body.note).slice(0, 200) : null
-      return agent.api.desktopInvite(requireService(agent), { expiresInDays: days, maxUses: uses, note })
+      const invite = await agent.api.desktopInvite(requireService(agent), { expiresInDays: days, maxUses: uses, note })
+      // 邀请明文仅在创建时返回，编码失败也要保留原链接，避免重复创建。
+      if (!invite?.invite_url) return invite
+      try {
+        return { ...invite, qr_data_url: qrSvgDataUrl(invite.invite_url) }
+      } catch {
+        log.warn?.('邀请二维码生成失败，保留邀请链接')
+        return invite
+      }
     },
     'POST /api/invites/revoke': async (body) => {
       if (!UUID_RE.test(String(body.invite_id || ''))) throw Object.assign(new Error('invite_id'), { status: 422, code: 'VALIDATION_FAILED' })
@@ -413,7 +512,7 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
       const session = agent.events?.sessionId
       const headers = session && req.headers['x-uumit-journey']?.startsWith('dsh.' + session + '.')
         ? req.headers : {}
-      return ok(res, await withJourney(headers, () => action(body)))
+      return ok(res, await withJourney(headers, () => action(body, url)))
     } catch (err) {
       if (err && err.code && !err.errorCode) return fail(res, err.status || 409, { error_code: err.code, message: err.message, data: null })
       log.warn?.(`management ${req.method} ${sub} failed: ${err && err.message}`)

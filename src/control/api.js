@@ -2,7 +2,7 @@
 // 直接使用 node:http / node:https：DSH 会替换全局 fetch 的调度器（dsh-http-proxy），这里不依赖它。
 import http from 'node:http'
 import https from 'node:https'
-import { randomBytes } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { journeyHeaders } from './journey.js'
 
 const CONNECTOR_PREFIX = '/api/v1/agent-address/connector'
@@ -234,6 +234,31 @@ export class PlatformClient {
   /** 主人自己的 UUMit 注册邀请（C29）：固定邀请码 + 带分享归因的注册链接。 */
   desktopUserInvite() {
     return this._do({ method: 'GET', path: '/desktop/invite', auth: true, retryNetwork: true })
+  }
+
+  /** 每次导入前向平台核对当前设备与实名要求，不触发 Key 签发。 */
+  desktopModelAccess() {
+    return this._do({ method: 'GET', path: '/desktop/model-access', auth: true, retryNetwork: true })
+  }
+
+  /** DSH 专用通用模型 Key：按设备幂等领取；明文只由本机代理交给 DSH 凭据库。 */
+  desktopModelKey() {
+    return this._do({ method: 'POST', path: '/desktop/model-key', body: {}, auth: true, idempotencyKey: randomUUID(), noRetry: true })
+  }
+
+  /** 当前设备所属用户的最小个人资料。 */
+  desktopMe() {
+    return this._do({ method: 'GET', path: '/desktop/me', auth: true, retryNetwork: true })
+  }
+
+  /** 当前设备所属用户每日签到；后端同日幂等，网络重试安全。 */
+  desktopDailyCheckin() {
+    return this._do({ method: 'POST', path: '/desktop/daily-box/checkin', body: {}, auth: true, noRetry: true })
+  }
+
+  /** 当前设备所属用户的精简钱包余额。 */
+  desktopWalletSummary() {
+    return this._do({ method: 'GET', path: '/desktop/wallet-summary', auth: true, retryNetwork: true })
   }
 
   /** 公开的邀请海报背景库；失败由本地管理页回退内置海报，因此不重试、快速失败。 */

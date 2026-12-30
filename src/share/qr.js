@@ -2301,3 +2301,36 @@ export function qrMatrix(text, errorCorrectionLevel = 'M') {
   return { size, rows }
 }
 
+/**
+ * 把文本编码成可直接放进 img.src 的 SVG 数据地址。
+ * 浏览器端无需额外依赖，管理页的二维码在离线和高对比度环境下也能稳定显示。
+ */
+export function qrSvgDataUrl(text, options = {}) {
+  const {
+    errorCorrectionLevel = 'M',
+    quietZone = 4,
+    dark = '#0f172a',
+    light = '#ffffff',
+  } = options
+  const matrix = qrMatrix(text, errorCorrectionLevel)
+  const viewSize = matrix.size + quietZone * 2
+  const runs = []
+
+  for (let row = 0; row < matrix.size; row += 1) {
+    const bits = matrix.rows[row]
+    let start = -1
+    for (let col = 0; col <= matrix.size; col += 1) {
+      const darkModule = col < matrix.size && bits[col] === '1'
+      if (darkModule && start < 0) start = col
+      if (!darkModule && start >= 0) {
+        const length = col - start
+        runs.push(`M${start + quietZone} ${row + quietZone}h${length}v1h-${length}z`)
+        start = -1
+      }
+    }
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewSize} ${viewSize}" shape-rendering="crispEdges"><rect width="${viewSize}" height="${viewSize}" fill="${light}"/><path d="${runs.join('')}" fill="${dark}"/></svg>`
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
+}
+

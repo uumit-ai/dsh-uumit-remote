@@ -38,16 +38,30 @@ export function machineId(platform = process.platform) {
   return firstLine('/etc/machine-id') || firstLine('/var/lib/dbus/machine-id')
 }
 
+function localUsername() {
+  try {
+    return os.userInfo().username
+  } catch {
+    return ''
+  }
+}
+
 /** 原始机器 ID 不上报、不写日志；取不到时用状态目录里的随机 install-id。 */
 export function localFingerprint(store) {
   const id = machineId() || store.installId()
-  let user = ''
-  try {
-    user = os.userInfo().username
-  } catch {
-    user = ''
-  }
-  return fingerprint(id, user)
+  return fingerprint(id, localUsername())
+}
+
+/** 仅供本机面板使用。只取简短的用户名首段，跳过邮箱、系统账号和过长的名称。 */
+export function localRenameIdeas(username = localUsername(), platform = process.platform) {
+  const machine = platform === 'darwin' ? 'mac' : 'pc'
+  const first = username.trim().toLowerCase().split(/[._\s-]/, 1)[0]
+  const usable = !username.includes('@') && /^[a-z][a-z0-9]{2,9}$/.test(first) &&
+    !['admin', 'root', 'user', 'guest', 'system', 'default', 'owner', 'ubuntu'].includes(first)
+  const names = usable ? [first, `${first}-${machine}`, `${first}-ai`] : []
+  // 多留一个候选，面板过滤当前地址后仍能展示三个不同的短名。
+  names.push(`my-${machine}`, 'my-desk', `work-${machine}`, 'my-ai')
+  return [...new Set(names)].filter(name => name.length <= 10).slice(0, 4)
 }
 
 function hostName(platform = process.platform) {

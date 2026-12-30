@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { detectHostKind, detectDshVersion, desktopRuntimeVersion } from '../src/compat/host.js'
@@ -22,6 +22,23 @@ test('DSH 版本：优先 desktop runtime.json，否则从候选路径解析，�
     assert.equal(detectDshVersion({ env: { DSH_PRIMARY_RUNTIME: dir } }), '0.3.0-rc.2')
     const unknown = detectDshVersion({ env: {}, argv: ['node', join(dir, 'missing-bin.js')], baseFile: join(dir, 'noop.js') })
     assert.equal(unknown, 'unknown')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('DSH 版本：全局安装的命令软链接指向真实宿主包', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dsh-global-'))
+  try {
+    const pkg = join(dir, 'lib', 'node_modules', '@deepseek-ai', 'dsh')
+    const cli = join(dir, 'bin', 'dsh')
+    mkdirSync(join(pkg, 'lib'), { recursive: true })
+    mkdirSync(join(dir, 'bin'))
+    writeFileSync(join(pkg, 'package.json'), JSON.stringify({ name: '@deepseek-ai/dsh', version: '0.4.0-rc.1' }))
+    writeFileSync(join(pkg, 'lib', 'bin.js'), '')
+    symlinkSync(join(pkg, 'lib', 'bin.js'), cli)
+    const version = detectDshVersion({ env: {}, argv: ['node', cli], baseFile: join(dir, 'noop.js') })
+    assert.equal(version, '0.4.0-rc.1')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

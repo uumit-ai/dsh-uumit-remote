@@ -34,6 +34,21 @@ const MAX_EVENT_AGE_MS = 6 * 24 * 60 * 60 * 1000
 const DEFAULT_FLUSH_DELAY_MS = 800
 const DEFAULT_RETRY_DELAY_MS = 30_000
 
+// 只重试临时拒收或缺少确认的项。旧接口仅返回新增数时不能猜哪些项已经写入，
+// 按原事件号重投，由服务端幂等去重。格式、权限类拒绝不重投。
+export function retryIndexes(reply, size) {
+  const rejected = new Map()
+  for (const item of Array.isArray(reply?.rejected) ? reply.rejected : []) {
+    if (Number.isInteger(item?.index) && item.index >= 0 && item.index < size) rejected.set(item.index, item.reason)
+  }
+  const incomplete = !Number.isInteger(reply?.accepted) || reply.accepted !== size - rejected.size
+  const retry = []
+  for (let i = 0; i < size; i++) {
+    if (rejected.has(i) ? rejected.get(i) === 'journey_unavailable' : incomplete) retry.push(i)
+  }
+  return retry
+}
+
 function shortText(value, max = 120) {
   if (typeof value !== 'string') return undefined
   const trimmed = value.trim()
@@ -76,6 +91,8 @@ export class ClientEvents {
     this.timer = null
     this.flushing = null
     this.stopped = false
+    this.attempts = new WeakMap()
+    this.unconfirmed = 0
   }
 
   restore() {
@@ -162,10 +179,26 @@ export class ClientEvents {
       try {
         if (typeof this.post !== 'function') throw new Error('event sender unavailable')
         const result = await this.post(batch)
-        this.queue = this.queue.slice(batch.length)
+        const retry = new Set(Array.isArray(result?.retry) ? result.retry : retryIndexes(result, batch.length))
+        const done = new Set()
+        let waiting = false
+        batch.forEach((item, i) => {
+          if (retry.has(i)) {
+            const attempts = this.attempts.get(item) || 0
+            if (attempts < 2) {
+              this.attempts.set(item, attempts + 1)
+              waiting = true
+              return
+            }
+            this.unconfirmed++
+          }
+          done.add(item)
+        })
+        // 发送期间可能追加或淘汰队首项，不能按原批次长度截断新队列。
+        this.queue = this.queue.filter((item) => !done.has(item))
         this.persist()
-        if (this.queue.length) this.schedule(this.flushDelayMs)
-        return result || { accepted: batch.length }
+        if (this.queue.length) this.schedule(waiting ? this.retryDelayMs : this.flushDelayMs)
+        return result || { accepted: 0, error: true }
       } catch (err) {
         this.log.warn?.(`client events report failed: ${err && err.message ? err.message : String(err)}`)
         this.persist()

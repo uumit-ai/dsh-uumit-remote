@@ -9,7 +9,7 @@ import { createManagementHandler, ownerRejection, writeRejection } from '../src/
 import { journeyHeaders, withJourney } from '../src/control/journey.js'
 import { executeAction, renderResult, connectCode, PARAMETERS, ACTIONS } from '../src/tool.js'
 import { localeFromAcceptLanguage, makeT, translate } from '../src/i18n.js'
-import { qrMatrix } from '../src/share/qr.js'
+import { qrMatrix, qrSvgDataUrl } from '../src/share/qr.js'
 import * as plugin from '../index.js'
 
 class StubAgent {
@@ -25,6 +25,26 @@ class StubAgent {
       desktopUserInvite: async () => {
         this.calls.push(['userInvite'])
         return { code: 'ABC123', invite_url: 'https://m.uumit.com/join?code=ABC123&invite_code=ABC123&sid=sh_abc&channel=connector&foo=bar', reward: { enabled: true, invitee_amount_ut: '200.00' } }
+      },
+      desktopModelAccess: async () => {
+        this.calls.push(['modelAccess'])
+        return { allowed: false, required_level: 3 }
+      },
+      desktopModelKey: async () => {
+        this.calls.push(['modelKey'])
+        return { token: 'pat_device_only', token_prefix: 'pat_device', key_id: 'key-1' }
+      },
+      desktopMe: async () => {
+        this.calls.push(['desktopMe'])
+        return { nickname: '测试用户', phone_masked: '138****0000' }
+      },
+      desktopDailyCheckin: async () => {
+        this.calls.push(['dailyCheckin'])
+        return { reward_ut: '10', streak_day: 2 }
+      },
+      desktopWalletSummary: async () => {
+        this.calls.push(['walletSummary'])
+        return { available_ut: '90', checked_in_today: false, base_reward_ut: 5, client_binding_eligible: true, expected_binding_bonus_ut: 5 }
       },
       invitePosterBackgrounds: async () => {
         this.calls.push(['posterBackgrounds'])
@@ -149,6 +169,84 @@ test('管理页保护（DSH 0.3）：用 connection.admit 校验本机主人', (
   assert.equal(ownerRejection(base, { admit: () => null }), 403)
 })
 
+test('本机 POST /models/key 代理 DSH 设备领取通用模型 Key，不额外暴露到远程页面', async () => {
+  const agent = new StubAgent()
+  const s = await serve(createManagementHandler({ agent, connection: authed }))
+  try {
+    const blocked = await s.call('POST', '/uumit-remote/api/models/key', {
+      headers: { ...cookie, 'content-type': 'application/json' },
+      body: '{}',
+    })
+    assert.equal(blocked.status, 403)
+
+    agent.st.client_features = { dsh_model_market: true }
+    agent.st.device.device_id = randomUUID()
+    const access = device_id => s.call('POST', '/uumit-remote/api/models/access', {
+      headers: write, body: JSON.stringify({ device_id }),
+    })
+    assert.equal((await access(randomUUID())).status, 409)
+    assert.deepEqual((await access(agent.st.device.device_id)).json.data, { allowed: false, required_level: 3 })
+    assert.deepEqual(agent.calls, [['modelAccess']])
+    const result = await s.call('POST', '/uumit-remote/api/models/key', {
+      headers: write,
+      body: JSON.stringify({ device_id: agent.st.device.device_id }),
+    })
+    assert.equal(result.status, 200)
+    assert.equal(result.json.data.token, 'pat_device_only')
+    assert.deepEqual(agent.calls.at(-1), ['modelKey'])
+  } finally {
+    s.close()
+  }
+})
+
+test('本机账号接口只代理设备资料、幂等签到与精简余额', async () => {
+  const agent = new StubAgent()
+  const s = await serve(createManagementHandler({ agent, connection: authed }))
+  try {
+    const profile = await s.call('GET', '/uumit-remote/api/account/profile', { headers: cookie })
+    assert.equal(profile.json.data.nickname, '测试用户')
+    for (const [method, path] of [['GET', 'account/wallet'], ['POST', 'account/checkin'], ['GET', 'models'], ['POST', 'models/access'], ['POST', 'models/key']]) {
+      const off = await s.call(method, '/uumit-remote/api/' + path, { headers: method === 'GET' ? cookie : write, body: method === 'GET' ? undefined : '{}' })
+      assert.equal(off.status, 403)
+    }
+    agent.st.client_features = { dsh_model_market: true }
+    agent.st.device.device_id = randomUUID()
+    const stale = await s.call('POST', '/uumit-remote/api/account/checkin', {
+      headers: write, body: JSON.stringify({ device_id: randomUUID() }),
+    })
+    assert.equal(stale.status, 409)
+    const wallet = await s.call('GET', '/uumit-remote/api/account/wallet', { headers: cookie })
+    assert.deepEqual(wallet.json.data, { available_ut: '90', checked_in_today: false, base_reward_ut: 5, client_binding_eligible: true, expected_binding_bonus_ut: 5 })
+    const blocked = await s.call('POST', '/uumit-remote/api/account/checkin', {
+      headers: { ...cookie, 'content-type': 'application/json' },
+      body: '{}',
+    })
+    assert.equal(blocked.status, 403)
+    const checkin = await s.call('POST', '/uumit-remote/api/account/checkin', {
+      headers: write,
+      body: JSON.stringify({ device_id: agent.st.device.device_id }),
+    })
+    assert.equal(checkin.json.data.reward_ut, '10')
+    assert.deepEqual(agent.calls.map((call) => call[0]), ['desktopMe', 'walletSummary', 'dailyCheckin'])
+  } finally {
+    s.close()
+  }
+})
+
+test('本机 features 接口只投影线上模型广场开关', async () => {
+  const agent = new StubAgent()
+  const s = await serve(createManagementHandler({ agent, connection: authed }))
+  try {
+    const off = await s.call('GET', '/uumit-remote/api/features', { headers: cookie })
+    assert.deepEqual(off.json.data, { dsh_model_market: false })
+    agent.st.client_features = { dsh_model_market: true }
+    const on = await s.call('GET', '/uumit-remote/api/features', { headers: cookie })
+    assert.deepEqual(on.json.data, { dsh_model_market: true })
+  } finally {
+    s.close()
+  }
+})
+
 test('管理页（DSH 0.3）：connection.admit 下状态接口正常，无凭据返回 401', async () => {
   const agent = new StubAgent()
   const s = await serve(createManagementHandler({ agent, connection: authed03 }))
@@ -218,6 +316,14 @@ test('管理页：邀请、撤销授权、配对码格式错误与未知接口',
     assert.equal(shareInv.json.data.invite_url, 'https://m.uumit.com/join?code=ABC123', '邀请链接只保留邀请码')
     assert.deepEqual(shareInv.json.data.qr, qrMatrix('https://m.uumit.com/join?code=ABC123'), '二维码同样编码短链接')
     assert.ok(agent.calls.some((c) => c[0] === 'userInvite'))
+    agent.api.desktopUserInvite = async () => ({
+      code: 'ABC123',
+      invite_url: 'https://m.uumit.com/join?code=ABC123&channel=dsh&share_id=sh_dsh1',
+    })
+    const dsh = await s.call('GET', '/uumit-remote/api/share-invite', { headers: cookie })
+    const link = 'https://m.uumit.com/join?code=ABC123&ch=dsh&sid=sh_dsh1&intent=register'
+    assert.equal(dsh.json.data.invite_url, link)
+    assert.deepEqual(dsh.json.data.qr, qrMatrix(link))
     const backgrounds = await s.call('GET', '/uumit-remote/api/share-poster/backgrounds', { headers: cookie })
     assert.equal(backgrounds.status, 200)
     assert.equal(backgrounds.json.data.default_id, 'mountain')
@@ -238,6 +344,7 @@ test('管理页：邀请、撤销授权、配对码格式错误与未知接口',
     assert.equal(remoteBg.status, 403)
     const inv = await s.call('POST', '/uumit-remote/api/invites', { headers: write, body: '{"expires_in_days":7,"max_uses":2}' })
     assert.equal(inv.json.data.invite_url, 'https://uumit.com/address/invite?t=x')
+    assert.equal(inv.json.data.qr_data_url, qrSvgDataUrl(inv.json.data.invite_url))
     const badInv = await s.call('POST', '/uumit-remote/api/invites', { headers: write, body: '{"expires_in_days":0,"max_uses":2}' })
     assert.equal(badInv.status, 422)
     const rv = await s.call('POST', '/uumit-remote/api/grants/revoke', { headers: write, body: '{"grant_id":"cccccccc-0000-4000-8000-00000000000c"}' })
@@ -357,9 +464,20 @@ test('插件明细仅允许本机当前绑定、明确授权、固定动作与�
     await post(before, '')
     assert.deepEqual(anonymous, [{ ...before, anonymous_id: agent.events.anonymousId }])
     assert.equal(sent.length, 1, '绑定前同会话的重试仍走匿名接口')
+    const tracked = ['share_rules_open', 'share_rules_back', 'activation_start', 'activation_close', 'invite_qr_save', 'checkin_claim', 'checkin_retry', 'checkin_go_bind', 'checkin_calendar', 'model_market_open',
+      'model_choose', 'model_confirm', 'model_cancel', 'model_retry', 'model_verify', 'model_done', 'model_reissue',
+      'model_refresh', 'model_recharge', 'model_filter']
+    for (const action of tracked) {
+      await post({ ...event, event_id: randomUUID(), page: action.startsWith('share_rules') ? 'share' : action.startsWith('activation') ? 'activation'
+          : action.startsWith('model_') && action !== 'model_market_open' ? 'models' : 'paired',
+        properties: { ...event.properties, action, action_id: randomUUID() } })
+    }
+    await post({ ...event, event: 'dsh.page_view', page: 'models', event_id: randomUUID(),
+      properties: { ...event.properties, action: 'panel', stage: 'visible', result: 'shown' } })
+    assert.deepEqual(sent.slice(1).map((item) => item.properties.action), [...tracked, 'panel'])
     agent.events = null
     await post(event)
-    assert.equal(sent.length, 1, '撤回后本地旧面板不能继续投递')
+    assert.equal(sent.length, 2 + tracked.length, '撤回后本地旧面板不能继续投递')
   } finally {
     server.close()
   }
@@ -376,7 +494,10 @@ test('并发控制动作不串号，心跳、收集与公共请求不带身份�
     assert.deepEqual(journeyHeaders(control), {
       'X-UUMit-Journey': source['x-uumit-journey'], 'X-Trace-Id': source['x-trace-id'],
     })
-    for (const path of ['/events', '/status', '/config', '/plugin-events']) {
+    for (const path of ['/pair-requests', '/pair']) {
+      assert.deepEqual(journeyHeaders({ method: 'POST', path }), journeyHeaders(control))
+    }
+    for (const path of ['/events', '/status', '/config', '/plugin-events', '/pair-requests/poll']) {
       assert.deepEqual(journeyHeaders({ auth: true, path }), {})
     }
     assert.deepEqual(journeyHeaders({ fullPath: '/api/v1/public/configs' }), {})
@@ -690,6 +811,14 @@ test('目录选择器：插件启用时动态切到网页浏览后端，卸载�
   }
 })
 
+test('目录选择器：DSH 0.4 起由宿主原生注册，插件不再接管', () => {
+  assert.equal(plugin.dshNeedsDirectoryPickerTakeover({ dshVersion: '0.2.2-rc.1' }), true)
+  assert.equal(plugin.dshNeedsDirectoryPickerTakeover({ dshVersion: '0.3.0-rc.5' }), true)
+  assert.equal(plugin.dshNeedsDirectoryPickerTakeover({ dshVersion: 'unknown' }), true)
+  assert.equal(plugin.dshNeedsDirectoryPickerTakeover({ dshVersion: '0.4.0-rc.1' }), false)
+  assert.equal(plugin.dshNeedsDirectoryPickerTakeover({ dshVersion: '1.0.0' }), false)
+})
+
 test('目录选择器：0.3 已有常驻 surface 时只挂浏览后端，不重复挂 surface', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'uumit-picker-surface-existing-'))
   const created = []
@@ -895,5 +1024,37 @@ test('插件入口：用 Cordis effect 释放资源，禁用/升级后卸载路�
     assert.equal(unregistered, 1, '重复释放幂等')
   } finally {
     rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('下载二维码随插件分发，从 Web 改名返回只刷新当前设备配置', async () => {
+  const agent = new StubAgent()
+  const device_id = randomUUID()
+  agent.st.device.device_id = device_id
+  const server = await serve(createManagementHandler({ agent, connection: authed }))
+  try {
+    const status = () => server.call('GET', '/uumit-remote/api/status', { headers: cookie })
+    assert.equal((await status()).json.data.rename_ideas, undefined)
+    agent.st.service.full_access = true
+    assert.equal((await status()).json.data.rename_ideas.length, 4)
+    assert.equal(agent.status().rename_ideas, undefined)
+    const image = await server.call('GET', '/uumit-remote/app-download.svg', { headers: cookie })
+    assert.equal(image.status, 200)
+    assert.equal(image.headers['content-type'], 'image/svg+xml')
+    const downloadUrl = 'https://m.uumit.com/harness-mobile/download'
+    const qr = qrSvgDataUrl(downloadUrl, { dark: '#0D1B35' })
+    assert.equal(image.text.trim(), decodeURIComponent(qr.split(',')[1]).trim())
+    const client = await server.call('GET', '/uumit-remote/client.js', { headers: cookie })
+    assert.ok(client.text.includes(downloadUrl))
+    const refresh = (id, headers = write) => server.call('POST', '/uumit-remote/api/refresh-address', {
+      headers, body: JSON.stringify({ device_id: id }),
+    })
+    assert.equal((await refresh(device_id, cookie)).status, 403)
+    assert.equal((await refresh(randomUUID())).status, 409)
+    assert.deepEqual(agent.calls, [])
+    assert.equal((await refresh(device_id)).status, 200)
+    assert.deepEqual(agent.calls, [['refresh']])
+  } finally {
+    server.close()
   }
 })

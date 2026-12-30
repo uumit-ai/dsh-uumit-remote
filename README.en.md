@@ -44,7 +44,7 @@ The desktop app applies plugin changes live; if it asks for a restart (or report
 
 When the panel shows a new-version or incompatibility notice, click **Update now** to let the DSH plugin manager update the plugin in place (rolling back on failure); if the new version is already live the panel offers a page refresh, and if a DSH restart is required the panel says so. Hosts without in-place update keep **Open plugin page** and the command line as fallback. Web and desktop share `$DSH_HOME/uumit-remote`, but only one instance keeps the tunnel active; the other panel offers **Connect from this DSH** to take over. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
-DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.2.7`.
+DSH installs plugins with pnpm, which by default skips releases published in the last 24 hours. Within a day of a new release, a plain install can still give you the previous version; to get the new one right away, name the exact version, for example `dsh-uumit-remote@0.2.8`.
 
 If you use a registry mirror such as npmmirror and the install reports that no matching version was found, the mirror has not synced this release yet. Install straight from the official registry:
 
@@ -67,7 +67,7 @@ The plugin is plain JavaScript with no runtime dependencies and no build step. T
 1. Open DSH on this computer and click the phone icon next to the settings button at the bottom of the sidebar. The panel opens inside the DSH page, not in a new window. If the entry does not appear, open the fallback page at `<dsh web address>/uumit-remote/`.
 2. The panel shows a QR code by default: scan it with WeChat and follow the UUMit service account to register or sign in and connect this computer automatically. You can also click **Browser login** and confirm the 4-digit code shown on your phone on the web page.
 3. A unique DeepSeek Harness address is created and bound automatically. It does not count toward the regular computer binding quota and can only be opened by you.
-4. Expand **More connection info** to change who can use it, and manage invite links, phone-number grants and revocations under **Me and people I invited**.
+4. Expand **More connection info** to change who can use it, and create invite links with QR codes or revoke invitations and access under **Me and people I invited**.
 5. **More actions → Invite & share** opens a share dialog: generate an invite poster with a QR code (matching the UUMit web layout and using the campaign background library configured on the platform, with a built-in fallback if backgrounds are unavailable) and save it as PNG, or copy the invite link / invite message directly; friends who register through the link or poster and connect a computer can earn rewards under the current campaign rules.
 6. Open the **App URL** shown in the panel from anywhere. If you rename the address later on the UUMit website, the old URL stops working immediately and phones need to open the new URL and sign in once again.
 7. When you no longer need it, expand **More connection info** and click **Disconnect** at the bottom. The computer is removed from your UUMit devices.
@@ -79,7 +79,7 @@ The DSH agent can help too: the plugin registers the tool `uumit_remote_access` 
 - **Can't see "Remote access" in the sidebar?** Make sure the plugin is enabled, then restart DSH once after installing or updating it. On `dsh web` you can also open the fallback page at `<dsh web address>/uumit-remote/`.
 - **Can the web and desktop versions connect at the same time?** They share local state and only one tunnel can be active; use **Connect from this DSH** in the other instance's panel to take over.
 - **Do I need the UUMit client?** No. The plugin connects to UUMit from inside the DSH process, downloads no other program, and opens no local port.
-- **Who can access it, and how do I revoke access?** Use **More connection info** to change who can use it and to manage invite links, phone-number grants and revocations. **Everyone** lets anonymous visitors use your terminal and files as you — choose it only if you understand the risk.
+- **Who can access it, and how do I revoke access?** Use **More connection info** to change who can use it and to create invite links with QR codes or revoke invitations and access. **Everyone** lets anonymous visitors use your terminal and files as you — choose it only if you understand the risk.
 
 ## Configuration
 

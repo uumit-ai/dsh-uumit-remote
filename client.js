@@ -93,14 +93,67 @@ window.__ModuleLoader__.load({
         'common.unknown': '未知',
         'common.readingStatus': '正在读取状态…',
         'common.readStatusFailed': '无法读取状态，请稍后重试。',
+        'models.title': '模型广场',
+        'models.subtitle': '浏览 UUMit 平台当前上架的模型',
+        'models.refresh': '刷新',
+        'models.recharge': '充值积分',
+        'models.searchPlaceholder': '搜索模型名称、简介或厂商',
+        'models.searchAria': '搜索模型',
+        'models.allVendors': '全部厂商',
+        'models.vendorAria': '按厂商筛选',
+        'models.loading': '正在加载模型…',
+        'models.count': '共 {count} 个模型',
+        'models.filteredCount': '找到 {count} 个模型',
+        'models.emptyTitle': '暂无可用的模型',
+        'models.emptyHint': '平台更新模型目录后，会显示在这里。',
+        'models.searchEmptyTitle': '没有找到匹配的模型',
+        'models.searchEmptyHint': '换个关键词试试。',
+        'models.errorTitle': '模型目录加载失败',
+        'models.errorHint': '请检查网络后重试。',
+        'models.retry': '重试',
+        'models.use': '立即使用',
+        'models.imported': '已导入',
+        'models.reconfigure': '点击可重新配置此模型',
+        'models.supplyCount': '{count} 个供给',
+        'models.official': 'UUMit 官方',
+        'models.priceUnavailable': '价格以详情页为准',
+        'models.importConfirmTitle': '确认导入模型',
+        'models.importConfirmBody': '将把 {model} 添加到 DeepSeek Harness。使用该模型调用平台算力时，会按平台规则消耗 UT。',
+        'models.importConfirmModel': '模型',
+        'models.importConfirmProvider': '模型供应商',
+        'models.importConfirmProviderValue': 'UUMit',
+        'models.importConfirmNote': '首次导入会为本机配置插件专用 Key，关闭体验后该 Key 暂停使用。',
+        'models.reissue': '重新签发本机插件 Key，原 Key 将立即失效',
+        'models.importConfirmAction': '确认导入',
+        'models.importChecking': '正在检查模型配置…',
+        'models.importTitle': '在 DeepSeek Harness 中使用 {model}',
+        'models.importCancel': '取消',
+        'models.importing': '正在写入模型配置…',
+        'models.importSuccessTitle': '已导入模型配置',
+        'models.importSuccessHint': '{model} 已可用于 DeepSeek Harness。请在对话的模型选择器中选择它。',
+        'models.importAlready': '{model} 已在模型配置中，可以直接使用。',
+        'models.importErrorTitle': '导入失败',
+        'models.importUnavailable': '当前 DeepSeek Harness 不支持自动导入模型配置。',
+        'models.importAccessChanged': '当前账号未开放模型广场，或绑定设备已变化。请刷新后查看。',
+        'models.importAccessCheckFailed': '暂时无法确认模型使用权限，请稍后重试。',
+        'models.importKeyIssueFailed': '暂时无法开通平台模型使用权限，请稍后重试。',
+        'models.importVerification': '请在 UUMit 完成实名认证，然后回到模型广场重新导入。',
+        'models.importWritable': '当前模型配置为只读，无法写入。',
+        'models.importConflict': '模型配置已被其他操作更新，请关闭后重试。',
+        'models.importProviderConflict': '已有同名 UUMit 模型配置但接口不一致，未覆盖原配置。',
+        'models.importCredentialFailed': '凭据保存失败，请检查 DeepSeek Harness 的凭据设置。',
+        'models.importSettingsFailed': '模型配置保存失败，请稍后重试。',
+        'models.importRetry': '重试',
+        'models.importDone': '完成',
         'notice.toInvitePage': '到网页邀请页',
         'notice.toWebManage': '到网页管理',
         'notice.toVerification': '去实名认证',
         'pair.title': '扫码连接这台电脑',
-        'pair.subtitle': '用微信扫码关注 UUMit 服务号即可连接',
+        'pair.subtitle': '扫码即可连接',
         'pair.notConnected': '等待连接',
         'pair.generating': '正在生成二维码…',
         'pair.regenerate': '重新生成二维码',
+        'pair.scanTitle': '微信扫码连接',
         'pair.qrAlt': '扫码连接二维码',
         'pair.qrGenerating': '二维码生成中',
         'pair.waiting': '等待扫码',
@@ -108,7 +161,7 @@ window.__ModuleLoader__.load({
         'pair.codeHint': '浏览器登录确认时，手机上显示的确认码应和这里一致',
         'pair.browserLogin': '浏览器登录',
         'pair.refreshQr': '刷新二维码',
-        'pair.expires': '二维码在 {time} 前有效，过期会自动换一个。',
+        'pair.expires': '二维码有效期至',
         'status.paused': '已暂停',
         'status.pausedDesc': '地址已在 UUMit 上暂停',
         'status.registering': '正在登记',
@@ -123,7 +176,6 @@ window.__ModuleLoader__.load({
         'status.registerFailedDesc': 'DSH 应用还没有登记到 UUMit，请重试或到 UUMit 网页管理。',
         'status.retryRegister': '重新登记',
         'status.onlineDesc': '手机或其他电脑现在可以打开',
-        'hero.desc.online': '可在任意设备上访问此电脑',
         'connectedGuide.pill': '连接成功',
         'connectedGuide.dismiss': '知道了',
         'device.thisComputer': '这台电脑',
@@ -131,7 +183,40 @@ window.__ModuleLoader__.load({
         'address.openInBrowser': '在浏览器中打开',
         'address.legacyWarning': '这是旧路径形式的网址，DSH 需要独立网址才能完整使用，请到 UUMit 网页为这个应用开启独立网址。',
         'address.uumitAddress': 'UUMit 地址',
+        'access.rename': '修改域名',
+        'access.current': '当前域名',
+        'access.label': '自定义域名',
+        'access.preview': '新地址',
+        'access.ideas': '推荐',
+        'access.invalid': '请输入 3–32 位小写字母、数字或短横线，以字母开头，短横线不能连续或放在末尾。',
+        'access.same': '和当前域名相同，请换一个名称。',
+        'access.warning': '请在网页确认修改。改名后旧地址立即失效，请更新收藏和分享链接。',
+        'access.hint': '电脑客户端可自定义域名',
+        'access.example': '，例如 ',
+        'access.linked': '已绑定电脑客户端，可自定义域名',
+        'access.desktop': '下载电脑版',
+        'access.bind': '绑定电脑客户端',
+        'access.bindHint': '安装后用同一账号登录，即可继续修改域名。',
+        'access.bindButton': '下载电脑客户端',
+        'access.refresh': '已安装？重新检查绑定',
+        'access.checking': '正在检查绑定…',
+        'access.notLinked': '尚未检测到绑定，请确认电脑客户端已登录同一账号。',
+        'access.retry': '暂时无法确认绑定状态，请重试。',
+        'access.confirm': '前往网页确认修改',
+        'access.webHint': '在网页检查可用性',
+        'access.webBody': '使用同一账号登录 UUMit，在网页核对新地址并确认。',
+        'access.scan': '扫码下载 App',
+        'access.zoom': '放大 App 下载二维码',
+        'access.app': '下载 Harness Mobile',
+        'access.scanHint': '用手机相机扫码，打开 Harness Mobile 官方下载页。',
+        'access.appOpen': '打开 App 下载页',
+        'access.copy': '复制下载链接',
+        'access.copyFail': '复制失败，请手动复制上方链接',
         'address.copyAddress': '复制地址',
+        'address.showQr': '显示地址二维码',
+        'address.hideQr': '隐藏地址二维码',
+        'address.qrAlt': '访问地址二维码',
+        'address.qrHint': '扫码在手机上打开',
         'address.disconnect': '断开连接',
         'address.disconnectConfirmTitle': '断开连接？',
         'address.disconnectConfirmBody': '断开后，这台电脑会从你的 UUMit 设备中移除，之后需要重新连接才能远程使用。',
@@ -141,9 +226,48 @@ window.__ModuleLoader__.load({
         'address.transportDirect': '加密直连',
         'address.appName': '应用名',
         'address.moreInfo': '更多连接信息',
-        'actions.title': '更多操作',
-        'actions.invite': '邀请分享',
-        'actions.inviteDesc': '把插件分享给好友',
+        'checkin.daily': '每日签到',
+        'checkin.loading': '正在查询签到状态…',
+        'checkin.bindTitle': '绑定电脑版，今天领',
+        'checkin.linkedTitle': '今日签到可领',
+        'checkin.streak': '已连签 {days} 天',
+        'checkin.day': '第 {day} 天',
+        'checkin.today': '今天',
+        'checkin.use': 'UT 可直接抵扣模型调用费',
+        'checkin.before': '下载并用同一账号绑定电脑版，再回到插件签到，基础奖励翻倍。当天已签到不补发。',
+        'checkin.extra': '含连签奖励 {amount} UT',
+        'checkin.basePart': '基础签到 {amount} UT',
+        'checkin.desktopPart': '电脑版加成 +{amount} UT',
+        'checkin.streakPart': '连签 +{amount} UT',
+        'checkin.direct': '插件签到领 {amount} UT',
+        'checkin.nextBind': '今天已签到。用同一账号绑定电脑版，下次签到时基础奖励翻倍。',
+        'checkin.doubled': '已领双倍奖励',
+        'checkin.paid': '今日已领 {amount} UT',
+        'checkin.nextTitle': '绑定电脑版，下次签到基础奖励翻倍',
+        'checkin.calendar': '签到日历',
+        'checkin.rules': '签到规则',
+        'checkin.rulesText': '每天 UTC 00:00 重置，每个账号每天可签一次。签到前绑定电脑版，只有基础奖励翻倍。当天已签不补发。',
+        'checkin.models': '去用模型',
+        'checkin.linkedClaim': '签到领双倍',
+        'checkin.first': '今日可签',
+        'checkin.claim': '签到领取',
+        'checkin.retry': '重新查询',
+        'checkin.reward': '今日签到',
+        'checkin.balance': '可用',
+        'checkin.done': '今日已签到',
+        'checkin.bound': '已绑定电脑客户端 · 基础奖励双倍',
+        'checkin.bindAction': '下载电脑版领双倍',
+        'checkin.bindBase': '下载电脑版，基础奖励翻倍',
+        'checkin.bindNext': '下载电脑版',
+        'checkin.error': '暂时无法确认签到状态，请重新查询',
+        'actions.models': '模型广场',
+        'actions.modelsDesc': '浏览平台当前上架的模型',
+        'actions.modelsAction': '浏览模型',
+        'actions.invite': '邀请好友赚 UT',
+        'actions.invitePlain': '邀请好友',
+        'actions.inviteDesc': '分享邀请链接给好友',
+        'actions.inviteReward': '注册奖励 {amount} UT',
+        'actions.inviteAction': '去邀请',
         'actions.manageAddress': '管理地址',
         'actions.manageAddressDesc': '查看与管理我的地址',
         'actions.manageDevices': '管理设备',
@@ -160,7 +284,12 @@ window.__ModuleLoader__.load({
         'sharing.validMiddle': '天，可用',
         'sharing.validSuffix': '次',
         'sharing.generate': '生成邀请链接',
-        'sharing.inviteNotice': '把这个链接发给对方，对方登录 UUMit 后接受即可：',
+        'sharing.scanNotice': '扫码或打开链接，登录 UUMit 接受邀请。',
+        'sharing.qrAlt': '应用邀请二维码',
+        'sharing.saveQr': '保存二维码',
+        'sharing.qrRequested': '已请求下载',
+        'sharing.qrFailed': '保存失败，请重试',
+        'sharing.inviteNotice': '打开链接后，登录 UUMit 接受邀请。',
         'sharing.scopeApp': '本应用',
         'sharing.scopeAddress': '整个地址',
         'sharing.inviteMeta': '{scope} · 已用 {used}/{max} · {date} 到期',
@@ -170,15 +299,8 @@ window.__ModuleLoader__.load({
         'sharing.revokeGrantTitle': '撤销授权？',
         'sharing.revokeGrantBody': '对方的下一次访问就会被拒绝。',
         'sharing.revokeGrantOk': '撤销',
-        'sharing.byPhone': '按手机号授权',
-        'sharing.phonePlaceholder': '对方手机号',
-        'sharing.phoneAria': '手机号',
-        'sharing.search': '查找',
-        'sharing.grantUse': '授权使用',
-        'sharing.selfAccount': '这是你自己的账号。',
-        'sharing.notFound': '没有找到这个手机号的 UUMit 账号，可以改用邀请链接。',
         'sharing.grantScopeSuffix': ' · 整个地址',
-        'sharing.subtitle': '把这个应用分给指定的人：发邀请链接，或按手机号直接授权。',
+        'sharing.subtitle': '生成邀请链接和二维码，分享给想邀请的人。',
         'sharing.activeInvites': '有效的邀请',
         'sharing.grantedPeople': '已授权的人',
         'update.openPlugin': '打开插件页',
@@ -232,24 +354,56 @@ window.__ModuleLoader__.load({
         'share.noClipboard': '当前环境不支持自动复制，请打开 UUMit 邀请页。',
         'share.copied': '已经复制邀请链接，快发送给您的好友吧',
         'share.copyFailed': '复制失败，请打开 UUMit 邀请页重试。',
-        'share.title': '邀请分享',
-        'share.subtitle': '保存带二维码的海报发给好友，或直接复制邀请链接',
+        'share.locale': 'zh',
+        'share.title': '邀请好友赚 UT',
+        'share.titlePlain': '邀请好友加入 UUMit',
         'share.close': '关闭分享弹窗',
-        'share.generating': '正在生成海报…',
+        'share.generating': '正在读取邀请信息…',
         'share.posterFailed': '海报生成失败，请稍后重试',
         'share.retry': '重试',
         'share.posterAlt': '邀请海报',
         'share.posterStyles': '海报样式',
         'share.posterFormat': '1080 × 1140 PNG',
+        'share.rewardUse': '奖励可用于调用模型',
+        'share.rulesTitle': '奖励规则',
+        'share.rulesPageTitle': '邀请奖励规则',
+        'share.rulesToggle': '奖励规则',
+        'share.condition.registration': '通过链接注册',
+        'share.condition.first_order': '完成首单',
+        'share.condition.agent_bound': '绑定 Agent',
+        'share.condition.dsh_paired': '首次绑定 DSH 插件',
+        'actions.dshReward': '双方各得 {amount} UT',
+        'share.dshEyebrow': '你和好友各得',
+        'share.dshStepsTitle': '好友完成这两步即可领奖',
+        'share.dshRegister': '通过专属链接注册',
+        'share.dshRulesTitle': 'DSH 邀请奖励规则',
+        'share.dshArrival': '好友首次绑定后，系统自动核验并发放 UT，可在「UT 明细」查看。奖励可用于调用模型，不可提现。',
+        'share.dshLimitsTitle': '有哪些领取限制？',
+        'share.dshLimits': '每位新用户、每台设备仅限一次，不能邀请自己。解绑重绑、后续下单或绑定 Agent 都不会重复发奖，也不能叠加电脑绑定奖。邀请人的获奖次数与普通邀请合并计算。达到上限后，只有好友可获奖。',
+        'share.dshNote': '请分享完整链接或海报，仅填写邀请码无法参加 DSH 活动。',
+        'share.standardTitle': '普通邀请奖励',
+        'share.standardSteps': '普通邀请如何领奖',
+        'share.standardNote': '这是普通邀请链接，仅绑定 DSH 插件无法获得此奖励。',
+        'invite.dshText': '邀请你试试 UUMit 远程访问插件。通过这个链接注册新账号，再用同一账号在自己的电脑上首次绑定 DSH 插件，我们就能各得 {amount} UT。每台设备限一次，邀请人有次数上限。{url}',
+        'share.rulesEligibilityTitle': '谁可以获得奖励？',
+        'share.rulesAmountMarker': '注册奖励',
+        'share.rulesAmountPhrase': ' {amount} UT 注册奖励',
+        'share.rulesAmountSentence': '当前注册奖励为 {amount} UT。',
+        'share.rulesArrivalTitle': '什么时候到账？',
+        'share.rulesArrivalText': '被邀请人完成上述条件并按平台规则核验后，UT 计入可用余额，可在 UT 明细查看。',
+        'share.rulesRepeatTitle': '会重复发放吗？',
+        'share.rulesRepeatText': '同一邀请关系的同一项奖励只发放一次，重复分享或重复触发不会重复到账。',
+        'share.rulesBack': '返回邀请页',
         'share.inviteLink': '邀请链接',
-        'share.rewardLine': '好友完成注册，双方都可以获得奖励！',
-        'share.rewardNote': '奖励以当前活动规则为准，链接已带你的邀请码',
+        'share.linkNotePlain': '链接已带你的邀请码，可直接发给好友。',
+        'share.posterTitle': '分享邀请海报',
+        'share.posterHint': '含专属二维码，可直接发给好友',
         'share.savePoster': '保存海报',
         'share.savedPoster': '已保存',
         'share.posterSaved': '邀请海报已保存',
         'share.copyLink': '复制邀请链接',
         'share.linkCopied': '邀请链接已复制',
-        'share.copyText': '复制邀请文案（含插件介绍）',
+        'share.copyText': '复制邀请文案',
         'share.textCopied': '邀请文案已复制',
         'share.posterBrandTag': 'AI 能力网络',
         'share.posterInviteFrom': '来自 DSH 远程访问的邀请',
@@ -290,7 +444,8 @@ window.__ModuleLoader__.load({
         'download.platform.docker.name': 'Docker',
         'download.platform.docker.desc': '用容器方式运行，适合 NAS 与服务器',
         'invite.head': '邀请你加入 UUMit，一起用 DeepSeek Harness 远程访问插件，在手机或其他电脑上打开电脑里的 DSH。',
-        'invite.withReward': '用我的专属链接注册并连上电脑，可得 {amount} UT：{url}',
+        'invite.withReward': '注册奖励为 {amount} UT。用我的专属链接注册：{url}',
+        'invite.withRewardRule': '注册奖励为 {amount} UT。平台规则：{rule} 用我的专属链接注册：{url}',
         'invite.plain': '用我的专属链接注册：{url}',
         'standalone.title': 'UUMit 远程访问',
         'standalone.pageTitle': 'UUMit 远程访问 · DeepSeek Harness',
@@ -373,14 +528,67 @@ window.__ModuleLoader__.load({
         'common.unknown': 'Unknown',
         'common.readingStatus': 'Reading status…',
         'common.readStatusFailed': 'Unable to read status. Try again later.',
+        'models.title': 'Model marketplace',
+        'models.subtitle': 'Browse models currently listed on UUMit',
+        'models.refresh': 'Refresh',
+        'models.recharge': 'Top up credits',
+        'models.searchPlaceholder': 'Search models, descriptions, or providers',
+        'models.searchAria': 'Search models',
+        'models.allVendors': 'All providers',
+        'models.vendorAria': 'Filter by provider',
+        'models.loading': 'Loading models…',
+        'models.count': '{count} models',
+        'models.filteredCount': '{count} models found',
+        'models.emptyTitle': 'No models available',
+        'models.emptyHint': 'Models will appear here when the platform catalog is updated.',
+        'models.searchEmptyTitle': 'No matching models',
+        'models.searchEmptyHint': 'Try a different search term.',
+        'models.errorTitle': 'Could not load the model catalog',
+        'models.errorHint': 'Check your connection and try again.',
+        'models.retry': 'Retry',
+        'models.use': 'Use now',
+        'models.imported': 'Imported',
+        'models.reconfigure': 'Click to reconfigure this model',
+        'models.supplyCount': '{count} supplies',
+        'models.official': 'Official UUMit',
+        'models.priceUnavailable': 'See details for pricing',
+        'models.importConfirmTitle': 'Confirm model import',
+        'models.importConfirmBody': 'This adds {model} to DeepSeek Harness. Calls through this model consume UT according to platform pricing.',
+        'models.importConfirmModel': 'Model',
+        'models.importConfirmProvider': 'Provider',
+        'models.importConfirmProviderValue': 'UUMit',
+        'models.importConfirmNote': 'The first import sets up a plugin key on this device. The key stops working when access ends.',
+        'models.reissue': 'Reissue this device’s plugin key and invalidate its previous key immediately',
+        'models.importConfirmAction': 'Import model',
+        'models.importChecking': 'Checking model configuration…',
+        'models.importTitle': 'Use {model} in DeepSeek Harness',
+        'models.importCancel': 'Cancel',
+        'models.importing': 'Writing model configuration…',
+        'models.importSuccessTitle': 'Model configuration imported',
+        'models.importSuccessHint': '{model} is ready for DeepSeek Harness. Select it from the model picker in a conversation.',
+        'models.importAlready': '{model} is already configured and ready to use.',
+        'models.importErrorTitle': 'Import failed',
+        'models.importUnavailable': 'This DeepSeek Harness version cannot import model configuration automatically.',
+        'models.importAccessChanged': 'The model marketplace is unavailable for this account or the paired device has changed. Refresh to check access.',
+        'models.importAccessCheckFailed': 'Could not verify access to models. Try again later.',
+        'models.importKeyIssueFailed': 'Platform model access is not available right now. Try again later.',
+        'models.importVerification': 'Verify your identity in UUMit, then return to the model marketplace and import the model again.',
+        'models.importWritable': 'The model configuration is read-only and cannot be changed.',
+        'models.importConflict': 'The model configuration changed elsewhere. Close this dialog and try again.',
+        'models.importProviderConflict': 'An existing UUMit model provider uses a different endpoint or protocol, so it was not overwritten.',
+        'models.importCredentialFailed': 'Could not save the credential. Check DeepSeek Harness credential settings.',
+        'models.importSettingsFailed': 'Could not save the model configuration. Try again later.',
+        'models.importRetry': 'Retry',
+        'models.importDone': 'Done',
         'notice.toInvitePage': 'Open invite page',
         'notice.toWebManage': 'Manage on website',
         'notice.toVerification': 'Verify identity',
         'pair.title': 'Connect this computer by QR code',
-        'pair.subtitle': 'Scan with WeChat and follow the UUMit service account to connect',
+        'pair.subtitle': 'Scan to connect',
         'pair.notConnected': 'Waiting to connect',
         'pair.generating': 'Generating QR code…',
         'pair.regenerate': 'Regenerate QR code',
+        'pair.scanTitle': 'Scan with WeChat',
         'pair.qrAlt': 'Connect QR code',
         'pair.qrGenerating': 'Generating QR code',
         'pair.waiting': 'Waiting for scan',
@@ -388,7 +596,7 @@ window.__ModuleLoader__.load({
         'pair.codeHint': 'When you use Browser login, the code shown on your phone should match this one',
         'pair.browserLogin': 'Browser login',
         'pair.refreshQr': 'Refresh QR code',
-        'pair.expires': 'The QR code is valid until {time}. A new one is generated automatically after it expires.',
+        'pair.expires': 'QR code valid until',
         'status.paused': 'Paused',
         'status.pausedDesc': 'The address is paused on UUMit',
         'status.registering': 'Registering',
@@ -403,7 +611,6 @@ window.__ModuleLoader__.load({
         'status.registerFailedDesc': 'The DSH app has not been registered on UUMit yet. Retry or manage it on the UUMit website.',
         'status.retryRegister': 'Retry registration',
         'status.onlineDesc': 'Your phone or another computer can open it now',
-        'hero.desc.online': 'Access this computer from any device',
         'connectedGuide.pill': 'Connected',
         'connectedGuide.dismiss': 'Got it',
         'device.thisComputer': 'This computer',
@@ -411,7 +618,40 @@ window.__ModuleLoader__.load({
         'address.openInBrowser': 'Open in browser',
         'address.legacyWarning': 'This is an old path-style URL. DSH needs a dedicated URL to work fully; enable a dedicated URL for this app on the UUMit website.',
         'address.uumitAddress': 'UUMit address',
+        'access.rename': 'Change URL',
+        'access.current': 'Current URL',
+        'access.label': 'Custom URL',
+        'access.preview': 'New URL',
+        'access.ideas': 'Ideas',
+        'access.invalid': 'Use 3–32 letters, digits or hyphens. Start with a letter and avoid consecutive or trailing hyphens.',
+        'access.same': 'Choose a different name.',
+        'access.warning': 'Confirm on the web. The old URL stops working immediately. Update your bookmarks and shared links.',
+        'access.hint': 'Customize your URL with the desktop app',
+        'access.example': ', e.g. ',
+        'access.linked': 'Desktop linked · Customize your URL',
+        'access.desktop': 'Get desktop app',
+        'access.bind': 'Link the desktop app',
+        'access.bindHint': 'Sign in to the desktop app with the same account, then continue here.',
+        'access.bindButton': 'Download the desktop app',
+        'access.refresh': 'Already installed? Check again',
+        'access.checking': 'Checking…',
+        'access.notLinked': 'No desktop linked yet. Check that you signed in with the same account.',
+        'access.retry': 'Could not check the desktop link. Try again.',
+        'access.confirm': 'Continue on the web',
+        'access.webHint': 'Check availability on the web',
+        'access.webBody': 'Sign in to UUMit with the same account and confirm your new URL.',
+        'access.scan': 'Scan for app',
+        'access.zoom': 'Enlarge the app download QR code',
+        'access.app': 'Get Harness Mobile',
+        'access.scanHint': 'Scan with your phone to open the Harness Mobile download page.',
+        'access.appOpen': 'Open download page',
+        'access.copy': 'Copy download link',
+        'access.copyFail': 'Copy the link above manually',
         'address.copyAddress': 'Copy address',
+        'address.showQr': 'Show address QR code',
+        'address.hideQr': 'Hide address QR code',
+        'address.qrAlt': 'Address QR code',
+        'address.qrHint': 'Scan to open on your phone',
         'address.disconnect': 'Disconnect',
         'address.disconnectConfirmTitle': 'Disconnect?',
         'address.disconnectConfirmBody': 'After disconnecting, this computer is removed from your UUMit devices and must reconnect before remote access works again.',
@@ -421,9 +661,48 @@ window.__ModuleLoader__.load({
         'address.transportDirect': 'Encrypted direct connection',
         'address.appName': 'App name',
         'address.moreInfo': 'More connection info',
-        'actions.title': 'More actions',
-        'actions.invite': 'Invite & share',
-        'actions.inviteDesc': 'Share the plugin with a friend',
+        'checkin.daily': 'Daily check-in',
+        'checkin.loading': 'Checking status…',
+        'checkin.bindTitle': 'Link desktop to earn',
+        'checkin.linkedTitle': 'Earn today',
+        'checkin.streak': '{days}-day streak',
+        'checkin.day': 'Day {day}',
+        'checkin.today': 'Today',
+        'checkin.use': 'Use UT toward platform model calls',
+        'checkin.before': 'Link the desktop app to the same account, then check in here for double base UT. No top-ups after check-in.',
+        'checkin.extra': 'Includes {amount} streak UT',
+        'checkin.basePart': 'Base {amount} UT',
+        'checkin.desktopPart': 'Desktop +{amount} UT',
+        'checkin.streakPart': 'Streak +{amount} UT',
+        'checkin.direct': 'Check in here for {amount} UT',
+        'checkin.nextBind': 'Link the desktop client before your next check-in for double base UT.',
+        'checkin.doubled': 'Double reward claimed',
+        'checkin.paid': 'Earned {amount} UT today',
+        'checkin.nextTitle': 'Link desktop for double base UT next time',
+        'checkin.calendar': 'Calendar',
+        'checkin.rules': 'Check-in rules',
+        'checkin.rulesText': 'Check in once per account each day. Resets at 00:00 UTC. Link desktop before check-in to double the base reward. Streak bonuses stay the same. No top-ups after check-in.',
+        'checkin.models': 'Use models',
+        'checkin.linkedClaim': 'Claim double UT',
+        'checkin.first': 'Ready today',
+        'checkin.claim': 'Check in',
+        'checkin.retry': 'Refresh',
+        'checkin.reward': 'Daily check-in',
+        'checkin.balance': 'Available',
+        'checkin.done': 'Checked in today',
+        'checkin.bound': 'Desktop linked · Double base reward',
+        'checkin.bindAction': 'Get desktop for 2× UT',
+        'checkin.bindBase': 'Get desktop for 2× base UT',
+        'checkin.bindNext': 'Download desktop app',
+        'checkin.error': 'Could not verify check-in. Refresh to try again.',
+        'actions.models': 'Model marketplace',
+        'actions.modelsDesc': 'Browse models currently listed on the platform',
+        'actions.modelsAction': 'Browse models',
+        'actions.invite': 'Invite friends, earn UT',
+        'actions.invitePlain': 'Invite friends',
+        'actions.inviteDesc': 'Share your invitation link with a friend',
+        'actions.inviteReward': 'Registration reward: {amount} UT',
+        'actions.inviteAction': 'Invite',
         'actions.manageAddress': 'Manage address',
         'actions.manageAddressDesc': 'View and manage my addresses',
         'actions.manageDevices': 'Manage devices',
@@ -440,7 +719,12 @@ window.__ModuleLoader__.load({
         'sharing.validMiddle': 'days, usable',
         'sharing.validSuffix': 'times',
         'sharing.generate': 'Generate invite link',
-        'sharing.inviteNotice': 'Send this link to the other person; they can accept it after signing in to UUMit:',
+        'sharing.scanNotice': 'Scan the QR code or open the link and sign in to UUMit to accept.',
+        'sharing.qrAlt': 'App invitation QR code',
+        'sharing.saveQr': 'Save QR code',
+        'sharing.qrRequested': 'Download requested',
+        'sharing.qrFailed': 'Save failed. Try again',
+        'sharing.inviteNotice': 'Open the link and sign in to UUMit to accept the invitation.',
         'sharing.scopeApp': 'This app',
         'sharing.scopeAddress': 'Whole address',
         'sharing.inviteMeta': '{scope} · Used {used}/{max} · Expires {date}',
@@ -450,15 +734,8 @@ window.__ModuleLoader__.load({
         'sharing.revokeGrantTitle': 'Revoke this grant?',
         'sharing.revokeGrantBody': 'The other person\'s next visit will be denied.',
         'sharing.revokeGrantOk': 'Revoke',
-        'sharing.byPhone': 'Grant by phone number',
-        'sharing.phonePlaceholder': 'Their phone number',
-        'sharing.phoneAria': 'Phone number',
-        'sharing.search': 'Search',
-        'sharing.grantUse': 'Grant access',
-        'sharing.selfAccount': 'This is your own account.',
-        'sharing.notFound': 'No UUMit account found for this phone number. You can use an invite link instead.',
         'sharing.grantScopeSuffix': ' · Whole address',
-        'sharing.subtitle': 'Share this app with specific people: send an invite link or grant access by phone number.',
+        'sharing.subtitle': 'Create an invite link and QR code to share with people you choose.',
         'sharing.activeInvites': 'Active invites',
         'sharing.grantedPeople': 'Granted people',
         'update.openPlugin': 'Open plugin page',
@@ -512,24 +789,56 @@ window.__ModuleLoader__.load({
         'share.noClipboard': 'This environment does not support automatic copying. Open the UUMit invite page.',
         'share.copied': 'Invite link copied. Send it to your friend!',
         'share.copyFailed': 'Copy failed. Open the UUMit invite page and try again.',
-        'share.title': 'Invite & share',
-        'share.subtitle': 'Save a poster with a QR code for friends, or copy the invite link',
+        'share.locale': 'en',
+        'share.title': 'Invite friends, earn UT',
+        'share.titlePlain': 'Invite friends to UUMit',
         'share.close': 'Close share dialog',
-        'share.generating': 'Generating poster…',
+        'share.generating': 'Loading invitation details…',
         'share.posterFailed': 'Could not generate the poster. Please try again.',
         'share.retry': 'Try again',
         'share.posterAlt': 'Invite poster',
         'share.posterStyles': 'Poster style',
         'share.posterFormat': '1080 × 1140 PNG',
+        'share.rewardUse': 'Reward UT can be used to call models',
+        'share.rulesTitle': 'Reward rules',
+        'share.rulesPageTitle': 'Invite reward rules',
+        'share.rulesToggle': 'Reward rules',
+        'share.condition.registration': 'Sign up via link',
+        'share.condition.first_order': 'Complete first order',
+        'share.condition.agent_bound': 'Bind an agent',
+        'share.condition.dsh_paired': 'Pair the DSH plugin',
+        'actions.dshReward': 'Each of you earns {amount} UT',
+        'share.dshEyebrow': 'You and your friend each earn',
+        'share.dshStepsTitle': 'Two steps for your friend',
+        'share.dshRegister': 'Sign up via your link',
+        'share.dshRulesTitle': 'DSH invite rewards',
+        'share.dshArrival': 'We verify the first pairing automatically. See UT activity for credits. Rewards can be used for model calls and cannot be withdrawn.',
+        'share.dshLimitsTitle': 'What are the limits?',
+        'share.dshLimits': 'One reward per new user and per device. Self-invites are ineligible. Pairing again, placing an order or linking an agent earns no extra reward. The desktop pairing bonus cannot be combined with this reward. Once you reach the shared invite limit, only your friend earns UT.',
+        'share.dshNote': 'Share the full link or poster. An invite code alone does not qualify.',
+        'share.standardTitle': 'Standard invite reward',
+        'share.standardSteps': 'Standard invite steps',
+        'share.standardNote': 'This is a standard invite. Pairing the DSH plugin alone does not qualify.',
+        'invite.dshText': 'Try UUMit Remote Access with me. Sign up via this link and pair the DSH plugin on your own computer with the same new account. We can each earn {amount} UT. One reward per device. Inviter limits apply. {url}',
+        'share.rulesEligibilityTitle': 'Who can earn the reward?',
+        'share.rulesAmountMarker': 'the registration reward',
+        'share.rulesAmountPhrase': 'a {amount} UT registration reward',
+        'share.rulesAmountSentence': 'The current registration reward is {amount} UT.',
+        'share.rulesArrivalTitle': 'When does the reward arrive?',
+        'share.rulesArrivalText': 'After the invitee meets the conditions above and the platform verifies them, UT is added to the available balance and can be viewed in UT activity.',
+        'share.rulesRepeatTitle': 'Can the reward be issued more than once?',
+        'share.rulesRepeatText': 'Each reward is issued once per invitation relationship. Re-sharing or repeated triggers will not credit it again.',
+        'share.rulesBack': 'Back to invitation',
         'share.inviteLink': 'Invite link',
-        'share.rewardLine': 'Both you and your friend get a reward once they complete sign-up!',
-        'share.rewardNote': 'Rewards follow the current campaign rules; the link includes your invite code',
+        'share.linkNotePlain': 'The link includes your invite code and is ready to share.',
+        'share.posterTitle': 'Share an invite poster',
+        'share.posterHint': 'Includes your personal QR code for easy sharing',
         'share.savePoster': 'Save poster',
         'share.savedPoster': 'Saved',
         'share.posterSaved': 'Invite poster saved',
         'share.copyLink': 'Copy invite link',
         'share.linkCopied': 'Invite link copied',
-        'share.copyText': 'Copy invite message (with plugin intro)',
+        'share.copyText': 'Copy invite message',
         'share.textCopied': 'Invite message copied',
         'share.posterBrandTag': 'AI Capability Network',
         'share.posterInviteFrom': 'An invitation from DSH Remote Access',
@@ -570,7 +879,8 @@ window.__ModuleLoader__.load({
         'download.platform.docker.name': 'Docker',
         'download.platform.docker.desc': 'Run as a container on a NAS or server',
         'invite.head': 'Join me on UUMit to use the DeepSeek Harness remote access plugin and open my computer\'s DSH from a phone or another computer.',
-        'invite.withReward': 'Sign up with my invite link and connect your computer to get {amount} UT: {url}',
+        'invite.withReward': 'The registration reward is {amount} UT. Sign up with my exclusive link: {url}',
+        'invite.withRewardRule': 'The registration reward is {amount} UT. Platform rule: {rule} Sign up with my exclusive link: {url}',
         'invite.plain': 'Sign up with my invite link: {url}',
         'standalone.title': 'UUMit Remote Access',
         'standalone.pageTitle': 'UUMit Remote Access · DeepSeek Harness',
@@ -678,8 +988,8 @@ window.__ModuleLoader__.load({
       return 'zh-CN'
     }
 
-    var LIGHT = '--urm-line:#e6eaf0;--urm-card:#fbfcfe;--urm-surface:var(--dsw-alias-bg-layer-2,#fff);--urm-accent:#2563eb;--urm-accent-fill:#2563eb;--urm-accent-soft:#eff5ff;--urm-accent-line:#c7d9fd;--urm-title:#1e3a8a;--urm-ok:#16a34a;--urm-ok-soft:#e7f7ed;--urm-warn:#b45309;--urm-warn-soft:#fff6e5;--urm-bad:#dc2626;--urm-bad-fill:#dc2626;--urm-bad-soft:#fff5f5;--urm-bad-line:#fad4d4;--urm-hover:rgba(15,23,42,.04);--urm-radio-dot:#fff;--urm-dialog-bg:#fff;--urm-hero-bg-1:#f6faff;--urm-hero-bg-2:#fcfdff;--urm-hero-border:#edf3ff;--urm-hero-glow:rgba(59,130,246,.12);--urm-promo-bg-1:rgba(37,99,235,.10);--urm-promo-bg-2:rgba(37,99,235,.03)'
-    var DARK = '--urm-line:rgba(255,255,255,.1);--urm-card:rgba(255,255,255,.03);--urm-accent:#60a5fa;--urm-accent-fill:#3b82f6;--urm-accent-soft:rgba(96,165,250,.12);--urm-accent-line:rgba(96,165,250,.45);--urm-title:#93c5fd;--urm-ok:#4ade80;--urm-ok-soft:rgba(74,222,128,.12);--urm-warn:#fbbf24;--urm-warn-soft:rgba(251,191,36,.1);--urm-bad:#f87171;--urm-bad-fill:#ef4444;--urm-bad-soft:rgba(248,113,113,.07);--urm-bad-line:rgba(248,113,113,.3);--urm-hover:rgba(255,255,255,.06);--urm-radio-dot:var(--dsw-alias-bg-layer-2,#1b1f27);--urm-dialog-bg:#1b1f27;--urm-hero-bg-1:rgba(59,130,246,.10);--urm-hero-bg-2:rgba(59,130,246,.03);--urm-hero-border:rgba(96,165,250,.18);--urm-hero-glow:rgba(59,130,246,.16);--urm-promo-bg-1:rgba(96,165,250,.16);--urm-promo-bg-2:rgba(96,165,250,.05)'
+    var LIGHT = '--urm-line:#e6eaf0;--urm-card:#fbfcfe;--urm-surface:var(--dsw-alias-bg-layer-2,#fff);--urm-accent:#2563eb;--urm-accent-fill:#2563eb;--urm-accent-soft:#eff5ff;--urm-accent-line:#c7d9fd;--urm-title:#1e3a8a;--urm-ok:#16a34a;--urm-ok-soft:#e7f7ed;--urm-warn:#b45309;--urm-warn-soft:#fff6e5;--urm-bad:#dc2626;--urm-bad-fill:#dc2626;--urm-bad-soft:#fff5f5;--urm-bad-line:#fad4d4;--urm-hover:rgba(15,23,42,.04);--urm-radio-dot:#fff;--urm-dialog-bg:#fff;--urm-hero-bg-1:#f6faff;--urm-hero-bg-2:#fcfdff;--urm-hero-border:#edf3ff;--urm-hero-glow:rgba(59,130,246,.12);--urm-promo-bg-1:rgba(37,99,235,.10);--urm-promo-bg-2:rgba(37,99,235,.03);--urm-model-bg-1:#f5f9ff;--urm-model-bg-2:#fbfdff;--urm-model-border:#cfe0fb;--urm-invite-bg-1:#f8f6ff;--urm-invite-bg-2:#fdfcff;--urm-invite-border:#ddd6fe;--urm-invite:#7656e8;--urm-invite-soft:#f0edff;--urm-reward:#c2410c'
+    var DARK = '--urm-line:rgba(255,255,255,.1);--urm-card:rgba(255,255,255,.03);--urm-accent:#60a5fa;--urm-accent-fill:#3b82f6;--urm-accent-soft:rgba(96,165,250,.12);--urm-accent-line:rgba(96,165,250,.45);--urm-title:#93c5fd;--urm-ok:#4ade80;--urm-ok-soft:rgba(74,222,128,.12);--urm-warn:#fbbf24;--urm-warn-soft:rgba(251,191,36,.1);--urm-bad:#f87171;--urm-bad-fill:#ef4444;--urm-bad-soft:rgba(248,113,113,.07);--urm-bad-line:rgba(248,113,113,.3);--urm-hover:rgba(255,255,255,.06);--urm-radio-dot:var(--dsw-alias-bg-layer-2,#1b1f27);--urm-dialog-bg:#1b1f27;--urm-hero-bg-1:rgba(59,130,246,.10);--urm-hero-bg-2:rgba(59,130,246,.03);--urm-hero-border:rgba(96,165,250,.18);--urm-hero-glow:rgba(59,130,246,.16);--urm-promo-bg-1:rgba(96,165,250,.16);--urm-promo-bg-2:rgba(96,165,250,.05);--urm-model-bg-1:rgba(59,130,246,.10);--urm-model-bg-2:rgba(59,130,246,.025);--urm-model-border:rgba(96,165,250,.24);--urm-invite-bg-1:rgba(139,92,246,.12);--urm-invite-bg-2:rgba(139,92,246,.025);--urm-invite-border:rgba(167,139,250,.26);--urm-invite:#c4b5fd;--urm-invite-soft:rgba(139,92,246,.18);--urm-reward:#fdba74'
 
     var CSS = [
       // 颜色变量：文字沿用 DSH 的语义变量；品牌蓝、状态色是 UUMit 自己的，深色模式跟随 DSH 的 body[data-ds-dark-theme]
@@ -723,30 +1033,68 @@ window.__ModuleLoader__.load({
       '.urm .urm-tile{width:56px;height:56px;border-radius:14px;background:var(--urm-accent-soft);color:var(--urm-accent);display:flex;align-items:center;justify-content:center}',
       '.urm .urm-cap{color:var(--urm-muted);font-size:13px;line-height:20px}',
       '.urm .urm-name{font-size:16px;font-weight:600;line-height:24px;margin-top:2px;word-break:break-all}',
-      // 已连接首屏：抽象设备插画 + 状态、名称、访问说明、网址与打开按钮
-      '.urm .urm-hero{position:relative;display:flex;align-items:center;gap:20px;padding:22px 26px;border:1px solid var(--urm-hero-border);border-radius:18px;background:linear-gradient(135deg,var(--urm-hero-bg-1),var(--urm-hero-bg-2));overflow:hidden}',
-      '.urm .urm-hero::after{content:"";position:absolute;right:-46px;top:-76px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.09),rgba(96,165,250,0) 68%);pointer-events:none}',
-      'body[data-ds-dark-theme] .urm .urm-hero::after{background:radial-gradient(circle,rgba(59,130,246,.10),rgba(59,130,246,0) 68%)}',
-      '.urm .urm-hero-art{flex:none;display:flex;align-items:center;justify-content:center;width:160px;height:120px;border-radius:16px;background:radial-gradient(circle at 50% 55%,var(--urm-hero-glow),transparent 70%)}',
-      '.urm .urm-hero-ill{display:block;width:100%;height:100%;object-fit:contain}',
-      '.urm .urm-hero-main{flex:1;min-width:0;position:relative;z-index:1}',
-      '.urm .urm-hero-status{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
-      '.urm .urm-hero-status>b{font-weight:600;color:var(--urm-fg)}',
-      '.urm .urm-hero-status>b.ok{color:var(--urm-ok)}.urm .urm-hero-status>b.warn{color:var(--urm-warn)}.urm .urm-hero-status>b.bad{color:var(--urm-bad)}',
-      '.urm .urm-hero-title{margin-top:4px;font-size:21px;font-weight:700;line-height:29px;letter-spacing:-.01em;color:var(--urm-fg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
-      '.urm .urm-hero-desc{margin-top:2px;font-size:13.5px;line-height:20px;color:var(--urm-muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
-      '.urm .urm-hero-url-row{display:flex;align-items:center;gap:4px;margin-top:10px;min-width:0}',
+      // 已连接首屏：网址、改名与下载入口。窄屏按卡片可用宽度切换为 App 直达链接。
+      '.urm .urm-access{container-type:inline-size}',
+      '.urm .urm-access-grid{display:grid;grid-template-columns:minmax(0,1fr) 144px;gap:10px}',
+      '.urm .urm-hero,.urm .urm-scan{border:1px solid var(--urm-accent-line);border-radius:16px;overflow:hidden}',
+      '.urm .urm-hero{display:flex;flex-direction:column;background:linear-gradient(120deg,var(--urm-accent-soft),var(--urm-hero-bg-2))}',
+      '.urm .urm-hero-top{flex:1;display:flex;align-items:center;gap:14px;padding:10px 16px}',
+      '.urm .urm-hero-ill{display:block;flex:none;width:84px;height:auto;object-fit:contain;background:radial-gradient(ellipse,var(--urm-hero-glow),transparent 72%)}',
+      '.urm .urm-hero-main{flex:1;min-width:0}',
+      '.urm .urm-hero-head{display:flex;align-items:center;gap:10px}',
+      '.urm .urm-hero-title{min-width:0;font-size:16px;font-weight:700;line-height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      '.urm .urm-hero-status{display:flex;align-items:center;gap:5px;font-size:12px;line-height:18px;white-space:nowrap}',
+      '.urm .urm-hero-status>b{font-weight:500}.urm .urm-hero-status>b.ok{color:var(--urm-ok)}.urm .urm-hero-status>b.warn{color:var(--urm-warn)}.urm .urm-hero-status>b.bad{color:var(--urm-bad)}',
+      '.urm .urm-hero-desc{margin-top:6px;font-size:13px;line-height:19px;color:var(--urm-muted);overflow-wrap:anywhere}',
+      '.urm .urm-hero-url-row{display:flex;align-items:center;gap:2px;margin-top:8px;min-width:0}',
+      '.urm .urm-access-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;font:inherit;font-size:12px;font-weight:500;line-height:20px;color:var(--urm-accent);background:none;border:0;padding:2px 0;cursor:pointer;text-decoration:none;white-space:nowrap}',
+      '.urm .urm-access-link:hover{text-decoration:underline;text-underline-offset:3px}',
+      '.urm .urm-rename-open{margin-left:6px;padding-left:10px;border-left:1px solid var(--urm-accent-line);border-radius:0}',
+      '.urm .urm-access-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:var(--urm-accent-soft);border-top:1px solid var(--urm-accent-line);font-size:12px;line-height:18px;color:var(--urm-muted)}',
+      '.urm .urm-access-foot>svg{flex:none;color:var(--urm-accent)}.urm .urm-access-hint{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.urm .urm-access-hint b{font-weight:600;color:var(--urm-title)}',
+      '.urm .urm-scan{align-self:start;width:100%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--urm-dialog-bg);font:inherit;font-size:12px;font-weight:500;color:var(--urm-accent);padding:4px 0 8px;cursor:zoom-in}',
+      '.urm .urm-scan:hover{border-color:var(--urm-accent)}.urm .urm-scan span{display:flex;align-items:center;gap:4px;line-height:18px}',
+      '.urm .urm-app-code{display:block;width:111px;height:111px;border-radius:10px}.urm .urm-phone-download{display:none}',
+      '@container (max-width:650px){.urm .urm-hero-top{padding:12px;gap:10px}.urm .urm-hero-ill{width:60px}}',
+      '@container (max-width:565px){.urm .urm-access-grid{grid-template-columns:minmax(0,1fr);gap:6px}.urm .urm-scan{display:none}.urm .urm-phone-download{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px}.urm .urm-phone-download>*{min-height:32px;font-size:13px}.urm .urm-phone-download button{width:32px;background:var(--urm-accent-soft);border-radius:9px}}',
+      '@container (max-width:425px){.urm .urm-access-example{display:none}.urm .urm-hero-top{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px}.urm .urm-hero-ill{width:42px}.urm .urm-hero-main{display:contents}.urm .urm-hero-desc,.urm .urm-hero-url-row{grid-column:1/-1;margin-top:0}.urm .urm-access-foot{padding:8px 12px}.urm .urm-hero-head{gap:6px}.urm .urm-hero-title{font-size:14px}.urm .urm-hero-url-row{flex-wrap:wrap}.urm .urm-hero-url-row .urm-hero-url{flex:1 0 100%;margin-bottom:4px}.urm .urm-hero-url-row .urm-rename-open{margin-left:auto;border:0}.urm .urm-access-hint{white-space:normal}}',
+      '.urm.urm-access-dialog{margin:auto;position:fixed;inset:0;text-align:left;line-height:1.55;font-size:13px;overflow-wrap:anywhere}',
+      '.urm.urm-access-dialog::backdrop{background:rgba(15,28,60,.32);backdrop-filter:blur(4px)}',
+      '.urm.urm-access-dialog .urm-share-head{margin-bottom:12px}.urm.urm-access-dialog .urm-share-head h2{font-size:19px;line-height:26px}',
+      '.urm.urm-access-dialog .urm-app-code{margin:12px auto;width:min(222px,100%);height:auto;aspect-ratio:1}',
+      '.urm .urm-app-url{text-align:center;display:block;color:var(--urm-muted);user-select:all}',
+      '.urm .urm-access-primary{display:flex;width:100%;height:42px;margin-top:16px;box-shadow:0 5px 15px rgba(37,99,235,.16)}',
+      '.urm .urm-access-secondary{display:flex;margin:12px auto 0;padding:5px;color:var(--urm-muted);font-size:13px}',
+      '.urm .urm-access-primary[hidden]{display:none}',
+      '.urm .urm-access-primary[aria-disabled=true]{opacity:.5;pointer-events:none}.urm .urm-access-secondary:disabled{opacity:.65;cursor:wait}',
+      '.urm .urm-domain-label{display:block;margin:18px 0 7px;font-weight:600}',
+      '.urm .urm-domain-field{display:flex;align-items:stretch;border-radius:11px;border:1px solid var(--urm-accent-line);overflow:hidden;background:var(--urm-card)}',
+      '.urm .urm-domain-field:focus-within{border-color:var(--urm-accent)}.urm .urm-domain-field span{padding:11px 9px;color:var(--urm-muted);max-width:38%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}',
+      '.urm.urm-access-dialog .urm-domain-field input[type=text]{flex:1;min-width:0;height:44px;font:inherit;font-size:15px;color:var(--urm-fg);border:0;border-inline:1px solid var(--urm-line);border-radius:0;outline:none;background:var(--urm-dialog-bg);padding:0 9px}',
+      '.urm .urm-domain-result{margin:8px 0 12px;color:var(--urm-ok);font-size:12px;min-height:19px}.urm .urm-domain-result.invalid{color:var(--urm-bad)}',
+      '.urm .urm-domain-ideas{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--urm-muted)}',
+      '.urm .urm-domain-ideas button{padding:6px 10px;border-radius:9px;background:var(--urm-accent-soft);max-width:100%;white-space:normal}',
+      '.urm .urm-domain-info{display:flex;gap:9px;padding:13px;margin:18px 0 10px;border-radius:13px;color:var(--urm-title);background:var(--urm-accent-soft)}.urm .urm-domain-info svg{flex:none;color:var(--urm-accent)}',
+      '.urm .urm-domain-info p{margin-top:4px}.urm .urm-domain-note{font-size:12px;color:var(--urm-muted)}',
       '.urm .urm-hero-url{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal;font:500 13px/20px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--urm-muted);text-decoration:none}',
       '.urm .urm-hero-url:hover{color:var(--urm-accent);text-decoration:underline;text-underline-offset:3px}',
       '.urm .urm-hero-copy{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--urm-muted);cursor:pointer;transition:background-color 120ms ease,color 120ms ease}',
       '.urm .urm-hero-copy:hover{background:var(--urm-surface);color:var(--urm-fg)}',
       '.urm .urm-hero-copy.urm-copied{width:auto;padding:0 8px;gap:4px;background:var(--urm-ok-soft);color:var(--urm-ok);font:inherit;font-size:12px;font-weight:500;line-height:1;white-space:nowrap}',
       '.urm .urm-hero-copy.urm-copied:hover{background:var(--urm-ok-soft);color:var(--urm-ok)}',
-      '.urm .urm-hero-open{flex:none;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;min-width:112px;padding:0 24px;border:none;border-radius:12px;background:var(--urm-accent-fill);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(37,99,235,.22);transition:filter 120ms ease,transform 80ms ease,opacity 120ms ease}',
+      '.urm .urm-hero-qr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--urm-muted);cursor:pointer;transition:background-color 120ms ease,color 120ms ease}',
+      '.urm .urm-hero-qr:hover,.urm .urm-hero-qr.is-pinned{background:var(--urm-accent-soft);color:var(--urm-accent)}',
+      '.urm-address-qr-popover{position:fixed;left:0;top:0;z-index:1002;box-sizing:border-box;width:220px;padding:14px;border:1px solid var(--urm-line);border-radius:16px;background:var(--urm-card);color:var(--urm-fg);box-shadow:var(--urm-shadow,0 18px 44px rgba(15,23,42,.2));visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity 120ms ease,transform 120ms ease,visibility 120ms ease}',
+      '.urm-address-qr-popover.is-open{visibility:visible;opacity:1;pointer-events:auto;transform:none}',
+      '.urm-address-qr-frame{box-sizing:border-box;width:176px;height:176px;margin:0 auto;padding:8px;border:1px solid var(--urm-line);border-radius:12px;background:#fff}',
+      '.urm-address-qr-frame img{display:block;width:100%;height:100%;border-radius:6px}',
+      '.urm-address-qr-copy{margin-top:10px;text-align:center}',
+      '.urm-address-qr-copy strong{display:block;color:var(--urm-fg);font-size:12.5px;font-weight:600;line-height:18px}',
+      '.urm .urm-hero-open{flex:none;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;margin-left:auto;height:34px;min-width:68px;padding:0 11px;border:none;border-radius:10px;background:var(--urm-accent-fill);color:#fff;font:inherit;font-size:13px;font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(37,99,235,.22);transition:filter 120ms ease,transform 80ms ease,opacity 120ms ease}',
       '.urm .urm-hero-open:hover:not(:disabled){filter:brightness(.94)}',
       '.urm .urm-hero-open:active:not(:disabled){transform:translateY(1px)}',
       '.urm .urm-hero-open:disabled,.urm .urm-hero-open.is-disabled{opacity:.45;cursor:default;box-shadow:none;pointer-events:none}',
-      '.urm .urm-hero-open:focus-visible,.urm .urm-hero-copy:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
+      '.urm .urm-hero-open:focus-visible,.urm .urm-hero-copy:focus-visible,.urm .urm-hero-qr:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
       '.urm .urm-btn.urm-icon-btn{width:32px;padding:0}',
       '.urm .urm-hint{margin-top:8px;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
       '.urm .urm-hint.warn{color:var(--urm-warn)}',
@@ -785,18 +1133,83 @@ window.__ModuleLoader__.load({
       '.urm .urm-promo:hover .urm-promo-cta{background:var(--urm-accent-fill);border-color:transparent;color:#fff}',
       '@media (max-width:520px){.urm .urm-promo{align-items:flex-start}.urm .urm-promo-link{flex-wrap:wrap}.urm .urm-promo-cta{margin-left:40px}}',
       '@media (max-width:640px){.urm .urm-promo-arrow{display:none}}',
-      '.urm .urm-actions-section{margin-top:20px}',
-      '.urm .urm-section-title{margin:0 0 10px;font-size:16px;font-weight:600;line-height:24px;color:var(--urm-fg)}',
-      '.urm .urm-actions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}',
-      '.urm .urm-action-card{display:flex;align-items:center;gap:5px;min-width:0;width:100%;padding:12px 2px 12px 8px;border:1px solid var(--urm-line);border-radius:14px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease,box-shadow 120ms ease}',
-      '.urm .urm-action-card:hover{border-color:var(--urm-accent-line);background-color:var(--urm-card);box-shadow:0 2px 8px rgba(15,23,42,.04)}',
-      '.urm .urm-action-card:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
-      '.urm .urm-action-card:disabled,.urm .urm-action-card.is-disabled{opacity:.5;cursor:default;pointer-events:none}',
-      '.urm .urm-action-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:var(--urm-accent)}',
-      '.urm .urm-action-text{flex:1;display:flex;flex-direction:column;min-width:0;gap:2px}',
-      '.urm .urm-action-text b{font-size:13.5px;font-weight:600;line-height:20px;color:var(--urm-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.urm .urm-action-text span{font-size:12px;line-height:18px;color:var(--urm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-      '.urm .urm-action-chevron{flex:none;display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;color:var(--urm-faint)}',
+      '.urm .urm-actions-section{margin-top:18px}',
+      '.urm .urm-daily{grid-column:1/-1;container:daily / inline-size;min-width:0;--day-ink:#452916;--day-sub:#8b542c;--day-hot:#c65312;--day-line:#f6dabe;--day-bg:linear-gradient(108deg,#fff6e8,#fffdf9 52%,#fff8ef);--day-strip:#fffcf7;--day-rail:#e3cdb8;font-variant-numeric:tabular-nums}',
+      'body[data-ds-dark-theme] .urm .urm-daily{--day-ink:#fff0db;--day-sub:#eac29b;--day-hot:#ffab60;--day-line:#79502d;--day-bg:linear-gradient(110deg,#452b18,#2e231f 52%,#3a281c);--day-strip:#2d231d;--day-rail:#755338}',
+      '.urm .urm-daily-box{overflow:hidden;color:var(--day-ink);border:1px solid var(--day-line);border-radius:12px;background:var(--day-bg)}',
+      '.urm .urm-daily-main{display:grid;grid-template-columns:82px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:70px;padding:7px 16px 7px 0;position:relative;overflow:hidden}',
+      '.urm .urm-daily-art{position:relative;align-self:stretch;display:grid;place-items:center;color:#ffac29}',
+      '.urm .urm-daily-art:before{content:"";position:absolute;inset:-8px -6px;background:radial-gradient(ellipse,#ffc85a40,transparent 70%);border-right:1px solid #ffad3b32;border-radius:0 50% 50% 0}',
+      '.urm .urm-daily-art img{position:absolute;width:60px;height:64px;object-fit:contain;transform:rotate(-4deg)}',
+      '.urm .urm-daily-art svg{position:absolute;right:1px;bottom:4px;width:12px;height:12px}',
+      '.urm .urm-daily-art:after{content:"✦";position:absolute;left:8px;top:1px;font-size:12px}',
+      '.urm .urm-daily-copy{position:relative;min-width:0;line-height:1.3}',
+      '.urm .urm-daily-meta,.urm .urm-daily-hint{color:var(--day-sub);font-size:12px}',
+      '.urm .urm-daily-meta{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center}',
+      '.urm .urm-daily-meta b{color:var(--day-ink);font-size:13px;font-weight:650}',
+      '.urm .urm-daily-meta span{border-left:1px solid var(--day-line);padding-left:10px}',
+      '.urm .urm-daily-info{display:inline-flex;align-items:center;margin:-3px -3px -3px -8px;border:0;padding:3px;background:none;color:inherit;cursor:pointer}',
+      '.urm .urm-daily-hint{display:inline-flex;align-items:center;gap:3px;text-decoration:none;vertical-align:top}',
+      '.urm .urm-daily-hint:hover,.urm .urm-daily-hint:focus-visible{color:var(--day-hot);text-decoration:underline;text-underline-offset:2px}',
+      '.urm .urm-daily-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;font-size:14px;font-weight:600;margin:1px 0;line-height:1.3}',
+      '.urm .urm-daily-amount strong{font-size:20px;line-height:1.1;letter-spacing:-.3px;color:var(--day-hot);white-space:nowrap}',
+      '.urm .urm-daily-amount small{font-size:13px;letter-spacing:0;margin-left:3px}',
+      '.urm .urm-daily-parts{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 8px;font-size:12px;font-weight:500;color:var(--day-sub)}',
+      '.urm .urm-daily-parts span{white-space:nowrap}',
+      '.urm .urm-daily-boost{padding:2px 7px;border-radius:6px;background:#ff921b20;color:var(--day-hot);font-weight:650}',
+      '@container daily (min-width:611px){.urm .urm-daily-parts{margin-left:5px;border-left:1px solid var(--day-line);padding-left:10px}}',
+      '@container daily (max-width:610px){.urm .urm-daily-parts{flex-basis:100%;margin:3px 0}}',
+      '.urm .urm-daily-cta{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:220px}',
+      '.urm .urm-daily-cta button,.urm .urm-daily-cta a{text-decoration:none;display:inline-flex;gap:6px;justify-content:center;align-items:center;appearance:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;line-height:1.35;color:var(--day-sub);padding:3px 8px;background:transparent;border-radius:8px}',
+      '.urm .urm-daily-cta .primary{padding:7px 13px;background:linear-gradient(116deg,#f77a1c,#eb5009);color:white;box-shadow:inset 0 1px 1px #ffffff63,0 5px 12px #e7571324;text-shadow:0 1px 1px #8e370541}',
+      '.urm .urm-daily-cta button:hover:not(:disabled),.urm .urm-daily-cta a:hover{filter:brightness(.93);text-decoration:underline;text-underline-offset:3px}',
+      '.urm .urm-daily button:focus-visible,.urm .urm-daily-cta a:focus-visible{outline:2px solid var(--day-hot);outline-offset:2px}',
+      '.urm .urm-daily-cta button:disabled{opacity:.65;cursor:wait}',
+      '.urm .urm-daily-stamp{display:inline-flex;align-items:center;gap:5px;font-weight:650;color:var(--day-ink)}',
+      '.urm .urm-daily-stamp i{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#14965d;color:#fff}',
+      '.urm .urm-daily-complete .urm-daily-cta{flex-direction:row;gap:6px}',
+      '.urm .urm-daily-complete .urm-daily-main{min-height:68px}',
+      '.urm .urm-daily-complete .urm-daily-meta{margin-top:4px}',
+      '.urm .urm-daily-complete .urm-daily-parts{margin:2px 0 0;padding:0;border:0}',
+      '.urm .urm-daily-cta .urm-daily-calendar{font-size:12px;padding:6px 4px;gap:4px}',
+      '.urm .urm-daily-calendar[aria-expanded=true] svg:last-child{transform:rotate(90deg)}',
+      '.urm .urm-daily-info:hover,.urm .urm-daily-info[aria-expanded=true]{color:var(--day-hot)}',
+      '.urm .urm-daily-rules{padding:9px 16px;font-size:12px;line-height:1.55;color:var(--day-sub);background:var(--day-strip);border-top:1px solid var(--day-line)}',
+      '.urm .urm-daily-gift{color:var(--day-hot);flex:none}',
+      '.urm .urm-daily-step b{color:var(--day-hot);font-size:12px}',
+      '@container daily (max-width:610px){.urm .urm-daily-step b{display:none}.urm .urm-daily-gift{height:12px}.urm .urm-daily-complete .urm-daily-cta{gap:16px}}',
+      '.urm .urm-daily-track{display:flex;align-items:center;gap:6px;background:var(--day-strip);border-top:1px solid var(--day-line);padding:5px 16px;color:var(--day-sub)}',
+      '.urm .urm-daily-step{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:500;line-height:16px}',
+      '.urm .urm-daily-step i{width:12px;height:12px;border-radius:50%;border:1px solid var(--day-rail);display:grid;place-items:center}',
+      '.urm .urm-daily-step.is-today{color:var(--day-hot);font-weight:700}',
+      '.urm .urm-daily-step.is-today i{border:2px solid var(--day-hot);background:var(--day-hot);box-shadow:inset 0 0 0 2px var(--day-strip),0 0 0 2px #ff901724}',
+      '.urm .urm-daily-step.is-past i{background:#ea902e;color:#fff;border:0}',
+      '.urm .urm-daily-track em{height:1px;flex:1;border-top:1px dashed var(--day-rail)}',
+      '.urm .urm-daily-track em.filled{border-top:1px solid #f6a047}',
+      '@container daily (max-width:610px){.urm .urm-daily-main{grid-template-columns:64px minmax(0,1fr);gap:6px 9px;padding:8px 12px}.urm .urm-daily-art img{width:54px;height:58px}.urm .urm-daily-art:after{left:1px}.urm .urm-daily-cta{grid-column:1/-1;flex-direction:row;justify-content:center;flex-wrap:wrap;max-width:none}.urm .urm-daily-track{gap:3px;padding:6px 10px}.urm .urm-daily-step{flex-direction:column;gap:2px;font-size:11px}.urm .urm-daily-track em{margin-bottom:18px}}',
+      '@container daily (max-width:360px){.urm .urm-daily-main{grid-template-columns:48px minmax(0,1fr)}.urm .urm-daily-art img{width:46px;height:50px}.urm .urm-daily-art svg,.urm .urm-daily-art:after{display:none}.urm .urm-daily-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding:6px 4px}.urm .urm-daily-track em{display:none}.urm .urm-daily-step{white-space:normal;word-spacing:-2px;text-align:center;overflow-wrap:anywhere}.urm .urm-daily-cta .primary{padding:7px 10px}}',
+      '.urm .urm-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}',
+      '.urm .urm-feature-grid > .urm-feature-card:only-child{grid-column:1/-1}',
+      '.urm .urm-feature-card{display:flex;align-items:center;gap:12px;min-width:0;min-height:68px;padding:12px 14px 12px 12px;border:1px solid var(--urm-line);border-radius:16px;color:var(--urm-fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color 120ms ease,box-shadow 120ms ease,transform 120ms ease}',
+      '.urm .urm-feature-card.model{border-color:var(--urm-model-border);background:linear-gradient(110deg,var(--urm-model-bg-1),var(--urm-model-bg-2))}',
+      '.urm .urm-feature-card.invite{border-color:var(--urm-invite-border);background:linear-gradient(110deg,var(--urm-invite-bg-1),var(--urm-invite-bg-2))}',
+      '.urm .urm-feature-card:hover{border-color:var(--urm-accent-line);box-shadow:0 5px 16px rgba(37,99,235,.08);transform:translateY(-1px)}',
+      '.urm .urm-feature-card:focus-visible,.urm .urm-tool-card:focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
+      '.urm .urm-feature-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--urm-accent-soft);color:var(--urm-accent)}',
+      '.urm .urm-feature-card.invite .urm-feature-icon{background:var(--urm-invite-soft);color:var(--urm-invite)}',
+      '.urm .urm-feature-copy{flex:1;min-width:0}',
+      '.urm .urm-feature-title{display:block;font-size:14px;font-weight:650;line-height:20px;color:var(--urm-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.urm .urm-feature-desc{display:block;margin-top:1px;font-size:12px;line-height:18px;color:var(--urm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.urm .urm-feature-desc em{color:var(--urm-reward);font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}',
+      '.urm .urm-feature-action{flex:none;display:inline-flex;align-items:center;gap:2px;color:var(--urm-accent);font-size:12.5px;font-weight:600;line-height:18px;white-space:nowrap}',
+      '.urm .urm-feature-card.invite .urm-feature-action{color:var(--urm-invite)}',
+      '.urm .urm-tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}',
+      '.urm .urm-tool-card{display:flex;align-items:center;gap:8px;min-width:0;min-height:50px;padding:10px 12px;border:1px solid var(--urm-line);border-radius:14px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color 120ms ease,background-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-tool-card:hover{border-color:var(--urm-accent-line);background-color:var(--urm-card);box-shadow:0 2px 8px rgba(15,23,42,.04)}',
+      '.urm .urm-tool-card:disabled,.urm .urm-tool-card.is-disabled{opacity:.5;cursor:default;pointer-events:none}',
+      '.urm .urm-tool-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--urm-muted)}',
+      '.urm .urm-tool-label{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.urm .urm-tool-chevron{flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--urm-faint)}',
       // 选项卡片（保留样式）
       '.urm .urm-tiers{display:grid;gap:10px;margin-top:14px}',
       '.urm .urm-tier{position:relative;display:flex;gap:14px;align-items:center;border:1px solid var(--urm-line);border-radius:14px;padding:12px 16px;background:var(--urm-surface);cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease}',
@@ -814,6 +1227,8 @@ window.__ModuleLoader__.load({
       '.urm .urm-pair-panel::after{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.09),rgba(96,165,250,0) 68%);pointer-events:none}',
       'body[data-ds-dark-theme] .urm .urm-pair-panel::after{background:radial-gradient(circle,rgba(59,130,246,.10),rgba(59,130,246,0) 68%)}',
       '.urm .urm-pair-layout{position:relative;z-index:1;display:grid;grid-template-columns:184px minmax(0,1fr);gap:26px;align-items:center}',
+      '.urm .urm-pair-scan-title{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600;line-height:22px}',
+      '.urm .urm-pair-scan-title svg{color:#07c160}',
       '.urm .urm-pair-side{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}',
       '.urm .qr-frame{width:184px;height:184px;padding:10px;border:1px solid var(--urm-line);border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(37,99,235,.10)}',
       '.urm .qr-frame img{width:100%;height:100%;display:block;border-radius:8px}',
@@ -840,6 +1255,7 @@ window.__ModuleLoader__.load({
       '.urm .urm-pair-empty-ill{display:block;width:100%;height:100%;object-fit:contain}',
       '.urm .urm-pair-empty-main{flex:1;min-width:0}',
       '.urm .urm-pair-loading{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--urm-muted)}',
+      '.urm .urm-pair-foot time{margin-inline-start:5px;font-size:14px;font-weight:600;color:var(--urm-accent);font-variant-numeric:tabular-nums;white-space:nowrap}',
       '@media (max-width:640px){.urm .urm-pair-layout{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px}.urm .urm-pair-head{justify-content:center}.urm .urm-pair-code-wrap{display:flex;flex-direction:column;align-items:center}.urm .urm-code-boxes{justify-content:center}.urm .urm-pair-foot{text-align:center}.urm .urm-pair-empty-layout{flex-wrap:wrap;justify-content:center;text-align:center}.urm .urm-pair-empty-main{flex:1 1 100%}}',
       '.urm input[type=text],.urm input[type=tel],.urm input[type=number]{height:32px;font:inherit;font-size:13px;color:var(--urm-fg);background:var(--urm-surface);border:1px solid var(--urm-line);border-radius:10px;padding:0 10px;outline:none}',
       '.urm input[type=text]:focus,.urm input[type=tel]:focus,.urm input[type=number]:focus{border-color:var(--urm-accent)}',
@@ -848,6 +1264,10 @@ window.__ModuleLoader__.load({
       '.urm .urm-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-top:1px solid var(--urm-line);align-items:center;flex-wrap:wrap;font-size:13px}',
       '.urm .urm-list li:first-child{border-top:none}',
       '.urm .urm-notice{border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:13px;line-height:20px;background:var(--urm-accent-soft);color:var(--urm-fg);word-break:break-all}',
+      '.urm .urm-invite-result{display:flex;align-items:center;flex-wrap:wrap;gap:14px;word-break:normal}',
+      '.urm .urm-invite-details{flex:1 1 200px;min-width:0}.urm .urm-invite-details .urm-link{display:block;margin:6px 0 10px}',
+      '.urm .urm-invite-export{display:flex;flex-direction:column;align-items:center;gap:8px;margin:auto;max-width:100%}',
+      '.urm .urm-invite-qr{display:block;width:148px;max-width:100%;height:auto;border-radius:8px;margin:auto}',
       '.urm .urm-card .urm-notice{margin:14px 0 0}',
       // 连接成功提示条：单行横条，状态 + 地址 + 轻量操作
       '.urm .urm-connected-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px 10px 8px 14px;margin:0 0 14px;border:1px solid var(--urm-accent-line);border-radius:12px;background:var(--urm-accent-soft);font-size:13px;line-height:20px}',
@@ -933,46 +1353,55 @@ window.__ModuleLoader__.load({
       '.urm-body{overflow:auto;padding:0 36px 28px}',
       '.urm-standalone{max-width:760px;margin:40px auto;padding:32px 32px 24px;border-radius:20px;background:var(--dsw-alias-bg-layer-2,#fff);box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px rgba(15,23,42,.06);color:var(--urm-fg)}',
       '.urm-standalone .sub{margin-bottom:22px}',
-      '@media (max-width:720px){.urm .urm-actions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
-      '@media (max-width:520px){.urm-head{padding:20px 18px 14px}.urm-body{padding:0 18px 18px}.urm-standalone{margin:0;border-radius:0;padding:24px 16px}.urm .urm-actions-grid{grid-template-columns:1fr}.urm .urm-foot{flex-direction:column;align-items:flex-start;margin:20px -18px 0;padding:14px 18px 0}}',
+      '@media (max-width:640px){.urm .urm-feature-grid,.urm .urm-tools-grid{grid-template-columns:1fr}}',
+      '@media (max-width:520px){.urm-head{padding:20px 18px 14px}.urm-body{padding:0 18px 18px}.urm-standalone{margin:0;border-radius:0;padding:24px 16px}.urm .urm-foot{flex-direction:column;align-items:flex-start;margin:20px -18px 0;padding:14px 18px 0}}',
       '.urm-standalone .urm-foot{margin:20px 0 0;padding:14px 0 0}',
       // 邀请分享海报弹窗
       '.urm-share-overlay{z-index:1001}',
-      '.urm.urm-share-box{width:700px;outline:none;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);overflow:auto;padding:22px 24px 24px;border-radius:20px;background:var(--urm-dialog-bg,#fff);border:1px solid var(--urm-line);box-shadow:var(--dsw-shadow-lv3,0 24px 64px rgba(15,23,42,.28));color:var(--urm-fg);box-sizing:border-box}',
-      '.urm .urm-share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}',
-      '.urm .urm-share-head h2{margin:0;font-size:17px;font-weight:600;line-height:24px;letter-spacing:-.01em;color:var(--urm-fg)}',
-      '.urm .urm-share-head p{margin:3px 0 0;font-size:12.5px;line-height:18px;color:var(--urm-muted)}',
-      '.urm .urm-share-close{flex:none;width:30px;height:30px;margin:-2px -4px 0 0;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:transparent;color:var(--urm-muted);cursor:pointer}',
+      '.urm.urm-share-box{width:428px;outline:none;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;padding:26px 24px 24px;border-radius:22px;background:var(--urm-dialog-bg,#fff);border:1px solid var(--urm-line);box-shadow:var(--dsw-shadow-lv3,0 24px 64px rgba(15,23,42,.28));color:var(--urm-fg);box-sizing:border-box}',
+      '.urm .urm-share-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}',
+      '.urm .urm-share-head h2{margin:0;font-size:24px;font-weight:700;line-height:32px;letter-spacing:-.025em;color:var(--urm-fg);text-wrap:balance}',
+      '.urm .urm-share-head p{display:none}',
+      '.urm .urm-share-close{flex:none;width:32px;height:32px;margin:-3px -5px -3px 0;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:transparent;color:var(--urm-muted);cursor:pointer}',
       '.urm .urm-share-close:hover{background:var(--urm-hover);color:var(--urm-fg)}',
-      '.urm .urm-share-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}',
-      '.urm .urm-share-poster{min-width:0}',
-      '.urm .urm-poster-frame{width:100%;border-radius:16px;overflow:hidden;background:#0b0d11;line-height:0;box-shadow:0 18px 42px rgba(15,23,42,.26),0 0 0 1px rgba(15,23,42,.06)}',
-      '.urm .urm-poster-frame canvas{display:block;width:100%;height:auto}',
-      '.urm .urm-share-styles{margin-top:13px}',
-      '.urm .urm-share-styles-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}',
-      '.urm .urm-share-styles-title{font-size:12px;font-weight:600;line-height:17px;color:var(--urm-fg)}',
-      '.urm .urm-share-styles-meta{font-size:10.5px;line-height:15px;color:var(--urm-faint);font-variant-numeric:tabular-nums}',
-      '.urm .urm-share-style-row{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;margin:-2px -2px 0}',
-      '.urm .urm-share-style{position:relative;flex:none;width:43px;height:64px;padding:0;border:1.5px solid var(--urm-line);border-radius:9px;overflow:hidden;background:var(--urm-surface);cursor:pointer;transition:border-color 120ms ease,box-shadow 120ms ease}',
-      '.urm .urm-share-style:hover{border-color:var(--urm-accent-line)}',
-      '.urm .urm-share-style[aria-pressed=true]{border-color:var(--urm-accent);box-shadow:0 0 0 2px var(--urm-accent-soft)}',
-      '.urm .urm-share-style img{display:block;width:100%;height:100%;object-fit:cover}',
-      '.urm .urm-share-style-check{position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--urm-accent-fill);color:#fff;display:none;align-items:center;justify-content:center}',
-      '.urm .urm-share-style[aria-pressed=true] .urm-share-style-check{display:inline-flex}',
-      '.urm .urm-share-side{display:flex;flex-direction:column;gap:14px;min-width:0}',
-      '.urm .urm-share-reward{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:rgba(255,105,0,.07);border:1px solid rgba(255,105,0,.20)}',
-      'body[data-ds-dark-theme] .urm .urm-share-reward{background:rgba(255,138,61,.10);border-color:rgba(255,138,61,.24)}',
-      '.urm .urm-share-reward-icon{flex:none;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#ff9a52,#ff6900);box-shadow:0 4px 10px rgba(255,105,0,.24)}',
-      '.urm .urm-share-reward-title{font-size:12.5px;font-weight:600;line-height:19px;color:var(--urm-fg)}',
-      '.urm .urm-share-reward-title em{font-style:normal;color:#c2410c;font-variant-numeric:tabular-nums}',
-      'body[data-ds-dark-theme] .urm .urm-share-reward-title em{color:#fdba74}',
-      '.urm .urm-share-reward-sub{margin-top:2px;font-size:11.5px;line-height:17px;color:var(--urm-muted)}',
-      '.urm .urm-share-field-label{display:block;margin-bottom:6px;font-size:12px;font-weight:600;line-height:17px;color:var(--urm-fg)}',
+      '.urm .urm-invite-reward{position:relative;min-height:128px;box-sizing:border-box;overflow:hidden;padding:17px 126px 17px 18px;border:1px solid #ffdcad;border-radius:16px;background:linear-gradient(120deg,#fffaf2,#ffefd8);color:#8c552f}',
+      'body[data-ds-dark-theme] .urm .urm-invite-reward{border-color:rgba(253,186,116,.26);background:linear-gradient(120deg,rgba(255,138,61,.15),rgba(255,110,24,.07));color:#fed7aa}',
+      '.urm .urm-invite-reward-copy{position:relative;z-index:1;min-width:0}',
+      '.urm .urm-invite-reward-eyebrow{display:block;font-size:14px;line-height:21px;font-weight:500}',
+      '.urm .urm-invite-reward-amount{display:flex;align-items:baseline;flex-wrap:wrap;margin-top:1px;color:#e9580b;font-size:36px;line-height:44px;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums}',
+      'body[data-ds-dark-theme] .urm .urm-invite-reward-amount{color:#fdba74}',
+      '.urm .urm-invite-reward-amount .unit{font-size:19px;line-height:1;letter-spacing:-.01em;margin-left:3px}',
+      '.urm .urm-invite-reward-use{margin:3px 0 0;font-size:13px;line-height:20px}',
+      '.urm .urm-invite-mascot{position:absolute;right:7px;bottom:-7px;width:118px;height:118px;object-fit:contain;pointer-events:none;user-select:none;mix-blend-mode:multiply}',
+      'body[data-ds-dark-theme] .urm .urm-invite-mascot{display:none}',
+      '.urm .urm-invite-section{margin-top:18px}',
+      '.urm .urm-invite-section-title{margin:0;font-size:14px;font-weight:650;line-height:21px;color:var(--urm-fg);text-wrap:balance}',
+      '.urm .urm-invite-rule-text{margin:8px 0 0;padding:12px 14px;border:1px solid var(--urm-line);border-radius:12px;background:var(--urm-card);font-size:13px;line-height:1.72;color:var(--urm-muted);white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}',
+      '.urm .urm-invite-steps-head{display:flex;align-items:center;justify-content:space-between;gap:10px}',
+      '.urm .urm-invite-rules-toggle{flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px 0;border:none;background:transparent;color:var(--urm-accent);font:inherit;font-size:12px;font-weight:550;line-height:18px;cursor:pointer}',
+      '.urm .urm-invite-rules-toggle:hover{text-decoration:underline;text-underline-offset:3px}',
+      '.urm .urm-invite-steps{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:11px 0 0;padding:0;list-style:none}',
+      '.urm .urm-invite-step{display:flex;align-items:center;gap:7px;min-width:0;color:var(--urm-fg);font-size:13px;font-weight:550;line-height:20px;white-space:nowrap}',
+      '.urm .urm-invite-step:not(:last-child)::after{content:"›";flex:none;margin-left:3px;color:var(--urm-faint);font-size:18px;font-weight:400;line-height:18px}',
+      '.urm .urm-invite-step-number{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--urm-accent-soft);color:var(--urm-accent);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}',
+      '.urm .urm-invite-step-label{min-width:0}',
+      '.urm .urm-invite-steps-dsh{gap:14px;justify-content:flex-start}',
+      '.urm .urm-invite-steps-dsh .urm-invite-step{white-space:normal;text-wrap:balance}',
+      '.urm .urm-invite-steps-dsh .urm-invite-step:first-child{flex:1}',
+      '.urm .urm-invite-steps-dsh .urm-invite-step:first-child::after{margin-inline:auto;padding-left:6px}',
+      '.urm .urm-invite-steps-dsh .urm-invite-step:last-child{max-width:52%}',
+      '@media (max-width:380px){.urm .urm-invite-steps-dsh .urm-invite-step:last-child{max-width:none}}',
+      '.urm .urm-invite-rules-page{display:flex;flex-direction:column}',
+      '.urm .urm-invite-rules-block+.urm-invite-rules-block{margin-top:18px}',
+      '.urm .urm-invite-rules-block h3{margin:0 0 6px;font-size:15px;font-weight:700;line-height:22px;color:var(--urm-fg);text-wrap:balance}',
+      '.urm .urm-invite-rules-block h3:focus{outline:none}',
+      '.urm .urm-invite-rules-block p{margin:0;font-size:13.5px;line-height:1.72;color:var(--urm-muted);white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}',
+      '.urm .urm-invite-rules-back{width:100%;height:46px;margin-top:22px;border-radius:12px}',
       '.urm .urm-share-linkbox{display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px 8px 11px;border:1px solid var(--urm-line);border-radius:11px;background:var(--urm-surface)}',
       '.urm .urm-share-linkbox svg{flex:none;color:var(--urm-faint)}',
       '.urm .urm-share-link{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;word-break:normal;font:500 12px/19px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--urm-fg);text-decoration:none}',
-      '.urm .urm-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}',
-      '.urm .urm-share-btn{height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--urm-line);border-radius:11px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,transform 80ms ease,filter 120ms ease}',
+      '.urm .urm-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}',
+      '.urm .urm-share-btn{height:42px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--urm-line);border-radius:11px;background:var(--urm-surface);color:var(--urm-fg);font:inherit;font-size:13px;font-weight:650;white-space:nowrap;cursor:pointer;transition:background-color 120ms ease,border-color 120ms ease,transform 80ms ease,filter 120ms ease}',
       '.urm .urm-share-btn:hover:not(:disabled){border-color:var(--urm-accent-line);background-image:linear-gradient(var(--urm-hover),var(--urm-hover))}',
       '.urm .urm-share-btn:active:not(:disabled){transform:translateY(1px)}',
       '.urm .urm-share-btn.primary{background:var(--urm-accent-fill);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(37,99,235,.18)}',
@@ -981,14 +1410,39 @@ window.__ModuleLoader__.load({
       '.urm .urm-share-btn.ok{color:var(--urm-ok);border-color:rgba(22,163,74,.34)}',
       '.urm .urm-share-btn.primary.ok{color:#fff}',
       '.urm .urm-share-btn:disabled{opacity:.55;cursor:default}',
-      '.urm .urm-share-textbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:1px 0;border:none;background:transparent;color:var(--urm-accent);font:inherit;font-size:12px;font-weight:500;line-height:18px;cursor:pointer;text-align:left}',
-      '.urm .urm-share-textbtn:hover{text-decoration:underline;text-underline-offset:3px}',
-      '.urm .urm-share-textbtn.ok{color:var(--urm-ok)}',
+      '.urm .urm-invite-link-note{margin:8px 0 0;font-size:12px;line-height:18px;color:var(--urm-muted);text-wrap:pretty}',
+      '.urm .urm-invite-poster{margin-top:16px;border-top:1px solid var(--urm-line)}',
+      '.urm .urm-invite-poster summary{display:flex;align-items:center;gap:9px;min-height:50px;padding:12px 0 2px;list-style:none;cursor:pointer;color:var(--urm-fg);font-size:13px;line-height:20px;font-weight:650}',
+      '.urm .urm-invite-poster summary::-webkit-details-marker{display:none}',
+      '.urm .urm-invite-poster summary::marker{content:""}',
+      '.urm .urm-invite-poster summary svg:first-child{flex:none;color:var(--urm-accent)}',
+      '.urm .urm-invite-poster summary .urm-invite-poster-label{flex:1;min-width:0}',
+      '.urm .urm-invite-poster summary .urm-invite-poster-chevron{flex:none;color:var(--urm-faint);transform-origin:center;transition:transform 150ms ease}',
+      '.urm .urm-invite-poster[open] summary .urm-invite-poster-chevron{transform:rotate(90deg)}',
+      '.urm .urm-invite-poster-content{padding:10px 0 2px}',
+      '.urm .urm-share-poster{width:min(100%,260px);min-width:0;margin:0 auto}',
+      '.urm .urm-poster-frame{width:100%;border-radius:16px;overflow:hidden;background:#0b0d11;line-height:0;box-shadow:0 18px 42px rgba(15,23,42,.2),0 0 0 1px rgba(15,23,42,.06)}',
+      '.urm .urm-poster-frame canvas{display:block;width:100%;height:auto}',
+      '.urm .urm-share-styles{margin-top:12px}',
+      '.urm .urm-share-styles-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}',
+      '.urm .urm-share-styles-title{font-size:12px;font-weight:600;line-height:17px;color:var(--urm-fg)}',
+      '.urm .urm-share-styles-meta{font-size:10.5px;line-height:15px;color:var(--urm-faint);font-variant-numeric:tabular-nums}',
+      '.urm .urm-share-style-row{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;margin:-2px -2px 0;overscroll-behavior:contain}',
+      '.urm .urm-share-style{position:relative;flex:none;width:43px;height:64px;padding:0;border:1.5px solid var(--urm-line);border-radius:9px;overflow:hidden;background:var(--urm-surface);cursor:pointer;transition:border-color 120ms ease,box-shadow 120ms ease}',
+      '.urm .urm-share-style:hover{border-color:var(--urm-accent-line)}',
+      '.urm .urm-share-style[aria-pressed=true]{border-color:var(--urm-accent);box-shadow:0 0 0 2px var(--urm-accent-soft)}',
+      '.urm .urm-share-style img{display:block;width:100%;height:100%;object-fit:cover}',
+      '.urm .urm-share-style-check{position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:var(--urm-accent-fill);color:#fff;display:none;align-items:center;justify-content:center}',
+      '.urm .urm-share-style[aria-pressed=true] .urm-share-style-check{display:inline-flex}',
+      '.urm .urm-invite-poster .urm-share-btn{width:100%;margin-top:10px}',
+      '.urm .urm-invite-poster-hint{margin:0 0 10px;font-size:12px;line-height:18px;color:var(--urm-muted);text-align:center}',
+      '.urm .urm-invite-poster-unavailable{padding:18px 14px;border:1px dashed var(--urm-line);border-radius:12px;text-align:center;font-size:12.5px;line-height:19px;color:var(--urm-muted)}',
+      '.urm .urm-invite-poster-unavailable .urm-share-textbtn{margin-top:8px;border:none;background:transparent;color:var(--urm-accent);font:inherit;font-weight:600;cursor:pointer}',
       '.urm .urm-share-notice{position:fixed;left:50%;bottom:28px;z-index:1002;max-width:calc(100vw - 40px);padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.92);color:#fff;font-size:12.5px;line-height:18px;font-weight:500;box-shadow:0 10px 24px rgba(15,23,42,.25);opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity 180ms ease,transform 180ms ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.urm .urm-share-notice.show{opacity:1;transform:translate(-50%,0)}',
       '.urm .urm-share-notice.bad{background:var(--urm-bad-fill,#dc2626)}',
-      '.urm .urm-share-loading{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}',
-      '.urm .urm-share-skeleton{border-radius:16px;background:var(--urm-hover);border:1px solid var(--urm-line);min-height:264px}',
+      '.urm .urm-share-loading{display:flex;flex-direction:column;gap:12px}',
+      '.urm .urm-share-skeleton{border-radius:16px;background:var(--urm-hover);border:1px solid var(--urm-line);min-height:128px}',
       '.urm .urm-share-loading-side{display:flex;flex-direction:column;gap:12px}',
       '.urm .urm-share-loading-line{height:14px;border-radius:7px;background:var(--urm-hover)}',
       '.urm .urm-share-loading-line.w60{width:60%}',
@@ -1001,6 +1455,7 @@ window.__ModuleLoader__.load({
       '.urm .urm-share-error .urm-row{justify-content:center}',
       '.urm .urm-share-box :focus-visible{outline:2px solid var(--urm-accent);outline-offset:2px}',
       '.urm .urm-share-close,.urm .urm-share-style-check{corner-shape:round}',
+      '@media (prefers-reduced-motion:reduce){.urm .urm-share-spinner{animation:none}.urm .urm-share-btn,.urm .urm-invite-poster summary .urm-invite-poster-chevron,.urm .urm-share-notice{transition:none}}',
       // 下载客户端弹窗
       '.urm.urm-share-box.urm-download-box{width:600px}',
       '.urm .urm-download-section{margin-top:16px}',
@@ -1025,10 +1480,87 @@ window.__ModuleLoader__.load({
       '.urm .urm-download-fallback{color:var(--urm-accent);text-decoration:none;font-weight:500;white-space:nowrap}',
       '.urm .urm-download-fallback:hover{text-decoration:underline;text-underline-offset:3px}',
       '.urm .urm-download-box .urm-share-error{margin-top:4px}',
-      '@media (max-width:640px){.urm.urm-share-box{padding:18px}.urm .urm-share-grid,.urm .urm-share-loading{grid-template-columns:1fr;gap:16px}.urm .urm-share-poster{max-width:240px;width:100%;margin:0 auto}}',
+      '@media (max-width:480px){.urm.urm-share-box{padding:22px 18px 20px}.urm .urm-share-head h2{font-size:22px;line-height:30px}.urm .urm-invite-reward{padding-right:108px}.urm .urm-invite-mascot{right:2px;width:104px;height:104px}}',
+      '@media (max-width:380px){.urm .urm-invite-steps{display:grid;gap:8px}.urm .urm-invite-step:not(:last-child)::after{display:none}}',
+      '@media (max-width:360px){.urm .urm-invite-reward{padding-right:92px}.urm .urm-invite-mascot{right:-2px;width:90px;height:90px}.urm .urm-invite-reward-amount{font-size:32px;line-height:40px}.urm .urm-share-actions{grid-template-columns:1fr}}',
       '@media (max-width:520px){.urm .urm-download-rec{flex-wrap:wrap}.urm .urm-download-rec .urm-download-btn{margin-left:52px}.urm .urm-download-foot{flex-wrap:wrap}}',
       '@media (max-width:480px){.urm .urm-download-list{grid-template-columns:1fr}}',
-      '@media (max-width:640px){.urm .urm-hero{flex-wrap:wrap;gap:14px;padding:18px}.urm .urm-hero-art{width:104px;height:86px}.urm .urm-hero-open{width:100%}}',
+      // DSH 设置页中的模型广场
+      '.urm-models{box-sizing:border-box;width:100%;max-width:920px;color:var(--dsw-alias-label-primary,#1f2328);font-family:var(--dsw-font-family-ui,inherit)}',
+      '.urm-models *{box-sizing:border-box}',
+      '.urm-models-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}',
+      '.urm-models-heading{display:flex;flex-direction:column;gap:4px;min-width:0}',
+      '.urm-models h1{margin:0;color:var(--dsw-alias-label-primary,#1f2328);font-size:16px;font-weight:500;line-height:24px;letter-spacing:normal}',
+      '.urm-models-sub{margin:0;color:var(--dsw-alias-label-tertiary,#8c959f);font-size:14px;line-height:22px}',
+      '.urm-models-wallet{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}',
+      '.urm-models-wallet .urm-models-recharge{height:26px;padding:0 9px;gap:4px;white-space:nowrap;text-decoration:none}',
+      '.urm-models-refresh{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 11px;border:.5px solid var(--dsw-alias-border-l3,rgba(0,0,0,.14));border-radius:9px;background:var(--dsw-alias-bg-layer-2,#fff);color:var(--dsw-alias-label-primary,#1f2328);font:inherit;font-size:12px;font-weight:550;cursor:pointer}',
+      '.urm-models-refresh:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05))}',
+      '.urm-models-refresh:disabled{opacity:.55;cursor:default}',
+      '.urm-models-refresh:focus-visible,.urm-models-card:focus-visible,.urm-models-retry:focus-visible,.urm-models-search:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,#3568ed);outline-offset:2px}',
+      '.urm-models-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}',
+      '.urm-models-search-wrap{position:relative;flex:1;min-width:0}',
+      '.urm-models-search-icon{position:absolute;left:11px;top:50%;display:inline-flex;color:var(--dsw-alias-label-tertiary,#8c959f);transform:translateY(-50%);pointer-events:none}',
+      '.urm-models-search{width:100%;height:38px;padding:0 12px 0 35px;border:.5px solid var(--dsw-alias-border-l3,rgba(0,0,0,.14));border-radius:10px;background:var(--dsw-alias-bg-layer-1,#f6f8fa);color:var(--dsw-alias-label-primary,#1f2328);font:inherit;font-size:13px}',
+      '.urm-models-search::placeholder{color:var(--dsw-alias-label-tertiary,#8c959f)}',
+      '.urm-models-count{flex:none;color:var(--dsw-alias-label-tertiary,#8c959f);font-size:12px;font-variant-numeric:tabular-nums}',
+      '.urm-models-vendors{display:flex;align-items:center;gap:6px;margin:-3px 0 16px;overflow-x:auto;padding:1px 1px 3px;scrollbar-width:thin}',
+      '.urm-models-vendor{flex:none;height:29px;padding:0 11px;border:.5px solid var(--dsw-alias-border-l3,rgba(0,0,0,.14));border-radius:999px;background:var(--dsw-alias-bg-layer-2,#fff);color:var(--dsw-alias-label-secondary,#656d76);font:inherit;font-size:11.5px;font-weight:550;cursor:pointer}',
+      '.urm-models-vendor:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05));color:var(--dsw-alias-label-primary,#1f2328)}',
+      '.urm-models-vendor[aria-pressed=true]{border-color:var(--dsw-alias-brand-primary,#3568ed);background:var(--dsw-alias-brand-primary,#3568ed);color:#fff}',
+      '.urm-models-vendor:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,#3568ed);outline-offset:2px}',
+      '.urm-models-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}',
+      '.urm-models-card{display:flex;flex-direction:column;min-width:0;min-height:168px;padding:15px;border:.5px solid var(--dsw-alias-border-l3,rgba(0,0,0,.14));border-radius:14px;background:var(--dsw-alias-bg-layer-2,#fff);color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color 120ms ease,transform 120ms ease,box-shadow 120ms ease}',
+      '.urm-models-card:hover{border-color:var(--dsw-alias-brand-primary,#3568ed);box-shadow:0 8px 24px rgba(15,23,42,.08);transform:translateY(-1px)}',
+      '.urm-models-card-top{display:flex;align-items:flex-start;gap:11px;min-width:0}',
+      '.urm-models-logo{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;overflow:hidden;border:.5px solid var(--dsw-alias-border-l3,rgba(0,0,0,.14));border-radius:11px;background:var(--dsw-alias-bg-module-platform,#f6f8fa);color:var(--dsw-alias-brand-primary,#3568ed);font-size:16px;font-weight:700}',
+      '.urm-models-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--dsw-alias-bg-layer-2,#fff)}',
+      '.urm-models-card-title{min-width:0;flex:1}',
+      '.urm-models-name{display:block;overflow:hidden;color:var(--dsw-alias-label-primary,#1f2328);font-size:15px;font-weight:650;line-height:21px;text-overflow:ellipsis;white-space:nowrap}',
+      '.urm-models-provider{display:block;margin-top:2px;overflow:hidden;color:var(--dsw-alias-label-tertiary,#8c959f);font-size:11px;line-height:17px;text-overflow:ellipsis;white-space:nowrap}',
+      '.urm-models-summary{display:-webkit-box;min-height:40px;margin:12px 0 0;overflow:hidden;color:var(--dsw-alias-label-secondary,#656d76);font-size:12.5px;line-height:20px;-webkit-box-orient:vertical;-webkit-line-clamp:2}',
+      '.urm-models-card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}',
+      '.urm-models-price{min-width:0;color:var(--dsw-alias-label-secondary,#656d76);font-size:11px;line-height:17px;overflow-wrap:anywhere}',
+      '.urm-models-open{display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--dsw-alias-brand-primary,#3568ed);font-size:11.5px;font-weight:600}',
+      '.urm-models-open.is-imported{color:var(--dsw-alias-state-success-primary,#16834d)}',
+      '.urm-models-supplies{display:block;margin-top:2px;color:var(--dsw-alias-label-tertiary,#8c959f)}',
+      '.urm-models-state{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px;padding:36px 20px;border:.5px dashed var(--dsw-alias-border-l3,rgba(0,0,0,.18));border-radius:14px;text-align:center;color:var(--dsw-alias-label-secondary,#656d76)}',
+      '.urm-models-state-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin-bottom:12px;border-radius:12px;background:var(--dsw-alias-bg-module-platform,#f6f8fa);color:var(--dsw-alias-brand-primary,#3568ed)}',
+      '.urm-models-state strong{color:var(--dsw-alias-label-primary,#1f2328);font-size:14px;line-height:21px}',
+      '.urm-models-state p{max-width:360px;margin:4px 0 0;font-size:12px;line-height:19px}',
+      '.urm-models-retry{height:32px;margin-top:14px;padding:0 14px;border:none;border-radius:9px;background:var(--dsw-alias-button-primary-fill,#3568ed);color:var(--dsw-alias-label-primary-foreground,#fff);font:inherit;font-size:12px;font-weight:600;cursor:pointer}',
+      '.urm-import-overlay{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--dsw-alias-bg-mask-1,rgba(0,0,0,.32))}',
+      '.urm-import-dialog{width:min(440px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:22px;border:1px solid var(--dsw-alias-border-l3,rgba(0,0,0,.14));border-radius:18px;background:var(--dsw-alias-bg-layer-2,#fff);color:var(--dsw-alias-label-primary,#1f2328);box-shadow:var(--dsw-shadow-lv3,0 20px 56px rgba(15,23,42,.24));font-family:var(--dsw-font-family-ui,inherit)}',
+      '.urm-import-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}',
+      '.urm-import-head h2{margin:0;color:var(--dsw-alias-label-primary,#1f2328);font-size:16px;font-weight:600;line-height:24px}',
+      '.urm-import-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:none;border-radius:50%;background:transparent;color:var(--dsw-alias-label-tertiary,#8c959f);cursor:pointer}',
+      '.urm-import-close:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05));color:var(--dsw-alias-label-primary,#1f2328)}',
+      '.urm-import-confirm{display:flex;flex-direction:column;margin-top:16px}',
+      '.urm-import-confirm-body{margin:0;color:var(--dsw-alias-label-secondary,#656d76);font-size:13px;line-height:21px}',
+      '.urm-import-summary{display:flex;flex-direction:column;gap:0;margin:14px 0 0;border:1px solid var(--dsw-alias-border-l2,rgba(0,0,0,.1));border-radius:11px;background:var(--dsw-alias-bg-module-platform,#f6f8fa);padding:0 12px}',
+      '.urm-import-summary>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}',
+      '.urm-import-summary>div+div{border-top:1px solid var(--dsw-alias-border-l2,rgba(0,0,0,.1))}',
+      '.urm-import-summary dt{color:var(--dsw-alias-label-tertiary,#8c959f);font-size:12px}',
+      '.urm-import-summary dd{margin:0;color:var(--dsw-alias-label-primary,#1f2328);font-size:12.5px;font-weight:600;text-align:right;overflow-wrap:anywhere}',
+      '.urm-import-confirm-note{margin:12px 0 0;color:var(--dsw-alias-label-tertiary,#8c959f);font-size:12px;line-height:18px}',
+      '.urm-import-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}',
+      '.urm-import-btn{height:34px;padding:0 13px;border:.5px solid var(--dsw-alias-border-l3,rgba(0,0,0,.16));border-radius:9px;background:var(--dsw-alias-bg-layer-2,#fff);color:var(--dsw-alias-label-primary,#1f2328);font:inherit;font-size:12.5px;font-weight:550;cursor:pointer}',
+      'a.urm-import-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none}',
+      '.urm-import-btn:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover,rgba(0,0,0,.05))}',
+      '.urm-import-btn.primary{border-color:var(--dsw-alias-button-primary-fill,#3568ed);background:var(--dsw-alias-button-primary-fill,#3568ed);color:var(--dsw-alias-label-primary-foreground,#fff)}',
+      '.urm-import-btn.primary:hover:not(:disabled){filter:none;background:var(--dsw-alias-button-primary-hover,#2f5ed8)}',
+      '.urm-import-btn:disabled{opacity:.45;cursor:default}',
+      '.urm-import-state{display:flex;flex-direction:column;align-items:center;min-height:150px;justify-content:center;padding:22px 8px 4px;text-align:center}',
+      '.urm-import-state strong{color:var(--dsw-alias-label-primary,#1f2328);font-size:14px;line-height:21px}',
+      '.urm-import-state p{max-width:340px;margin:6px 0 0;color:var(--dsw-alias-label-secondary,#656d76);font-size:13px;line-height:21px}',
+      '.urm-import-spinner,.urm-import-success-icon,.urm-import-error-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin-bottom:12px;border-radius:12px;background:var(--dsw-alias-bg-module-platform,#f6f8fa);color:var(--dsw-alias-brand-primary,#3568ed)}',
+      '.urm-import-spinner svg{animation:urm-import-spin 900ms linear infinite}',
+      '.urm-import-success-icon{background:var(--dsw-alias-state-success-primary-soft,#e7f7ed);color:var(--dsw-alias-state-success-primary,#16a34a)}',
+      '.urm-import-error-icon{background:var(--dsw-alias-state-error-primary-soft,#fff0f0);color:var(--dsw-alias-state-error-primary,#dc2626)}',
+      '@keyframes urm-import-spin{to{transform:rotate(360deg)}}',
+      '@media (prefers-reduced-motion:reduce){.urm-import-spinner svg{animation:none}}',
+      '@media (max-width:700px){.urm-models-grid{grid-template-columns:1fr}.urm-models-toolbar{align-items:stretch;flex-direction:column}.urm-models-count{padding-left:2px}}',
+      '@media (max-width:480px){.urm-models-head{gap:10px}.urm-models-refresh{padding:0 9px}}',
     ].join('\n')
 
     function ensureStyle() {
@@ -1078,8 +1610,10 @@ window.__ModuleLoader__.load({
 
     var SVG_NS = 'http://www.w3.org/2000/svg'
     var ICONS = {
+      expand: ['M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'],
       refresh: ['M20 11a8 8 0 0 0-14.6-4.5', 'M5 3.5v4h4', 'M4 13a8 8 0 0 0 14.6 4.5', 'M19 20.5v-4h-4'],
       copy: ['M9.5 9h9a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 8 19.5v-9A1.5 1.5 0 0 1 9.5 9Z', 'M16 9V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8'],
+      qr: ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M7 7h.01', 'M17 7h.01', 'M7 17h.01', 'M14 14h2v2h-2z', 'M18 14h2v2h-2z', 'M14 18h2v2h-2z', 'M18 18h2v2h-2z'],
       laptop: ['M5.5 5h13A1.5 1.5 0 0 1 20 6.5V15H4V6.5A1.5 1.5 0 0 1 5.5 5Z', 'M2.5 18.5h19'],
       globe: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M3 12h18', 'M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9', 'M12 3c-2.4 2.6-3.6 5.6-3.6 9s1.2 6.4 3.6 9'],
       external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10'],
@@ -1088,6 +1622,7 @@ window.__ModuleLoader__.load({
       edit: ['M4 20h4L18.5 9.5a2.121 2.121 0 0 0-3-3L5 17v3Z', 'M13.5 6.5l4 4'],
       users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'],
       help: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.9.7-1.7 1.2-1.7 2.7', 'M12 17.2h.01'],
+      calendar: ['M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z', 'M8 3v4m8-4v4M3 10h18M9 15l2 2 4-4'],
       info: ['M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18Z', 'M12 11v5', 'M12 7.5h.01'],
       close: ['M6 6l12 12', 'M18 6 6 18'],
       download: ['M12 4v11', 'M7.5 10.5 12 15l4.5-4.5', 'M4.5 19.5h15'],
@@ -1099,11 +1634,16 @@ window.__ModuleLoader__.load({
       link: ['M9.5 14.5l5-5', 'M11.5 7.5l1.8-1.8a3.5 3.5 0 0 1 5 5l-1.8 1.8', 'M12.5 16.5l-1.8 1.8a3.5 3.5 0 0 1-5-5l1.8-1.8'],
       text: ['M5 7h14', 'M5 12h14', 'M5 17h8'],
       gift: ['M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9Z', 'M3 5.5h18V9H3z', 'M12 5.5V20', 'M12 5.5C10.5 2.5 6.5 3.2 8.2 5.5', 'M12 5.5c1.5-3 5.5-2.3 3.8 0'],
+      sparkles: ['M10 3.5 11.2 7.3 15 8.5l-3.8 1.2L10 13.5l-1.2-3.8L5 8.5l3.8-1.2L10 3.5Z', 'M17.5 12l.85 2.65L21 15.5l-2.65.85L17.5 19l-.85-2.65L14 15.5l2.65-.85L17.5 12Z'],
       check: ['M5 12.5l4.2 4.2L19 7'],
     }
 
     // 平台品牌图标：来自 Iconify MDI（Pictogrammers Free License），使用填充路径渲染
     var FILLED_ICONS = {
+      wechat: [
+        'M9 2C4 2 0 5.2 0 9.2c0 2.3 1.3 4.3 3.5 5.7L2.6 18l3.6-1.9q1.2.3 2.6.3C7.7 11.7 12 7.9 17.7 8 17 4.6 13.4 2 9 2ZM5 7a1.1 1.1 0 1 1 2.2 0A1.1 1.1 0 1 1 5 7ZM11 7a1.1 1.1 0 1 1 2.2 0A1.1 1.1 0 1 1 11 7Z',
+        'M16.8 9C12.8 9 9.6 11.6 9.6 15s3.2 6 7.2 6q1.2 0 2.3-.3l3 1.6-.8-2.7C23 18.5 24 16.9 24 15c0-3.4-3.2-6-7.2-6ZM13.4 13.3a.9.9 0 1 1 1.8 0 .9.9 0 1 1-1.8 0ZM18.4 13.3a.9.9 0 1 1 1.8 0 .9.9 0 1 1-1.8 0Z',
+      ],
       apple: ['M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47c-1.34.03-1.77-.79-3.29-.79c-1.53 0-2 .77-3.27.82c-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51c1.28-.02 2.5.87 3.29.87c.78 0 2.26-1.07 3.81-.91c.65.03 2.47.26 3.64 1.98c-.09.06-2.17 1.28-2.15 3.81c.03 3.02 2.65 4.03 2.68 4.04c-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5c.13 1.17-.34 2.35-1.04 3.19c-.69.85-1.83 1.51-2.95 1.42c-.15-1.15.41-2.35 1.05-3.11'],
       windows: ['M3 12V6.75l6-1.32v6.48zm17-9v8.75l-10 .15V5.21zM3 13l6 .09v6.81l-6-1.15zm17 .25V22l-10-1.91V13.1z'],
       linux: ['M14.62 8.35c-.42.28-1.75 1.04-1.95 1.19c-.39.31-.75.29-1.14-.01c-.2-.16-1.53-.92-1.95-1.19c-.48-.31-.45-.7.08-.92c1.64-.69 3.28-.64 4.91.03c.49.21.51.6.05.9m7.22 7.28c-.93-2.09-2.2-3.99-3.84-5.66a4.3 4.3 0 0 1-1.06-1.88c-.1-.33-.17-.67-.24-1.01c-.2-.88-.29-1.78-.7-2.61c-.73-1.58-2-2.4-3.84-2.47c-1.81.05-3.16.81-3.95 2.4c-.21.43-.36.88-.46 1.34c-.17.76-.32 1.55-.5 2.32c-.15.65-.45 1.21-.96 1.71c-1.61 1.57-2.9 3.37-3.88 5.35c-.14.29-.28.58-.37.88c-.19.66.29 1.12.99.96c.44-.09.88-.18 1.3-.31c.41-.15.57-.05.67.35c.65 2.15 2.07 3.66 4.24 4.5c4.12 1.56 8.93-.66 9.97-4.58c.07-.27.17-.37.47-.27c.46.14.93.24 1.4.35c.49.09.85-.16.92-.64c.03-.26-.06-.49-.16-.73'],
@@ -1138,6 +1678,38 @@ window.__ModuleLoader__.load({
     var PLATFORM_LANDING_URL = 'https://uumit.com/dsh-remote/'
     var SITE_HOME_URL = 'https://uumit.com/'
     var GITHUB_URL = 'https://github.com/uumit-ai/dsh-uumit-remote'
+    var MODEL_MARKET_PATH = '/capabilities/models'
+    var MODEL_MARKET_SECTION_ID = 'uumit-model-market'
+    var DEFAULT_PUBLIC_WEB_BASE = 'https://m.uumit.com'
+    var modelMarketPageAvailable = false
+    function dshModelMarketEnabled(status) {
+      return !!(status && status.client_features && status.client_features.dsh_model_market === true)
+    }
+    var modelImportRemote = null
+    var UUMIT_DSH_PROVIDER_ID = 'uumit-dsh'
+    var UUMIT_DSH_PROTOCOL = 'openai-completions'
+    var UUMIT_DSH_API_KEY_REF = 'UUMIT_DSH_API_KEY'
+    var MODEL_VENDOR_ZH = {
+      anthropic: 'Anthropic',
+      openai: 'OpenAI',
+      google: 'Google',
+      deepseek: 'DeepSeek',
+      meta: 'Meta',
+      xai: 'xAI',
+      mistral: 'Mistral AI',
+      alibaba: '阿里通义',
+      moonshot: '月之暗面',
+      zhipu: '智谱 AI',
+      bytedance: '字节跳动',
+      baidu: '百度',
+      tencent: '腾讯',
+      xiaomi: '小米',
+      minimax: 'MiniMax',
+      cohere: 'Cohere',
+      microsoft: 'Microsoft',
+      platform: '平台自营',
+      other: '其他',
+    }
     var UPDATE_DISMISS_KEY = 'uumit-remote.update-dismissed'
     var ONBOARDING_KEY = 'uumit-remote.onboarding-v2'
     var CONNECTED_GUIDE_KEY = 'uumit-remote.connected-guide-v1'
@@ -1189,6 +1761,274 @@ window.__ModuleLoader__.load({
 
     function readDismiss() {
       return readPref(UPDATE_DISMISS_KEY)
+    }
+
+    function modelDetailUrl(webBase, slug) {
+      var base = String(webBase || DEFAULT_PUBLIC_WEB_BASE).replace(/\/+$/, '')
+      return base + MODEL_MARKET_PATH + '/product/' + encodeURIComponent(String(slug || ''))
+    }
+
+    function modelWebOrigin(webBase) {
+      var origin = DEFAULT_PUBLIC_WEB_BASE
+      try {
+        var base = new URL(webBase)
+        if (base.protocol === 'http:' || base.protocol === 'https:') origin = base.origin
+      } catch (e) {}
+      return origin
+    }
+
+    function modelVerificationUrl(webBase, data) {
+      // 始终使用当前配对环境，错误响应中的链接只用于读取认证等级。
+      var origin = modelWebOrigin(webBase)
+      var level = data && data.required_level
+      if (!level && data && data.verify_url) {
+        try {
+          level = new URL(data.verify_url, origin).searchParams.get('required_level')
+        } catch (e) {}
+      }
+      var needsFace = Number(level) === 3 || (data && Array.isArray(data.missing) && data.missing.indexOf('face') !== -1)
+      return origin + '/settings/verification?required_level=' + (needsFace ? 3 : 2) + '&edition=cn&scene=compute_key_create&source=dsh_model_market'
+    }
+
+    function modelVendorLabel(model, language) {
+      var key = model && model.vendor_key || 'other'
+      if (String(language || '').toLowerCase().indexOf('zh') === 0 && MODEL_VENDOR_ZH[key]) {
+        return MODEL_VENDOR_ZH[key]
+      }
+      return model && model.vendor_name || MODEL_VENDOR_ZH[key] || 'Other'
+    }
+
+    function filterModelCatalog(models, query, vendorKey) {
+      var list = Array.isArray(models) ? models : []
+      if (vendorKey) list = list.filter(function (model) { return model && model.vendor_key === vendorKey })
+      var keywords = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean)
+      if (keywords.length === 0) return list.slice()
+      return list.filter(function (model) {
+        var haystack = [model && model.name, model && model.summary, model && model.provider_name, model && model.slug]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+        return keywords.every(function (keyword) { return haystack.indexOf(keyword) >= 0 })
+      })
+    }
+
+    /**
+     * 使用 DSH 官方 settingsNavigation 服务直接打开指定设置分区。
+     * 服务仅在当前 Peer 可访问设置时存在；旧宿主缺少服务时返回 false，由调用方保留网页兜底。
+     */
+    function openModelMarketSettings(hostCtx, closePanel) {
+      if (!modelMarketPageAvailable || !hostCtx || typeof hostCtx.get !== 'function') return false
+      var navigation = hostCtx.get('settingsNavigation')
+      if (!navigation || typeof navigation.open !== 'function') return false
+      if (typeof closePanel === 'function') closePanel()
+      navigation.open({ section: MODEL_MARKET_SECTION_ID })
+      return true
+    }
+
+    function normalizeDshGatewayURL(value) {
+      return String(value || '').trim().replace(/\/+$/, '')
+    }
+
+    function deviceSuffix(model) {
+      var device = String(model && model.dshDevice || '').replace(/-/g, '')
+      return /^[0-9a-f]{32}$/i.test(device) ? '_' + device.toUpperCase() : ''
+    }
+
+    function dshModelNamespace(described) {
+      var namespaces = described && described.ok && described.value && described.value.namespaces
+      return Array.isArray(namespaces) && namespaces.find(function (entry) { return entry && entry.ns === 'llm-pi-ai' })
+    }
+
+    function matchesUumitProvider(profile, ref, gateway) {
+      return profile && profile.apiKeyEnv === ref && profile.api === UUMIT_DSH_PROTOCOL
+        && normalizeDshGatewayURL(profile.baseURL) === gateway
+    }
+
+    // 只读取当前绑定设备、当前网关的模型列表。展示导入状态无需查询或签发凭据。
+    async function readImportedModelIds(hostCtx, deviceId, gatewayBaseURL) {
+      var ids = new Set()
+      var suffix = deviceSuffix({ dshDevice: deviceId })
+      var gateway = normalizeDshGatewayURL(gatewayBaseURL)
+      if (!suffix || !gateway) return ids
+      try {
+        var remote = dshRemoteFromContext(hostCtx)
+        if (!remote || !remote.settings || typeof remote.settings.describe !== 'function') return ids
+        var namespace = dshModelNamespace(await remote.settings.describe())
+        var providers = namespace && namespace.value && namespace.value.providers
+        var profile = providers && providers[UUMIT_DSH_PROVIDER_ID + suffix.toLowerCase()]
+        if (matchesUumitProvider(profile, UUMIT_DSH_API_KEY_REF + suffix, gateway) && Array.isArray(profile.models)) {
+          profile.models.forEach(function (model) {
+            if (model && typeof model.id === 'string') ids.add(model.id)
+          })
+        }
+      } catch (e) {
+        // 宿主设置暂不可读时，保留广场浏览和原有导入入口。
+      }
+      return ids
+    }
+
+    // 只向协议、地址和凭据引用一致的供应商追加模型，避免覆盖用户配置。
+    function mergeUumitProviderProfile(existing, model, gatewayBaseURL) {
+      var gateway = normalizeDshGatewayURL(gatewayBaseURL)
+      var slug = String(model && model.slug || '').trim()
+      var name = String(model && model.name || slug).trim()
+      if (!slug || !name || !gateway) return { error: 'model-invalid' }
+      var ref = UUMIT_DSH_API_KEY_REF + deviceSuffix(model)
+      var hasExisting = existing && typeof existing === 'object' && !Array.isArray(existing)
+      if (hasExisting && !matchesUumitProvider(existing, ref, gateway)) return { error: 'provider-conflict' }
+
+      var profile
+      if (hasExisting) {
+        profile = {}
+        Object.keys(existing).forEach(function (key) { profile[key] = existing[key] })
+        profile.models = Array.isArray(existing.models) ? existing.models.slice() : []
+      } else {
+        profile = {
+          apiKeyEnv: ref,
+          displayName: 'UUMit',
+          api: UUMIT_DSH_PROTOCOL,
+          baseURL: gateway,
+          models: [],
+        }
+      }
+
+      var alreadyImported = false
+      for (var i = 0; i < profile.models.length; i++) {
+        if (profile.models[i] && profile.models[i].id === slug) {
+          alreadyImported = true
+          break
+        }
+      }
+      if (!alreadyImported) {
+        profile.models.push({ id: slug, name: name, input: ['text'] })
+      }
+      return {
+        profile: profile,
+        credentialRef: String(profile.apiKeyEnv),
+        alreadyImported: alreadyImported,
+      }
+    }
+
+    function dshRemoteFromContext(hostCtx) {
+      if (modelImportRemote) return modelImportRemote
+      try {
+        var remote = hostCtx && typeof hostCtx.get === 'function' ? hostCtx.get('remote') : null
+        if (remote) return remote
+      } catch (e) {}
+      return hostCtx && hostCtx.remote || null
+    }
+
+    /**
+     * 通过 DSH 官方 settings/credentials Remote 写入模型配置。
+     * 已在 DSH 配置过的 UUMIT_DSH_API_KEY 无需再次输入；明文 Key 只传给 credentials.set。
+     */
+    async function importModelToDsh(hostCtx, model, gatewayBaseURL, apiKey, reissue) {
+      var remote = dshRemoteFromContext(hostCtx)
+      if (!remote || !remote.settings || !remote.credentials
+        || typeof remote.settings.describe !== 'function'
+        || typeof remote.settings.mutate !== 'function'
+        || typeof remote.credentials.describe !== 'function'
+        || typeof remote.credentials.set !== 'function') {
+        return { status: 'error', code: 'unavailable' }
+      }
+
+      var described
+      try {
+        described = await remote.settings.describe()
+      } catch (e) {
+        return { status: 'error', code: 'settings-failed' }
+      }
+      if (!described || !described.ok || !described.value || !described.value.writable) {
+        return { status: 'error', code: 'read-only' }
+      }
+      var namespace = dshModelNamespace(described)
+      if (!namespace) return { status: 'error', code: 'unavailable' }
+      var current = namespace.value && typeof namespace.value === 'object' ? namespace.value : {}
+      var providers = current.providers && typeof current.providers === 'object' ? current.providers : {}
+      var provider = UUMIT_DSH_PROVIDER_ID + deviceSuffix(model).toLowerCase()
+      var merged = mergeUumitProviderProfile(providers[provider], model, gatewayBaseURL)
+      if (merged.error) return { status: 'error', code: merged.error }
+
+      var credentialState
+      try {
+        credentialState = await remote.credentials.describe([merged.credentialRef])
+      } catch (e) {
+        return { status: 'error', code: 'credential-failed' }
+      }
+      if (!credentialState || !credentialState.ok) return { status: 'error', code: 'credential-failed' }
+      var info = credentialState.value && credentialState.value[merged.credentialRef]
+      if (reissue || !info || !info.configured) {
+        var key = String(apiKey || '').trim()
+        if (!key) return { status: 'needs-key', credentialRef: merged.credentialRef }
+        if (!/^[\x21-\x7E]+$/.test(key)) return { status: 'error', code: 'key-invalid' }
+        var saved
+        try {
+          saved = await remote.credentials.set(merged.credentialRef, key)
+        } catch (e) {
+          return { status: 'error', code: 'credential-failed' }
+        }
+        if (!saved || !saved.ok) return { status: 'error', code: 'credential-failed' }
+      }
+
+      var operation = {
+        op: 'set',
+        path: ['providers', provider],
+        value: merged.profile,
+      }
+      var written
+      try {
+        written = await remote.settings.mutate('llm-pi-ai', [operation], namespace.revision)
+      } catch (e) {
+        return { status: 'error', code: 'settings-failed', detail: e && e.message ? String(e.message) : String(e || '') }
+      }
+      if (!written || !written.ok) {
+        var code = written && written.error && written.error.code
+        var detail = written && written.error && written.error.message
+          ? String(written.error.message)
+          : written ? JSON.stringify(written).slice(0, 500) : 'settings-mutate-empty'
+        return {
+          status: 'error',
+          code: code === 'settings/conflict' ? 'settings-conflict' : 'settings-failed',
+          detail: detail,
+        }
+      }
+      try {
+        var directories = hostCtx && typeof hostCtx.get === 'function' ? hostCtx.get('modelDirectories') : null
+        if (directories && typeof directories.refreshCatalog === 'function') await directories.refreshCatalog()
+      } catch (e) {}
+      return { status: 'imported', alreadyImported: merged.alreadyImported }
+    }
+
+    function modelAccessChanged(code) {
+      // 心跳更新前平台可能先拒绝请求，更新后由本机插件直接拦截。
+      return code === 1003 || code === 'HTTP_403' || code === 'FEATURE_REQUIRED' || code === 'DEVICE_CHANGED'
+    }
+
+    async function checkModelImportAccess(deviceId, request, webBase) {
+      if (!deviceId) return { status: 'error', code: 'access-changed' }
+      var result = await request('POST', '/models/access', { device_id: deviceId })
+      var data = result && result.ok && result.data
+      if (data && data.allowed === true) return null
+      if (data && data.allowed === false && (data.required_level === 2 || data.required_level === 3)) {
+        return { status: 'error', code: 'verification', verificationUrl: modelVerificationUrl(webBase, data) }
+      }
+      var code = result && result.error && result.error.error_code
+      return { status: 'error', code: modelAccessChanged(code) ? 'access-changed' : 'access-check-failed' }
+    }
+
+    async function importModelWithDeviceKey(hostCtx, model, gatewayBaseURL, requestKey, reissue) {
+      var first = await importModelToDsh(hostCtx, model, gatewayBaseURL, '', reissue)
+      if (first.status !== 'needs-key') return first
+      if (typeof requestKey !== 'function') return { status: 'error', code: 'key-issue-failed' }
+      var issued = await requestKey()
+      var token = issued && issued.status === 'ok' && typeof issued.token === 'string'
+        ? issued.token.trim()
+        : ''
+      if (!token) return issued && issued.status === 'error' ? issued : { status: 'error', code: 'key-issue-failed' }
+      var imported = await importModelToDsh(hostCtx, model, gatewayBaseURL, token, reissue)
+      return imported.status === 'needs-key'
+        ? { status: 'error', code: 'key-issue-failed' }
+        : imported
     }
 
     function writeDismiss(value) {
@@ -1490,9 +2330,29 @@ window.__ModuleLoader__.load({
       })
     }
 
+    function dailyReward(data) {
+      return Number(data.base_reward_ut) + Number(data.expected_binding_bonus_ut || 0) + Number(data.expected_streak_bonus_ut || 0)
+    }
+
+    function dailyCredited(data, justClaimed) {
+      // 当日插件回执和其他入口实收互斥，不能相加或按当前资格补算。
+      var value = data.credited_today_ut
+      if (value == null) value = data.other_checkin_today_ut
+      if (value == null) value = justClaimed
+      var amount = Number(value)
+      return Number.isFinite(amount) && amount > 0 ? amount : 0
+    }
+
+    function checkinLabel(data, t) {
+      if (!data) return t('common.readingStatus')
+      if (data.checked_in_today) return t('checkin.done')
+      return t('checkin.reward') + ' +' + dailyReward(data) + ' UT'
+    }
+
     // 会话由本机插件生成，绑定前匿名；解绑后丢弃未发送的事件。
     function panelJourney(entry, panelEntry) {
       var enabled = false, device = '', session = '', page = '', view = '', seq = 0
+      var waiting = false, leaving = false
       var queue = [], timer = null, generation = 0, busy = false, failures = 0
       var click = null, pairing = null, tunnel = '', service = '', statusError = false
       function usable() {
@@ -1500,13 +2360,33 @@ window.__ModuleLoader__.load({
       }
       function clear() {
         generation++
-        enabled = busy = statusError = false
+        waiting = leaving = enabled = busy = statusError = false
         session = page = view = tunnel = service = ''
         seq = failures = 0
         click = pairing = null
         queue = []
         clearTimeout(timer)
         timer = null
+      }
+      // 设置页挂载早于本机状态请求完成。临时队列只在拿到本次会话后发送。
+      function begin(name) {
+        if (!usable()) return
+        waiting = enabled = true
+        session = 'pending'
+        show(name)
+      }
+      function connect(status) {
+        if (!waiting || !status || !status.usage) return
+        if (status.usage.enabled === false) { clear(); return }
+        if (!status.usage.session_id) return
+        var owner = status.device && status.device.device_id || status.device_id || ''
+        if (page === 'models' && !owner) return
+        waiting = false
+        session = status.usage.session_id
+        device = owner
+        queue.forEach(function (row) { row.owner = device; row.item.session_id = session })
+        if (leaving) flush()
+        else schedule()
       }
       function allowed() {
         return enabled && usable()
@@ -1530,13 +2410,13 @@ window.__ModuleLoader__.load({
         return { session: session, view: view, page: page, action: action, id: crypto.randomUUID(), trace: crypto.randomUUID() }
       }
       function schedule() {
-        if (timer || busy || !queue.length || !allowed()) return
-        timer = setTimeout(flush, failures ? 30000 : 1000)
+        if (waiting || timer || busy || !queue.length || !allowed()) return
+        timer = setTimeout(flush, failures ? 30000 : leaving ? 0 : 1000)
       }
       function flush() {
         clearTimeout(timer)
         timer = null
-        if (busy || !queue.length || !allowed()) return
+        if (waiting || busy || !queue.length || !allowed()) return
         var epoch = generation
         // 按事件发生时的归属分批。同一面板在配对后重试匿名批次也不能使用新凭证。
         var owner = queue[0].owner, count = 1
@@ -1547,14 +2427,21 @@ window.__ModuleLoader__.load({
         api('POST', '/client-events', { journey: true, device_id: owner, events: events }, { keepalive: true }).then(function (res) {
           if (generation !== epoch) return
           busy = false
-          if (!res.ok && res.error && res.error.error_code === 'NETWORK_UNAVAILABLE' && ++failures <= 2) {
-            queue = batch.concat(queue).slice(0, 100)
-          } else failures = 0
+          var retry = res.ok && res.data && res.data.retry
+          var temporary = !res.ok && res.error && /^(NETWORK_UNAVAILABLE|RATE_LIMITED|HTTP_429|HTTP_5\d\d)$/.test(res.error.error_code)
+          var pending = batch.filter(function (row, index) {
+            var missing = Array.isArray(retry) ? retry.indexOf(index) !== -1 : res.ok && (!res.data || res.data.accepted !== batch.length)
+            if ((!temporary && !missing) || row.retries >= 2) return false
+            row.retries = (row.retries || 0) + 1
+            return true
+          })
+          failures = pending.length
+          if (pending.length) queue = pending.concat(queue).slice(0, 100)
           schedule()
         })
       }
       function emit(op, stage, result, reason, details) {
-        if (!op || !allowed() || op.session !== session || !op.page) return
+        if (!op || !allowed() || (op.session !== session && op.session !== 'pending') || !op.page) return
         var item = {
           event: stage === 'visible' ? 'dsh.page_view' : stage === 'click' || stage === 'focus' ? 'dsh.action' : 'dsh.result',
           event_id: crypto.randomUUID(), session_id: session, occurred_at: new Date().toISOString(), page: op.page,
@@ -1562,6 +2449,8 @@ window.__ModuleLoader__.load({
             consent: true, page_view_id: op.view, action_id: op.id, trace_id: op.trace,
             action: op.action, stage: stage, result: result, reason: reason || 'none', sequence: ++seq,
             entry: panelEntry(), platform: details && details.platform,
+            product_id: details && details.product_id, provider: details && details.provider,
+            count: details && details.count, choice: details && details.choice,
             duration_ms: details && details.duration_ms, method: details && details.method,
           },
         }
@@ -1573,14 +2462,17 @@ window.__ModuleLoader__.load({
         if (!allowed() || !name || page === name) return
         page = name
         view = crypto.randomUUID()
+        var panel = null
         if (entry) {
           // 首次安装自动展开和主动点击分开；当前面板里刚同意时不回填之前的入口。
-          emit(fresh(entry), 'click', 'requested')
+          panel = fresh(entry)
+          emit(panel, 'click', 'requested')
           entry = null
         }
-        emit(fresh('panel'), 'visible', 'shown')
+        emit(panel || fresh('panel'), 'visible', 'shown')
+        if (panel) emit(panel, 'dialog', 'shown')
       }
-      function bind(node) {
+      function bind(node, dimensions) {
         // 每个表单字段在本次挂载首次获得焦点时记录一次，不访问输入值。
         node.addEventListener('focusin', function (event) {
           if (!allowed() || !event.target || !event.target.getAttribute) return
@@ -1596,8 +2488,17 @@ window.__ModuleLoader__.load({
           var current = fresh(target.getAttribute('data-j-id'))
           if (!current) return
           click = current
-          emit(current, 'click', 'requested', 'none', { platform: target.getAttribute('data-j-platform') })
-          if (current.action === 'pair_open' || current.action === 'pair_refresh' || current.action === 'pair_start') pairing = current
+          var extra = dimensions ? dimensions(current.action, target) : {}
+          extra.platform = target.getAttribute('data-j-platform')
+          if (current.action === 'model_recharge' && target.href) {
+            var destination = new URL(target.href)
+            destination.searchParams.set('dsh_action', current.id)
+            var original = target.href
+            target.href = destination.href
+            setTimeout(function () { if (target.href === destination.href) target.href = original }, 0)
+          }
+          emit(current, 'click', 'requested', 'none', extra)
+          if (current.action === 'pair_open') pairing = current
           // 点击处理器需要在本次事件分派内取快照；网络回调不得使用后来的点击。
           setTimeout(function () { if (click === current) click = null }, 0)
         }, true)
@@ -1651,9 +2552,18 @@ window.__ModuleLoader__.load({
         }
       }
       return {
-        allowed: allowed, bind: bind, attach: attach,
+        allowed: allowed, bind: bind, attach: attach, begin: begin, connect: connect,
+        waiting: function () { return waiting },
+        drain: function () { leaving = true; flush() },
         flush: flush, clear: clear, show: show, emit: emit, observe: observe, response: response,
+        // 忙碌时的重复点击未执行请求，不能取代正在配对的操作。
+        busy: function () { if (click) emit(click, 'response', 'unavailable', 'conflict') },
+        pairingStarted: function (op) { if (op && op.session === session) pairing = op },
         confirmed: function (op, answer) {
+          // 确认按钮自身只能证明弹窗关闭。决定和业务请求仍属于弹窗发起操作。
+          if (click && click !== op && (click.action === 'confirm' || click.action === 'cancel')) {
+            emit(click, 'dialog', 'closed')
+          }
           emit(op, 'confirmation', answer ? 'success' : 'cancelled')
           if (answer && op && op.session === session) {
             click = op
@@ -1667,20 +2577,105 @@ window.__ModuleLoader__.load({
       }
     }
 
-    /** 生成邀请好友注册 UUMit 的分享文案；链接需由平台返回（带个人邀请码与分享归因）。 */
+    function desktopLocalizedText(value, locale) {
+      if (!value) return ''
+      if (typeof value === 'string') return value.trim()
+      var lang = normalizeLocale(locale)
+      var text = value[lang] || value.zh || value.en || ''
+      return String(text || '').trim()
+    }
+
+    function formatInviteUtAmount(value, locale) {
+      var amount = Number(value)
+      if (!isFinite(amount) || amount <= 0) return ''
+      try {
+        return new Intl.NumberFormat(normalizeLocale(locale) === 'zh' ? 'zh-CN' : 'en-US', {
+          maximumFractionDigits: 2,
+        }).format(amount)
+      } catch (e) {
+        return String(amount)
+      }
+    }
+
+    /**
+     * 注册奖励是创建账号的邀请奖励；展示金额与规则时只信后端下发的 registration_reward。
+     * 旧后端未返回该字段时保持普通邀请，不拿“连接电脑”奖励代替。
+     */
+    function inviteRegistrationReward(invite, locale) {
+      var reward = invite && invite.registration_reward
+      var amountRaw = reward && reward.enabled && reward.amount_ut != null ? String(reward.amount_ut).trim() : ''
+      var amount = Number(amountRaw)
+      var enabled = !!(reward && reward.enabled && isFinite(amount) && amount > 0)
+      var conditions = []
+      // C29 的条件枚举仅描述旧邀请。新链接由服务端标明渠道，金额和规则仍以响应为准。
+      if (enabled && /[?&](?:channel|ch)=dsh(?:&|$)/.test(invite.invite_url || '')
+        && /[?&](?:share_id|sid)=[^&#]+/.test(invite.invite_url || '')) {
+        conditions = ['registration', 'dsh_paired']
+      } else if (enabled && reward && Array.isArray(reward.conditions)) {
+        for (var i = 0; i < reward.conditions.length; i++) {
+          var condition = String(reward.conditions[i] || '').trim()
+          if (condition) conditions.push(condition)
+        }
+      }
+      return {
+        enabled: enabled,
+        amountRaw: enabled ? amountRaw : '',
+        amountText: enabled ? formatInviteUtAmount(amountRaw, locale) : '',
+        ruleText: enabled ? desktopLocalizedText(reward.rule_text, locale) : '',
+        conditions: conditions,
+      }
+    }
+
+    function isDshReward(reward) {
+      return reward.conditions.indexOf('dsh_paired') !== -1
+    }
+
+    /** 将后端配置的金额直接并入后端返回的注册奖励规则句。 */
+    function inviteRuleTextWithAmount(ruleText, amountText, t) {
+      var text = String(ruleText || '').trim()
+      var amount = String(amountText || '').trim()
+      if (!text || !amount) return text
+      var marker = tOr(t, 'share.rulesAmountMarker')
+      var phrase = tOr(t, 'share.rulesAmountPhrase', { amount: amount })
+      if (marker && phrase !== 'share.rulesAmountPhrase' && text.indexOf(marker) >= 0) {
+        return text.replace(marker, phrase)
+      }
+      var sentence = tOr(t, 'share.rulesAmountSentence', { amount: amount })
+      if (!sentence || sentence === 'share.rulesAmountSentence') return text
+      var separator = normalizeLocale(tOr(t, 'share.locale')) === 'zh' ? '' : ' '
+      return text + separator + sentence
+    }
+
+    /** 生成邀请好友注册 UUMit 的分享文案；链接和注册奖励规则均由平台返回。 */
     function shareInviteText(invite, t) {
       var url = invite && invite.invite_url ? String(invite.invite_url) : ''
       if (!url) return ''
-      var reward = invite && invite.reward
-      var amount = reward && reward.enabled ? Number(reward.invitee_amount_ut || 0) : 0
+      var locale = tOr(t, 'share.locale')
+      var reward = inviteRegistrationReward(invite, locale)
+      if (isDshReward(reward)) return tOr(t, 'invite.dshText', { amount: reward.amountText, url: url })
       var head = tOr(t, 'invite.head')
-      if (amount > 0) {
-        return head + tOr(t, 'invite.withReward', { amount: reward.invitee_amount_ut, url: url })
+      if (reward.enabled) {
+        var params = { amount: reward.amountText, url: url, rule: reward.ruleText }
+        return head + tOr(t, reward.ruleText ? 'invite.withRewardRule' : 'invite.withReward', params)
       }
       return head + tOr(t, 'invite.plain', { url: url })
     }
 
+    function shareQrReady(invite) {
+      return !!(invite && invite.qr && invite.qr.size
+        && Array.isArray(invite.qr.rows) && invite.qr.rows.length === invite.qr.size)
+    }
+
+    function freshShareCache(entry, ttlMs, now) {
+      if (!entry || !Object.prototype.hasOwnProperty.call(entry, 'data')) return null
+      var checkedAt = typeof now === 'number' ? now : Date.now()
+      var age = checkedAt - Number(entry.savedAt)
+      return isFinite(age) && age >= 0 && age < ttlMs ? entry.data : null
+    }
+
     // --- 邀请分享海报：Canvas 绘制，版式对齐 Web3.0 InvitePosterDialog（1080×1140） ---
+    var SHARE_INVITE_CACHE_TTL_MS = 5 * 60 * 1000
+    var SHARE_BACKGROUND_CACHE_TTL_MS = 30 * 60 * 1000
     var POSTER_WIDTH = 1080
     var POSTER_HEIGHT = 1140
     var POSTER_PADDING = 96
@@ -1895,19 +2890,87 @@ window.__ModuleLoader__.load({
       var o = opts || {}
       var i18n = o.i18n || createStandaloneI18n()
       function t(key, params) { return i18nT(i18n, key, params) }
-      var state = { status: null, localUpdate: null, management: null, managementError: null, busy: false, message: null, lookup: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide, connectedGuide: !hasSeenConnectedGuide(), panelOpenedAt: Date.now(), panelClosedSent: false, guideShownTracked: false, updateRun: null, updateOutcome: null }
+      var state = { status: null, localUpdate: null, management: null, managementError: null, shareInvite: null, shareInviteState: 'idle', busy: false, message: null, invite: null, moreOpen: false, dismissed: readDismiss(), pairAutoTried: false, pairPaused: false, pairTrying: false, guide: !!o.guide, connectedGuide: !hasSeenConnectedGuide(), panelOpenedAt: Date.now(), panelClosedSent: false, guideShownTracked: false, updateRun: null, updateOutcome: null }
       var pollTimer = null
       var disposed = false
       var lastRendered = ''
       var share = null
+      var shareInviteCache = null
+      var shareBackgroundCache = null
+      var shareInviteFlight = null
+      var shareBackgroundFlight = null
       var download = null
+      var accessDialog = null
+      var renameReturn = null
+      var resumeRename = null
       var shareTitleSeq = 0
       var promoDismissed = false
       var promoImpressionSent = false
       var toastNode = null
       var toastTimer = null
       var downloadWatches = []
+      var addressQrPopover = null
+      var addressQrImage = null
+      var addressQrAnchor = null
+      var addressQrButton = null
+      var addressQrPinned = false
+      var addressQrHovered = false
+      var addressQrHideTimer = null
+      var addressQrDocumentListeners = null
       var journey = panelJourney(o.entry, panelEntry)
+      var walletOwner = '', walletAt = 0, walletSeq = 0, walletPending = false
+      var dailyExpanded = false
+      var wallet = null, walletError = false, credited = '', exposed = false
+
+      function syncWallet(status, force) {
+        var owner = dshModelMarketEnabled(status) && status.state === 'paired' && status.device && status.device.device_id || ''
+        if (owner !== walletOwner) {
+          walletOwner = owner
+          dailyExpanded = false
+          walletSeq++
+          wallet = null
+          walletPending = walletError = exposed = false
+          credited = ''
+          walletAt = 0
+        }
+        if (!owner || walletPending || (!force && Date.now() < walletAt)) return
+        var seq = ++walletSeq
+        walletPending = true
+        api('GET', '/account/wallet').then(function (r) {
+          if (disposed || seq !== walletSeq) return
+          walletPending = false
+          walletError = !r.ok || !r.data
+          wallet = walletError ? null : r.data
+          if (wallet && !wallet.checked_in_today) credited = ''
+          walletAt = Date.now() + (walletError ? 10000 : 30000)
+          render(false)
+        })
+      }
+
+      function claimDaily() {
+        if (walletPending || !walletOwner || !wallet || wallet.checked_in_today) return
+        var seq = ++walletSeq
+        walletPending = true
+        var op = journey.operation('checkin_claim')
+        render(true)
+        api('POST', '/account/checkin', { device_id: walletOwner }, op).then(function (r) {
+          if (disposed || seq !== walletSeq) return
+          journey.response(op, r)
+          walletPending = false
+          if (r.ok && r.data) {
+            credited = r.data.already_done ? '' : r.data.credited_ut
+            dailyExpanded = false
+            wallet.checked_in_today = true
+            wallet.streak_day = r.data.streak_day
+            wallet.binding_bonus_today_ut = r.data.client_binding_boost_ut
+            syncWallet(state.status, true)
+          } else {
+            walletError = true
+            wallet = null
+          }
+          render(true)
+        })
+      }
       var wrap = el('div', { class: 'urm' })
       journey.bind(wrap)
       var view = el('div')
@@ -2019,13 +3082,17 @@ window.__ModuleLoader__.load({
       }
 
       function act(method, path, body, after) {
-        if (state.busy) return
+        if (state.busy) {
+          journey.busy()
+          return
+        }
         var op = journey.operation({
           '/pair/start': 'pair_start', '/pair/cancel': 'pair_cancel', '/reconnect': 'reconnect',
           '/unpair': 'unpair', '/exposure': 'exposure_' + (body && body.tier),
-          '/invites': 'invite_create', '/invites/revoke': 'invite_revoke', '/members/lookup': 'member_search',
-          '/grants': 'grant_create', '/grants/revoke': 'grant_revoke',
+          '/invites': 'invite_create', '/invites/revoke': 'invite_revoke',
+          '/grants/revoke': 'grant_revoke',
         }[path] || 'management')
+        if (path === '/pair/start') journey.pairingStarted(op)
         if (path === '/unpair') journey.flush()
         state.busy = true
         state.message = null
@@ -2147,7 +3214,11 @@ window.__ModuleLoader__.load({
           el('h2', { text: t('guide.title') }),
           steps,
           el('div', { class: 'urm-row urm-mt' },
-            el('button', { 'data-j-id': 'guide_dismiss', type: 'button', class: 'urm-btn', text: t('guide.dismiss'), onclick: function () { state.guide = false; render(true) } })))
+            el('button', { 'data-j-id': 'guide_dismiss', type: 'button', class: 'urm-btn', text: t('guide.dismiss'), onclick: function () {
+              state.guide = false
+              journey.emit(journey.operation('guide_dismiss'), 'dialog', 'closed')
+              render(true)
+            } })))
       }
 
       function registerIssueBanner(s) {
@@ -2190,6 +3261,7 @@ window.__ModuleLoader__.load({
             title: t('connectedGuide.dismiss'),
             onclick: function () {
               state.connectedGuide = false
+              journey.emit(journey.operation('connected_dismiss'), 'dialog', 'closed')
               markConnectedGuideSeen()
               render(true)
             },
@@ -2260,7 +3332,9 @@ window.__ModuleLoader__.load({
           }, icon('refresh', 15)))
         return el('div', { class: 'urm-pair-panel' },
           el('div', { class: 'urm-pair-layout' },
-            el('div', { class: 'urm-pair-side' }, qr, actions),
+            el('div', { class: 'urm-pair-side' },
+              el('div', { class: 'urm-pair-scan-title' }, icon('wechat', 20), t('pair.scanTitle')),
+              qr, actions),
             el('div', { class: 'urm-pair-main' },
               el('div', { class: 'urm-pair-head' },
                 el('span', { class: 'urm-pair-pill' }, el('span', { class: 'urm-dot' }), t('pair.waiting'))),
@@ -2271,7 +3345,8 @@ window.__ModuleLoader__.load({
                 pairingCodeBoxes(code),
                 el('p', { class: 'urm-hint', text: t('pair.codeHint') })))),
           el('div', { class: 'urm-pair-foot' },
-            el('span', { text: t('pair.expires', { time: expires.toLocaleTimeString(i18nIntl(i18n)) }) })))
+            t('pair.expires'),
+            el('time', { datetime: p.expires_at, text: expires.toLocaleTimeString(i18nIntl(i18n)) })))
       }
 
       // 显示用：去掉协议与末尾斜杠，过长时保留开头和域名结尾，中间省略；复制、打开仍用完整网址
@@ -2302,29 +3377,127 @@ window.__ModuleLoader__.load({
         return [tone, label, tunnel.reason ? t('tunnelReason.' + tunnel.reason) : '']
       }
 
-      function actionCard(iconName, title, desc, href, action) {
-        var attrs = {
-          'data-j-id': { users: 'share_open', edit: 'manage_address', laptop: 'manage_devices', help: 'help' }[iconName],
-          class: 'urm-action-card' + (action || href ? '' : ' is-disabled'),
-          title: action || href ? title : undefined,
-          'aria-disabled': action || href ? undefined : 'true',
+      function highlightedText(template, value, className) {
+        var node = el('span')
+        var at = value ? template.indexOf(value) : -1
+        if (at < 0) {
+          node.textContent = template
+          return node
         }
-        if (action) {
+        if (at > 0) node.appendChild(document.createTextNode(template.slice(0, at)))
+        node.appendChild(el('em', { class: className || '', text: value }))
+        if (at + value.length < template.length) node.appendChild(document.createTextNode(template.slice(at + value.length)))
+        return node
+      }
+
+      function inviteFeatureDescription() {
+        var reward = inviteRegistrationReward(state.shareInvite, t('share.locale'))
+        if (reward.enabled && reward.amountText) {
+          return highlightedText(t(isDshReward(reward) ? 'actions.dshReward' : 'actions.inviteReward', { amount: reward.amountText }), reward.amountText)
+        }
+        return el('span', { text: t('actions.inviteDesc') })
+      }
+
+      function featureCard(o) {
+        var hasTarget = !!(o.action || o.href)
+        var attrs = {
+          'data-j-id': o.journeyId,
+          class: 'urm-feature-card ' + o.tone + (hasTarget ? '' : ' is-disabled'),
+          'aria-disabled': hasTarget ? undefined : 'true',
+        }
+        if (o.action) {
           attrs.type = 'button'
           attrs.disabled = state.busy
-          attrs.onclick = action
+          attrs.onclick = o.action
         } else {
-          attrs.href = href || undefined
-          attrs.target = href ? '_blank' : undefined
-          attrs.rel = href ? 'noopener' : undefined
+          attrs.href = o.href || undefined
+          attrs.target = o.href ? '_blank' : undefined
+          attrs.rel = o.href ? 'noopener' : undefined
+          if (o.onclick) attrs.onclick = o.onclick
         }
-        return el(action ? 'button' : href ? 'a' : 'div', attrs,
-          el('span', { class: 'urm-action-icon' }, icon(iconName, 22)),
-          el('span', { class: 'urm-action-text' }, el('b', { text: title }), el('span', { text: desc })),
-          el('span', { class: 'urm-action-chevron' }, icon('chevron', 12)))
+        return el(o.action ? 'button' : o.href ? 'a' : 'div', attrs,
+          el('span', { class: 'urm-feature-icon' }, icon(o.iconName, 21)),
+          el('span', { class: 'urm-feature-copy' },
+            el('b', { class: 'urm-feature-title', text: o.title }),
+            el('span', { class: 'urm-feature-desc' }, o.description)),
+          el('span', { class: 'urm-feature-action' }, el('span', { text: o.actionText }), icon('chevron', 12)))
+      }
+
+      function toolCard(iconName, title, href, journeyId) {
+        var attrs = {
+          'data-j-id': journeyId,
+          class: 'urm-tool-card' + (href ? '' : ' is-disabled'),
+          title: href ? title : undefined,
+          'aria-disabled': href ? undefined : 'true',
+        }
+        if (href) {
+          attrs.href = href
+          attrs.target = '_blank'
+          attrs.rel = 'noopener'
+        }
+        return el(href ? 'a' : 'div', attrs,
+          el('span', { class: 'urm-tool-icon' }, icon(iconName, 20)),
+          el('span', { class: 'urm-tool-label', text: title }),
+          el('span', { class: 'urm-tool-chevron' }, icon('chevron', 13)))
       }
 
       // --- 邀请分享弹窗 ---
+
+      function readShareInviteCache() {
+        var cached = freshShareCache(shareInviteCache, SHARE_INVITE_CACHE_TTL_MS)
+        if (!cached) shareInviteCache = null
+        return cached
+      }
+
+      function rememberShareInvite(invite) {
+        // 链接和二维码都齐全才缓存，避免把一次临时生成失败保留数分钟。
+        if (!shareQrReady(invite)) return
+        shareInviteCache = { data: invite, savedAt: Date.now() }
+      }
+
+      function loadShareInviteResource(forceRefresh, operation) {
+        if (shareInviteFlight) return shareInviteFlight
+        if (!forceRefresh) {
+          var cached = readShareInviteCache()
+          if (cached) return Promise.resolve({ ok: true, data: cached, cached: true })
+        }
+        var request = api('GET', '/share-invite', null, operation).then(function (result) {
+          if (result && result.ok) rememberShareInvite(result.data)
+          return result
+        })
+        shareInviteFlight = request
+        request.then(function () {
+          if (shareInviteFlight === request) shareInviteFlight = null
+        }, function () {
+          if (shareInviteFlight === request) shareInviteFlight = null
+        })
+        return request
+      }
+
+      function readShareBackgroundCache() {
+        var cached = freshShareCache(shareBackgroundCache, SHARE_BACKGROUND_CACHE_TTL_MS)
+        if (!cached) shareBackgroundCache = null
+        return cached
+      }
+
+      function loadShareBackgroundResource() {
+        if (shareBackgroundFlight) return shareBackgroundFlight
+        var cached = readShareBackgroundCache()
+        if (cached) return Promise.resolve({ ok: true, data: cached, cached: true })
+        var request = api('GET', '/share-poster/backgrounds').then(function (result) {
+          if (result && result.ok && result.data) {
+            shareBackgroundCache = { data: result.data, savedAt: Date.now() }
+          }
+          return result
+        })
+        shareBackgroundFlight = request
+        request.then(function () {
+          if (shareBackgroundFlight === request) shareBackgroundFlight = null
+        }, function () {
+          if (shareBackgroundFlight === request) shareBackgroundFlight = null
+        })
+        return request
+      }
 
       function shareBackgroundUrl(id) {
         return API + '/share-poster/background/' + encodeURIComponent(id)
@@ -2367,15 +3540,8 @@ window.__ModuleLoader__.load({
 
       function shareButton(iconName, label, cls, onclick) {
         var span = el('span', { text: label })
-        var btn = el('button', { type: 'button', 'data-j-id': iconName === 'download' ? 'share_save' : 'share_copy_link', class: 'urm-share-btn' + (cls ? ' ' + cls : ''), onclick: onclick }, icon(iconName, 15), span)
-        btn._labelSpan = span
-        btn._labelText = label
-        return btn
-      }
-
-      function shareTextButton(iconName, label, onclick) {
-        var span = el('span', { text: label })
-        var btn = el('button', { type: 'button', 'data-j-id': 'share_copy_text', class: 'urm-share-textbtn', onclick: onclick }, icon(iconName, 14), span)
+        var journeyId = iconName === 'download' ? 'share_save' : iconName === 'text' ? 'share_copy_text' : 'share_copy_link'
+        var btn = el('button', { type: 'button', 'data-j-id': journeyId, class: 'urm-share-btn' + (cls ? ' ' + cls : ''), onclick: onclick }, icon(iconName, 15), span)
         btn._labelSpan = span
         btn._labelText = label
         return btn
@@ -2398,7 +3564,7 @@ window.__ModuleLoader__.load({
           el('div', { class: 'urm-share-loading-side' },
             el('div', { class: 'urm-share-loading-line w80' }),
             el('div', { class: 'urm-share-loading-line w60' }),
-            el('div', { class: 'urm-share-loading-status' },
+            el('div', { class: 'urm-share-loading-status', role: 'status', 'aria-live': 'polite' },
               el('span', { class: 'urm-share-spinner' }),
               el('span', { text: t('share.generating') }))))
       }
@@ -2558,7 +3724,7 @@ window.__ModuleLoader__.load({
             shareCopyText(inviteUrl, null, 'share.linkCopied')
           } }))
         }
-        actions.appendChild(el('button', { 'data-j-id': 'share_retry', type: 'button', class: 'urm-btn', text: t('share.retry'), onclick: function () { shareLoad(shareState) } }))
+        actions.appendChild(el('button', { 'data-j-id': 'share_retry', type: 'button', class: 'urm-btn', text: t('share.retry'), onclick: function () { shareLoad(shareState, true) } }))
         var extra = null
         if (error && error.error_code === 'FEATURE_REQUIRED') {
           var feature = error.data && error.data.feature_required
@@ -2572,9 +3738,28 @@ window.__ModuleLoader__.load({
         shareState.body.replaceChildren(node)
       }
 
-      function shareReadyView(shareState) {
+      function sharePosterView(shareState) {
         var invite = shareState.invite
-        var inviteUrl = String(invite.invite_url || '')
+        var qrReady = shareQrReady(invite)
+        var content = el('div', { class: 'urm-invite-poster-content' })
+
+        if (!qrReady) {
+          content.appendChild(el('div', { class: 'urm-invite-poster-unavailable' },
+            el('div', { text: t('share.qrMissing') }),
+            el('button', {
+              type: 'button',
+              class: 'urm-share-textbtn',
+              text: t('share.retry'),
+              onclick: function () { shareLoad(shareState, true) },
+            })))
+          return el('details', { class: 'urm-invite-poster' },
+            el('summary', null,
+              icon('gift', 16),
+              el('span', { class: 'urm-invite-poster-label', text: t('share.posterTitle') }),
+              el('span', { class: 'urm-invite-poster-chevron' }, icon('chevron', 14))),
+            content)
+        }
+
         var canvas = document.createElement('canvas')
         canvas.width = POSTER_WIDTH
         canvas.height = POSTER_HEIGHT
@@ -2583,7 +3768,7 @@ window.__ModuleLoader__.load({
         shareState.canvas = canvas
         shareState.paintToken = 0
 
-        var posterCol = el('div', { class: 'urm-share-poster' },
+        var poster = el('div', { class: 'urm-share-poster' },
           el('div', { class: 'urm-poster-frame' }, canvas))
 
         if (shareState.backgrounds.length > 1) {
@@ -2604,68 +3789,195 @@ window.__ModuleLoader__.load({
               styleRow.appendChild(btn)
             })(shareState.backgrounds[i])
           }
-          posterCol.appendChild(el('div', { class: 'urm-share-styles' },
+          poster.appendChild(el('div', { class: 'urm-share-styles' },
             el('div', { class: 'urm-share-styles-top' },
               el('span', { class: 'urm-share-styles-title', text: t('share.posterStyles') }),
               el('span', { class: 'urm-share-styles-meta', text: t('share.posterFormat') })),
             styleRow))
         }
 
-        var side = el('div', { class: 'urm-share-side' })
-        var reward = invite.reward
-        var amount = reward && reward.enabled ? Number(reward.invitee_amount_ut || 0) : 0
-        if (isFinite(amount) && amount > 0) {
-          var amountText = String(reward.invitee_amount_ut)
-          var rewardLine = t('share.rewardLine', { amount: amountText })
-          var rewardTitle = el('div', { class: 'urm-share-reward-title' })
-          var at = rewardLine.indexOf(amountText)
-          if (at >= 0) {
-            rewardTitle.appendChild(document.createTextNode(rewardLine.slice(0, at)))
-            rewardTitle.appendChild(el('em', { text: amountText }))
-            rewardTitle.appendChild(document.createTextNode(rewardLine.slice(at + amountText.length)))
-          } else {
-            rewardTitle.textContent = rewardLine
-          }
-          side.appendChild(el('div', { class: 'urm-share-reward' },
-            el('span', { class: 'urm-share-reward-icon' }, icon('gift', 15)),
-            el('div', null,
-              rewardTitle,
-              el('div', { class: 'urm-share-reward-sub', text: t('share.rewardNote') }))))
+        var saveBtn = shareButton('download', t('share.savePoster'), 'primary', function () {
+          shareSavePoster(shareState, saveBtn)
+        })
+        poster.appendChild(saveBtn)
+        content.appendChild(el('p', { class: 'urm-invite-poster-hint', text: t('share.posterHint') }))
+        content.appendChild(poster)
+        sharePaint(shareState)
+
+        return el('details', { class: 'urm-invite-poster' },
+          el('summary', null,
+            icon('gift', 16),
+            el('span', { class: 'urm-invite-poster-label', text: t('share.posterTitle') }),
+            el('span', { class: 'urm-invite-poster-chevron' }, icon('chevron', 14))),
+          content)
+      }
+
+      function inviteRewardRulesView(shareState, reward) {
+        var dsh = isDshReward(reward)
+        var steps = []
+        for (var i = 0; i < reward.conditions.length; i++) {
+          var condition = reward.conditions[i]
+          var key = dsh && condition === 'registration' ? 'share.dshRegister' : 'share.condition.' + condition
+          var label = t(key)
+          if (label !== key) steps.push({ key: condition, label: label })
         }
-        side.appendChild(el('div', null,
-          el('span', { class: 'urm-share-field-label', text: t('share.inviteLink') }),
+        var trigger = reward.ruleText ? el('button', {
+          type: 'button',
+          'data-j-id': 'share_rules_open',
+          class: 'urm-invite-rules-toggle',
+          onclick: function () { showInviteRules(shareState) },
+        },
+          el('span', { text: t('share.rulesToggle') }),
+          icon('chevron', 12)) : null
+
+        if (!steps.length) {
+          if (!reward.ruleText) return null
+          var fallbackTitleId = 'urm-invite-rules-title-' + shareTitleSeq
+          return el('section', { class: 'urm-invite-section', 'aria-labelledby': fallbackTitleId },
+            el('div', { class: 'urm-invite-steps-head' },
+              el('h3', { id: fallbackTitleId, class: 'urm-invite-section-title', text: t('share.rulesTitle') }),
+              trigger),
+            el('p', { class: 'urm-invite-rule-text', text: reward.ruleText }))
+        }
+
+        var titleId = 'urm-invite-steps-title-' + shareTitleSeq
+        var list = el('ol', { class: 'urm-invite-steps' + (dsh ? ' urm-invite-steps-dsh' : '') })
+        for (var j = 0; j < steps.length; j++) {
+          list.appendChild(el('li', { class: 'urm-invite-step' },
+            el('span', { class: 'urm-invite-step-number', 'aria-hidden': 'true', text: String(j + 1) }),
+            el('span', { class: 'urm-invite-step-label', text: steps[j].label })))
+        }
+
+        var headerChildren = [
+          el('h3', { id: titleId, class: 'urm-invite-section-title', text: t(dsh ? 'share.dshStepsTitle' : 'share.standardSteps') }),
+        ]
+        if (trigger) headerChildren.push(trigger)
+
+        var header = el('div', { class: 'urm-invite-steps-head' })
+        for (var k = 0; k < headerChildren.length; k++) header.appendChild(headerChildren[k])
+        return el('section', { class: 'urm-invite-section', 'aria-labelledby': titleId },
+          header,
+          list)
+      }
+
+      function inviteRulesPageView(shareState, reward) {
+        var dsh = isDshReward(reward)
+        var page = el('div', { class: 'urm-invite-rules-page' })
+        var eligibility = el('section', { class: 'urm-invite-rules-block' },
+          el('h3', { tabindex: '-1', text: t('share.rulesEligibilityTitle') }))
+        if (reward.ruleText) {
+          eligibility.appendChild(el('p', {
+            text: inviteRuleTextWithAmount(reward.ruleText, reward.amountText, t),
+          }))
+        }
+        page.appendChild(eligibility)
+        page.appendChild(el('section', { class: 'urm-invite-rules-block' },
+          el('h3', { text: t('share.rulesArrivalTitle') }),
+          el('p', { text: t(dsh ? 'share.dshArrival' : 'share.rulesArrivalText') })))
+        page.appendChild(el('section', { class: 'urm-invite-rules-block' },
+          el('h3', { text: t(dsh ? 'share.dshLimitsTitle' : 'share.rulesRepeatTitle') }),
+          el('p', { text: t(dsh ? 'share.dshLimits' : 'share.rulesRepeatText') })))
+        page.appendChild(el('button', {
+          type: 'button',
+          'data-j-id': 'share_rules_back',
+          class: 'urm-share-btn primary urm-invite-rules-back',
+          text: t('share.rulesBack'),
+          onclick: function () {
+            shareReadyView(shareState)
+            var trigger = shareState.body.querySelector('[data-j-id="share_rules_open"]')
+            if (trigger) {
+              try { trigger.focus() } catch (e) {}
+            }
+          },
+        }))
+        return page
+      }
+
+      function showInviteRules(shareState) {
+        if (!shareState || shareState !== share || !shareState.invite) return
+        var reward = inviteRegistrationReward(shareState.invite, t('share.locale'))
+        if (!reward.ruleText) return
+        if (shareState.title) shareState.title.textContent = t(isDshReward(reward) ? 'share.dshRulesTitle' : 'share.rulesPageTitle')
+        var page = inviteRulesPageView(shareState, reward)
+        shareState.body.replaceChildren(page)
+        var heading = page.querySelector('h3[tabindex="-1"]')
+        if (heading) {
+          try { heading.focus({ preventScroll: true }) } catch (e) { try { heading.focus() } catch (e2) {} }
+        }
+      }
+
+      function shareReadyView(shareState) {
+        var invite = shareState.invite
+        var inviteUrl = String(invite.invite_url || '')
+        var reward = inviteRegistrationReward(invite, t('share.locale'))
+        var dsh = isDshReward(reward)
+        var eyebrow = t(dsh ? 'share.dshEyebrow' : 'share.standardTitle')
+        var content = el('div', { class: 'urm-invite-content' })
+        if (shareState.title) shareState.title.textContent = reward.enabled ? t('share.title') : t('share.titlePlain')
+
+        if (reward.enabled) {
+          content.appendChild(el('section', { class: 'urm-invite-reward', 'aria-label': eyebrow },
+            el('div', { class: 'urm-invite-reward-copy' },
+              el('span', { class: 'urm-invite-reward-eyebrow', text: eyebrow }),
+              el('strong', { class: 'urm-invite-reward-amount' },
+                el('span', { text: '+' }),
+                el('span', { text: reward.amountText }),
+                el('span', { class: 'unit', text: 'UT' })),
+              el('p', { class: 'urm-invite-reward-use', text: t('share.rewardUse') })),
+            el('img', {
+              class: 'urm-invite-mascot',
+              src: '/uumit-remote/invite-mascot.webp',
+              width: '360',
+              height: '360',
+              alt: '',
+              'aria-hidden': 'true',
+              draggable: 'false',
+            })))
+        }
+
+        var rulesView = inviteRewardRulesView(shareState, reward)
+        if (rulesView) content.appendChild(rulesView)
+
+        content.appendChild(el('section', { class: 'urm-invite-section', 'aria-label': t('share.inviteLink') },
           el('div', { class: 'urm-share-linkbox', title: inviteUrl },
             icon('link', 15),
             el('span', { class: 'urm-share-link', text: inviteUrl }))))
-        var saveBtn = shareButton('download', t('share.savePoster'), 'primary', function () { shareSavePoster(shareState, saveBtn) })
-        var copyLinkBtn = shareButton('copy', t('share.copyLink'), '', function () { shareCopyText(inviteUrl, copyLinkBtn, 'share.linkCopied') })
-        side.appendChild(el('div', { class: 'urm-share-actions' }, saveBtn, copyLinkBtn))
-        var copyTextBtn = shareTextButton('text', t('share.copyText'), function () {
+
+        var copyLinkBtn = shareButton('copy', t('share.copyLink'), 'primary', function () {
+          shareCopyText(inviteUrl, copyLinkBtn, 'share.linkCopied')
+        })
+        var copyTextBtn = shareButton('text', t('share.copyText'), '', function () {
           shareCopyText(shareInviteText(invite, t), copyTextBtn, 'share.textCopied')
         })
-        side.appendChild(copyTextBtn)
+        content.appendChild(el('div', { class: 'urm-share-actions' }, copyLinkBtn, copyTextBtn))
+        content.appendChild(el('p', {
+          class: 'urm-invite-link-note',
+          text: t(dsh ? 'share.dshNote' : reward.ruleText ? 'share.standardNote' : 'share.linkNotePlain'),
+        }))
 
-        shareState.body.replaceChildren(el('div', { class: 'urm-share-grid' }, posterCol, side))
-        sharePaint(shareState)
+        content.appendChild(sharePosterView(shareState))
+        shareState.body.replaceChildren(content)
       }
 
-      function shareLoad(shareState) {
+      function shareLoad(shareState, forceRefresh) {
         shareState.invite = null
         shareState.canvas = null
         shareState.paintToken += 1
+        shareState.backgrounds = []
+        shareState.selectedId = ''
         shareState.bgImages = {}
         shareState.body.replaceChildren(shareLoadingView())
         var op = journey.operation('share_load')
-        var invitePromise = api('GET', '/share-invite', null, op)
-        // 底图库不可用时不等满上游超时：2 秒后先渲染内置渐变海报
+        var invitePromise = loadShareInviteResource(forceRefresh === true, op)
+        // 底图库是海报样式的可选增强，不可用时短暂等待后先展示邀请主内容。
         var bgPromise = new Promise(function (resolve) {
           var settled = false
           var timer = setTimeout(function () {
             if (settled) return
             settled = true
             resolve({ ok: false, data: null })
-          }, 2000)
-          api('GET', '/share-poster/backgrounds').then(function (r) {
+          }, 900)
+          loadShareBackgroundResource().then(function (r) {
             if (settled) return
             settled = true
             clearTimeout(timer)
@@ -2693,19 +4005,16 @@ window.__ModuleLoader__.load({
             shareErrorView(shareState, t('share.noLink'), null)
             return
           }
-          if (!invite.qr || !invite.qr.size || !Array.isArray(invite.qr.rows) || invite.qr.rows.length !== invite.qr.size) {
-            journey.emit(op, 'poster', 'failed', 'unsupported')
-            // 插件后端还是旧版本时不会返回二维码矩阵；此时仍允许复制邀请链接
-            shareErrorView(shareState, t('share.qrMissing'), null, inviteUrl)
-            return
-          }
+          // 插件后端还是旧版本时不会返回二维码矩阵；复制链接和文案仍应可用。
+          var qrReady = shareQrReady(invite)
           var rawList = bgRes && bgRes.ok && bgRes.data && Array.isArray(bgRes.data.backgrounds) ? bgRes.data.backgrounds : []
           shareState.invite = invite
           shareState.backgrounds = rawList.filter(function (b) { return b && typeof b.id === 'string' && b.id })
           var wanted = bgRes && bgRes.ok && bgRes.data && typeof bgRes.data.default_id === 'string' ? bgRes.data.default_id : ''
           shareState.selectedId = shareFindBackground(shareState.backgrounds, wanted) ? wanted : (shareState.backgrounds[0] ? shareState.backgrounds[0].id : '')
           shareReadyView(shareState)
-          journey.emit(op, 'poster', 'shown')
+          if (qrReady) journey.emit(op, 'poster', 'shown')
+          else journey.emit(op, 'poster', 'failed', 'unsupported')
         }, function () {
           if (share === shareState) {
             journey.emit(op, 'poster', 'failed', 'other')
@@ -2718,14 +4027,14 @@ window.__ModuleLoader__.load({
         if (share) return
         shareTitleSeq += 1
         var titleId = 'urm-share-title-' + shareTitleSeq
+        var title = el('h2', { id: titleId, text: t('share.titlePlain') })
         var closeBtn = el('button', { 'data-j-id': 'share_close', type: 'button', class: 'urm-share-close', 'aria-label': t('share.close'), onclick: function () { closeShare() } }, icon('close', 16))
         var body = el('div')
         var notice = el('div', { class: 'urm-share-notice', role: 'status', 'aria-live': 'polite' })
         var box = el('div', { class: 'urm urm-share-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, tabindex: '-1' },
           el('div', { class: 'urm-share-head' },
             el('div', null,
-              el('h2', { id: titleId, text: t('share.title') }),
-              el('p', { text: t('share.subtitle') })),
+              title),
             closeBtn),
           body,
           notice)
@@ -2736,6 +4045,8 @@ window.__ModuleLoader__.load({
           body: body,
           notice: notice,
           closeBtn: closeBtn,
+          title: title,
+          returnFocus: document.activeElement,
           canvas: null,
           invite: null,
           backgrounds: [],
@@ -2754,6 +4065,31 @@ window.__ModuleLoader__.load({
             if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation()
             if (typeof e.preventDefault === 'function') e.preventDefault()
             closeShare()
+            return
+          }
+          if (e.key === 'Tab' && share === shareState) {
+            var candidates = box.querySelectorAll('button:not(:disabled),a[href],summary,[tabindex]:not([tabindex="-1"])')
+            var focusable = []
+            for (var i = 0; i < candidates.length; i++) {
+              var candidate = candidates[i]
+              if (String(candidate.tagName || '').toLowerCase() !== 'summary'
+                && candidate.closest && candidate.closest('details:not([open])')) continue
+              focusable.push(candidate)
+            }
+            if (!focusable.length) {
+              e.preventDefault()
+              try { box.focus() } catch (err) {}
+              return
+            }
+            var first = focusable[0]
+            var last = focusable[focusable.length - 1]
+            if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) {
+              e.preventDefault()
+              try { last.focus() } catch (err) {}
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault()
+              try { first.focus() } catch (err) {}
+            }
           }
         }
         try { window.addEventListener('keydown', shareState.keyHandler, true) } catch (e) {}
@@ -2777,6 +4113,10 @@ window.__ModuleLoader__.load({
           try { window.removeEventListener('keydown', shareState.keyHandler, true) } catch (e) {}
         }
         if (shareState.layer && shareState.layer.parentNode) shareState.layer.parentNode.removeChild(shareState.layer)
+        var returnFocus = shareState.returnFocus
+        if (returnFocus && typeof returnFocus.focus === 'function' && returnFocus !== document.body) {
+          try { returnFocus.focus({ preventScroll: true }) } catch (e) { try { returnFocus.focus() } catch (e2) {} }
+        }
       }
 
       // --- 下载客户端弹窗 ---
@@ -2966,7 +4306,7 @@ window.__ModuleLoader__.load({
         })
       }
 
-      function openDownload() {
+      function openDownload(subtitle) {
         if (download) return
         var titleId = 'urm-download-title'
         var closeBtn = el('button', { 'data-j-id': 'download_close', type: 'button', class: 'urm-share-close', 'aria-label': t('download.close'), onclick: function () { closeDownload('button') } }, icon('close', 16))
@@ -2976,7 +4316,7 @@ window.__ModuleLoader__.load({
           el('div', { class: 'urm-share-head' },
             el('div', null,
               el('h2', { id: titleId, text: t('download.title') }),
-              el('p', { text: t('download.subtitle') })),
+              el('p', { text: subtitle || t('download.subtitle') })),
             closeBtn),
           noticeBox,
           body)
@@ -3003,22 +4343,356 @@ window.__ModuleLoader__.load({
 
       function closeDownload(reason) {
         if (!download) return
-        var state = download
+        var closing = download
         download = null
-        if (!disposed) {
-          journey.emit(journey.operation('download_close'), 'dialog', 'closed', 'none', { method: reason })
-          journey.show('paired')
-        }
-        state.loadSeq += 1
-        if (state.keyHandler) {
-          try { window.removeEventListener('keydown', state.keyHandler, true) } catch (e) {}
-        }
-        if (state.layer && state.layer.parentNode) state.layer.parentNode.removeChild(state.layer)
+        closing.loadSeq += 1
+        if (closing.keyHandler) window.removeEventListener('keydown', closing.keyHandler, true)
+        closing.layer.remove()
+        var back = resumeRename
+        resumeRename = null
+        if (disposed) return
+        walletAt = 0
+        journey.emit(journey.operation('download_close'), 'dialog', 'closed', 'none', { method: reason })
+        var current = state.status
+        var target = back && current && renameTarget(current)
+        if (target && back.device === current.device.device_id && back.url === current.service.entry_url) {
+          showRename(target, back.draft)
+        } else journey.show(current && current.state)
       }
 
-      // 已连接首屏插画：随插件本地打包，不依赖外部资源
-      function heroIllustration() {
-        return el('img', { class: 'urm-hero-ill', src: '/uumit-remote/hero-device.png', alt: '', draggable: 'false' })
+      // 两种二维码用途不同。下载码来自本地静态资源，只对应公开的 App 下载页。
+      var appDownloadUrl = 'https://m.uumit.com/harness-mobile/download'
+
+      function appCode() {
+        return el('img', { class: 'urm-app-code', src: '/uumit-remote/app-download.svg', alt: t('access.scan') })
+      }
+
+      function closeAccess() {
+        if (!accessDialog) return
+        var dialog = accessDialog
+        accessDialog = null
+        dialog.box.close()
+        dialog.box.remove()
+        if (!disposed && !resumeRename) journey.show(state.status && state.status.state)
+      }
+
+      function showAccess(page, title, body) {
+        addressQrClose()
+        var box = el('dialog', { class: 'urm urm-share-box urm-access-dialog', 'aria-labelledby': 'urm-access-title' },
+          el('div', { class: 'urm-share-head' },
+            el('h2', { id: 'urm-access-title', text: title }),
+            el('button', { type: 'button', 'data-j-id': page + '_close', class: 'urm-share-close', 'aria-label': t('panel.close'), onclick: closeAccess }, icon('close', 16))),
+          body)
+        accessDialog = { box: box, page: page, device: state.status.device && state.status.device.device_id, url: state.status.service && state.status.service.entry_url }
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            e.stopPropagation()
+            e.preventDefault()
+            closeAccess()
+          }
+        })
+        box.addEventListener('cancel', function (e) { e.preventDefault(); closeAccess() })
+        box.addEventListener('click', function (e) {
+          if (e.target !== box) return
+          var rect = box.getBoundingClientRect()
+          if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) closeAccess()
+        })
+        journey.bind(box)
+        document.body.appendChild(box)
+        box.showModal()
+        journey.show(page)
+      }
+
+      function appLink(label, cls) {
+        return el('a', { class: cls, 'data-j-id': 'app_download', href: appDownloadUrl, target: '_blank', rel: 'noopener noreferrer' },
+          t(label), icon('external', 14))
+      }
+
+      function showAppCode() {
+        var label = el('span', { text: t('access.copy'), 'aria-live': 'polite' })
+        var copyLink = el('button', { type: 'button', class: 'urm-access-link urm-access-secondary', 'data-j-id': 'app_copy',
+          onclick: function () {
+            clipboard(appDownloadUrl, function () { label.textContent = t('common.copied') },
+              function () { label.textContent = t('access.copyFail') })
+          } }, icon('copy', 14), label)
+        showAccess('app', t('access.app'), el('div', null,
+          el('p', { class: 'urm-muted', text: t('access.scanHint') }), appCode(),
+          el('span', { class: 'urm-app-url', text: appDownloadUrl }),
+          appLink('access.appOpen', 'urm-btn urm-primary urm-access-primary'), copyLink))
+      }
+
+      // 只对平台实际下发的独立应用域名提供预览，旧版路径入口不拼接虚构域名。
+      function renameTarget(s) {
+        if (s.state !== 'paired' || !s.device || !s.device.handle || !s.service || !s.service.full_access || !s.service.entry_url || !s.web_base) return null
+        try {
+          var url = new URL(s.service.entry_url)
+          var web = new URL(s.web_base)
+          var handle = s.device.handle
+          if (!/^https?:$/.test(web.protocol) || !url.hostname.startsWith('dsh--' + handle + '.')) return null
+          var suffix = url.host.slice(('dsh--' + handle).length)
+          // 旧版插件没有本机推荐时也不从自动分配的长域名反推用户名。
+          var names = s.rename_ideas || ['my-pc', 'my-desk', 'my-ai', 'work-pc']
+          var ideas = names.filter(function (name) { return name !== handle }).slice(0, 3)
+          return { handle: handle, host: url.host, suffix: suffix, ideas: ideas,
+            href: s.web_base.replace(/\/+$/, '') + '/address?rename=' + encodeURIComponent(handle) }
+        } catch (e) { return null }
+      }
+
+      function showRename(target, draft) {
+        var input = el('input', { id: 'urm-domain-input', type: 'text', maxlength: '32', autocomplete: 'off', autocapitalize: 'none',
+          spellcheck: 'false', autofocus: true, 'aria-describedby': 'urm-domain-result', placeholder: target.ideas[0] })
+        var result = el('div', { id: 'urm-domain-result', class: 'urm-domain-result', 'aria-live': 'polite' })
+        var ideas = el('div', { class: 'urm-domain-ideas' }, t('access.ideas'))
+        var actions = el('div')
+        var proceed = el('a', { 'data-j-id': 'rename_web', class: 'urm-btn urm-primary urm-access-primary', target: '_blank', rel: 'noopener noreferrer',
+          onclick: function (e) {
+            if (!proceed.hasAttribute('href')) { e.preventDefault(); return }
+            renameReturn = accessDialog.device
+            closeAccess()
+          } }, t('access.confirm'), icon('external', 14))
+        function preview() {
+          var name = input.value.trim().toLowerCase()
+          var error = name === target.handle ? t('access.same') :
+            !/^[a-z][a-z0-9-]{1,30}[a-z0-9]$/.test(name) || name.includes('--') ? t('access.invalid') : ''
+          input.setAttribute('aria-invalid', String(!!error))
+          result.classList.toggle('invalid', !!error)
+          result.textContent = error || t('access.preview') + '　dsh--' + name + target.suffix
+          if (error) {
+            proceed.removeAttribute('href')
+            proceed.setAttribute('aria-disabled', 'true')
+          } else {
+            proceed.href = target.href + '&new_handle=' + encodeURIComponent(name)
+            proceed.removeAttribute('aria-disabled')
+          }
+        }
+        input.addEventListener('input', preview)
+        input.value = draft === undefined ? target.ideas[0] : draft
+        target.ideas.forEach(function (name) {
+          ideas.appendChild(el('button', { type: 'button', class: 'urm-access-link', 'data-j-id': 'rename_suggest', text: name,
+            onclick: function () { input.value = name; preview(); input.focus() } }))
+        })
+        var infoTitle = el('b')
+        var infoBody = el('p')
+        var hasWallet = dshModelMarketEnabled(state.status)
+        var bindingRequested = false
+        var profilePending = false
+        var otherDevice = null
+        var lastBindingState = ''
+        // 未开放签到时，不读钱包。账号资料的设备用量排除了 DSH，零台时引导安装。
+        // 有其他设备不代表已获改名权限，可用性和提交仍交给 Web。
+        function checkBinding() {
+          if (hasWallet) {
+            syncWallet(state.status, true)
+            updateBinding()
+            return
+          }
+          profilePending = true
+          updateBinding()
+          var dialog = accessDialog
+          api('GET', '/account/profile').then(function (r) {
+            if (accessDialog !== dialog) return
+            var profile = r.ok && r.data
+            var devices = profile && profile.quota && profile.quota.devices
+            profilePending = false
+            otherDevice = devices && profile.handle === target.handle && Number.isInteger(devices.used) ? devices.used > 0 : null
+            updateBinding()
+          })
+        }
+        var refreshBtn = el('button', { type: 'button', class: 'urm-access-link urm-access-secondary', 'data-j-id': 'rename_refresh',
+          text: t('access.refresh'), onclick: function () {
+            bindingRequested = true
+            checkBinding()
+          } })
+        var downloadBtn = el('button', { type: 'button', class: 'urm-btn urm-primary urm-access-primary', 'data-j-id': 'rename_download',
+          onclick: function () {
+            resumeRename = { device: accessDialog.device, url: accessDialog.url, draft: input.value }
+            closeAccess()
+            openDownload()
+          } }, t('access.bindButton'), icon('download', 15))
+        function updateBinding() {
+          var pending = hasWallet ? walletPending : profilePending
+          var linked = hasWallet ? wallet && wallet.client_binding_eligible : otherDevice
+          var bindingState = [pending, linked, bindingRequested].join('/')
+          if (lastBindingState === bindingState) return
+          lastBindingState = bindingState
+          var gated = linked !== true
+          infoTitle.textContent = t(gated ? 'access.bind' : 'access.webHint')
+          infoBody.textContent = t(gated ? 'access.bindHint' : 'access.webBody')
+          if (gated) {
+            if (pending && linked == null) infoBody.textContent = t('access.checking')
+            else if (linked == null) infoBody.textContent = t('access.retry')
+            else if (bindingRequested && !pending) infoBody.textContent = t('access.notLinked')
+            refreshBtn.disabled = pending
+            refreshBtn.textContent = t(pending ? 'access.checking' : 'access.refresh')
+            if (!actions.contains(downloadBtn)) actions.replaceChildren(downloadBtn, refreshBtn)
+            downloadBtn.hidden = linked == null
+          } else if (!actions.contains(proceed)) actions.replaceChildren(proceed)
+        }
+        preview()
+        updateBinding()
+        showAccess('rename', t('access.rename'), el('div', null,
+          el('p', { class: 'urm-muted', text: t('access.current') + '  ' + target.host }),
+          el('label', { class: 'urm-domain-label', for: input.id, text: t('access.label') }),
+          el('div', { class: 'urm-domain-field' }, el('span', { text: 'dsh--' }), input, el('span', { title: target.suffix, text: target.suffix })),
+          result, ideas,
+          el('div', { class: 'urm-domain-info' }, icon('laptop', 18), el('div', { 'aria-live': 'polite' }, infoTitle, infoBody)),
+          el('p', { class: 'urm-domain-note', text: t('access.warning') }), actions))
+        accessDialog.hasWallet = hasWallet
+        accessDialog.updateBinding = updateBinding
+        if (!hasWallet || draft !== undefined) checkBinding()
+      }
+
+      function returnFromRename() {
+        if (!renameReturn || disposed || document.visibilityState !== 'visible') return
+        var device = renameReturn
+        renameReturn = null
+        if (state.status.device && state.status.device.device_id === device) {
+          api('POST', '/refresh-address', { device_id: device }).then(function () {
+            if (!disposed) refresh(true)
+          })
+        }
+      }
+
+      function addressQrVisible() {
+        return !!(addressQrPinned || addressQrHovered)
+      }
+
+      function addressQrSyncButton() {
+        var button = addressQrButton
+        if (!button || !button.setAttribute) return
+        var visible = addressQrVisible()
+        var label = addressQrPinned ? t('address.hideQr') : t('address.showQr')
+        button.classList.toggle('is-pinned', addressQrPinned)
+        button.setAttribute('aria-pressed', addressQrPinned ? 'true' : 'false')
+        button.setAttribute('aria-expanded', visible ? 'true' : 'false')
+        button.title = label
+        button.setAttribute('aria-label', label)
+      }
+
+      function addressQrPosition() {
+        if (!addressQrVisible() || !addressQrPopover || !addressQrAnchor) return
+        var rect = addressQrAnchor.getBoundingClientRect()
+        if (!rect || (!rect.width && !rect.height)) return
+        var gap = 10
+        var padding = 12
+        var width = addressQrPopover.offsetWidth || 220
+        var height = addressQrPopover.offsetHeight || 248
+        var viewportWidth = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
+        var viewportHeight = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0)
+        var left = Math.min(Math.max(padding, rect.left), Math.max(padding, viewportWidth - width - padding))
+        var below = rect.bottom + gap
+        var top = below + height <= viewportHeight - padding
+          ? below
+          : Math.max(padding, rect.top - gap - height)
+        addressQrPopover.style.left = Math.round(left) + 'px'
+        addressQrPopover.style.top = Math.round(top) + 'px'
+      }
+
+      function addressQrSync() {
+        var open = addressQrVisible() && !!addressQrPopover
+        if (addressQrPopover) {
+          addressQrPopover.classList.toggle('is-open', open)
+          addressQrPopover.setAttribute('aria-hidden', open ? 'false' : 'true')
+          if (open) addressQrPosition()
+        }
+        addressQrSyncButton()
+      }
+
+      function addressQrEnsure() {
+        if (addressQrPopover) return
+        addressQrImage = el('img', { class: 'urm-address-qr-img', alt: t('address.qrAlt'), draggable: 'false' })
+        addressQrPopover = el('div', {
+          id: 'urm-address-qr',
+          class: 'urm urm-address-qr-popover',
+          role: 'dialog',
+          'aria-label': t('address.qrAlt'),
+          'aria-hidden': 'true',
+        },
+        el('div', { class: 'urm-address-qr-frame' }, addressQrImage),
+        el('div', { class: 'urm-address-qr-copy' },
+          el('strong', { text: t('address.qrHint') })))
+        addressQrPopover.addEventListener('mouseenter', function () {
+          addressQrHovered = true
+          clearTimeout(addressQrHideTimer)
+          addressQrSync()
+        })
+        addressQrPopover.addEventListener('mouseleave', function () {
+          addressQrHovered = false
+          addressQrScheduleHide()
+        })
+        document.body.appendChild(addressQrPopover)
+      }
+
+      function addressQrShow(anchor, imageUrl, button, pinned) {
+        addressQrEnsure()
+        addressQrAnchor = anchor
+        addressQrButton = button || addressQrButton
+        if (pinned) addressQrPinned = true
+        addressQrImage.alt = t('address.qrAlt')
+        if (addressQrImage.getAttribute('src') !== imageUrl) addressQrImage.setAttribute('src', imageUrl)
+        addressQrInstallDocumentListeners()
+        addressQrSync()
+      }
+
+      function addressQrScheduleHide() {
+        clearTimeout(addressQrHideTimer)
+        if (addressQrPinned) return
+        addressQrHideTimer = setTimeout(function () {
+          if (addressQrPinned || addressQrHovered) return
+          addressQrSync()
+        }, 140)
+      }
+
+      function addressQrClose() {
+        clearTimeout(addressQrHideTimer)
+        addressQrPinned = false
+        addressQrHovered = false
+        addressQrSync()
+      }
+
+      function addressQrInstallDocumentListeners() {
+        if (addressQrDocumentListeners) return
+        var onDocumentClick = function (event) {
+          if (!addressQrVisible()) return
+          var target = event && event.target
+          if (addressQrPopover && target && addressQrPopover.contains(target)) return
+          if (addressQrAnchor && target && addressQrAnchor.contains(target)) return
+          if (addressQrButton && target && addressQrButton.contains(target)) return
+          addressQrClose()
+        }
+        var onKeyDown = function (event) {
+          if (!addressQrVisible() || !event || event.key !== 'Escape') return
+          if (typeof event.preventDefault === 'function') event.preventDefault()
+          if (typeof event.stopPropagation === 'function') event.stopPropagation()
+          if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation()
+          addressQrClose()
+        }
+        var onLayout = function () {
+          if (addressQrVisible()) addressQrPosition()
+        }
+        addressQrDocumentListeners = { onDocumentClick: onDocumentClick, onKeyDown: onKeyDown, onLayout: onLayout }
+        document.addEventListener('click', onDocumentClick, true)
+        document.addEventListener('keydown', onKeyDown, true)
+        document.addEventListener('scroll', onLayout, true)
+        window.addEventListener('resize', onLayout)
+      }
+
+      function removeAddressQr() {
+        if (addressQrPopover && addressQrPopover.parentNode) addressQrPopover.parentNode.removeChild(addressQrPopover)
+        if (addressQrDocumentListeners) {
+          document.removeEventListener('click', addressQrDocumentListeners.onDocumentClick, true)
+          document.removeEventListener('keydown', addressQrDocumentListeners.onKeyDown, true)
+          document.removeEventListener('scroll', addressQrDocumentListeners.onLayout, true)
+          window.removeEventListener('resize', addressQrDocumentListeners.onLayout)
+        }
+        clearTimeout(addressQrHideTimer)
+        addressQrPopover = null
+        addressQrImage = null
+        addressQrAnchor = null
+        addressQrButton = null
+        addressQrDocumentListeners = null
+        addressQrPinned = false
+        addressQrHovered = false
       }
 
       function heroCopyButton(url) {
@@ -3043,29 +4717,61 @@ window.__ModuleLoader__.load({
         return btn
       }
 
-      function heroDesc(s, st) {
-        var svc = s.service
-        var tunnel = s.tunnel || {}
-        if (svc && svc.tier === 'disabled') return t('status.closedDesc')
-        if (svc && tunnel.state === 'online') return t('hero.desc.online')
-        return st && st[2] ? st[2] : ''
+      function heroQrButton(url, imageUrl, anchor) {
+        var btn = el('button', {
+          type: 'button',
+          'data-j-id': 'show_address_qr',
+          class: 'urm-hero-qr',
+          'aria-controls': 'urm-address-qr',
+          'aria-pressed': addressQrPinned ? 'true' : 'false',
+          title: addressQrPinned ? t('address.hideQr') : t('address.showQr'),
+          'aria-label': addressQrPinned ? t('address.hideQr') : t('address.showQr'),
+        }, icon('qr', 15))
+        addressQrButton = btn
+        addressQrSyncButton()
+        btn.addEventListener('click', function (event) {
+          event.stopPropagation()
+          if (addressQrPinned) {
+            addressQrClose()
+            return
+          }
+          addressQrShow(anchor, imageUrl, btn, true)
+        })
+        return btn
       }
 
-      function addressSection(s) {
+      function addressSection(s, target) {
         var d = s.device || {}
         var svc = s.service
         var st = connectionStatus(s)
-        var desc = heroDesc(s, st)
-        var main = el('div', { class: 'urm-hero-main' },
-          el('div', { class: 'urm-hero-status' },
-            el('span', { class: 'urm-dot ' + st[0] }),
-            el('b', { class: st[0], text: st[1] })),
+        var head = el('div', { class: 'urm-hero-head' },
           el('div', { class: 'urm-hero-title', title: d.device_name || '', text: d.device_name || t('device.thisComputer') }),
-          desc ? el('div', { class: 'urm-hero-desc', title: desc, text: desc }) : null)
+          el('div', { class: 'urm-hero-status' }, el('span', { class: 'urm-dot ' + st[0] }), el('b', { class: st[0], text: st[1] })))
+        var main = el('div', { class: 'urm-hero-main' }, head,
+          st[0] !== 'ok' && st[2] ? el('div', { class: 'urm-hero-desc', text: st[2] }) : null)
         if (svc && svc.entry_url) {
-          main.appendChild(el('div', { class: 'urm-hero-url-row' },
-            el('a', { 'data-j-id': 'open_remote', class: 'urm-hero-url', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) }),
-            heroCopyButton(svc.entry_url)))
+          var urlLink = el('a', { 'data-j-id': 'open_remote', class: 'urm-hero-url', href: svc.entry_url, target: '_blank', rel: 'noopener', title: svc.entry_url, text: shortURL(svc.entry_url) })
+          var urlRow = el('div', { class: 'urm-hero-url-row' }, urlLink)
+          var qrButton = null
+          if (svc.entry_qr_data_url) {
+            qrButton = heroQrButton(svc.entry_url, svc.entry_qr_data_url, urlLink)
+            urlRow.appendChild(qrButton)
+            addressQrAnchor = urlLink
+            urlLink.addEventListener('mouseenter', function () {
+              addressQrHovered = true
+              clearTimeout(addressQrHideTimer)
+              addressQrShow(urlLink, svc.entry_qr_data_url, qrButton, addressQrPinned)
+            })
+            urlLink.addEventListener('mouseleave', function () {
+              addressQrHovered = false
+              addressQrScheduleHide()
+            })
+            if (addressQrVisible()) addressQrShow(urlLink, svc.entry_qr_data_url, qrButton, addressQrPinned)
+          }
+          urlRow.appendChild(heroCopyButton(svc.entry_url))
+          if (target) urlRow.appendChild(el('button', { type: 'button', 'data-j-id': 'rename_open', class: 'urm-access-link urm-rename-open',
+            onclick: function () { showRename(target) } }, icon('edit', 14), t('access.rename')))
+          main.appendChild(urlRow)
           if (!svc.full_access) main.appendChild(el('p', { class: 'urm-hint warn', text: t('address.legacyWarning') }))
         }
         var canOpen = !!(svc && svc.entry_url && svc.tier !== 'disabled')
@@ -3079,10 +4785,23 @@ window.__ModuleLoader__.load({
             }, icon('external', 15), el('span', { text: t('address.open') }))
           : el('button', { type: 'button', class: 'urm-hero-open', disabled: true },
               icon('external', 15), el('span', { text: t('address.open') }))
-        return el('div', { class: 'urm-hero' },
-          el('div', { class: 'urm-hero-art' }, heroIllustration()),
-          main,
-          openBtn)
+        head.appendChild(openBtn)
+        var linked = wallet && wallet.client_binding_eligible
+        var hint = el('span', { class: 'urm-access-hint' }, t(linked ? 'access.linked' : 'access.hint'))
+        if (!linked && target) hint.appendChild(el('span', { class: 'urm-access-example' }, t('access.example'),
+          el('b', { text: 'dsh--' + target.ideas[0] + target.suffix })))
+        var foot = target ? el('div', { class: 'urm-access-foot' }, icon('laptop', 16), hint,
+          el('button', { type: 'button', 'data-j-id': 'address_download', class: 'urm-access-link', onclick: function () { openDownload() } },
+            t('access.desktop'), icon('download', 14))) : null
+        var scan = { type: 'button', 'data-j-id': 'app_qr_open', 'aria-label': t('access.zoom'), title: t('access.zoom'), onclick: showAppCode }
+        return el('div', { class: 'urm-access' }, el('div', { class: 'urm-access-grid' },
+          el('div', { class: 'urm-hero' },
+            el('div', { class: 'urm-hero-top' },
+              el('img', { class: 'urm-hero-ill', src: '/uumit-remote/hero-device.png', alt: '', draggable: 'false' }), main),
+            foot),
+          el('button', Object.assign({ class: 'urm-scan' }, scan), appCode(), el('span', null, t('access.scan'), icon('expand', 13))),
+          el('div', { class: 'urm-phone-download' }, appLink('access.app', 'urm-access-link'),
+            el('button', Object.assign({ class: 'urm-access-link' }, scan), icon('qr', 17)))))
       }
 
       // 次要连接信息与分享设置统一收进「更多连接信息」，放在操作入口之后
@@ -3117,8 +4836,16 @@ window.__ModuleLoader__.load({
         var more = el('details', { class: 'urm-more urm-more-secondary', open: state.moreOpen },
           el('summary', { 'data-j-id': 'details', text: t('address.moreInfo') }),
           moreBody)
+        var toggleOperation = null
+        more.addEventListener('click', function (event) {
+          if (event.target.closest('summary')) toggleOperation = journey.operation('details')
+        })
         more.addEventListener('toggle', function () {
           state.moreOpen = more.open
+          if (toggleOperation) {
+            journey.emit(toggleOperation, 'dialog', more.open ? 'shown' : 'closed')
+            toggleOperation = null
+          }
           if (more.open && s.service && s.service.tier === 'granted' && !state.management && !state.managementError) {
             loadManagement().then(function () { render(true) })
           }
@@ -3127,7 +4854,8 @@ window.__ModuleLoader__.load({
       }
 
       function promoBanner(s) {
-        if (promoDismissed) return null
+        // 已开放签到的账号在卡片内引导绑定，其他账号沿用独立推广条。
+        if (promoDismissed || dshModelMarketEnabled(s)) return null
         if (!promoImpressionSent) {
           promoImpressionSent = true
           journey.emit(journey.operation('promo_view'), 'dialog', 'shown')
@@ -3152,6 +4880,7 @@ window.__ModuleLoader__.load({
           title: t('promo.close'),
           onclick: function () {
             promoDismissed = true
+            journey.emit(journey.operation('promo_dismiss'), 'dialog', 'closed')
             render(true)
           },
         }, icon('close', 14))
@@ -3162,15 +4891,172 @@ window.__ModuleLoader__.load({
         return el('div', { class: 'urm-promo' }, arrow, link, close)
       }
 
+      function openMarketFromPanel(event) {
+        if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button)) return
+        if (typeof o.openModelMarket === 'function' && o.openModelMarket()) {
+          if (event && typeof event.preventDefault === 'function') event.preventDefault()
+        }
+      }
+
+      function dailyCard(s, marketURL) {
+        var shell = el('section', { class: 'urm-daily', 'aria-label': t('checkin.daily') })
+        var done = wallet && wallet.checked_in_today
+        var linked = wallet && wallet.client_binding_eligible
+        var days = wallet && wallet.streak_day
+        var current = Number.isInteger(days) ? days + (done ? 0 : 1) : 0
+        var bonus = Number(wallet && wallet.expected_streak_bonus_ut || 0)
+        var total = wallet && dailyReward(wallet)
+        var paid = done && dailyCredited(wallet, credited)
+        // 已领后只看当日回执。绑定状态变化不能把普通签到改成双倍签到。
+        var boost = Number(wallet && (done ? wallet.binding_bonus_today_ut : linked && wallet.expected_binding_bonus_ut))
+        var doubled = done && boost > 0 && paid >= boost * 2
+        var compact = done && (doubled || linked !== false || promoDismissed)
+        var box = el('div', { class: 'urm-daily-box' + (compact ? ' urm-daily-complete' : '') })
+        var actions = el('div', { class: 'urm-daily-cta' })
+        var title = walletError ? t('checkin.error') : t('checkin.loading')
+        var amount = 0
+        var rule = done ? t('checkin.nextBind') : t(linked ? 'checkin.bound' : 'checkin.before')
+        var track = null
+        var rules = wallet ? el('div', { class: 'urm-daily-rules', hidden: !dailyExpanded, text: t('checkin.rulesText') }) : null
+
+        function calendarButton() {
+          return el('button', {
+            class: compact ? 'urm-daily-calendar' : 'urm-daily-info', type: 'button',
+            'aria-label': t(compact ? 'checkin.calendar' : 'checkin.rules'),
+            'aria-expanded': String(dailyExpanded), 'data-j-id': 'checkin_calendar',
+            title: compact ? t('checkin.calendar') : rule,
+            onclick: function (event) {
+              dailyExpanded = !dailyExpanded
+              event.currentTarget.setAttribute('aria-expanded', String(dailyExpanded))
+              rules.hidden = !dailyExpanded
+              if (compact && track) track.hidden = !dailyExpanded
+            },
+          }, compact ? icon('calendar', 15) : icon('info', 15),
+          compact ? t('checkin.calendar') : null, compact ? icon('chevron', 12) : null)
+        }
+
+        function marketLink() {
+          return el('a', { class: compact ? 'primary' : 'urm-daily-hint', href: marketURL, target: '_blank', rel: 'noopener',
+            'data-j-id': 'model_market_open', onclick: openMarketFromPanel },
+            t(compact ? 'checkin.models' : 'checkin.use'), icon('chevron', 12))
+        }
+
+        function stamp(text) {
+          return el('b', { class: 'urm-daily-stamp' }, el('i', { 'aria-hidden': 'true' }, icon('check', 13)), text)
+        }
+
+        if (walletError) {
+          actions.appendChild(el('button', { class: 'primary', type: 'button', 'data-j-id': 'checkin_retry',
+            disabled: walletPending, onclick: function () { syncWallet(s, true) } }, t('checkin.retry')))
+        } else if (compact) {
+          title = stamp(t(doubled ? 'checkin.doubled' : 'checkin.done'))
+          amount = paid
+          actions.appendChild(calendarButton())
+          actions.appendChild(marketLink())
+        } else if (wallet) {
+          if (done) {
+            title = t('checkin.nextTitle')
+          } else {
+            title = t(linked ? 'checkin.linkedTitle' : 'checkin.bindTitle')
+            amount = linked ? total : Number(wallet.base_reward_ut) * 2 + bonus
+          }
+          if (!linked) {
+            actions.appendChild(el('button', { type: 'button', class: 'primary', 'data-j-id': 'checkin_go_bind',
+              onclick: function () { openDownload(rule) } }, icon('download', 17),
+              t(done ? 'checkin.bindNext' : bonus ? 'checkin.bindBase' : 'checkin.bindAction')))
+          }
+          if (!done) {
+            var claimLabel = linked ? (boost > 0 && !bonus ? 'checkin.linkedClaim' : 'checkin.claim') : 'checkin.direct'
+            actions.appendChild(el('button', { type: 'button', class: linked ? 'primary' : 'secondary',
+              'data-j-id': 'checkin_claim', disabled: walletPending, onclick: claimDaily },
+              t(claimLabel, { amount: total }), icon('chevron', 14)))
+          }
+        }
+        // 双倍规则下实发加成等于当天基础奖励，剩余部分为连签奖励。
+        var base = done ? boost : Number(wallet && wallet.base_reward_ut)
+        var streak = done ? amount - boost - base : bonus
+        var parts = boost > 0 && base > 0 && streak >= 0 && Number.isFinite(amount)
+          ? el('span', { class: 'urm-daily-parts' },
+            el('span', { text: t('checkin.basePart', { amount: base }) }),
+            el('span', { class: 'urm-daily-boost', text: t('checkin.desktopPart', { amount: boost }) }),
+            streak > 0 ? el('span', { text: t('checkin.streakPart', { amount: streak }) }) : null)
+          : null
+        var streakLabel = days > 0 ? t('checkin.streak', { days: days }) : !done && wallet ? t('checkin.first') : ''
+        var meta = compact
+          ? el('div', { class: 'urm-daily-meta' }, streakLabel, el('span', { text: t('checkin.use') }))
+          : el('div', { class: 'urm-daily-meta' },
+            done ? stamp(paid ? t('checkin.paid', { amount: paid }) : t('checkin.done')) : el('b', { text: t('checkin.daily') }),
+            streakLabel ? el('span', { text: streakLabel }) : null,
+            wallet ? calendarButton() : null,
+            !parts && !done && bonus > 0 ? el('span', { text: t('checkin.extra', { amount: bonus }) }) : null)
+        var headline = el('div', { class: 'urm-daily-amount', 'aria-live': 'polite' },
+          title, amount > 0 ? el('strong', {}, String(amount), el('small', { text: 'UT' })) : null, compact ? null : parts)
+        box.appendChild(el('div', { class: 'urm-daily-main' },
+          el('div', { class: 'urm-daily-art', 'aria-hidden': 'true' },
+            el('img', { src: '/uumit-remote/checkin-mascot.webp', alt: '', draggable: 'false' }), icon('sparkles', 17)),
+          compact ? el('div', { class: 'urm-daily-copy' }, headline, parts, meta)
+            : el('div', { class: 'urm-daily-copy' }, meta, headline, wallet ? marketLink() : null),
+          actions))
+        // 每七天展示一段实际连签进度，只标注接口明确提供的当日加奖金额。
+        if (current > 0) {
+          track = el('div', { class: 'urm-daily-track', hidden: compact && !dailyExpanded })
+          var start = Math.floor((current - 1) / 7) * 7 + 1
+          for (var day = start; day < start + 7; day++) {
+            var past = day <= days
+            var today = day === current
+            var rewardDay = today && streak > 0
+            var gift = rewardDay || (day === 7 && day > current)
+            if (day !== start) track.appendChild(el('em', { class: day <= current ? 'filled' : '' }))
+            track.appendChild(el('span', {
+              class: 'urm-daily-step' + (today ? ' is-today' : '') + (past ? ' is-past' : ''),
+              'aria-current': today ? 'date' : null,
+            }, gift ? icon('gift', 17, 'urm-daily-gift') : el('i', { 'aria-hidden': 'true' }, past ? icon('check', 12) : null),
+            el('span', { text: today ? t('checkin.today') : t('checkin.day', { day: day }) }),
+            rewardDay ? el('b', { text: t('checkin.day', { day: day }) }) : null))
+          }
+          box.appendChild(track)
+        }
+        if (rules) box.appendChild(rules)
+        shell.appendChild(box)
+        return shell
+      }
+
       function moreActionsSection(s) {
-        var base = s && s.web_base ? String(s.web_base).replace(/\/+$/, '') : ''
+        var base = s && s.web_base ? String(s.web_base).replace(/\/+$/, '') : DEFAULT_PUBLIC_WEB_BASE
+        var features = el('div', { class: 'urm-feature-grid' })
+        if (dshModelMarketEnabled(s)) {
+          if (!exposed && journey.allowed() && !share && !download && !accessDialog) {
+            exposed = true
+            journey.emit(journey.operation('benefit_visible'), 'access', 'shown')
+          }
+          var marketURL = base + MODEL_MARKET_PATH
+          features.appendChild(dailyCard(s, marketURL))
+          features.appendChild(featureCard({
+            tone: 'model',
+            iconName: 'sparkles',
+            title: t('actions.models'),
+            description: t('actions.modelsDesc'),
+            actionText: t('actions.modelsAction'),
+            href: marketURL,
+            onclick: openMarketFromPanel,
+            journeyId: 'model_market_open',
+          }))
+        }
+        features.appendChild(featureCard({
+          tone: 'invite',
+          iconName: 'gift',
+          title: t(inviteRegistrationReward(state.shareInvite, t('share.locale')).enabled ? 'actions.invite' : 'actions.invitePlain'),
+          description: inviteFeatureDescription(),
+          actionText: t('actions.inviteAction'),
+          action: function () { openShare() },
+          journeyId: 'share_open',
+        }))
         return el('div', { class: 'urm-actions-section' },
-          el('h2', { class: 'urm-section-title', text: t('actions.title') }),
-          el('div', { class: 'urm-actions-grid' },
-            actionCard('users', t('actions.invite'), t('actions.inviteDesc'), '', function () { openShare() }),
-            actionCard('edit', t('actions.manageAddress'), t('actions.manageAddressDesc'), base ? base + '/address' : ''),
-            actionCard('laptop', t('actions.manageDevices'), t('actions.manageDevicesDesc'), base ? base + '/address/devices' : ''),
-            actionCard('help', t('actions.help'), t('actions.helpDesc'), PLATFORM_LANDING_URL)))
+          features,
+          el('div', { class: 'urm-tools-grid' },
+            toolCard('edit', t('actions.manageAddress'), base ? base + '/address' : '', 'manage_address'),
+            toolCard('laptop', t('actions.manageDevices'), base ? base + '/address/devices' : '', 'manage_devices'),
+            toolCard('help', t('actions.help'), PLATFORM_LANDING_URL, 'help')))
       }
 
       function tierBlock(s) {
@@ -3201,6 +5087,32 @@ window.__ModuleLoader__.load({
           list)
       }
 
+      function inviteQrExport(src) {
+        var image = el('img', { class: 'urm-invite-qr', src: src, alt: t('sharing.qrAlt') })
+        var label = el('span', { text: t('sharing.saveQr'), 'aria-live': 'polite' })
+        var reset
+        function save() {
+          try {
+            if (!image.complete || !image.naturalWidth) throw new Error('QR image unavailable')
+            // 直接从矢量图导出，避免放大面板上的小尺寸预览。
+            var canvas = document.createElement('canvas')
+            canvas.width = canvas.height = 1024
+            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height)
+            var png = canvas.toDataURL('image/png')
+            if (png.indexOf('data:image/png;base64,') !== 0) throw new Error('PNG unavailable')
+            shareTriggerDownload(png, 'uumit-dsh-invite.png', false)
+            label.textContent = t('sharing.qrRequested')
+          } catch (e) {
+            label.textContent = t('sharing.qrFailed')
+          }
+          clearTimeout(reset)
+          reset = setTimeout(function () { label.textContent = t('sharing.saveQr') }, 1800)
+        }
+        return el('div', { class: 'urm-invite-export' }, image,
+          el('button', { type: 'button', class: 'urm-btn', 'data-j-id': 'invite_qr_save', onclick: save },
+            icon('download', 15), label))
+      }
+
       function sharingBlock(s) {
         var svc = s.service
         if (!svc || svc.tier !== 'granted') return null
@@ -3225,9 +5137,14 @@ window.__ModuleLoader__.load({
             el('button', { 'data-j-id': 'invite_create', type: 'button', class: 'urm-btn urm-primary', disabled: state.busy, text: t('sharing.generate'), onclick: function () {
               act('POST', '/invites', { expires_in_days: Number(days.value), max_uses: Number(uses.value) }, function (data) { state.invite = data })
             } })))
-        if (state.invite && state.invite.invite_url) {
-          inviteBox.appendChild(el('div', { class: 'urm-notice urm-mt' }, t('sharing.inviteNotice'),
-            el('div', { class: 'urm-row urm-mt' }, el('span', { class: 'urm-link', text: state.invite.invite_url }), copyButton(state.invite.invite_url))))
+        var invite = state.invite
+        if (invite && invite.invite_url) {
+          inviteBox.appendChild(el('div', { class: 'urm-notice urm-mt urm-invite-result' },
+            el('div', { class: 'urm-invite-details' },
+              t(invite.qr_data_url ? 'sharing.scanNotice' : 'sharing.inviteNotice'),
+              el('span', { class: 'urm-link', text: invite.invite_url }),
+              copyButton(invite.invite_url)),
+            invite.qr_data_url ? inviteQrExport(invite.qr_data_url) : null))
         }
         var invites = el('ul', { class: 'urm-list' })
         ;(m.invites || []).filter(function (i) { return i.status === 'active' || i.status === 'pending' }).forEach(function (i) {
@@ -3238,7 +5155,11 @@ window.__ModuleLoader__.load({
               max: i.max_uses,
               date: new Date(i.expires_at).toLocaleDateString(i18nIntl(i18n)),
             })),
-            i.service_name ? el('button', { 'data-j-id': 'invite_revoke', class: 'urm-btn urm-danger', text: t('sharing.revoke'), onclick: function () { act('POST', '/invites/revoke', { invite_id: i.invite_id }) } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
+            i.service_name ? el('button', { 'data-j-id': 'invite_revoke', class: 'urm-btn urm-danger', text: t('sharing.revoke'), onclick: function () {
+              act('POST', '/invites/revoke', { invite_id: i.invite_id }, function () {
+                if (state.invite && state.invite.invite_id === i.invite_id) state.invite = null
+              })
+            } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
         })
         var grants = el('ul', { class: 'urm-list' })
         ;(m.grants || []).filter(function (g) { return g.status === 'active' }).forEach(function (g) {
@@ -3249,27 +5170,11 @@ window.__ModuleLoader__.load({
               confirmDialog(t('sharing.revokeGrantTitle'), t('sharing.revokeGrantBody'), t('sharing.revokeGrantOk'), true).then(function (yes) { if (yes) act('POST', '/grants/revoke', { grant_id: g.grant_id }) })
             } }) : el('span', { class: 'urm-muted', text: t('sharing.revokeOnWeb') })))
         })
-        var byPhone = null
-        if (m.features && m.features.grant_by_contact) {
-          var phone = el('input', { 'data-j-field': 'member_contact', type: 'tel', placeholder: t('sharing.phonePlaceholder'), 'aria-label': t('sharing.phoneAria') })
-          var found = state.lookup
-          byPhone = el('div', null, el('h3', { text: t('sharing.byPhone') }),
-            el('div', { class: 'urm-row' }, phone, el('button', { 'data-j-id': 'member_search', class: 'urm-btn', text: t('sharing.search'), onclick: function () {
-              act('POST', '/members/lookup', { phone: phone.value }, function (data) { state.lookup = data })
-            } })),
-            found ? (found.found && !found.is_self && found.person
-              ? el('div', { class: 'urm-row urm-mt' }, (found.person.nickname || '') + ' ' + (found.person.masked_phone || ''),
-                el('button', { 'data-j-id': 'grant_create', class: 'urm-btn urm-primary', text: t('sharing.grantUse'), onclick: function () {
-                  act('POST', '/grants', { user_id: found.person.user_id }, function () { state.lookup = null })
-                } }))
-              : el('p', { class: 'urm-muted urm-mt', text: found.is_self ? t('sharing.selfAccount') : t('sharing.notFound') })) : null)
-        }
         return el('div', { class: 'more-sub' },
           el('h3', { text: t('sharing.title') }),
           el('p', { class: 'urm-muted', text: t('sharing.subtitle') }),
           inviteBox,
           el('h3', { text: t('sharing.activeInvites') }), invites.childNodes.length ? invites : el('p', { class: 'urm-muted', text: t('common.none') }),
-          byPhone,
           el('h3', { text: t('sharing.grantedPeople') }), grants.childNodes.length ? grants : el('p', { class: 'urm-muted', text: t('common.none') }))
       }
 
@@ -3278,12 +5183,18 @@ window.__ModuleLoader__.load({
         return !!(u && (u.state === 'update_required' || u.state === 'unsupported'))
       }
 
-      function openPlugin() {
+      function openPlugin(event) {
+        // 自动降级入口已由升级动作记录，仅补用户显式打开插件页的反馈。
+        var op = event ? journey.operation('update_open') : null
         if (typeof o.openPluginPage === 'function') {
           try {
-            if (o.openPluginPage()) return
+            if (o.openPluginPage()) {
+              journey.emit(op, 'update', 'requested')
+              return
+            }
           } catch (e) {}
         }
+        journey.emit(op, 'update', 'unavailable', 'unsupported')
         state.message = { kind: 'warn', text: t('update.openPluginWarn') }
         render(true)
       }
@@ -3412,6 +5323,7 @@ window.__ModuleLoader__.load({
               class: 'urm-btn urm-primary',
               'data-j-id': 'update_close', text: t('update.refreshPage'),
               onclick: function () {
+                journey.flush()
                 try { window.location.reload() } catch (e) {}
               },
             }))
@@ -3516,7 +5428,12 @@ window.__ModuleLoader__.load({
         }
         if (command) actions.appendChild(copyButton(command, t('update.copyCommand')))
         if (u.changelog_url) actions.appendChild(el('a', { 'data-j-id': 'update_notes', class: 'urm-btn', href: u.changelog_url, target: '_blank', rel: 'noopener' }, icon('external', 14), t('update.changelog')))
-        if (dismissible) actions.appendChild(el('button', { 'data-j-id': 'update_dismiss', type: 'button', class: 'urm-btn', text: t('update.dismiss'), onclick: function () { writeDismiss(fp); state.dismissed = fp; render(true) } }))
+        if (dismissible) actions.appendChild(el('button', { 'data-j-id': 'update_dismiss', type: 'button', class: 'urm-btn', text: t('update.dismiss'), onclick: function () {
+          writeDismiss(fp)
+          state.dismissed = fp
+          journey.emit(journey.operation('update_dismiss'), 'dialog', 'closed')
+          render(true)
+        } }))
         return el('div', { class: 'urm-banner urm-update-banner ' + tone }, main, actions)
       }
 
@@ -3555,15 +5472,18 @@ window.__ModuleLoader__.load({
         return version ? 'v' + version : ''
       }
 
-      // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉手机号、天数等输入
+      // 轮询结果与上次相同就不重画；用户正在输入时推迟，避免清掉天数、次数等输入
       function render(force) {
         if (disposed) return
-        var key = JSON.stringify([state.status, state.localUpdate, state.management, state.managementError, state.busy, state.message, state.lookup, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide, state.updateRun, state.updateOutcome, i18nIntl(i18n)])
+        // 绑定结果可能与上次相同，主面板会跳过重绘，弹窗仍需结束检查状态。
+        if (accessDialog && accessDialog.updateBinding) accessDialog.updateBinding()
+        var key = JSON.stringify([wallet, walletError, walletPending, credited, state.status, state.localUpdate, state.management, state.managementError, state.shareInvite, state.busy, state.message, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide, state.updateRun, state.updateOutcome, i18nIntl(i18n)])
         if (!force && key === lastRendered) return
         var active = document.activeElement
         if (!force && active && wrap.contains(active) && active.tagName === 'INPUT' && active.type !== 'radio') return
         lastRendered = key
         var s = mergeStatusUpdate(state.status, state.localUpdate)
+        if (!s || s.state !== 'paired' || !s.service || !s.service.entry_url || !s.service.entry_qr_data_url) addressQrClose()
         view.replaceChildren()
         if (!s) {
           var loading = state.message
@@ -3580,12 +5500,16 @@ window.__ModuleLoader__.load({
         var ub = updateBanner(s)
         if (ub) view.appendChild(ub)
         if (s.compat && s.compat.level && s.compat.level !== 'ok') {
+          addressQrClose()
+          closeAccess()
           journey.show('blocked')
           // 兼容性问题时不展示常规配对/管理操作，只保留原因与诊断
           setFoot(footText(s))
           return
         }
-        journey.show(share ? 'share' : download ? 'download' : s.state)
+        if (accessDialog && (s.state !== 'paired' || !s.device || s.device.device_id !== accessDialog.device ||
+          (accessDialog.page === 'rename' && (!renameTarget(s) || s.service.entry_url !== accessDialog.url || accessDialog.hasWallet !== dshModelMarketEnabled(s))))) closeAccess()
+        journey.show(accessDialog ? accessDialog.page : share ? 'share' : download ? 'download' : s.state)
         journey.observe(s)
         if (s.state === 'unavailable') {
           view.appendChild(card('', el('p', { class: 'urm-muted', text: t('unavailable') })))
@@ -3602,13 +5526,16 @@ window.__ModuleLoader__.load({
           if (rib) view.appendChild(rib)
           var cg = connectedGuideCard(s)
           if (cg) view.appendChild(cg)
-          view.appendChild(addressSection(s))
-          var promo = promoBanner(s)
+          var target = renameTarget(s)
+          view.appendChild(addressSection(s, target))
+          // 地址卡片已有下载按钮时，不再重复展示独立推广条。
+          var promo = target ? null : promoBanner(s)
           if (promo) view.appendChild(promo)
           view.appendChild(moreActionsSection(s))
           view.appendChild(moreInfoSection(s))
         }
         setFoot(footText(s))
+        if (addressQrVisible()) addressQrPosition()
       }
 
       function loadManagement() {
@@ -3623,6 +5550,18 @@ window.__ModuleLoader__.load({
           journey.response(op, r)
           state.management = r.ok ? r.data : null
           state.managementError = r.ok ? null : r.error
+        })
+      }
+
+      // 邀请主卡只展示后端当前下发的注册奖励金额；接口不可用时回退到不含金额的说明。
+      function loadShareInvite() {
+        if (state.shareInviteState !== 'idle') return Promise.resolve()
+        state.shareInviteState = 'loading'
+        return loadShareInviteResource(false).then(function (r) {
+          if (disposed) return
+          state.shareInvite = r.ok ? r.data : null
+          state.shareInviteState = 'done'
+          render(false)
         })
       }
 
@@ -3652,6 +5591,7 @@ window.__ModuleLoader__.load({
           var prevTier = state.status && state.status.service && state.status.service.tier
           state.status = r.data
           journey.attach(r.data)
+          syncWallet(r.data, false)
           if (o.onStatus) o.onStatus(r.data)
           var s = r.data
           var badCompat = s && s.compat && s.compat.level && s.compat.level !== 'ok'
@@ -3668,7 +5608,9 @@ window.__ModuleLoader__.load({
           }
           var tier = s && s.service && s.service.tier
           var p = tier === 'granted' && (force || prevTier !== 'granted' || !state.management) ? loadManagement() : Promise.resolve()
+          if (s && s.state === 'paired' && state.shareInviteState === 'idle') loadShareInvite()
           if (tier !== 'granted') {
+            state.invite = null
             state.management = null
             state.managementError = null
           }
@@ -3687,6 +5629,8 @@ window.__ModuleLoader__.load({
         }, fast ? 2000 : 10000)
       }
 
+      window.addEventListener('focus', returnFromRename)
+      document.addEventListener('visibilitychange', returnFromRename)
       var onPageHide = function () { trackPanelClosed('pagehide') }
       try {
         if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('pagehide', onPageHide)
@@ -3695,6 +5639,9 @@ window.__ModuleLoader__.load({
       refresh(true).then(schedule)
       return function dispose() {
         disposed = true
+        window.removeEventListener('focus', returnFromRename)
+        document.removeEventListener('visibilitychange', returnFromRename)
+        closeAccess()
         trackPanelClosed('unmount')
         try {
           if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') window.removeEventListener('pagehide', onPageHide)
@@ -3706,6 +5653,7 @@ window.__ModuleLoader__.load({
         clearTimeout(toastTimer)
         closeShare()
         closeDownload()
+        removeAddressQr()
         if (typeof offLocale === 'function') offLocale()
         wrap.remove()
       }
@@ -3784,6 +5732,18 @@ window.__ModuleLoader__.load({
       return false
     }
 
+    function startSectionJourney(events, name) {
+      events.begin(name)
+      function context(attempt) {
+        if (!events.waiting()) return
+        api('GET', '/status').then(function (res) {
+          if (res.ok) events.connect(res.data)
+          if (events.waiting() && attempt < 2) setTimeout(function () { context(attempt + 1) }, 300 * (attempt + 1))
+        })
+      }
+      context(0)
+    }
+
     function createActivationGuide(React, ReactDOM, i18n) {
       var h = React.createElement
       function CloseIcon() {
@@ -3798,6 +5758,16 @@ window.__ModuleLoader__.load({
       return function UumitActivationGuide(props) {
         var t = props && typeof props.t === 'function' ? props.t : i18n.t
         var packageName = props && props.packageName
+        var guideRoot = React.useRef(null)
+        React.useEffect(function () {
+          var node = guideRoot.current
+          if (!node || node.__uumitJourney) return
+          var events = panelJourney(null, function () { return 'panel' })
+          node.__uumitJourney = events
+          events.bind(node)
+          startSectionJourney(events, 'activation')
+          return function () { events.drain() }
+        }, [])
         var dismiss = function (openPanel) {
           markOnboardingSeen()
           try {
@@ -3814,12 +5784,12 @@ window.__ModuleLoader__.load({
         }, [props.onDismiss])
         if (packageName && packageName !== PLUGIN_NAME) return null
         return ReactDOM.createPortal(
-          h('div', { className: 'urm-overlay', role: 'presentation' },
+          h('div', { ref: guideRoot, className: 'urm-overlay', role: 'presentation' },
             h('div', { className: 'urm-mask', 'aria-hidden': 'true', onClick: function () { dismiss(false) } }),
             h('div', { className: 'urm-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('activation.title') },
               h('div', { className: 'urm-head' },
                 h('div', { className: 'urm-titles' }, h('h1', null, t('activation.title')), h('p', null, t('activation.subtitle'))),
-                h('button', { type: 'button', className: 'urm-close', 'aria-label': t('activation.close'), onClick: function () { dismiss(false) } }, h(CloseIcon))),
+                h('button', { type: 'button', className: 'urm-close', 'data-j-id': 'activation_close', 'aria-label': t('activation.close'), onClick: function () { dismiss(false) } }, h(CloseIcon))),
               h('div', { className: 'urm-body' },
                 h('div', { className: 'urm' },
                   h('div', { className: 'urm-card urm-guide' },
@@ -3827,12 +5797,468 @@ window.__ModuleLoader__.load({
                     h('h2', null, t('activation.heading')),
                     guideSteps(t)),
                   h('div', { className: 'urm-row urm-mt' },
-                    h('button', { type: 'button', className: 'urm-btn urm-primary', onClick: function () { dismiss(true) } }, t('activation.start'))))))),
+                    h('button', { type: 'button', className: 'urm-btn urm-primary', 'data-j-id': 'activation_start', onClick: function () { dismiss(true) } }, t('activation.start'))))))),
           document.body)
       }
     }
 
-    function createEntry(React, ReactDOM, hostCtx, probe, i18n) {
+    function createModelMarketSection(React, i18n, hostCtx) {
+      var h = React.createElement
+      var SECTION_ID = MODEL_MARKET_SECTION_ID
+
+      function StrokeIcon(props) {
+        return h('svg', {
+          width: props.size || 16,
+          height: props.size || 16,
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          'aria-hidden': 'true',
+        }, h('path', {
+          d: props.path,
+          stroke: 'currentColor',
+          strokeWidth: 1.8,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+        }))
+      }
+
+      function ModelMarketSection(props) {
+        var t = props && typeof props.t === 'function' ? props.t : i18n.t
+        var stateHook = React.useState({ status: 'loading', models: [], webBase: '', gatewayBaseURL: '', error: null })
+        var state = stateHook[0]
+        var setState = stateHook[1]
+        var queryHook = React.useState('')
+        var query = queryHook[0]
+        var setQuery = queryHook[1]
+        var vendorHook = React.useState('')
+        var vendorKey = vendorHook[0]
+        var setVendorKey = vendorHook[1]
+        var importHook = React.useState(null)
+        var importState = importHook[0]
+        var setImportState = importHook[1]
+        var generation = React.useRef(0)
+        var importGeneration = React.useRef(0)
+        var stats = React.useRef(null)
+        if (!stats.current) stats.current = panelJourney(null, function () { return 'panel' })
+        var walletHook = React.useState(null)
+        var section = React.useRef(null)
+
+        function markImported(ids, deviceId, gatewayBaseURL) {
+          if (!ids.size) return
+          setState(function (previous) {
+            if (previous.deviceId !== deviceId || previous.gatewayBaseURL !== gatewayBaseURL) return previous
+            // 目录读取和用户导入可能并发，保留本次加载期间已写入成功的模型。
+            var imported = new Set(previous.imported)
+            ids.forEach(function (id) { imported.add(id) })
+            return Object.assign({}, previous, { imported: imported })
+          })
+        }
+
+        var search = React.useRef(null)
+        function reportSearch() {
+          var pending = search.current
+          if (!pending) return
+          clearTimeout(pending.timer)
+          search.current = null
+          stats.current.emit(pending.op, 'search', pending.count ? 'success' : 'empty', 'none', pending)
+        }
+        function changeSearch(value) {
+          setQuery(value)
+          if (search.current) clearTimeout(search.current.timer)
+          search.current = null
+          if (!value.trim()) return
+          // 只保留本次匹配数，输入内容不进入分析队列。
+          search.current = { op: stats.current.operation('model_search'), provider: activeVendor || 'all',
+            count: filterModelCatalog(state.models, value, activeVendor).length,
+            timer: setTimeout(reportSearch, 400) }
+        }
+        function loadModels(refresh) {
+          var events = stats.current
+          var started = Date.now()
+          var op = events.operation('model_load')
+          var current = ++generation.current
+          setState(function (previous) {
+            return Object.assign({}, previous, { status: 'loading', error: null })
+          })
+          api('GET', refresh ? '/models?refresh=1' : '/models').then(function (response) {
+            if (current !== generation.current) return
+            var data = response && response.ok ? response.data : null
+            if (!data || !Array.isArray(data.models)) {
+              var code = response && response.error && response.error.error_code
+              var reason = response && response.ok ? 'invalid' : modelAccessChanged(code) ? 'access-changed'
+                : code === 'RATE_LIMITED' ? 'rate_limited' : code === 'NETWORK_UNAVAILABLE' ? 'network' : 'unavailable'
+              events.emit(op, 'catalog', 'failed', reason, { duration_ms: Date.now() - started })
+              setState({ status: 'error', models: [], webBase: '', gatewayBaseURL: '', error: response && response.error || null })
+              return
+            }
+            events.connect(data)
+            var models = data.models.filter(function (model) { return model && model.slug && model.name })
+            events.emit(op, 'catalog', 'success', 'none', { duration_ms: Date.now() - started, count: models.length })
+            var gateway = data.model_gateway_url || ''
+            setState({
+              status: 'ready',
+              models: models.map(function (model) { return Object.assign({}, model, { dshDevice: data.device_id }) }),
+              deviceId: data.device_id,
+              imported: new Set(),
+              webBase: data.web_base || '',
+              gatewayBaseURL: gateway,
+              error: null,
+            })
+            if (data.models.length) {
+              readImportedModelIds(hostCtx, data.device_id, gateway).then(function (ids) {
+                if (current === generation.current) markImported(ids, data.device_id, gateway)
+              })
+            }
+          })
+        }
+
+        React.useEffect(function () {
+          // 每次进入设置分区都主动拿最新目录；并发挂载由本机缓存的 inflight 合并。
+          var alive = true
+          var events = stats.current
+          var root = section.current
+          if (root && !root.__uumitJourney) {
+            root.__uumitJourney = true
+            events.bind(root, function (action, target) {
+              var scope = target.closest('[data-j-product]') || target
+              return {
+                product_id: Number(scope.getAttribute('data-j-product')) || undefined,
+                provider: scope.getAttribute('data-j-provider') || undefined,
+                choice: action === 'model_reissue' ? (target.checked ? 'on' : 'off') : scope.getAttribute('data-j-choice') || undefined,
+              }
+            })
+          }
+          var mounted = Date.now(), departed = false
+          function leave(method) {
+            if (departed) return
+            departed = true
+            reportSearch()
+            events.emit(events.operation('model_leave'), 'leave', 'closed', 'none', { duration_ms: Date.now() - mounted, method: method })
+            events.drain()
+          }
+          function hide() { leave('pagehide') }
+          if (!events.allowed()) startSectionJourney(events, 'models')
+          window.addEventListener('pagehide', hide)
+          loadModels(true)
+          api('GET', '/account/wallet').then(function (r) {
+            if (alive && r.ok) walletHook[1](r.data)
+          })
+          return function () {
+            alive = false
+            generation.current += 1
+            importGeneration.current += 1
+            window.removeEventListener('pagehide', hide)
+            // React 开发模式会立即复挂同一节点，不应伪造离开事件。
+            Promise.resolve().then(function () { if (!section.current || section.current !== root) leave('unmount') })
+          }
+        }, [])
+
+        function importErrorText(code, detail) {
+          if (code === 'access-changed') return t('models.importAccessChanged')
+          if (code === 'access-check-failed') return t('models.importAccessCheckFailed')
+          if (code === 'unavailable' || code === 'model-invalid') return t('models.importUnavailable')
+          if (code === 'read-only') return t('models.importWritable')
+          if (code === 'settings-conflict') return t('models.importConflict')
+          if (code === 'provider-conflict') return t('models.importProviderConflict')
+          if (code === 'verification') return t('models.importVerification')
+          if (code === 'key-issue-failed') return t('models.importKeyIssueFailed')
+          if (code === 'credential-failed') return t('models.importCredentialFailed')
+          return code === 'settings-failed' && detail ? detail : t('models.importSettingsFailed')
+        }
+
+        function requestModelKey(deviceId) {
+          return api('POST', '/models/key', { device_id: deviceId }).then(function (response) {
+            var data = response && response.ok ? response.data : null
+            var token = data && typeof data.token === 'string' ? data.token.trim() : ''
+            if (token) return { status: 'ok', token: token }
+            var code = response && response.error && response.error.error_code
+            if (modelAccessChanged(code)) return { status: 'error', code: 'access-changed' }
+            if (code === 'VERIFICATION_REQUIRED' || code === 'SPEND_KYC_REQUIRED') {
+              return { status: 'error', code: 'verification', verificationUrl: modelVerificationUrl(state.webBase, response.error.data) }
+            }
+            if (code === 'PLUGIN_UNAVAILABLE') return { status: 'error', code: 'unavailable' }
+            return { status: 'error', code: 'key-issue-failed' }
+          }, function () {
+            return { status: 'error', code: 'key-issue-failed' }
+          })
+        }
+
+        function importModelAutomatically(model, reissue) {
+          return checkModelImportAccess(model.dshDevice, api, state.webBase).then(function (error) {
+            if (error) return error
+            return importModelWithDeviceKey(hostCtx, model, state.gatewayBaseURL, function () { return requestModelKey(model.dshDevice) }, reissue)
+          })
+        }
+
+        function openImportConfirmation(model) {
+          if (importState && (importState.phase === 'checking' || importState.phase === 'importing')) return
+          importGeneration.current += 1
+          setImportState({ model: model, phase: 'confirm', code: '' })
+        }
+
+        function startImport(model) {
+          if (importState && (importState.phase === 'checking' || importState.phase === 'importing')) return
+          var current = ++importGeneration.current
+          setImportState({ model: model, phase: 'checking', code: '' })
+          var events = stats.current
+          var op = events.operation(importState.phase === 'error' ? 'model_retry' : 'model_confirm')
+          var started = Date.now()
+          function outcome(ok, reason, existing) {
+            events.emit(op, 'response', ok ? 'success' : 'failed', reason, {
+              product_id: model.product_id, provider: model.vendor_key, duration_ms: Date.now() - started,
+              choice: ok ? (existing ? 'existing' : 'new') : undefined,
+            })
+          }
+          importModelAutomatically(model, importState.phase === 'confirm' && importState.reissue).then(function (result) {
+            outcome(result.status === 'imported', result.status === 'imported' ? 'none' :
+              result.status === 'needs-key' ? 'key-issue-failed' : result.code || 'settings-failed', result.alreadyImported)
+            if (current !== importGeneration.current) return
+            if (result.status === 'imported') {
+              markImported(new Set([model.slug.trim()]), model.dshDevice, state.gatewayBaseURL)
+              setImportState({
+                model: model,
+                phase: 'success',
+                code: '',
+                alreadyImported: result.alreadyImported === true,
+              })
+            } else if (result.status === 'needs-key') {
+              setImportState({ model: model, phase: 'error', code: 'key-issue-failed' })
+            } else {
+              setImportState({
+                model: model, phase: 'error', code: result.code || 'settings-failed',
+                detail: result.detail || '', verificationUrl: result.verificationUrl,
+              })
+            }
+          }, function () {
+            outcome(false, 'settings-failed')
+            if (current === importGeneration.current) {
+              setImportState({ model: model, phase: 'error', code: 'settings-failed' })
+            }
+          })
+        }
+
+        function closeImport() {
+          if (!importState || importState.phase === 'checking' || importState.phase === 'importing') return
+          importGeneration.current += 1
+          setImportState(null)
+        }
+
+        var vendorMap = {}
+        state.models.forEach(function (model) {
+          var key = model.vendor_key || 'other'
+          if (!vendorMap[key]) vendorMap[key] = { key: key, label: modelVendorLabel(model, i18n.lang()), count: 0 }
+          vendorMap[key].count += 1
+        })
+        var vendors = Object.keys(vendorMap).map(function (key) { return vendorMap[key] }).sort(function (left, right) {
+          return right.count - left.count || left.label.localeCompare(right.label)
+        })
+        var activeVendor = vendorKey && vendorMap[vendorKey] ? vendorKey : ''
+        var visible = filterModelCatalog(state.models, query, activeVendor)
+        var loading = state.status === 'loading'
+        var hasModels = state.models.length > 0
+
+        function stateBlock(kind, title, hint, retry) {
+          return h('div', { className: 'urm-models-state', role: kind === 'error' ? 'alert' : 'status' },
+            h('span', { className: 'urm-models-state-icon' },
+              h(StrokeIcon, {
+                size: 21,
+                path: kind === 'error'
+                  ? 'M12 8v5M12 17h.01M10.3 4.8 3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.7 4.8a2 2 0 0 0-3.4 0Z'
+                  : 'M10 4.2 12 8l3.8 1.5L12 11l-2 3.8L8 11l-3.8-1.5L8 8l2-3.8ZM17.5 14l1 2.5L21 17.5l-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z',
+              })),
+            h('strong', null, title),
+            h('p', null, hint),
+            retry ? h('button', { type: 'button', className: 'urm-models-retry', 'data-j-id': 'model_refresh', onClick: function () { loadModels(true) } }, t('models.retry')) : null)
+        }
+
+        function modelCard(model) {
+          var provider = model.is_official ? t('models.official') : model.provider_name || ''
+          var imported = state.imported.has(model.slug.trim())
+          var label = t(imported ? 'models.imported' : 'models.use')
+          return h('button', {
+            key: model.slug,
+            type: 'button',
+            className: 'urm-models-card',
+            'aria-label': model.name + ' · ' + label,
+            title: imported ? t('models.reconfigure') : undefined,
+            'data-j-product': model.product_id, 'data-j-provider': model.vendor_key,
+            'data-j-choice': imported ? 'existing' : 'new',
+            'data-j-id': 'model_choose', onClick: function () { openImportConfirmation(model) },
+          },
+            h('span', { className: 'urm-models-card-top' },
+              h('span', { className: 'urm-models-logo', 'aria-hidden': 'true' },
+                String(model.name).trim().charAt(0).toUpperCase() || 'M',
+                model.logo_url ? h('img', {
+                  src: model.logo_url,
+                  alt: '',
+                  loading: 'lazy',
+                  onError: function (event) {
+                    if (event && event.currentTarget) event.currentTarget.style.display = 'none'
+                  },
+                }) : null),
+              h('span', { className: 'urm-models-card-title' },
+                h('span', { className: 'urm-models-name', title: model.name }, model.name),
+                provider ? h('span', { className: 'urm-models-provider' }, provider) : null)),
+            h('span', { className: 'urm-models-summary' }, model.summary || model.slug),
+            h('span', { className: 'urm-models-card-foot' },
+              h('span', { className: 'urm-models-price' },
+                h('span', null, model.from_price || t('models.priceUnavailable')),
+                typeof model.endpoint_count === 'number'
+                  ? h('span', { className: 'urm-models-supplies' }, t('models.supplyCount', { count: model.endpoint_count }))
+                  : null),
+              h('span', { className: 'urm-models-open' + (imported ? ' is-imported' : '') },
+                h('span', null, label),
+                h(StrokeIcon, { size: 13, path: imported ? 'M5 12l4 4L19 6' : 'M5 12h14M13 6l6 6-6 6' }))))
+        }
+
+        function importDialog() {
+          if (!importState) return null
+          var model = importState.model
+          var busy = importState.phase === 'checking' || importState.phase === 'importing'
+          var titleId = 'uumit-model-import-title'
+          var body
+          if (importState.phase === 'confirm') {
+            body = h('div', { className: 'urm-import-confirm' },
+              h('p', { className: 'urm-import-confirm-body' }, t('models.importConfirmBody', { model: model.name })),
+              h('dl', { className: 'urm-import-summary' },
+                h('div', null,
+                  h('dt', null, t('models.importConfirmModel')),
+                  h('dd', null, model.name)),
+                h('div', null,
+                  h('dt', null, t('models.importConfirmProvider')),
+                  h('dd', null, t('models.importConfirmProviderValue')))),
+              h('p', { className: 'urm-import-confirm-note' }, t('models.importConfirmNote')),
+              h('label', { className: 'urm-import-confirm-note' },
+                h('input', { type: 'checkbox', 'data-j-id': 'model_reissue', checked: !!importState.reissue,
+                  onChange: function (e) { setImportState(Object.assign({}, importState, { reissue: e.target.checked })) } }),
+                ' ' + t('models.reissue')),
+              h('div', { className: 'urm-import-actions' },
+                h('button', { type: 'button', className: 'urm-import-btn', 'data-j-id': 'model_cancel', onClick: closeImport }, t('models.importCancel')),
+                h('button', { type: 'button', className: 'urm-import-btn primary', 'data-j-id': 'model_confirm', onClick: function () { startImport(model) } }, t('models.importConfirmAction'))))
+          } else if (busy) {
+            body = h('div', { className: 'urm-import-state', role: 'status', 'aria-live': 'polite' },
+              h('span', { className: 'urm-import-spinner', 'aria-hidden': 'true' },
+                h(StrokeIcon, { size: 21, path: 'M20 11a8 8 0 0 0-14.6-4.5M5 3.5v4h4M4 13a8 8 0 0 0 14.6 4.5M19 20.5v-4h-4' })),
+              h('p', null, t(importState.phase === 'checking' ? 'models.importChecking' : 'models.importing')))
+          } else if (importState.phase === 'success') {
+            body = h('div', { className: 'urm-import-state success', role: 'status' },
+              h('span', { className: 'urm-import-success-icon', 'aria-hidden': 'true' },
+                h(StrokeIcon, { size: 21, path: 'M5 12.5l4.2 4.2L19 7' })),
+              h('strong', null, t('models.importSuccessTitle')),
+              h('p', null, t(importState.alreadyImported ? 'models.importAlready' : 'models.importSuccessHint', { model: model.name })),
+              h('button', { type: 'button', className: 'urm-import-btn primary', 'data-j-id': 'model_done', onClick: closeImport }, t('models.importDone')))
+          } else {
+            body = h('div', { className: 'urm-import-state error', role: 'alert' },
+              h('span', { className: 'urm-import-error-icon', 'aria-hidden': 'true' },
+                h(StrokeIcon, { size: 21, path: 'M12 8v5M12 17h.01M10.3 4.8 3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.7 4.8a2 2 0 0 0-3.4 0Z' })),
+              h('strong', null, t('models.importErrorTitle')),
+              h('p', null, importErrorText(importState.code, importState.detail)),
+              h('div', { className: 'urm-import-actions' },
+                h('button', { type: 'button', className: 'urm-import-btn', 'data-j-id': 'model_cancel', onClick: closeImport }, t('models.importCancel')),
+                importState.code === 'verification'
+                  ? h('a', {
+                    className: 'urm-import-btn primary', 'data-j-id': 'model_verify',
+                    href: importState.verificationUrl, target: '_blank', rel: 'noopener noreferrer',
+                  }, t('notice.toVerification'))
+                  : h('button', { type: 'button', className: 'urm-import-btn primary', 'data-j-id': 'model_retry', onClick: function () { startImport(model) } }, t('models.importRetry'))))
+          }
+          return h('div', {
+            className: 'urm-import-overlay',
+            role: 'presentation',
+            onClick: function (event) {
+              if (!busy && event.target === event.currentTarget) {
+                stats.current.emit(stats.current.operation('model_cancel'), 'click', 'requested', 'none',
+                  { method: 'mask', product_id: model.product_id, provider: model.vendor_key })
+                closeImport()
+              }
+            },
+          },
+            h('div', {
+              className: 'urm-import-dialog', 'data-j-product': model.product_id, 'data-j-provider': model.vendor_key,
+              role: 'dialog',
+              'aria-modal': 'true',
+              'aria-labelledby': titleId,
+            },
+              h('div', { className: 'urm-import-head' },
+                h('h2', { id: titleId }, t(importState.phase === 'confirm' ? 'models.importConfirmTitle' : 'models.importTitle', { model: model.name })),
+                busy ? null : h('button', {
+                  type: 'button',
+                  className: 'urm-import-close',
+                  'aria-label': t('models.importCancel'),
+                  'data-j-id': 'model_cancel', onClick: closeImport,
+                }, h(StrokeIcon, { size: 16, path: 'M6 6l12 12M18 6 6 18' }))),
+              body))
+        }
+
+        var content
+        if (loading && !hasModels) content = stateBlock('loading', t('models.loading'), t('models.subtitle'), false)
+        else if (state.status === 'error') content = stateBlock('error', t('models.errorTitle'), t('models.errorHint'), true)
+        else if (!hasModels) content = stateBlock('empty', t('models.emptyTitle'), t('models.emptyHint'), false)
+        else if (visible.length === 0) content = stateBlock('empty', t('models.searchEmptyTitle'), t('models.searchEmptyHint'), false)
+        else content = h('div', { className: 'urm-models-grid' }, visible.map(modelCard))
+
+        return h('section', { ref: section, className: 'urm-models', 'aria-labelledby': 'uumit-models-title' },
+          h('header', { className: 'urm-models-head' },
+            h('div', { className: 'urm-models-heading' },
+              h('h1', { id: 'uumit-models-title' }, t('models.title')),
+              h('p', { className: 'urm-models-sub' }, t('models.subtitle')),
+              h('div', { className: 'urm-models-wallet' },
+                walletHook[0] ? h('span', { className: 'urm-models-sub' }, checkinLabel(walletHook[0], t) + ' · ' + t('checkin.balance') + ' ' + walletHook[0].available_ut + ' UT') : null,
+                state.status === 'ready' ? h('a', {
+                  className: 'urm-models-refresh urm-models-recharge', 'data-j-id': 'model_recharge',
+                  href: modelWebOrigin(state.webBase) + '/wallet?action=recharge', target: '_blank', rel: 'noopener noreferrer',
+                }, t('models.recharge'), h(StrokeIcon, { size: 12, path: 'M7 17 17 7M7 7h10v10' })) : null)),
+            h('button', {
+              type: 'button',
+              className: 'urm-models-refresh',
+              disabled: loading,
+              'data-j-id': 'model_refresh', onClick: function () { loadModels(true) },
+            },
+              h(StrokeIcon, { size: 14, path: 'M20 11a8 8 0 0 0-14.6-4.5M5 3.5v4h4M4 13a8 8 0 0 0 14.6 4.5M19 20.5v-4h-4' }),
+              h('span', null, t('models.refresh')))),
+          h('div', { className: 'urm-models-toolbar' },
+            h('div', { className: 'urm-models-search-wrap' },
+              h('span', { className: 'urm-models-search-icon' },
+                h(StrokeIcon, { size: 15, path: 'm20 20-4.4-4.4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z' })),
+              h('input', {
+                className: 'urm-models-search', 'data-j-field': 'model_search',
+                type: 'search',
+                value: query,
+                placeholder: t('models.searchPlaceholder'),
+                'aria-label': t('models.searchAria'),
+                disabled: !hasModels || state.status === 'error',
+                onChange: function (event) { changeSearch(event.target.value) }, onBlur: reportSearch,
+              })),
+            h('span', { className: 'urm-models-count', 'aria-live': 'polite' },
+              query || activeVendor
+                ? t('models.filteredCount', { count: visible.length })
+                : t('models.count', { count: state.models.length }))),
+          vendors.length > 1
+            ? h('div', { className: 'urm-models-vendors', role: 'group', 'aria-label': t('models.vendorAria') },
+              h('button', {
+                type: 'button',
+                className: 'urm-models-vendor',
+                'aria-pressed': activeVendor === '' ? 'true' : 'false',
+                'data-j-id': 'model_filter', 'data-j-provider': 'all', onClick: function () { setVendorKey('') },
+              }, t('models.allVendors') + ' ' + state.models.length),
+              vendors.map(function (vendor) {
+                return h('button', {
+                  key: vendor.key,
+                  type: 'button',
+                  className: 'urm-models-vendor',
+                  'aria-pressed': activeVendor === vendor.key ? 'true' : 'false',
+                  'data-j-id': 'model_filter', 'data-j-provider': vendor.key, onClick: function () { setVendorKey(vendor.key) },
+                }, vendor.label + ' ' + vendor.count)
+              }))
+            : null,
+          content,
+          importDialog())
+      }
+
+      return { id: SECTION_ID, Component: ModelMarketSection }
+    }
+
+    function createEntry(React, ReactDOM, hostCtx, probe, i18n, onFeatureStatus) {
       var h = React.createElement
       var locale = i18n || createStandaloneI18n()
       var openPluginPage = function () {
@@ -3884,9 +6310,13 @@ window.__ModuleLoader__.load({
         React.useEffect(function () {
           if (!bodyRef.current) return undefined
           return mountManager(bodyRef.current, {
-            onStatus: props.onStatus,
+            onStatus: function (status) {
+              if (typeof onFeatureStatus === 'function') onFeatureStatus(status)
+              if (props && typeof props.onStatus === 'function') props.onStatus(status)
+            },
             entry: props.entry,
             openPluginPage: props.openPluginPage,
+            openModelMarket: function () { return openModelMarketSettings(hostCtx, props.onClose) },
             guide: props.guide,
             probeUpdate: props.probeUpdate,
             applyUpdate: props.applyUpdate,
@@ -4148,7 +6578,8 @@ window.__ModuleLoader__.load({
         if (!m) return false
         var major = Number(m[1])
         var minor = Number(m[2])
-        return major > 0 || minor >= 3
+        // DSH 0.3 需要插件桥接旧目录工厂；0.4 起宿主已原生注册，再桥接会重复占用 directoryPicker。
+        return major === 0 && minor === 3
       } catch (e) {
         return false
       }
@@ -4266,6 +6697,21 @@ window.__ModuleLoader__.load({
       var probe = createUpdateProbe()
       if (typeof ctx.inject === 'function') {
         try {
+          // 模型导入只可选依赖 DSH 配置与凭据 Remote；旧宿主没有这些服务时保留网页详情兜底。
+          ctx.inject(['remote', 'remote:settings', 'remote:credentials'], function (scope) {
+            modelImportRemote = scope && scope.remote ? scope.remote : null
+            if (scope && typeof scope.effect === 'function' && modelImportRemote) {
+              scope.effect(function () {
+                return function () {
+                  if (modelImportRemote === scope.remote) modelImportRemote = null
+                }
+              }, 'uumit-remote: model import remote')
+            }
+          })
+        } catch (e) {}
+      }
+      if (typeof ctx.inject === 'function') {
+        try {
           // 可选依赖：旧版 DSH 没有插件管理器时，仍由平台心跳提示兜底
           ctx.inject(['remote', 'remote.pluginManager'], function (scope) {
             var pm = scope && scope.remote && scope.remote.pluginManager
@@ -4293,8 +6739,97 @@ window.__ModuleLoader__.load({
       }
       var React = require('react')
       var ReactDOM = require('react-dom')
-      var Entry = createEntry(React, ReactDOM, ctx, probe, i18n)
+      var modelMarketFeatureEnabled = false
+      var modelMarketInjectionDispose = null
+      var modelMarketRegistrationDispose = null
+      function syncModelMarketSettings(enabled) {
+        var next = enabled === true
+        if (next === modelMarketFeatureEnabled) return
+        modelMarketFeatureEnabled = next
+        if (next) {
+          try {
+            var stop = ctx.slots.inject('settings.section', function () {
+              if (!modelMarketFeatureEnabled) return function () {}
+              try {
+                modelMarketRegistrationDispose = ctx.slots.register({
+                  name: 'settings.section',
+                  id: ModelMarket.id,
+                  order: 60,
+                  label: function () { return i18n.t('models.title') },
+                  locale: LOCALE_NS,
+                }, ModelMarket.Component)
+                modelMarketPageAvailable = true
+                return function () {
+                  modelMarketPageAvailable = false
+                  if (typeof modelMarketRegistrationDispose === 'function') {
+                    var dispose = modelMarketRegistrationDispose
+                    modelMarketRegistrationDispose = null
+                    dispose()
+                  }
+                }
+              } catch (e) {
+                modelMarketPageAvailable = false
+                return function () {}
+              }
+            })
+            if (typeof stop === 'function') modelMarketInjectionDispose = stop
+          } catch (e) {
+            modelMarketFeatureEnabled = false
+            modelMarketPageAvailable = false
+          }
+        } else {
+          if (typeof modelMarketInjectionDispose === 'function') {
+            var stopInjection = modelMarketInjectionDispose
+            modelMarketInjectionDispose = null
+            stopInjection()
+          }
+          if (typeof modelMarketRegistrationDispose === 'function') {
+            var disposeRegistration = modelMarketRegistrationDispose
+            modelMarketRegistrationDispose = null
+            disposeRegistration()
+          }
+          modelMarketPageAvailable = false
+        }
+      }
+      function startModelMarketFeatureSync() {
+        var stopped = false
+        var timer = null
+        function refresh() {
+          if (stopped || typeof window.fetch !== 'function') return Promise.resolve()
+          return window.fetch(API + '/features', {
+            headers: { accept: 'application/json' },
+            credentials: 'same-origin',
+            cache: 'no-store',
+          }).then(function (response) {
+            return response && typeof response.json === 'function' ? response.json() : null
+          }).then(function (body) {
+            if (stopped || !body || !body.ok || !body.data) return
+            syncModelMarketSettings(body.data.dsh_model_market === true)
+          }, function () {})
+        }
+        syncModelMarketSettings(false)
+        refresh()
+        if (typeof window.setInterval === 'function') timer = window.setInterval(refresh, 30000)
+        var onVisible = function () {
+          if (!window.document || window.document.visibilityState === 'visible') refresh()
+        }
+        if (window.document && typeof window.document.addEventListener === 'function') {
+          window.document.addEventListener('visibilitychange', onVisible)
+        }
+        return function () {
+          stopped = true
+          if (timer != null && typeof window.clearInterval === 'function') window.clearInterval(timer)
+          if (window.document && typeof window.document.removeEventListener === 'function') {
+            window.document.removeEventListener('visibilitychange', onVisible)
+          }
+          syncModelMarketSettings(false)
+        }
+      }
+      var Entry = createEntry(React, ReactDOM, ctx, probe, i18n, function (status) {
+        syncModelMarketSettings(dshModelMarketEnabled(status))
+      })
       var ActivationGuide = createActivationGuide(React, ReactDOM, i18n)
+      var ModelMarket = createModelMarketSection(React, i18n, ctx)
       var entrySpec = { name: 'sidebar.footer.action', id: 'uumit-remote' }
       var activationSpec = { name: 'plugins.bundle.activation', key: PLUGIN_NAME }
       if (localeService && typeof localeService.bind === 'function') {
@@ -4318,14 +6853,34 @@ window.__ModuleLoader__.load({
           }
         })
       } catch (e) {}
+      try {
+        if (typeof ctx.effect === 'function') {
+          ctx.effect(startModelMarketFeatureSync, 'uumit-remote: model market feature')
+        } else {
+          startModelMarketFeatureSync()
+        }
+      } catch (e) {}
     }
     module.exports.mountManager = mountManager
     module.exports.isLocalPage = isLocalPage
+    module.exports.checkinLabel = checkinLabel
+    module.exports.dshModelMarketEnabled = dshModelMarketEnabled
     module.exports.ensureFooterHost = ensureFooterHost
     module.exports.dropStaleFooterHosts = dropStaleFooterHosts
     module.exports.FOOTER_ANCHOR_SELECTOR = FOOTER_ANCHOR_SELECTOR
     module.exports.FOOTER_SEAT_SELECTOR = FOOTER_SEAT_SELECTOR
     module.exports.FOOTER_HOST_MARK = FOOTER_HOST_MARK
+    module.exports.MODEL_MARKET_PATH = MODEL_MARKET_PATH
+    module.exports.modelDetailUrl = modelDetailUrl
+    module.exports.filterModelCatalog = filterModelCatalog
+    module.exports.modelVendorLabel = modelVendorLabel
+    module.exports.openModelMarketSettings = openModelMarketSettings
+    module.exports.mergeUumitProviderProfile = mergeUumitProviderProfile
+    module.exports.importModelToDsh = importModelToDsh
+    module.exports.importModelWithDeviceKey = importModelWithDeviceKey
+    module.exports.dailyReward = dailyReward
+    module.exports.dailyCredited = dailyCredited
+    module.exports.checkModelImportAccess = checkModelImportAccess
     module.exports.pairingCode = pairingCode
     module.exports.updateFingerprint = updateFingerprint
     module.exports.pluginUpdateFromVersionList = pluginUpdateFromVersionList
@@ -4335,6 +6890,10 @@ window.__ModuleLoader__.load({
     module.exports.badgeLabel = badgeLabel
     module.exports.createUpdateProbe = createUpdateProbe
     module.exports.diagnosticsText = diagnosticsText
+    module.exports.inviteRegistrationReward = inviteRegistrationReward
+    module.exports.inviteRuleTextWithAmount = inviteRuleTextWithAmount
+    module.exports.freshShareCache = freshShareCache
+    module.exports.shareQrReady = shareQrReady
     module.exports.shareInviteText = shareInviteText
     module.exports.updateInstruction = updateInstruction
     module.exports.readDismiss = readDismiss

@@ -157,3 +157,53 @@ test('客户端事件：上报失败保留队列，下次成功再发送；过�
     rmSync(dir, { recursive: true, force: true })
   }
 })
+
+test('服务端零确认时用原事件号重试，永久拒收和已确认项不重投', async () => {
+  const calls = []
+  const events = new ClientEvents({
+    post: async (rows) => {
+      calls.push(rows.map(r => r.event_id))
+      if (calls.length === 1) return { accepted: 1, rejected: [
+        { index: 0, reason: 'invalid_dsh_event' }, { index: 2, reason: 'journey_unavailable' },
+      ] }
+      if (calls.length === 2) return { accepted: 0 }
+      return { accepted: rows.length }
+    }, flushDelayMs: 60000,
+  })
+  try {
+    for (let n = 0; n < 3; n++) events.record('plugin.started')
+    await events.flush()
+    await events.flush()
+    await events.flush()
+    assert.deepEqual(calls[1], [calls[0][2]])
+    assert.deepEqual(calls[2], calls[1])
+    assert.equal(events.unconfirmed, 0)
+    assert.equal(events.queue.length, 0)
+  } finally {
+    events.stop()
+  }
+})
+
+test('面板临时拒收索引还原到过滤前的位置，不把旧设备事件带入新会话', async () => {
+  const { reportJourney } = await import('../src/control/journey.js')
+  const uuid = makeIds()
+  const sessionId = uuid()
+  const item = {
+    event_id: uuid(), session_id: sessionId, page: 'paired', event: 'dsh.action',
+    occurred_at: new Date().toISOString(),
+    properties: {
+      consent: true, page_view_id: uuid(), trace_id: uuid(), action_id: uuid(),
+      sequence: 2, action: 'open_remote', stage: 'click', result: 'requested', reason: 'none',
+    },
+  }
+  const agent = {
+    events: { sessionId, anonymousId: uuid() }, status: () => ({ device: { device_id: 'one' } }),
+    api: { reportEvents: async (rows) => {
+      assert.equal(rows.length, 1)
+      return { accepted: 0, rejected: [{ index: 0, reason: 'journey_unavailable' }] }
+    } },
+  }
+  const events = [{ ...item, session_id: uuid() }, item]
+  assert.deepEqual((await reportJourney(agent, { device_id: 'one', events })).retry, [1])
+  assert.deepEqual((await reportJourney(agent, { device_id: 'two', events })).retry, [])
+})

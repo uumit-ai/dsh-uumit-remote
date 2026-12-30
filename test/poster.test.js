@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { qrMatrix } from '../src/share/qr.js'
+import { qrMatrix, qrSvgDataUrl } from '../src/share/qr.js'
 import { normalizePosterBackgrounds, posterBackgroundIdValid } from '../src/share/poster.js'
 
 test('邀请海报二维码：生成方阵，定位图案与尺寸稳定', () => {
@@ -14,6 +14,19 @@ test('邀请海报二维码：生成方阵，定位图案与尺寸稳定', () =>
   assert.equal(matrix.rows[3].slice(0, 7), '1011101')
   // 内容不同，矩阵不同
   assert.notDeepEqual(matrix.rows, qrMatrix('https://m.uumit.com/join?code=ZZZ999').rows)
+})
+
+test('地址二维码：直接产出可离线显示的 SVG 数据地址，内容变化时图案同步变化', () => {
+  const url = 'https://dsh--my-mac.uumit.cn/?from=remote'
+  const matrix = qrMatrix(url)
+  const dataUrl = qrSvgDataUrl(url)
+  assert.match(dataUrl, /^data:image\/svg\+xml;charset=utf-8,/)
+  const svg = decodeURIComponent(dataUrl.slice(dataUrl.indexOf(',') + 1))
+  assert.match(svg, new RegExp(`viewBox="0 0 ${matrix.size + 8} ${matrix.size + 8}"`))
+  assert.match(svg, /shape-rendering="crispEdges"/)
+  assert.match(svg, /fill="#ffffff"/)
+  assert.match(svg, /<path d="M[^"]+" fill="#0f172a"\/>/)
+  assert.notEqual(qrSvgDataUrl('https://dsh--other.uumit.cn/'), dataUrl)
 })
 
 test('背景库归一化：过滤脏数据、排序、默认项回退，且不透传 OSS 直连地址', () => {

@@ -20,3 +20,9 @@ test('邀请链接精简：/join 只保留 code 参数，去掉 sid / channel �
   assert.equal(simplifyInviteUrl('', 'ABC'), '')
   assert.equal(simplifyInviteUrl('https://m.uumit.com/join?sid=x'), 'https://m.uumit.com/join?sid=x')
 })
+
+test('DSH 海报与复制链接保留渠道和分享 ID，精简后再次处理不变', () => {
+  const url = simplifyInviteUrl('https://m.uumit.com/join?code=UU-1&share_id=sh_1&channel=dsh&extra=abc')
+  assert.equal(url, 'https://m.uumit.com/join?code=UU-1&ch=dsh&sid=sh_1&intent=register')
+  assert.equal(simplifyInviteUrl(url), url)
+})

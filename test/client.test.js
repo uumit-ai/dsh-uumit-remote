@@ -4,12 +4,107 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
+import { randomUUID } from 'node:crypto'
+import { reportJourney } from '../src/control/journey.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 // vm 上下文里创建的对象原型不同，按值比较
 const plain = (v) => JSON.parse(JSON.stringify(v))
 const source = readFileSync(join(here, '..', 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
+
+test('侧栏打开只产生一组点击、曝光和反馈，部分重试保持匿名归属和原事件号', async () => {
+  const sessionId = randomUUID()
+  const batches = []
+  const agent = {
+    status: () => ({ device: { device_id: 'paired' } }),
+    events: { sessionId, anonymousId: randomUUID() },
+    api: {
+      reportPluginEvents: async (events) => {
+        batches.push(plain(events))
+        return batches.length === 1
+          ? { accepted: events.length - 1, rejected: [{ index: 2, reason: 'journey_unavailable' }] }
+          : { accepted: events.length }
+      },
+    },
+  }
+  const pending = []
+  const start = source.indexOf('function panelJourney(')
+  const end = source.indexOf('function shareInviteText(', start)
+  const panel = vm.runInNewContext(source.slice(start, end) + 'panelJourney', {
+    crypto: { randomUUID },
+    setTimeout: () => 1, clearTimeout: () => {},
+    api(method, path, body) {
+      assert.equal(method, 'POST')
+      assert.equal(path, '/client-events')
+      assert.equal(body.device_id, '')
+      const call = reportJourney(agent, body).then((data) => ({ ok: true, data }))
+      pending.push(call)
+      return call
+    },
+  })('panel_sidebar', () => 'panel')
+  const usage = { session_id: sessionId }
+  panel.attach({ usage })
+  panel.show('unpaired')
+  panel.show('unpaired')
+  panel.flush()
+  await pending[0]
+  panel.attach({ usage, device: { device_id: 'paired' } })
+  panel.flush()
+  await pending[1]
+  panel.flush()
+  assert.equal(batches.length, 2)
+  const [first, retried] = batches
+  assert.deepEqual(first.map((e) => e.properties.stage), ['click', 'visible', 'dialog'])
+  assert.equal(new Set(first.map((e) => e.properties.action_id)).size, 1)
+  assert.equal(new Set(first.map((e) => e.properties.trace_id)).size, 1)
+  assert.deepEqual(retried, [first[2]])
+})
+
+test('刷新配对码遇忙和对话框确认各自反馈，不顶替原操作或伪造成功', async () => {
+  const start = source.indexOf('function panelJourney(')
+  const end = source.indexOf('function shareInviteText(', start)
+  const rows = []
+  const panel = vm.runInNewContext(source.slice(start, end) + 'panelJourney', {
+    crypto: { randomUUID }, setTimeout: () => 1, clearTimeout: () => {},
+    api: async (_method, _path, body) => {
+      rows.push(...plain(body.events).map(e => e.properties))
+      return { ok: true, data: { accepted: body.events.length } }
+    },
+  })(null, () => 'panel')
+  panel.attach({ usage: { session_id: randomUUID() } })
+  panel.show('pairing')
+  let click
+  panel.bind({
+    addEventListener: (name, fn) => { if (name === 'click') click = fn },
+    contains: () => true,
+  })
+  function tap(action) {
+    const target = { getAttribute: name => name === 'data-j-id' ? action : null, closest: () => target }
+    click({ target })
+    return panel.operation(action)
+  }
+  const startOp = tap('pair_refresh')
+  panel.pairingStarted(startOp)
+  const duplicate = tap('pair_refresh')
+  panel.busy()
+  panel.observe({ state: 'paired' })
+  const change = tap('exposure_public')
+  const choice = tap('confirm')
+  panel.confirmed(change, true)
+  panel.response(panel.operation('exposure_public'), { ok: false, error: { error_code: 'VERIFICATION_REQUIRED' } })
+  const cancelChange = tap('unpair')
+  const cancel = tap('cancel')
+  panel.confirmed(cancelChange, false)
+  panel.flush()
+  const received = op => rows.filter(r => r.action_id === op.id).map(r => [r.stage, r.result, r.reason])
+  assert.deepEqual(received(startOp).slice(1), [['device', 'success', 'none']])
+  assert.deepEqual(received(duplicate).slice(1), [['response', 'unavailable', 'conflict']])
+  assert.deepEqual(received(choice).slice(1), [['dialog', 'closed', 'none']])
+  assert.deepEqual(received(change).slice(1), [['confirmation', 'success', 'none'], ['response', 'failed', 'verification']])
+  assert.deepEqual(received(cancel).slice(1), [['dialog', 'closed', 'none']])
+  assert.deepEqual(received(cancelChange).slice(1), [['confirmation', 'cancelled', 'none']])
+})
 
 // 按 DSH 浏览器端加载器的方式执行：脚本只登记工厂，工厂拿到 require 后返回 cordis 插件导出
 function load(hostname, requireFn = () => ({}), protocol = 'http:', storage, bootVersion, windowExtras) {
@@ -222,7 +317,13 @@ test('中英文字典完整且与缺失 key 回退一致；浏览器语言自动
   }
   assert.equal(exports.makeT('zh')('entry.label'), '远程访问')
   assert.equal(exports.makeT('en')('entry.label'), 'Remote access')
-  assert.equal(exports.makeT('en')('pair.expires', { time: '10:00' }), 'The QR code is valid until 10:00. A new one is generated automatically after it expires.')
+  assert.equal(exports.makeT('zh')('actions.modelsDesc'), '浏览平台当前上架的模型')
+  assert.equal(exports.makeT('zh')('models.supplyCount', { count: 3 }), '3 个供给')
+  assert.equal(exports.makeT('zh')('actions.inviteReward', { amount: '500' }), '注册奖励 500 UT')
+  assert.equal(exports.makeT('zh')('pair.scanTitle'), '微信扫码连接')
+  assert.equal(exports.makeT('en')('pair.scanTitle'), 'Scan with WeChat')
+  assert.equal(exports.makeT('zh')('pair.expires'), '二维码有效期至')
+  assert.equal(exports.makeT('en')('pair.expires'), 'QR code valid until')
   // 未提供的语言与缺失 key 回退到英文，再回退到 key 本身
   assert.equal(exports.makeT('ja')('entry.label'), 'Remote access')
   assert.equal(exports.makeT('en')('unknown.key'), 'unknown.key')
@@ -230,6 +331,80 @@ test('中英文字典完整且与缺失 key 回退一致；浏览器语言自动
   assert.equal(exports.detectBrowserLocale({ language: 'en-GB' }), 'en')
   assert.equal(exports.detectBrowserLocale({ languages: ['ja-JP'] }), 'en')
   assert.equal(exports.detectBrowserLocale({}), 'zh')
+})
+
+test('模型广场详情地址跟随平台网页域名，搜索可匹配名称、简介、厂商与模型标识', () => {
+  const { exports } = load('127.0.0.1')
+  assert.equal(
+    exports.modelDetailUrl('https://m.uumit.com/', 'qwen3-8 flash'),
+    'https://m.uumit.com/capabilities/models/product/qwen3-8%20flash',
+  )
+  assert.equal(
+    exports.modelDetailUrl('', 'deepseek-v4'),
+    'https://m.uumit.com/capabilities/models/product/deepseek-v4',
+  )
+  const models = [
+    { slug: 'deepseek-v4', name: 'DeepSeek V4', summary: '通用推理', provider_name: 'DeepSeek', vendor_key: 'deepseek', vendor_name: 'DeepSeek' },
+    { slug: 'qwen3-8', name: 'Qwen3.8', summary: '快速响应', provider_name: null, vendor_key: 'alibaba', vendor_name: 'Alibaba Qwen' },
+  ]
+  assert.deepEqual(
+    exports.filterModelCatalog(models, 'deepseek 推理').map((model) => model.slug),
+    ['deepseek-v4'],
+  )
+  assert.deepEqual(
+    exports.filterModelCatalog(models, '').map((model) => model.slug),
+    ['deepseek-v4', 'qwen3-8'],
+  )
+  assert.deepEqual(
+    exports.filterModelCatalog(models, '', 'alibaba').map((model) => model.slug),
+    ['qwen3-8'],
+  )
+  assert.equal(exports.modelVendorLabel(models[1], 'zh-CN'), '阿里通义')
+  assert.equal(exports.modelVendorLabel(models[1], 'en-US'), 'Alibaba Qwen')
+})
+
+test('插件首页“配置模型”通过官方 settingsNavigation 服务直接打开模型广场', async () => {
+  const fakeReact = { createElement: () => null, useState: (v) => [v, () => {}], useRef: () => ({}), useEffect: () => {}, useCallback: (f) => f, Fragment: 'f' }
+  const local = load('127.0.0.1', (name) => (name === 'react' ? fakeReact : { createPortal: () => null }), 'http:', undefined, undefined, {
+    fetch: async () => ({ json: async () => ({ ok: true, data: { dsh_model_market: true } }) }),
+  })
+  const opened = []
+  const navigation = { open: (target) => { opened.push(plain(target)) } }
+  const hostCtx = {
+    get: (name) => name === 'settingsNavigation' ? navigation : null,
+  }
+  let panelClosed = 0
+  assert.equal(
+    local.exports.openModelMarketSettings(hostCtx, () => { panelClosed += 1 }),
+    false,
+    '模型页尚未注册时不应打开一个未知分区',
+  )
+  let disposeModelPage
+  local.exports.apply({
+    slots: {
+      inject: (name, fn) => {
+        const dispose = fn()
+        if (name === 'settings.section') disposeModelPage = dispose
+        return dispose
+      },
+      register: () => () => {},
+    },
+  })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  assert.equal(
+    local.exports.openModelMarketSettings(hostCtx, () => { panelClosed += 1 }),
+    true,
+  )
+  assert.equal(panelClosed, 1, '先关闭插件面板，再打开设置')
+  assert.deepEqual(opened, [{ section: 'uumit-model-market' }])
+  assert.equal(
+    local.exports.openModelMarketSettings({ get: () => null }, () => { panelClosed += 1 }),
+    false,
+    '旧宿主没有 settingsNavigation 时应保留网页兜底',
+  )
+  assert.equal(panelClosed, 1)
+  disposeModelPage()
+  assert.equal(local.exports.openModelMarketSettings(hostCtx), false)
 })
 
 test('DSH locale 接入：注册中英文字典、slot 声明 locale，并订阅语言切换', () => {
@@ -282,7 +457,8 @@ test('DSH locale 接入：注册中英文字典、slot 声明 locale，并订阅
   const guideSpec = calls.find((c) => c[0] === 'register' && c[1].name === 'plugins.bundle.activation')[1]
   assert.equal(entrySpec.locale, 'uumitRemote')
   assert.equal(guideSpec.locale, 'uumitRemote')
-  assert.equal(registered.length, 1)
+  assert.equal(calls.some((c) => c[0] === 'register' && c[1].name === 'settings.section'), false)
+  assert.equal(registered.length, 2, 'locale 与模型广场在线开关各注册一个清理器')
   assert.deepEqual(local.requested, ['react', 'react-dom'])
   // 语言桥跟随 active 切换，并回退 en 再回退 key
   const bridge = local.exports.createDshI18n(locale)
@@ -298,6 +474,73 @@ test('DSH locale 接入：注册中英文字典、slot 声明 locale，并订阅
   assert.equal(bridge.t('entry.label'), 'Remote access')
 })
 
+test('DSH 模型广场设置页按线上开关动态注册和撤销', async () => {
+  let enabled = true
+  let poll = null
+  let modelSpec = null
+  let modelDisposed = 0
+  const calls = []
+  const local = load('127.0.0.1', () => ({}), 'http:', undefined, undefined, {
+    fetch: async () => ({
+      json: async () => ({ ok: true, data: { dsh_model_market: enabled } }),
+    }),
+    setInterval: (fn) => {
+      poll = fn
+      return 1
+    },
+    clearInterval: () => {},
+  })
+  local.exports.apply({
+    effect: (fn) => fn(),
+    slots: {
+      inject: (name, fn) => {
+        calls.push(['inject', name])
+        if (name !== 'settings.section') return fn()
+        const dispose = fn()
+        return () => {
+          if (typeof dispose === 'function') dispose()
+        }
+      },
+      register: (spec) => {
+        calls.push(['register', spec])
+        if (spec.name !== 'settings.section') return () => {}
+        return () => {
+          modelSpec = spec
+          modelDisposed += 1
+        }
+      },
+    },
+  })
+  assert.equal(calls.some((c) => c[0] === 'inject' && c[1] === 'settings.section'), false)
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  modelSpec = calls.find((c) => c[0] === 'register' && c[1] && c[1].name === 'settings.section')?.[1]
+  assert.equal(modelSpec.id, 'uumit-model-market')
+  assert.equal(modelSpec.locale, 'uumitRemote')
+  assert.equal(modelSpec.label(), '模型广场')
+  assert.equal(typeof poll, 'function')
+
+  enabled = false
+  await poll()
+  assert.equal(modelDisposed, 1)
+  assert.equal(local.exports.openModelMarketSettings({ get: () => null }), false)
+})
+
+
+test('签到金额按实际绑定加成和连签奖励相加，旧接口缺失连签字段时也可显示', () => {
+  const { exports } = load('127.0.0.1')
+  const day = { base_reward_ut: 5, expected_binding_bonus_ut: 0 }
+  assert.equal(exports.dailyReward(day), 5)
+  assert.equal(exports.dailyReward({ ...day, expected_streak_bonus_ut: 10 }), 15)
+  assert.equal(exports.dailyReward({ ...day, expected_binding_bonus_ut: 5, expected_streak_bonus_ut: 10 }), 20)
+})
+
+test('DSH 模型广场只认平台下发的 dsh_model_market 布尔开关', () => {
+  const { exports } = load('127.0.0.1')
+  assert.equal(exports.dshModelMarketEnabled(null), false)
+  assert.equal(exports.dshModelMarketEnabled({ client_features: {} }), false)
+  assert.equal(exports.dshModelMarketEnabled({ client_features: { dsh_model_market: false } }), false)
+  assert.equal(exports.dshModelMarketEnabled({ client_features: { dsh_model_market: true } }), true)
+})
 
 test('客户端更新/兼容诊断辅助：指纹、诊断文本、按宿主给出更新命令', () => {
   const { exports } = load('127.0.0.1')
@@ -385,6 +628,13 @@ test('DSH 0.3 目录流桥接：注册 directory.browser 工厂与三个工作�
   const old = load('127.0.0.1', undefined, 'http:', undefined, '0.2.2-rc.1')
   assert.equal(old.exports.dshSupportsDirectoryFlowFactories(), false)
   assert.equal(load('127.0.0.1').exports.dshSupportsDirectoryFlowFactories(), false)
+})
+
+test('DSH 0.4 目录流由宿主原生注册，插件不再重复桥接', () => {
+  const local = load('127.0.0.1', () => ({}), 'http:', undefined, '0.4.0-rc.1')
+  assert.equal(local.exports.dshSupportsDirectoryFlowFactories(), false)
+  const future = load('127.0.0.1', () => ({}), 'http:', undefined, '1.0.0')
+  assert.equal(future.exports.dshSupportsDirectoryFlowFactories(), false)
 })
 
 test('DSH 0.3 插件禁用时恢复目录选择器广播，让宿主 auto 浏览器端重新占用目录流槽位', () => {
@@ -577,7 +827,7 @@ test('入口展示：有可用更新时显示「可更新」标签；暂不提�
   assert.deepEqual(plain(second.entryPresentation(status, local, en)), { tone: '', title: 'UUMit Remote Access' })
 })
 
-test('注册邀请分享：文案带上 DSH 插件与个人邀请链接，奖励生效时补充 UT 说明', () => {
+test('注册邀请分享：只读取注册奖励金额，并原样带入后端规则', () => {
   const { exports } = load('127.0.0.1')
   assert.equal(exports.shareInviteText(null), '')
   assert.equal(exports.shareInviteText({ invite_url: '' }), '')
@@ -587,15 +837,91 @@ test('注册邀请分享：文案带上 DSH 插件与个人邀请链接，奖励
   assert.match(plainText, /DeepSeek Harness 远程访问插件/)
   assert.ok(plainText.endsWith('：' + url))
   assert.ok(!plainText.includes('UT'))
-  const rewardText = exports.shareInviteText({ invite_url: url, reward: { enabled: true, invitee_amount_ut: '200.00' } })
-  assert.match(rewardText, /200\.00 UT/)
+
+  const registrationReward = {
+    enabled: true,
+    amount_ut: '500.00',
+    conditions: ['registration', 'first_order', 'agent_bound'],
+    rule_text: {
+      zh: '好友通过邀请链接注册并完成首单、绑定 Agent 后，双方各得注册奖励。',
+      en: 'The friend signs up, completes a first order and binds an agent; both sides earn the reward.',
+    },
+  }
+  const rewardText = exports.shareInviteText({
+    invite_url: url,
+    reward: { enabled: true, invitee_amount_ut: '200.00' },
+    registration_reward: registrationReward,
+  })
+  assert.match(rewardText, /注册奖励为 500 UT/)
+  assert.ok(rewardText.includes(registrationReward.rule_text.zh))
+  assert.ok(!rewardText.includes('200'))
+  assert.ok(!rewardText.includes('好友达标'))
   assert.ok(rewardText.endsWith(url))
+
   const en = exports.makeT('en')
-  const enPlain = exports.shareInviteText({ invite_url: url, reward: { enabled: false } }, en)
+  const enPlain = exports.shareInviteText({ invite_url: url, registration_reward: { enabled: false } }, en)
   assert.match(enPlain, /Join me on UUMit/)
   assert.ok(enPlain.endsWith(': ' + url))
-  const enReward = exports.shareInviteText({ invite_url: url, reward: { enabled: true, invitee_amount_ut: '200.00' } }, en)
-  assert.match(enReward, /200\.00 UT/)
+  const enReward = exports.shareInviteText({ invite_url: url, registration_reward: registrationReward }, en)
+  assert.match(enReward, /registration reward is 500 UT/i)
+  assert.ok(enReward.includes(registrationReward.rule_text.en))
+})
+
+test('注册奖励展示仅信 registration_reward，旧连接奖励不会冒充注册奖励', () => {
+  const { exports } = load('127.0.0.1')
+  const legacyOnly = exports.inviteRegistrationReward({
+    reward: { enabled: true, inviter_amount_ut: '999.00', invitee_amount_ut: '999.00' },
+  }, 'zh')
+  assert.deepEqual(plain(legacyOnly), { enabled: false, amountRaw: '', amountText: '', ruleText: '', conditions: [] })
+
+  const view = exports.inviteRegistrationReward({
+    reward: { enabled: true, inviter_amount_ut: '999.00' },
+    registration_reward: {
+      enabled: true,
+      amount_ut: '500.00',
+      conditions: ['agent_bound', 'registration'],
+      rule_text: { zh: '后端原文', en: 'Backend wording' },
+    },
+  }, 'en')
+  assert.deepEqual(plain(view), {
+    enabled: true,
+    amountRaw: '500.00',
+    amountText: '500',
+    ruleText: 'Backend wording',
+    conditions: ['agent_bound', 'registration'],
+  })
+})
+
+test('规则页把后端金额直接并入资格说明原句', () => {
+  const { exports } = load('127.0.0.1')
+  const zhRule = '好友通过邀请链接注册并完成首单、绑定 Agent 后，双方各得注册奖励。'
+  const enRule = 'The friend signs up via your invite link, completes a first order and binds an agent; both sides earn the registration reward.'
+  assert.equal(
+    exports.inviteRuleTextWithAmount(zhRule, '100', exports.makeT('zh')),
+    '好友通过邀请链接注册并完成首单、绑定 Agent 后，双方各得 100 UT 注册奖励。',
+  )
+  assert.equal(
+    exports.inviteRuleTextWithAmount(enRule, '100', exports.makeT('en')),
+    'The friend signs up via your invite link, completes a first order and binds an agent; both sides earn a 100 UT registration reward.',
+  )
+  assert.equal(
+    exports.inviteRuleTextWithAmount('完成后可获得奖励。', '100', exports.makeT('zh')),
+    '完成后可获得奖励。当前注册奖励为 100 UT。',
+  )
+})
+
+test('邀请链接缓存：TTL 内复用，过期后失效，二维码不完整时不进入缓存条件', () => {
+  const { exports } = load('127.0.0.1')
+  const invite = { invite_url: 'https://m.uumit.com/join?code=CACHE', qr: { size: 1, rows: ['1'] } }
+  const cache = { data: invite, savedAt: 1000 }
+  const ttl = 5 * 60 * 1000
+  assert.deepEqual(plain(exports.freshShareCache(cache, ttl, 1000 + ttl - 1)), plain(invite))
+  assert.equal(exports.freshShareCache(cache, ttl, 1000 + ttl), null)
+  assert.equal(exports.freshShareCache(cache, ttl, 999), null)
+  assert.equal(exports.freshShareCache(null, ttl, 1000), null)
+  assert.equal(exports.shareQrReady(invite), true)
+  assert.equal(exports.shareQrReady({ qr: { size: 2, rows: ['1'] } }), false)
+  assert.equal(exports.shareQrReady({ invite_url: invite.invite_url }), false)
 })
 
 test('首次安装引导：未连接且首次加载时自动弹；标记后刷新不重复；已连接或降级不弹', () => {
@@ -632,4 +958,246 @@ test('连接成功后首次使用引导只提示一次', () => {
   assert.equal(first.hasSeenConnectedGuide(), true)
   const second = load('127.0.0.1', () => ({}), 'http:', storage).exports
   assert.equal(second.hasSeenConnectedGuide(), true)
+})
+
+test('DSH 专属邀请仅展示注册、首次配对和后端奖励金额', () => {
+  const { exports } = load('127.0.0.1')
+  const view = exports.inviteRegistrationReward({
+    invite_url: 'https://m.uumit.com/join?code=UU-1&ch=dsh&sid=sh_1',
+    registration_reward: { enabled: true, amount_ut: '125.00', conditions: null },
+  }, 'zh')
+  assert.equal(view.amountText, '125')
+  assert.deepEqual(plain(view.conditions), ['registration', 'dsh_paired'])
+})
+
+test('DSH 邀请文案保留完整专属链接，普通链接不承诺绑定插件领奖', () => {
+  const { exports } = load('127.0.0.1')
+  const reward = { enabled: true, amount_ut: '125.00', conditions: null, rule_text: { zh: 'DSH 规则' } }
+  const url = 'https://m.uumit.com/join?code=UU-1&ch=dsh&sid=sh_1&intent=register'
+  const data = { invite_url: url, registration_reward: reward }
+  const text = exports.shareInviteText(data, exports.makeT('zh'))
+  assert.match(text, /注册新账号.*同一账号.*首次绑定 DSH 插件.*各得 125 UT/)
+  assert.ok(text.endsWith(url))
+  assert.match(exports.shareInviteText(data, exports.makeT('en')), /pair the DSH plugin.*each earn 125 UT/)
+  const plain = { ...data, invite_url: 'https://m.uumit.com/join?code=UU-1&ch=dsh' }
+  assert.deepEqual(Array.from(exports.inviteRegistrationReward(plain, 'zh').conditions), [])
+  reward.enabled = false
+  assert.doesNotMatch(exports.shareInviteText(data, exports.makeT('zh')), /125 UT/)
+})
+
+test('签到卡片只展示一笔实际金额，不按最新绑定状态补算', () => {
+  const { exports } = load('127.0.0.1')
+  const ordinary = { other_checkin_today_ut: '5.00', client_binding_eligible: true, base_reward_ut: 99 }
+  assert.equal(exports.dailyCredited(ordinary), 5)
+  assert.equal(exports.dailyCredited({ ...ordinary, credited_today_ut: '10.00' }), 10)
+  assert.equal(exports.dailyCredited({}, '15'), 15)
+  assert.equal(exports.dailyCredited({ base_reward_ut: 5 }), 0)
+  assert.equal(exports.dailyCredited({ credited_today_ut: '0' }, '5'), 0)
+})
+
+test('已签状态总有完成标识，仅未绑定时引导下载，原推广条仅面向未开放账号', () => {
+  const { exports } = load('127.0.0.1')
+  const widget = source.slice(source.indexOf('function promoBanner(s)'), source.indexOf('function moreActionsSection(s)'))
+  const status = { client_features: { dsh_model_market: true } }
+  const view = {
+    wallet: { checked_in_today: true, client_binding_eligible: false, other_checkin_today_ut: '5.00' },
+    credited: '', walletError: false, promoDismissed: false, promoImpressionSent: true, dailyExpanded: false,
+    t: key => key, icon: name => name, openDownload() {}, DOWNLOAD_FALLBACK_URL: '#',
+    el: (tag, attrs, ...children) => ({ tag, attrs, children, appendChild(node) { children.push(node) } }),
+    dailyCredited: exports.dailyCredited, dailyReward: exports.dailyReward,
+    dshModelMarketEnabled: exports.dshModelMarketEnabled,
+  }
+  vm.runInNewContext(widget, view)
+  assert.equal(view.promoBanner(status), null)
+  assert.equal(view.promoBanner({}).attrs.class, 'urm-promo')
+  const card = () => JSON.stringify(view.dailyCard(status))
+  assert.match(card(), /urm-daily-stamp/)
+  assert.match(card(), /checkin.nextBind/)
+  assert.match(card(), /checkin_go_bind/)
+  assert.doesNotMatch(card(), /checkin_claim/)
+  view.wallet.client_binding_eligible = true
+  delete view.wallet.other_checkin_today_ut
+  assert.match(card(), /urm-daily-stamp/)
+  assert.match(card(), /checkin.done/)
+  assert.match(card(), /checkin.calendar/)
+  assert.doesNotMatch(card(), /checkin_go_bind|checkin.doubled/)
+})
+
+test('签到卡片区分双倍与直接签到，余额只在广场展示，抵扣说明沿用模型广场入口和埋点', () => {
+  const { exports } = load('127.0.0.1')
+  const widget = source.slice(source.indexOf('function openMarketFromPanel('), source.indexOf('function moreActionsSection(s)'))
+  const wallet = { checked_in_today: false, client_binding_eligible: false, streak_day: 3,
+    base_reward_ut: 5, expected_streak_bonus_ut: 0, available_ut: '1449.97' }
+  let download, opened = 0, claims = 0, prevented = 0
+  const view = {
+    wallet, walletPending: false, walletError: false, credited: '', promoDismissed: false, dailyExpanded: false,
+    t: exports.makeT('zh'), icon: () => null,
+    openDownload: text => { download = text }, claimDaily: () => { claims++ },
+    o: { openModelMarket: () => { opened++; return true } },
+    el: (tag, attrs, ...children) => ({ tag, attrs, children, appendChild(node) { children.push(node) } }),
+    dailyCredited: exports.dailyCredited, dailyReward: exports.dailyReward,
+  }
+  vm.runInNewContext(widget, view)
+  const url = 'https://m.uumit.com/capabilities/models'
+  function render() {
+    const actions = {}
+    const regions = {}
+    function content(node) {
+      if (!node || typeof node === 'string') return node || ''
+      if (node.attrs.class) regions[node.attrs.class] = node
+      const id = node.attrs['data-j-id']
+      if (id) {
+        assert.ok(!actions[id])
+        actions[id] = node.attrs
+      }
+      if (node.attrs.hidden) return ''
+      return node.attrs.text || node.children.map(content).join('')
+    }
+    const text = content(view.dailyCard({}, url))
+    assert.doesNotMatch(text, /可用|1449\.97/)
+    assert.match(text, /UT 可直接抵扣模型调用费/)
+    return { text, actions, regions }
+  }
+  function toggleCalendar(actions) {
+    const button = actions.checkin_calendar
+    button.onclick({ currentTarget: { setAttribute(key, value) { button[key] = value } } })
+    assert.equal(button['aria-expanded'], String(view.dailyExpanded))
+  }
+  const { text, actions } = render()
+  assert.equal(actions.checkin_calendar['aria-label'], '签到规则')
+  toggleCalendar(actions)
+  assert.match(render().text, /UTC 00:00.*当天已签不补发/)
+  toggleCalendar(actions)
+  assert.doesNotMatch(render().text, /UTC 00:00/)
+  assert.match(text, /绑定电脑版，今天领10UT/)
+  assert.match(text, /下载电脑版领双倍插件签到领 5 UT/)
+  assert.doesNotMatch(text, /电脑版加成/)
+  actions.checkin_go_bind.onclick()
+  assert.match(download, /同一账号绑定电脑版.*基础奖励翻倍/)
+  assert.equal(claims, 0)
+  actions.checkin_claim.onclick()
+  assert.equal(claims, 1)
+  const link = actions.model_market_open
+  assert.equal(link.href, url)
+  link.onclick({ preventDefault() { prevented++ } })
+  link.onclick({ metaKey: true, preventDefault: assert.fail })
+  assert.equal(opened, 1)
+  assert.equal(prevented, 1)
+  wallet.streak_day = 6
+  wallet.expected_streak_bonus_ut = 50
+  assert.match(render().text, /含连签奖励 50 UT.*今天领60UT.*基础奖励翻倍.*插件签到领 55 UT/)
+  wallet.client_binding_eligible = true
+  wallet.expected_binding_bonus_ut = 5
+  assert.match(render().text, /今日签到可领60UT基础签到 5 UT电脑版加成 \+5 UT连签 \+50 UT.*签到领取/)
+  assert.ok(!render().actions.checkin_go_bind)
+  wallet.expected_streak_bonus_ut = 0
+  assert.match(render().text, /今日签到可领10UT基础签到 5 UT电脑版加成 \+5 UT/)
+  wallet.checked_in_today = true
+  wallet.streak_day = 7
+  // 已签到时只用历史到账和加成，运营调价和当天补绑均不改变回执。
+  wallet.base_reward_ut = 20
+  wallet.expected_binding_bonus_ut = 0
+  wallet.credited_today_ut = '60.00'
+  wallet.binding_bonus_today_ut = '5.00'
+  assert.match(render().text, /已领双倍奖励60UT基础签到 5 UT电脑版加成 \+5 UT连签 \+50 UT/)
+  const completed = render()
+  assert.equal(completed.actions.checkin_calendar['aria-label'], '签到日历')
+  assert.match(completed.text, /去用模型/)
+  assert.ok(!completed.actions.checkin_claim && !completed.actions.checkin_go_bind)
+  assert.equal(completed.regions['urm-daily-track'].attrs.hidden, true)
+  assert.equal(completed.actions.model_market_open.href, url)
+  toggleCalendar(completed.actions)
+  assert.equal(completed.regions['urm-daily-track'].hidden, false)
+  assert.match(render().text, /第 1 天.*今天第 7 天.*UTC 00:00/)
+  toggleCalendar(completed.actions)
+  assert.equal(completed.regions['urm-daily-track'].hidden, true)
+  wallet.credited_today_ut = '10.00'
+  assert.match(render().text, /已领双倍奖励10UT基础签到 5 UT电脑版加成 \+5 UT/)
+  assert.doesNotMatch(render().text, /连签 \+/)
+  wallet.binding_bonus_today_ut = '0.00'
+  assert.doesNotMatch(render().text, /电脑版加成|已领双倍奖励/)
+  assert.match(render().text, /今日已签到10UT/)
+  wallet.client_binding_eligible = false
+  wallet.credited_today_ut = '55.00'
+  assert.match(render().text, /今日已领 55 UT.*下次签到基础奖励翻倍.*下载电脑版/)
+  assert.ok(!render().actions.checkin_claim)
+})
+
+test('改名只替换独立应用域名的地址名，保留 dsh--、平台后缀与端口，旧路径不显示预览', () => {
+  const start = source.indexOf('function renameTarget(')
+  const end = source.indexOf('function showRename(', start)
+  const target = vm.runInNewContext(source.slice(start, end) + 'renameTarget', { URL })
+  const status = {
+    state: 'paired', device: { handle: 'jensen-dsh' }, rename_ideas: ['jensen', 'jensen-mac', 'jensen-ai', 'my-mac'], web_base: 'https://web.example.org/',
+    service: { full_access: true, entry_url: 'https://dsh--jensen-dsh.example.org:8443/' },
+  }
+  const result = target(status)
+  assert.equal(result.href, 'https://web.example.org/address?rename=jensen-dsh')
+  assert.deepEqual(plain(result.ideas), ['jensen', 'jensen-mac', 'jensen-ai'])
+  const forHandle = handle => ({ ...status, device: { handle },
+    service: { full_access: true, entry_url: 'https://dsh--' + handle + '.cn.test/' } })
+  const long = forHandle('v5shya-jensenwang-mac-mini')
+  assert.deepEqual(plain(target(long).ideas), ['jensen', 'jensen-mac', 'jensen-ai'])
+  assert.deepEqual(plain(target(forHandle('jensen')).ideas), ['jensen-mac', 'jensen-ai', 'my-mac'])
+  assert.deepEqual(plain(target({ ...long, rename_ideas: undefined }).ideas), ['my-pc', 'my-desk', 'my-ai'])
+  assert.equal(result.suffix, '.example.org:8443')
+  assert.equal(result.host, 'dsh--jensen-dsh.example.org:8443')
+  assert.equal(target({ ...status, web_base: 'file:///tmp/' }), null)
+  assert.equal(target({ ...status, device: { handle: 'other' } }), null)
+  assert.equal(target({ ...status, service: { ...status.service, full_access: false } }), null)
+  assert.equal(target({ ...status, service: { full_access: true, entry_url: 'https://jensen-dsh.example.org/s/dsh/' } }), null)
+})
+
+test('应用邀请仅通过链接和二维码分享，撤销对应邀请后清除两者', () => {
+  const { exports } = load('127.0.0.1')
+  const invite = { invite_id: 'latest', invite_url: 'https://test.example/_uumit/invite/1234567890abcdef?open=1', qr_data_url: 'data:image/svg+xml,test' }
+  const state = { management: {
+    features: { grant_by_contact: true },
+    invites: ['older', 'latest'].map(invite_id => ({ invite_id, status: 'active', service_name: 'dsh', expires_at: '2030-01-01' })),
+    grants: [{ status: 'active', service_name: 'dsh', grantee: { nickname: '小明' } }],
+  } }
+  let actions, image, copied, drawn, download
+  const canvas = {
+    getContext: () => ({ drawImage: (...args) => { drawn = args } }),
+    toDataURL: type => 'data:' + type + ';base64,test',
+  }
+  const view = {
+    state, t: exports.makeT('zh'), i18n: {}, i18nIntl: () => 'zh-CN', icon: () => null,
+    el(tag, attrs, ...childNodes) {
+      if (attrs?.['data-j-id']) (actions[attrs['data-j-id']] ??= []).push(attrs)
+      if (tag === 'img') image = attrs
+      return { attrs, childNodes, complete: true, naturalWidth: 148, value: attrs?.value, appendChild: n => childNodes.push(n),
+        addEventListener: (name, fn) => { attrs['on' + name] = fn } }
+    },
+    copy: text => { copied = text },
+    document: { createElement: tag => tag === 'canvas' ? canvas : null },
+    shareTriggerDownload: (...args) => { download = args },
+    clearTimeout() {}, setTimeout() {},
+    act: (method, path, body, after) => after(path === '/invites' ? invite : null),
+  }
+  vm.runInNewContext(source.slice(source.indexOf('function copyButton('), source.indexOf('function card(cls)')) +
+    source.slice(source.indexOf('function inviteQrExport('), source.indexOf('function updateBlocking(')), view)
+  function render() {
+    actions = {}
+    image = null
+    return JSON.stringify(view.sharingBlock({ service: { tier: 'granted' } }))
+  }
+  assert.doesNotMatch(render(), /手机号|member_contact|member_search|grant_create/)
+  assert.ok(actions.grant_revoke)
+  assert.equal(image, null)
+  actions.invite_create[0].onclick()
+  assert.ok(render().includes(invite.invite_url))
+  assert.equal(image.src, invite.qr_data_url)
+  actions.invite_qr_save[0].onclick()
+  assert.equal(drawn[0].attrs.src, invite.qr_data_url)
+  assert.deepEqual(drawn.slice(1), [0, 0, 1024, 1024])
+  assert.deepEqual(download, ['data:image/png;base64,test', 'uumit-dsh-invite.png', false])
+  actions.invite_copy[0].onclick()
+  assert.equal(copied, invite.invite_url)
+  actions.invite_revoke[0].onclick()
+  assert.ok(render().includes(invite.invite_url))
+  actions.invite_revoke[1].onclick()
+  assert.ok(!render().includes(invite.invite_url))
+  assert.equal(image, null)
+  assert.equal(actions.invite_qr_save, undefined)
 })
