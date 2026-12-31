@@ -22,12 +22,14 @@
 
 ## 2. 已验证宿主版本
 
-最后更新：2026-12-21。
+最后更新于 2026-12-31。下表记录插件 `0.2.9` 的本机验证，使用独立的 `DSH_HOME` 和未配对的测试配置。
 
 | 宿主 | DSH runtime | 运行环境 | 状态 |
 | --- | --- | --- | --- |
-| `dsh web` / CLI | `0.2.2-rc.1` | Node 22.23.1，`web` profile | 既有验证（0.2.x 客户端变更未复测） |
-| DSH Desktop App | `0.3.0-rc.4` | App 内置 runtime，Node 24.22.3，`desktop` profile | 已验证（新面板/更新检查/引导） |
+| `dsh web` / CLI | `0.2.2-rc.1` | Node 22.23.1，`web` profile | 安装、启动、本机认证、面板资源与状态接口通过 |
+| `dsh web` / CLI | `0.3.0-rc.4`、`0.4.0-rc.1` | Node 24.14.1，`web` profile | 安装、启动、本机认证、面板资源与状态接口通过 |
+| DSH Desktop App | `0.4.0-rc.2` | App 内置 runtime，`desktop` profile | 通过桌面版 CLI 从 `0.2.8` 升级，App 启动、本机认证、面板资源与状态接口通过 |
+| DSH Desktop App | `0.3.0-rc.4` | App 内置 runtime，Node 24.22.3，`desktop` profile | 既有验证（新面板/更新检查/引导） |
 | 历史记录 | `0.2.2-rc.2`、`0.3.0-rc.2` | 桌面版 | 既有发布记录 |
 
 说明：

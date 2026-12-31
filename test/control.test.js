@@ -110,6 +110,28 @@ test('接口：主人自己的注册邀请使用设备鉴权 GET /desktop/invite
   }
 })
 
+test('邀请记录使用设备鉴权和游标翻页，游标不得改变查询条件', async () => {
+  const p = await fakePlatform(() => ok({ items: [], has_more: false }))
+  const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })
+  try {
+    const cursor = 'd+/=?&limit=1'
+    await api.desktopInviteRecords()
+    await api.desktopInviteRecords(cursor)
+    assert.equal(p.calls.length, 2)
+    for (const [i, call] of p.calls.entries()) {
+      const url = new URL(call.url, p.base)
+      assert.equal(url.pathname, '/api/v1/agent-address/connector/desktop/invite/records')
+      assert.deepEqual(url.searchParams.getAll('limit'), ['20'])
+      assert.equal(url.searchParams.get('cursor'), i === 0 ? null : cursor)
+      assert.equal(call.method, 'GET')
+      assert.equal(call.headers.authorization, 'Device dvc_x')
+    }
+  } finally {
+    api.close()
+    p.close()
+  }
+})
+
 test('模型导入预检使用当前设备，只读且不签发凭据', async () => {
   const p = await fakePlatform(() => ok({ allowed: false, required_level: 3 }))
   const api = new PlatformClient({ base: p.base, credential: () => 'dvc_x' })

@@ -872,7 +872,7 @@ test('注册奖励展示仅信 registration_reward，旧连接奖励不会冒充
   const legacyOnly = exports.inviteRegistrationReward({
     reward: { enabled: true, inviter_amount_ut: '999.00', invitee_amount_ut: '999.00' },
   }, 'zh')
-  assert.deepEqual(plain(legacyOnly), { enabled: false, amountRaw: '', amountText: '', ruleText: '', conditions: [] })
+  assert.deepEqual(plain(legacyOnly), { enabled: false, amountRaw: '', amountText: '', cny: '', ruleText: '', conditions: [] })
 
   const view = exports.inviteRegistrationReward({
     reward: { enabled: true, inviter_amount_ut: '999.00' },
@@ -887,9 +887,42 @@ test('注册奖励展示仅信 registration_reward，旧连接奖励不会冒充
     enabled: true,
     amountRaw: '500.00',
     amountText: '500',
+    cny: '',
     ruleText: 'Backend wording',
     conditions: ['agent_bound', 'registration'],
   })
+})
+
+test('人民币参考价值使用平台每元 UT 数，兼容小额和旧平台，非法值不展示', () => {
+  const { rewardCny } = load('127.0.0.1').exports
+  assert.equal(rewardCny('125.00', 250, 'zh'), '≈¥0.50')
+  assert.equal(rewardCny('125.00', 50, 'en'), '≈CN¥2.50')
+  assert.equal(rewardCny('1', 3, 'zh'), '≈¥0.33')
+  assert.equal(rewardCny(1, 500, 'zh'), '<¥0.01')
+  for (const invalid of [null, undefined, 0, -1, NaN, Infinity, true, {}, [100], 'n/a']) {
+    assert.equal(rewardCny(100, invalid, 'zh'), '')
+    assert.equal(rewardCny(invalid, 250, 'zh'), '')
+  }
+})
+
+test('分享与规则按同一比例折算，保留实际 UT、领取条件和完整链接', () => {
+  const { shareInviteText, makeT, inviteRegistrationReward, inviteRuleTextWithAmount } = load('127.0.0.1').exports
+  const url = 'https://m.uumit.com/join?code=UU-1&ch=dsh&sid=sh_1&intent=register'
+  const invite = { invite_url: url, registration_reward: { enabled: true, amount_ut: '125.00' } }
+  const zh = makeT('zh')
+  const reward = inviteRegistrationReward(invite, 'zh', 250)
+  assert.equal(reward.cny, '≈¥0.50')
+  const text = shareInviteText(invite, zh, 250)
+  assert.match(text, /首次绑定 DSH 插件.*各得 125 UT（≈¥0.50）.*不可提现/)
+  assert.ok(text.endsWith(url))
+  assert.match(shareInviteText(invite, makeT('en'), 250), /each earn 125 UT \(≈CN¥0.50\)/)
+  assert.equal(inviteRuleTextWithAmount('双方各得注册奖励。', reward.amountText, zh, reward.cny),
+    '双方各得 125 UT（≈¥0.50） 注册奖励。')
+  invite.invite_url = 'https://m.uumit.com/join?code=UU-1'
+  assert.match(shareInviteText(invite, zh, 250), /注册奖励为 125 UT（≈¥0.50）/)
+  assert.doesNotMatch(shareInviteText(invite, zh, 0), /¥|≈/)
+  invite.registration_reward.enabled = false
+  assert.doesNotMatch(shareInviteText(invite, zh, 250), /¥|UT/)
 })
 
 test('规则页把后端金额直接并入资格说明原句', () => {
@@ -985,6 +1018,34 @@ test('DSH 邀请文案保留完整专属链接，普通链接不承诺绑定插�
   assert.doesNotMatch(exports.shareInviteText(data, exports.makeT('zh')), /125 UT/)
 })
 
+test('邀请记录区分 DSH 统计和全渠道明细，仅折算该笔已发的注册奖励', () => {
+  const { exports } = load('127.0.0.1')
+  const view = {
+    cashToUtRate: 250, rewardCny: exports.rewardCny, t: exports.makeT('zh'), icon: () => '',
+    i18n: {}, i18nIntl: () => 'zh-CN', normalizeLocale: s => s,
+    el: (_, attrs, ...children) => attrs?.text || children.join(' '),
+  }
+  const code = source.slice(source.indexOf('function positiveUt('), source.indexOf('function rewardCny('))
+    + source.slice(source.indexOf('function formatInviteUtAmount('), source.indexOf('function inviteRegistrationReward('))
+    + source.slice(source.indexOf('function inviteStatsView('), source.indexOf('function showInviteRecords('))
+  vm.runInNewContext(code, view)
+  const stats = { invited: 4, activated: 2, earned_ut: '750.00' }
+  assert.equal(view.inviteStatsView({ stats, invite_url: 'https://example.test/?ch=connector&sid=x' }), null)
+  const summary = view.inviteStatsView({ stats, invite_url: 'https://example.test/?ch=dsh&sid=x' })
+  assert.match(summary, /DSH 邀请概览.*已注册 4.*已激活 2.*750 UT.*≈¥3\.00/)
+  const row = { invitee_nickname: '李**', registered_at: '2026-12-31T00:00:00Z', registration_reward_ut: '125.00',
+    reward_status: 'issued', reward_ut: '999.00' }
+  const render = registration_reward_status => view.inviteRecordRow({ ...row, registration_reward_status })
+  assert.match(render('issued'), /李\*\*.*\+125 UT.*已到账 · ≈¥0\.50/)
+  for (const state of ['waiting', 'pending', undefined]) assert.doesNotMatch(render(state), /UT|¥|已到账/)
+  assert.match(render('pending'), /发放中/)
+  assert.match(render('waiting'), /暂未到账/)
+  view.cashToUtRate = null
+  view.t = exports.makeT('en')
+  assert.match(render('issued'), /\+125 UT.*Credited/)
+  assert.doesNotMatch(render('issued'), /999|¥/)
+})
+
 test('签到卡片只展示一笔实际金额，不按最新绑定状态补算', () => {
   const { exports } = load('127.0.0.1')
   const ordinary = { other_checkin_today_ut: '5.00', client_binding_eligible: true, base_reward_ut: 99 }
@@ -993,6 +1054,44 @@ test('签到卡片只展示一笔实际金额，不按最新绑定状态补算',
   assert.equal(exports.dailyCredited({}, '15'), 15)
   assert.equal(exports.dailyCredited({ base_reward_ut: 5 }), 0)
   assert.equal(exports.dailyCredited({ credited_today_ut: '0' }, '5'), 0)
+})
+
+test('只为本次签到的实发总额播放一次动画，重复、无效、失败和过期响应均不播放', async () => {
+  const code = source.slice(source.indexOf('function positiveUt('), source.indexOf('function rewardCny('))
+    + source.slice(source.indexOf('function claimDaily()'), source.indexOf("var wrap = el('div', { class: 'urm' })"))
+  async function claim(response, change = {}) {
+    const receipts = []
+    let requests = 0
+    const view = {
+      wallet: { checked_in_today: false, base_reward_ut: 5 },
+      walletPending: false, walletSeq: 0, walletOwner: 'device', disposed: false,
+      state: {}, render() {}, syncWallet() {},
+      journey: { operation: id => id, response() {} },
+      showDailyCredit: amount => receipts.push(amount),
+      api: async (method, path, body, op) => {
+        requests++
+        assert.deepEqual([method, path, body.device_id, op], ['POST', '/account/checkin', 'device', 'checkin_claim'])
+        return response
+      },
+    }
+    vm.runInNewContext(code, view)
+    view.claimDaily()
+    view.claimDaily()
+    Object.assign(view, change)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(requests, 1)
+    return receipts
+  }
+  const success = { ok: true, data: { already_done: false, credited_ut: '60.00', reward_ut: '5' } }
+  assert.deepEqual(await claim(success), [60])
+  assert.deepEqual(await claim(success, { walletSeq: 2 }), [])
+  assert.deepEqual(await claim(success, { disposed: true }), [])
+  assert.deepEqual(await claim({ ok: false, data: success.data }), [])
+  assert.deepEqual(await claim({ ok: true, data: { ...success.data, already_done: true } }), [])
+  assert.deepEqual(await claim({ ok: true, data: { credited_ut: '60' } }), [])
+  for (const credited_ut of ['0', '-2', null, true, 'not a number']) {
+    assert.deepEqual(await claim({ ok: true, data: { ...success.data, credited_ut } }), [])
+  }
 })
 
 test('已签状态总有完成标识，仅未绑定时引导下载，原推广条仅面向未开放账号', () => {
@@ -1004,7 +1103,7 @@ test('已签状态总有完成标识，仅未绑定时引导下载，原推广�
     credited: '', walletError: false, promoDismissed: false, promoImpressionSent: true, dailyExpanded: false,
     t: key => key, icon: name => name, openDownload() {}, DOWNLOAD_FALLBACK_URL: '#',
     el: (tag, attrs, ...children) => ({ tag, attrs, children, appendChild(node) { children.push(node) } }),
-    dailyCredited: exports.dailyCredited, dailyReward: exports.dailyReward,
+    dailyCredited: exports.dailyCredited, dailyReward: exports.dailyReward, rewardCny: exports.rewardCny,
     dshModelMarketEnabled: exports.dshModelMarketEnabled,
   }
   vm.runInNewContext(widget, view)
@@ -1035,11 +1134,11 @@ test('签到卡片区分双倍与直接签到，余额只在广场展示，抵�
     openDownload: text => { download = text }, claimDaily: () => { claims++ },
     o: { openModelMarket: () => { opened++; return true } },
     el: (tag, attrs, ...children) => ({ tag, attrs, children, appendChild(node) { children.push(node) } }),
-    dailyCredited: exports.dailyCredited, dailyReward: exports.dailyReward,
+    dailyCredited: exports.dailyCredited, dailyReward: exports.dailyReward, rewardCny: exports.rewardCny,
   }
   vm.runInNewContext(widget, view)
   const url = 'https://m.uumit.com/capabilities/models'
-  function render() {
+  function render(rate) {
     const actions = {}
     const regions = {}
     function content(node) {
@@ -1053,7 +1152,7 @@ test('签到卡片区分双倍与直接签到，余额只在广场展示，抵�
       if (node.attrs.hidden) return ''
       return node.attrs.text || node.children.map(content).join('')
     }
-    const text = content(view.dailyCard({}, url))
+    const text = content(view.dailyCard({}, url, rate))
     assert.doesNotMatch(text, /可用|1449\.97/)
     assert.match(text, /UT 可直接抵扣模型调用费/)
     return { text, actions, regions }
@@ -1071,6 +1170,7 @@ test('签到卡片区分双倍与直接签到，余额只在广场展示，抵�
   assert.doesNotMatch(render().text, /UTC 00:00/)
   assert.match(text, /绑定电脑版，今天领10UT/)
   assert.match(text, /下载电脑版领双倍插件签到领 5 UT/)
+  assert.match(render(250).text, /今天领10UT≈¥0.04.*插件签到领 5 UT ≈¥0.02/)
   assert.doesNotMatch(text, /电脑版加成/)
   actions.checkin_go_bind.onclick()
   assert.match(download, /同一账号绑定电脑版.*基础奖励翻倍/)
@@ -1100,6 +1200,7 @@ test('签到卡片区分双倍与直接签到，余额只在广场展示，抵�
   wallet.credited_today_ut = '60.00'
   wallet.binding_bonus_today_ut = '5.00'
   assert.match(render().text, /已领双倍奖励60UT基础签到 5 UT电脑版加成 \+5 UT连签 \+50 UT/)
+  assert.match(render(250).text, /已领双倍奖励60UT≈¥0.24/)
   const completed = render()
   assert.equal(completed.actions.checkin_calendar['aria-label'], '签到日历')
   assert.match(completed.text, /去用模型/)
@@ -1120,6 +1221,7 @@ test('签到卡片区分双倍与直接签到，余额只在广场展示，抵�
   wallet.client_binding_eligible = false
   wallet.credited_today_ut = '55.00'
   assert.match(render().text, /今日已领 55 UT.*下次签到基础奖励翻倍.*下载电脑版/)
+  assert.match(render(250).text, /今日已领 55 UT ≈¥0.22/)
   assert.ok(!render().actions.checkin_claim)
 })
 
@@ -1200,4 +1302,10 @@ test('应用邀请仅通过链接和二维码分享，撤销对应邀请后清�
   assert.ok(!render().includes(invite.invite_url))
   assert.equal(image, null)
   assert.equal(actions.invite_qr_save, undefined)
+})
+
+test('扫码连接成功后提醒手机使用同一个微信', () => {
+  const { exports } = load('127.0.0.1')
+  assert.match(exports.makeT('zh')('connectedGuide.login'), /同一个微信登录 Harness Mobile/)
+  assert.match(exports.makeT('en')('connectedGuide.login'), /same WeChat account/)
 })

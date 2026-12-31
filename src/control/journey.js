@@ -6,9 +6,10 @@ const context = new AsyncLocalStorage()
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const validId = (value) => typeof value === 'string' && UUID.test(value)
 const words = (names) => new Set(names.trim().split(/\s+/))
-const pages = words('unpaired pairing paired unavailable blocked share download models rename app activation')
+const pages = words('unpaired pairing paired unavailable blocked share invite_records download models rename app activation')
 const actions = words(`
   invite_days invite_uses member_contact share_rules_open share_rules_back
+  share_records_open share_records_back share_records_more share_records_retry
     activation_start activation_close model_load model_leave
     show_address_qr rename_open rename_suggest rename_web rename_download rename_refresh rename_close
     address_download app_qr_open app_download app_copy app_close

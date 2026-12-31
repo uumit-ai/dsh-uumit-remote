@@ -306,6 +306,69 @@ test('管理页：页面带 CSP，状态与设置谁能用，所有人必须确�
   }
 })
 
+test('奖励折算单独读取公开兑换比例，未开放签到也能用，失败不影响邀请', async () => {
+  const agent = new StubAgent()
+  agent.st.client_features = { dsh_model_market: false }
+  agent.api.publicConfigs = async () => ({ 'currency.cash_to_ut_rate': 250, unrelated: '配置' })
+  const s = await serve(createManagementHandler({ agent, connection: authed }))
+  const read = () => s.call('GET', '/uumit-remote/api/reward-rate', { headers: cookie })
+  try {
+    assert.equal((await s.call('GET', '/uumit-remote/api/reward-rate')).status, 401)
+    assert.deepEqual((await read()).json.data, { cash_to_ut_rate: 250 })
+    agent.api.publicConfigs = async () => ({ 'withdraw.ut_rate': 0.01 })
+    assert.deepEqual((await read()).json.data, { cash_to_ut_rate: null })
+    agent.api.publicConfigs = async () => { throw new Error('offline') }
+    assert.equal((await read()).json.ok, false)
+    assert.equal((await s.call('GET', '/uumit-remote/api/share-invite', { headers: cookie })).json.ok, true)
+    assert.ok(!agent.calls.some(([name]) => name === 'walletSummary'))
+  } finally {
+    s.close()
+  }
+})
+
+test('邀请记录仅当前设备主人可读，过滤连接奖励和未入账金额，换绑丢弃旧响应', async () => {
+  const agent = new StubAgent()
+  agent.st.device.device_id = 'mine'
+  const cursors = []
+  const registered = { invitee_nickname: '小**', registered_at: '2026-12-31T01:00:00Z' }
+  agent.api.desktopInviteRecords = async (cursor) => {
+    cursors.push(cursor)
+    const row = { ...registered, record_id: 'private', reward_ut: '999', registration_reward_ut: '80.00' }
+    return {
+      items: [{ ...row, registration_reward_status: 'issued' }, { ...row, registration_reward_status: 'pending' }],
+      has_more: true, next_cursor: 'a+=',
+    }
+  }
+  const s = await serve(createManagementHandler({ agent, connection: authed }))
+  const read = (device_id, cursor, headers = write) => s.call('POST', '/uumit-remote/api/share-invite/records', {
+    headers, body: JSON.stringify({ device_id, cursor }),
+  })
+  try {
+    assert.equal((await read('mine', '', cookie)).status, 403)
+    assert.equal((await read('other')).status, 409)
+    assert.deepEqual(cursors, [])
+    assert.deepEqual((await read('mine')).json.data, {
+      items: [
+        { ...registered, registration_reward_status: 'issued', registration_reward_ut: '80.00' },
+        { ...registered, registration_reward_status: 'pending', registration_reward_ut: null },
+      ],
+      next_cursor: 'a+=',
+    })
+    assert.equal((await read('mine', 'a+=')).json.data.next_cursor, null)
+    assert.deepEqual(cursors, ['', 'a+='])
+    agent.api.desktopInviteRecords = async () => {
+      agent.st.device.device_id = 'other'
+      return { items: [registered] }
+    }
+    const switched = await read('mine')
+    assert.equal(switched.status, 409)
+    assert.equal(switched.json.error.error_code, 'DEVICE_CHANGED')
+    assert.ok(!JSON.stringify(switched.json).includes(registered.invitee_nickname))
+  } finally {
+    s.close()
+  }
+})
+
 test('管理页：邀请、撤销授权、配对码格式错误与未知接口', async () => {
   const agent = new StubAgent()
   const s = await serve(createManagementHandler({ agent, connection: authed }))
@@ -464,11 +527,13 @@ test('插件明细仅允许本机当前绑定、明确授权、固定动作与�
     await post(before, '')
     assert.deepEqual(anonymous, [{ ...before, anonymous_id: agent.events.anonymousId }])
     assert.equal(sent.length, 1, '绑定前同会话的重试仍走匿名接口')
-    const tracked = ['share_rules_open', 'share_rules_back', 'activation_start', 'activation_close', 'invite_qr_save', 'checkin_claim', 'checkin_retry', 'checkin_go_bind', 'checkin_calendar', 'model_market_open',
+    const tracked = ['share_rules_open', 'share_rules_back', 'share_records_open', 'share_records_back', 'share_records_more', 'share_records_retry',
+      'activation_start', 'activation_close', 'invite_qr_save', 'checkin_claim', 'checkin_retry', 'checkin_go_bind', 'checkin_calendar', 'model_market_open',
       'model_choose', 'model_confirm', 'model_cancel', 'model_retry', 'model_verify', 'model_done', 'model_reissue',
       'model_refresh', 'model_recharge', 'model_filter']
     for (const action of tracked) {
-      await post({ ...event, event_id: randomUUID(), page: action.startsWith('share_rules') ? 'share' : action.startsWith('activation') ? 'activation'
+      await post({ ...event, event_id: randomUUID(), page: action.startsWith('share_rules') || action === 'share_records_open' ? 'share'
+          : action.startsWith('share_records') ? 'invite_records' : action.startsWith('activation') ? 'activation'
           : action.startsWith('model_') && action !== 'model_market_open' ? 'models' : 'paired',
         properties: { ...event.properties, action, action_id: randomUUID() } })
     }

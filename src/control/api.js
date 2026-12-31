@@ -236,6 +236,13 @@ export class PlatformClient {
     return this._do({ method: 'GET', path: '/desktop/invite', auth: true, retryNetwork: true })
   }
 
+  /** C30 按当前设备所属账号查询注册邀请，游标原样交还平台。 */
+  desktopInviteRecords(cursor) {
+    const query = new URLSearchParams({ limit: '20' })
+    if (cursor) query.set('cursor', cursor)
+    return this._do({ method: 'GET', path: `/desktop/invite/records?${query}`, auth: true, retryNetwork: true })
+  }
+
   /** 每次导入前向平台核对当前设备与实名要求，不触发 Key 签发。 */
   desktopModelAccess() {
     return this._do({ method: 'GET', path: '/desktop/model-access', auth: true, retryNetwork: true })

@@ -177,6 +177,7 @@ window.__ModuleLoader__.load({
         'status.retryRegister': '重新登记',
         'status.onlineDesc': '手机或其他电脑现在可以打开',
         'connectedGuide.pill': '连接成功',
+        'connectedGuide.login': '用微信扫码连接的电脑，请用同一个微信登录 Harness Mobile 查看。',
         'connectedGuide.dismiss': '知道了',
         'device.thisComputer': '这台电脑',
         'address.open': '打开',
@@ -243,6 +244,7 @@ window.__ModuleLoader__.load({
         'checkin.nextBind': '今天已签到。用同一账号绑定电脑版，下次签到时基础奖励翻倍。',
         'checkin.doubled': '已领双倍奖励',
         'checkin.paid': '今日已领 {amount} UT',
+        'checkin.credited': '签到奖励已到账',
         'checkin.nextTitle': '绑定电脑版，下次签到基础奖励翻倍',
         'checkin.calendar': '签到日历',
         'checkin.rules': '签到规则',
@@ -357,6 +359,24 @@ window.__ModuleLoader__.load({
         'share.locale': 'zh',
         'share.title': '邀请好友赚 UT',
         'share.titlePlain': '邀请好友加入 UUMit',
+        'share.history': '邀请记录',
+        'share.historyLink': '邀请记录',
+        'share.dshStats': 'DSH 邀请概览',
+        'share.invited': '已注册',
+        'share.activated': '已激活',
+        'share.earned': '累计获得',
+        'share.allChannels': '注册好友 · 全部渠道',
+        'share.myReward': '我的注册奖励',
+        'share.friend': '好友',
+        'share.issued': '已到账',
+        'share.pending': '发放中',
+        'share.waiting': '暂未到账',
+        'share.unknownReward': '暂无奖励信息',
+        'share.historyLoading': '正在加载邀请记录…',
+        'share.historyEmpty': '还没有邀请记录',
+        'share.historyHint': '分享专属链接，好友注册后就会出现在这里。',
+        'share.historyFailed': '邀请记录加载失败',
+        'share.historyMore': '加载更多',
         'share.close': '关闭分享弹窗',
         'share.generating': '正在读取邀请信息…',
         'share.posterFailed': '海报生成失败，请稍后重试',
@@ -364,7 +384,11 @@ window.__ModuleLoader__.load({
         'share.posterAlt': '邀请海报',
         'share.posterStyles': '海报样式',
         'share.posterFormat': '1080 × 1140 PNG',
-        'share.rewardUse': '奖励可用于调用模型',
+        'share.rewardUse': '可抵扣模型调用费，不可提现',
+        'share.rewardValue': '{amount} UT（{cny}）',
+        'share.dshPosterValue': '注册并首次绑定 DSH，双方各得 {value}',
+        'share.standardPosterValue': '符合邀请条件可得 {value}',
+        'share.posterCredits': '领取模型调用额度',
         'share.rulesTitle': '奖励规则',
         'share.rulesPageTitle': '邀请奖励规则',
         'share.rulesToggle': '奖励规则',
@@ -373,22 +397,24 @@ window.__ModuleLoader__.load({
         'share.condition.agent_bound': '绑定 Agent',
         'share.condition.dsh_paired': '首次绑定 DSH 插件',
         'actions.dshReward': '双方各得 {amount} UT',
+        'actions.dshValue': '双方各得 {cny}',
+        'actions.inviteValue': '注册奖励 {cny}',
         'share.dshEyebrow': '你和好友各得',
         'share.dshStepsTitle': '好友完成这两步即可领奖',
         'share.dshRegister': '通过专属链接注册',
         'share.dshRulesTitle': 'DSH 邀请奖励规则',
-        'share.dshArrival': '好友首次绑定后，系统自动核验并发放 UT，可在「UT 明细」查看。奖励可用于调用模型，不可提现。',
+        'share.dshArrival': '好友首次绑定后，系统自动核验并发放 UT。返回邀请页，点右上角「邀请记录」查看到账状态。UT 可抵扣模型调用费，不可提现。',
         'share.dshLimitsTitle': '有哪些领取限制？',
         'share.dshLimits': '每位新用户、每台设备仅限一次，不能邀请自己。解绑重绑、后续下单或绑定 Agent 都不会重复发奖，也不能叠加电脑绑定奖。邀请人的获奖次数与普通邀请合并计算。达到上限后，只有好友可获奖。',
         'share.dshNote': '请分享完整链接或海报，仅填写邀请码无法参加 DSH 活动。',
         'share.standardTitle': '普通邀请奖励',
         'share.standardSteps': '普通邀请如何领奖',
         'share.standardNote': '这是普通邀请链接，仅绑定 DSH 插件无法获得此奖励。',
-        'invite.dshText': '邀请你试试 UUMit 远程访问插件。通过这个链接注册新账号，再用同一账号在自己的电脑上首次绑定 DSH 插件，我们就能各得 {amount} UT。每台设备限一次，邀请人有次数上限。{url}',
+        'invite.dshText': '邀请你试试 UUMit 远程访问插件。通过这个链接注册新账号，再用同一账号在自己的电脑上首次绑定 DSH 插件，我们就能各得 {value}，可抵扣模型调用费，不可提现。每台设备限一次，邀请人有次数上限。{url}',
         'share.rulesEligibilityTitle': '谁可以获得奖励？',
         'share.rulesAmountMarker': '注册奖励',
-        'share.rulesAmountPhrase': ' {amount} UT 注册奖励',
-        'share.rulesAmountSentence': '当前注册奖励为 {amount} UT。',
+        'share.rulesAmountPhrase': ' {value} 注册奖励',
+        'share.rulesAmountSentence': '当前注册奖励为 {value}。',
         'share.rulesArrivalTitle': '什么时候到账？',
         'share.rulesArrivalText': '被邀请人完成上述条件并按平台规则核验后，UT 计入可用余额，可在 UT 明细查看。',
         'share.rulesRepeatTitle': '会重复发放吗？',
@@ -444,8 +470,8 @@ window.__ModuleLoader__.load({
         'download.platform.docker.name': 'Docker',
         'download.platform.docker.desc': '用容器方式运行，适合 NAS 与服务器',
         'invite.head': '邀请你加入 UUMit，一起用 DeepSeek Harness 远程访问插件，在手机或其他电脑上打开电脑里的 DSH。',
-        'invite.withReward': '注册奖励为 {amount} UT。用我的专属链接注册：{url}',
-        'invite.withRewardRule': '注册奖励为 {amount} UT。平台规则：{rule} 用我的专属链接注册：{url}',
+        'invite.withReward': '注册奖励为 {value}，可抵扣模型调用费，不可提现。用我的专属链接注册：{url}',
+        'invite.withRewardRule': '注册奖励为 {value}，可抵扣模型调用费，不可提现。平台规则：{rule} 用我的专属链接注册：{url}',
         'invite.plain': '用我的专属链接注册：{url}',
         'standalone.title': 'UUMit 远程访问',
         'standalone.pageTitle': 'UUMit 远程访问 · DeepSeek Harness',
@@ -612,6 +638,7 @@ window.__ModuleLoader__.load({
         'status.retryRegister': 'Retry registration',
         'status.onlineDesc': 'Your phone or another computer can open it now',
         'connectedGuide.pill': 'Connected',
+        'connectedGuide.login': 'If you scanned with WeChat, use the same WeChat account in Harness Mobile to find this computer.',
         'connectedGuide.dismiss': 'Got it',
         'device.thisComputer': 'This computer',
         'address.open': 'Open',
@@ -678,6 +705,7 @@ window.__ModuleLoader__.load({
         'checkin.nextBind': 'Link the desktop client before your next check-in for double base UT.',
         'checkin.doubled': 'Double reward claimed',
         'checkin.paid': 'Earned {amount} UT today',
+        'checkin.credited': 'Check-in reward received',
         'checkin.nextTitle': 'Link desktop for double base UT next time',
         'checkin.calendar': 'Calendar',
         'checkin.rules': 'Check-in rules',
@@ -792,6 +820,24 @@ window.__ModuleLoader__.load({
         'share.locale': 'en',
         'share.title': 'Invite friends, earn UT',
         'share.titlePlain': 'Invite friends to UUMit',
+        'share.history': 'Invite history',
+        'share.historyLink': 'History',
+        'share.dshStats': 'DSH invites',
+        'share.invited': 'Signed up',
+        'share.activated': 'Activated',
+        'share.earned': 'Total earned',
+        'share.allChannels': 'Sign-ups · All channels',
+        'share.myReward': 'My sign-up reward',
+        'share.friend': 'Friend',
+        'share.issued': 'Credited',
+        'share.pending': 'Processing',
+        'share.waiting': 'Not credited yet',
+        'share.unknownReward': 'Reward info unavailable',
+        'share.historyLoading': 'Loading invite history…',
+        'share.historyEmpty': 'No invites yet',
+        'share.historyHint': 'Friends who sign up through your link will appear here.',
+        'share.historyFailed': 'Couldn’t load invite history',
+        'share.historyMore': 'Load more',
         'share.close': 'Close share dialog',
         'share.generating': 'Loading invitation details…',
         'share.posterFailed': 'Could not generate the poster. Please try again.',
@@ -799,7 +845,11 @@ window.__ModuleLoader__.load({
         'share.posterAlt': 'Invite poster',
         'share.posterStyles': 'Poster style',
         'share.posterFormat': '1080 × 1140 PNG',
-        'share.rewardUse': 'Reward UT can be used to call models',
+        'share.rewardUse': 'Use UT for model calls. No cash withdrawals.',
+        'share.rewardValue': '{amount} UT ({cny})',
+        'share.dshPosterValue': 'Sign up and pair DSH for the first time. Each earns {value}',
+        'share.standardPosterValue': 'Qualify for an invite reward of {value}',
+        'share.posterCredits': 'Get credits for model calls',
         'share.rulesTitle': 'Reward rules',
         'share.rulesPageTitle': 'Invite reward rules',
         'share.rulesToggle': 'Reward rules',
@@ -808,22 +858,24 @@ window.__ModuleLoader__.load({
         'share.condition.agent_bound': 'Bind an agent',
         'share.condition.dsh_paired': 'Pair the DSH plugin',
         'actions.dshReward': 'Each of you earns {amount} UT',
+        'actions.dshValue': '{cny} each',
+        'actions.inviteValue': '{cny} sign-up reward',
         'share.dshEyebrow': 'You and your friend each earn',
         'share.dshStepsTitle': 'Two steps for your friend',
         'share.dshRegister': 'Sign up via your link',
         'share.dshRulesTitle': 'DSH invite rewards',
-        'share.dshArrival': 'We verify the first pairing automatically. See UT activity for credits. Rewards can be used for model calls and cannot be withdrawn.',
+        'share.dshArrival': 'We verify the first pairing automatically. Return to the invite page and select History at the top right to check your reward. UT covers model calls and cannot be withdrawn.',
         'share.dshLimitsTitle': 'What are the limits?',
         'share.dshLimits': 'One reward per new user and per device. Self-invites are ineligible. Pairing again, placing an order or linking an agent earns no extra reward. The desktop pairing bonus cannot be combined with this reward. Once you reach the shared invite limit, only your friend earns UT.',
         'share.dshNote': 'Share the full link or poster. An invite code alone does not qualify.',
         'share.standardTitle': 'Standard invite reward',
         'share.standardSteps': 'Standard invite steps',
         'share.standardNote': 'This is a standard invite. Pairing the DSH plugin alone does not qualify.',
-        'invite.dshText': 'Try UUMit Remote Access with me. Sign up via this link and pair the DSH plugin on your own computer with the same new account. We can each earn {amount} UT. One reward per device. Inviter limits apply. {url}',
+        'invite.dshText': 'Try UUMit Remote Access with me. Sign up via this link and pair the DSH plugin on your own computer with the same new account. We can each earn {value} toward model calls. No cash withdrawals. One reward per device. Inviter limits apply. {url}',
         'share.rulesEligibilityTitle': 'Who can earn the reward?',
         'share.rulesAmountMarker': 'the registration reward',
-        'share.rulesAmountPhrase': 'a {amount} UT registration reward',
-        'share.rulesAmountSentence': 'The current registration reward is {amount} UT.',
+        'share.rulesAmountPhrase': 'a {value} registration reward',
+        'share.rulesAmountSentence': 'The current registration reward is {value}.',
         'share.rulesArrivalTitle': 'When does the reward arrive?',
         'share.rulesArrivalText': 'After the invitee meets the conditions above and the platform verifies them, UT is added to the available balance and can be viewed in UT activity.',
         'share.rulesRepeatTitle': 'Can the reward be issued more than once?',
@@ -879,8 +931,8 @@ window.__ModuleLoader__.load({
         'download.platform.docker.name': 'Docker',
         'download.platform.docker.desc': 'Run as a container on a NAS or server',
         'invite.head': 'Join me on UUMit to use the DeepSeek Harness remote access plugin and open my computer\'s DSH from a phone or another computer.',
-        'invite.withReward': 'The registration reward is {amount} UT. Sign up with my exclusive link: {url}',
-        'invite.withRewardRule': 'The registration reward is {amount} UT. Platform rule: {rule} Sign up with my exclusive link: {url}',
+        'invite.withReward': 'The registration reward is {value} toward model calls. No cash withdrawals. Sign up with my exclusive link: {url}',
+        'invite.withRewardRule': 'The registration reward is {value} toward model calls. No cash withdrawals. Platform rule: {rule} Sign up with my exclusive link: {url}',
         'invite.plain': 'Sign up with my invite link: {url}',
         'standalone.title': 'UUMit Remote Access',
         'standalone.pageTitle': 'UUMit Remote Access · DeepSeek Harness',
@@ -1154,6 +1206,26 @@ window.__ModuleLoader__.load({
       '.urm .urm-daily-amount{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;font-size:14px;font-weight:600;margin:1px 0;line-height:1.3}',
       '.urm .urm-daily-amount strong{font-size:20px;line-height:1.1;letter-spacing:-.3px;color:var(--day-hot);white-space:nowrap}',
       '.urm .urm-daily-amount small{font-size:13px;letter-spacing:0;margin-left:3px}',
+      '.urm .urm-daily-value{color:var(--day-sub);font-size:13px;font-weight:550;white-space:nowrap}',
+      // 到账提示独立于轮询重绘区域。默认静态，仅在允许动效时播放。
+      '.urm .urm-credit-live{position:fixed;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}',
+      '.urm .urm-credit{position:relative;display:grid;justify-items:center;gap:4px;width:max-content;min-width:194px;max-width:calc(100vw - 40px);padding:18px 24px 16px;border:1px solid #ffdbad;border-radius:18px;color:#784426;background:radial-gradient(ellipse at 50% 0,#fff0d8,transparent 68%),linear-gradient(#fff,#fffaf3);box-shadow:0 10px 32px #5031131c,0 2px 6px #5031130a;text-align:center;font-size:14px;line-height:1.4;font-weight:600;font-variant-numeric:tabular-nums}',
+      '.urm .urm-credit-check{display:grid;place-items:center;height:30px;width:30px;border-radius:50%;margin-bottom:5px;background:linear-gradient(145deg,#ffb43e,#fa7415);box-shadow:0 0 0 5px #ffa13021;color:white}',
+      '.urm .urm-credit strong{font-size:30px;line-height:1.15;letter-spacing:-.02em;color:#df550c;overflow-wrap:anywhere}',
+      '.urm .urm-credit small{font-size:14px;font-weight:500;color:#925937}',
+      'body[data-ds-dark-theme] .urm .urm-credit{background:radial-gradient(ellipse at 50% 0,#ffab4626,transparent 78%),var(--urm-dialog-bg);border-color:#fdba7445;color:var(--urm-fg)}',
+      'body[data-ds-dark-theme] .urm .urm-credit strong{color:var(--urm-reward)}',
+      'body[data-ds-dark-theme] .urm .urm-credit small{color:var(--urm-muted)}',
+      '.urm .urm-credit i{display:none}',
+      '@media (prefers-reduced-motion:no-preference){',
+      '.urm .urm-credit{animation:urm-credit-pop 2.5s both}',
+      '.urm .urm-credit strong{animation:urm-credit-count .44s .08s both}',
+      '.urm .urm-credit i{position:absolute;display:block;top:33px;left:50%;width:12px;height:12px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:#ff9b26;animation:urm-credit-spark .86s .12s ease-out both}',
+      '.urm .urm-credit i:nth-child(even){width:8px;height:8px;background:#ffbf44;animation-delay:.23s}',
+      '}',
+      '@keyframes urm-credit-pop{0%{opacity:0;transform:translateY(12px) scale(.82)}12%{opacity:1;transform:scale(1.04)}20%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}',
+      '@keyframes urm-credit-count{0%{opacity:0;transform:scale(.6)}65%{opacity:1;transform:scale(1.14)}100%{transform:none}}',
+      '@keyframes urm-credit-spark{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-12px) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-76px) scale(1.2)}}',
       '.urm .urm-daily-parts{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 8px;font-size:12px;font-weight:500;color:var(--day-sub)}',
       '.urm .urm-daily-parts span{white-space:nowrap}',
       '.urm .urm-daily-boost{padding:2px 7px;border-radius:6px;background:#ff921b20;color:var(--day-hot);font-weight:650}',
@@ -1201,6 +1273,9 @@ window.__ModuleLoader__.load({
       '.urm .urm-feature-title{display:block;font-size:14px;font-weight:650;line-height:20px;color:var(--urm-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.urm .urm-feature-desc{display:block;margin-top:1px;font-size:12px;line-height:18px;color:var(--urm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.urm .urm-feature-desc em{color:var(--urm-reward);font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}',
+      '.urm .urm-invite-value{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;white-space:normal;overflow-wrap:anywhere}',
+      '.urm .urm-invite-value em{font-size:16px;line-height:20px}',
+      '.urm .urm-invite-value>span+span{padding:0 5px;border-radius:5px;background:var(--urm-invite-soft);font-variant-numeric:tabular-nums}',
       '.urm .urm-feature-action{flex:none;display:inline-flex;align-items:center;gap:2px;color:var(--urm-accent);font-size:12.5px;font-weight:600;line-height:18px;white-space:nowrap}',
       '.urm .urm-feature-card.invite .urm-feature-action{color:var(--urm-invite)}',
       '.urm .urm-tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}',
@@ -1271,6 +1346,7 @@ window.__ModuleLoader__.load({
       '.urm .urm-card .urm-notice{margin:14px 0 0}',
       // 连接成功提示条：单行横条，状态 + 地址 + 轻量操作
       '.urm .urm-connected-bar{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:8px 10px 8px 14px;margin:0 0 14px;border:1px solid var(--urm-accent-line);border-radius:12px;background:var(--urm-accent-soft);font-size:13px;line-height:20px}',
+      '.urm .urm-connected-login{flex:1 0 100%;color:var(--urm-muted);overflow-wrap:anywhere}',
       '.urm .urm-connected-bar-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 220px}',
       '.urm .urm-connected-bar-status{display:inline-flex;align-items:center;gap:5px;flex:none;color:var(--urm-ok);font-weight:600;white-space:nowrap}',
       '.urm .urm-connected-bar-url{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 12.5px/20px var(--dsw-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);color:var(--urm-muted)}',
@@ -1362,6 +1438,30 @@ window.__ModuleLoader__.load({
       '.urm .urm-share-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}',
       '.urm .urm-share-head h2{margin:0;font-size:24px;font-weight:700;line-height:32px;letter-spacing:-.025em;color:var(--urm-fg);text-wrap:balance}',
       '.urm .urm-share-head p{display:none}',
+      '.urm .urm-share-heading{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px}',
+      '.urm .urm-history-link,.urm .urm-history-back{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:5px;min-height:32px;padding:0 5px;border:0;border-radius:7px;background:none;color:var(--urm-accent);font:inherit;font-size:13px;font-weight:550;cursor:pointer}',
+      '.urm .urm-history-link:hover,.urm .urm-history-back:hover{background:var(--urm-accent-soft)}',
+      '.urm .urm-history-back{margin-left:-6px;color:var(--urm-fg)}',
+      '.urm .urm-history-back svg{transform:rotate(180deg)}',
+      '.urm .urm-history-back+h2{flex:1}',
+      '.urm .urm-history-summary{background:linear-gradient(115deg,var(--urm-invite-bg-1),var(--urm-invite-bg-2));border:1px solid var(--urm-invite-border);border-radius:15px;padding:14px 16px 15px;margin-bottom:20px}',
+      '.urm .urm-history-summary h3{display:flex;align-items:center;gap:6px;color:var(--urm-invite);font-weight:600;font-size:13px;margin:0 0 12px}',
+      '.urm .urm-history-stats{display:grid;grid-template-columns:1fr 1fr 1.5fr;font-variant-numeric:tabular-nums}',
+      '.urm .urm-history-stats>div{min-width:0;text-align:center;color:var(--urm-muted);font-size:12px;line-height:18px;overflow-wrap:anywhere}',
+      '.urm .urm-history-stats>div+div{border-left:1px solid var(--urm-invite-border);padding:0 4px}',
+      '.urm .urm-history-stats strong{display:block;margin-top:3px;color:var(--urm-fg);font-size:19px;line-height:26px}',
+      '.urm .urm-history-stats>div:last-child strong{color:var(--urm-reward);font-size:17px}',
+      '.urm .urm-history-labels,.urm .urm-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px}',
+      '.urm .urm-history-labels{padding:0 0 9px;color:var(--urm-muted);font-size:12px;line-height:18px}',
+      '.urm .urm-history-labels span:last-child,.urm .urm-history-row>div:last-child{text-align:right}',
+      '.urm .urm-history-scroll{border-top:1px solid var(--urm-line);overflow:auto;overscroll-behavior:contain;max-height:min(44vh,350px)}',
+      '.urm .urm-history-row{padding:12px 0;font-size:14px;line-height:21px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}',
+      '.urm .urm-history-row+.urm-history-row{border-top:1px solid var(--urm-line)}',
+      '.urm .urm-history-row strong{font-weight:600}.urm .urm-history-row>div:last-child strong{color:var(--urm-reward)}',
+      '.urm .urm-history-row small,.urm .urm-history-row time{display:block;margin-top:2px;color:var(--urm-muted);font-size:12px;line-height:18px}',
+      '.urm .urm-history-foot{display:grid;justify-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--urm-muted);text-align:center}',
+      '.urm .urm-history-foot:empty{display:none}.urm .urm-history-foot strong{color:var(--urm-fg);font-size:15px}',
+      '.urm .urm-history-foot svg{color:var(--urm-invite);margin:12px 0 6px}',
       '.urm .urm-share-close{flex:none;width:32px;height:32px;margin:-3px -5px -3px 0;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:transparent;color:var(--urm-muted);cursor:pointer}',
       '.urm .urm-share-close:hover{background:var(--urm-hover);color:var(--urm-fg)}',
       '.urm .urm-invite-reward{position:relative;min-height:128px;box-sizing:border-box;overflow:hidden;padding:17px 126px 17px 18px;border:1px solid #ffdcad;border-radius:16px;background:linear-gradient(120deg,#fffaf2,#ffefd8);color:#8c552f}',
@@ -1371,9 +1471,13 @@ window.__ModuleLoader__.load({
       '.urm .urm-invite-reward-amount{display:flex;align-items:baseline;flex-wrap:wrap;margin-top:1px;color:#e9580b;font-size:36px;line-height:44px;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums}',
       'body[data-ds-dark-theme] .urm .urm-invite-reward-amount{color:#fdba74}',
       '.urm .urm-invite-reward-amount .unit{font-size:19px;line-height:1;letter-spacing:-.01em;margin-left:3px}',
+      '.urm .urm-invite-reward-amount>span{overflow-wrap:anywhere}',
+      '.urm .urm-invite-reward-amount.has-value{column-gap:7px}',
+      '.urm .urm-invite-reward-amount .urm-invite-ut{align-self:center;margin:3px 0;padding:2px 7px;border-radius:6px;background:#ff931520;color:var(--urm-reward);font-size:14px;line-height:20px;letter-spacing:0;font-weight:650}',
       '.urm .urm-invite-reward-use{margin:3px 0 0;font-size:13px;line-height:20px}',
       '.urm .urm-invite-mascot{position:absolute;right:7px;bottom:-7px;width:118px;height:118px;object-fit:contain;pointer-events:none;user-select:none;mix-blend-mode:multiply}',
       'body[data-ds-dark-theme] .urm .urm-invite-mascot{display:none}',
+      'body[data-ds-dark-theme] .urm .urm-invite-reward{padding-right:18px}',
       '.urm .urm-invite-section{margin-top:18px}',
       '.urm .urm-invite-section-title{margin:0;font-size:14px;font-weight:650;line-height:21px;color:var(--urm-fg);text-wrap:balance}',
       '.urm .urm-invite-rule-text{margin:8px 0 0;padding:12px 14px;border:1px solid var(--urm-line);border-radius:12px;background:var(--urm-card);font-size:13px;line-height:1.72;color:var(--urm-muted);white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}',
@@ -1631,6 +1735,7 @@ window.__ModuleLoader__.load({
       cpu: ['M6 6h12v12H6z', 'M9 9h6v6H9z', 'M9 3v3', 'M15 3v3', 'M9 18v3', 'M15 18v3', 'M3 9h3', 'M3 15h3', 'M18 9h3', 'M18 15h3'],
       box: ['M12 3l9 4.5v9L12 21l-9-4.5v-9L12 3Z', 'M3 7.5l9 4.5 9-4.5', 'M12 12v9'],
       chevron: ['M9 6l6 6-6 6'],
+      history: ['M3 12a9 9 0 1 1 2.7 6.4', 'M3 5v7h6', 'M12 7v5l3 2'],
       link: ['M9.5 14.5l5-5', 'M11.5 7.5l1.8-1.8a3.5 3.5 0 0 1 5 5l-1.8 1.8', 'M12.5 16.5l-1.8 1.8a3.5 3.5 0 0 1-5-5l1.8-1.8'],
       text: ['M5 7h14', 'M5 12h14', 'M5 17h8'],
       gift: ['M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9Z', 'M3 5.5h18V9H3z', 'M12 5.5V20', 'M12 5.5C10.5 2.5 6.5 3.2 8.2 5.5', 'M12 5.5c1.5-3 5.5-2.3 3.8 0'],
@@ -2334,13 +2439,33 @@ window.__ModuleLoader__.load({
       return Number(data.base_reward_ut) + Number(data.expected_binding_bonus_ut || 0) + Number(data.expected_streak_bonus_ut || 0)
     }
 
+    function positiveUt(value) {
+      if (typeof value !== 'number' && !(typeof value === 'string' && /^\d+(?:\.\d+)?$/.test(value.trim()))) return 0
+      var amount = Number(value)
+      return Number.isFinite(amount) && amount > 0 ? amount : 0
+    }
+
+    // 后台配置表示 1 元对应的 UT。只标注参考价值，低于一分也不显示成零。
+    function rewardCny(value, rate, locale) {
+      if (!Number.isSafeInteger(rate) || rate <= 0) return ''
+      var yuan = positiveUt(value) / rate
+      if (!yuan) return ''
+      try {
+        var money = new Intl.NumberFormat(normalizeLocale(locale) === 'zh' ? 'zh-CN' : 'en-US', {
+          style: 'currency', currency: 'CNY',
+        })
+        return yuan < 0.01 ? '<' + money.format(0.01) : '≈' + money.format(yuan)
+      } catch (e) {
+        return ''
+      }
+    }
+
     function dailyCredited(data, justClaimed) {
       // 当日插件回执和其他入口实收互斥，不能相加或按当前资格补算。
       var value = data.credited_today_ut
       if (value == null) value = data.other_checkin_today_ut
       if (value == null) value = justClaimed
-      var amount = Number(value)
-      return Number.isFinite(amount) && amount > 0 ? amount : 0
+      return positiveUt(value)
     }
 
     function checkinLabel(data, t) {
@@ -2597,19 +2722,22 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function isDshInvite(invite) {
+      var url = invite && invite.invite_url || ''
+      return /[?&](?:channel|ch)=dsh(?:&|$)/.test(url) && /[?&](?:share_id|sid)=[^&#]+/.test(url)
+    }
+
     /**
      * 注册奖励是创建账号的邀请奖励；展示金额与规则时只信后端下发的 registration_reward。
      * 旧后端未返回该字段时保持普通邀请，不拿“连接电脑”奖励代替。
      */
-    function inviteRegistrationReward(invite, locale) {
+    function inviteRegistrationReward(invite, locale, rate) {
       var reward = invite && invite.registration_reward
-      var amountRaw = reward && reward.enabled && reward.amount_ut != null ? String(reward.amount_ut).trim() : ''
-      var amount = Number(amountRaw)
-      var enabled = !!(reward && reward.enabled && isFinite(amount) && amount > 0)
+      var enabled = !!(reward && reward.enabled === true && positiveUt(reward.amount_ut))
+      var amountRaw = enabled ? String(reward.amount_ut).trim() : ''
       var conditions = []
       // C29 的条件枚举仅描述旧邀请。新链接由服务端标明渠道，金额和规则仍以响应为准。
-      if (enabled && /[?&](?:channel|ch)=dsh(?:&|$)/.test(invite.invite_url || '')
-        && /[?&](?:share_id|sid)=[^&#]+/.test(invite.invite_url || '')) {
+      if (enabled && isDshInvite(invite)) {
         conditions = ['registration', 'dsh_paired']
       } else if (enabled && reward && Array.isArray(reward.conditions)) {
         for (var i = 0; i < reward.conditions.length; i++) {
@@ -2621,6 +2749,7 @@ window.__ModuleLoader__.load({
         enabled: enabled,
         amountRaw: enabled ? amountRaw : '',
         amountText: enabled ? formatInviteUtAmount(amountRaw, locale) : '',
+        cny: rewardCny(amountRaw, rate, locale),
         ruleText: enabled ? desktopLocalizedText(reward.rule_text, locale) : '',
         conditions: conditions,
       }
@@ -2630,32 +2759,37 @@ window.__ModuleLoader__.load({
       return reward.conditions.indexOf('dsh_paired') !== -1
     }
 
+    function inviteRewardValue(amount, cny, t) {
+      return cny ? tOr(t, 'share.rewardValue', { amount: amount, cny: cny }) : amount + ' UT'
+    }
+
     /** 将后端配置的金额直接并入后端返回的注册奖励规则句。 */
-    function inviteRuleTextWithAmount(ruleText, amountText, t) {
+    function inviteRuleTextWithAmount(ruleText, amountText, t, cny) {
       var text = String(ruleText || '').trim()
       var amount = String(amountText || '').trim()
       if (!text || !amount) return text
       var marker = tOr(t, 'share.rulesAmountMarker')
-      var phrase = tOr(t, 'share.rulesAmountPhrase', { amount: amount })
+      var value = inviteRewardValue(amount, cny, t)
+      var phrase = tOr(t, 'share.rulesAmountPhrase', { value: value })
       if (marker && phrase !== 'share.rulesAmountPhrase' && text.indexOf(marker) >= 0) {
         return text.replace(marker, phrase)
       }
-      var sentence = tOr(t, 'share.rulesAmountSentence', { amount: amount })
+      var sentence = tOr(t, 'share.rulesAmountSentence', { value: value })
       if (!sentence || sentence === 'share.rulesAmountSentence') return text
       var separator = normalizeLocale(tOr(t, 'share.locale')) === 'zh' ? '' : ' '
       return text + separator + sentence
     }
 
     /** 生成邀请好友注册 UUMit 的分享文案；链接和注册奖励规则均由平台返回。 */
-    function shareInviteText(invite, t) {
+    function shareInviteText(invite, t, rate) {
       var url = invite && invite.invite_url ? String(invite.invite_url) : ''
       if (!url) return ''
       var locale = tOr(t, 'share.locale')
-      var reward = inviteRegistrationReward(invite, locale)
-      if (isDshReward(reward)) return tOr(t, 'invite.dshText', { amount: reward.amountText, url: url })
+      var reward = inviteRegistrationReward(invite, locale, rate)
       var head = tOr(t, 'invite.head')
       if (reward.enabled) {
-        var params = { amount: reward.amountText, url: url, rule: reward.ruleText }
+        var params = { value: inviteRewardValue(reward.amountText, reward.cny, t), url: url, rule: reward.ruleText }
+        if (isDshReward(reward)) return tOr(t, 'invite.dshText', params)
         return head + tOr(t, reward.ruleText ? 'invite.withRewardRule' : 'invite.withReward', params)
       }
       return head + tOr(t, 'invite.plain', { url: url })
@@ -2824,7 +2958,7 @@ window.__ModuleLoader__.load({
       if (labels.inviteFrom) {
         ctx.fillStyle = subColor
         posterFitFont(ctx, labels.inviteFrom, POSTER_CONTENT_WIDTH, 46, 28, '400')
-        ctx.fillText(labels.inviteFrom, POSTER_PADDING, 300)
+        ctx.fillText(labels.inviteFrom, POSTER_PADDING, 300, POSTER_CONTENT_WIDTH)
       }
       var hasConfigCopy = options.useConfigCopy && background
       var line1 = hasConfigCopy ? (background.line1 || labels.headline) : labels.headline
@@ -2895,6 +3029,7 @@ window.__ModuleLoader__.load({
       var disposed = false
       var lastRendered = ''
       var share = null
+      var shareOwner = ''
       var shareInviteCache = null
       var shareBackgroundCache = null
       var shareInviteFlight = null
@@ -2921,10 +3056,60 @@ window.__ModuleLoader__.load({
       var walletOwner = '', walletAt = 0, walletSeq = 0, walletPending = false
       var dailyExpanded = false
       var wallet = null, walletError = false, credited = '', exposed = false
+      var cashToUtRate = null, nextRateAt = 0
+      var creditTimer = null
+      var creditLive = el('div', { class: 'urm-credit-live', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' })
+
+      function clearDailyCredit() {
+        clearTimeout(creditTimer)
+        creditLive.replaceChildren()
+      }
+
+      function showDailyCredit(amount) {
+        clearDailyCredit()
+        var locale = t('share.locale')
+        var value = rewardCny(amount, cashToUtRate, locale)
+        var receipt = el('div', { class: 'urm-credit' },
+          el('span', { class: 'urm-credit-check', 'aria-hidden': 'true' }, icon('check', 22)),
+          t('checkin.credited'),
+          el('strong', { text: '+' + formatInviteUtAmount(amount, locale) + ' UT' }),
+          value ? el('small', { text: value }) : null)
+        for (var i = 0; i < 9; i++) {
+          receipt.appendChild(el('i', { 'aria-hidden': 'true', style: '--angle:' + (i - 4) * 26 + 'deg' }))
+        }
+        creditLive.appendChild(receipt)
+        creditTimer = setTimeout(clearDailyCredit, 2500)
+      }
+
+      // 兑换比例独立加载，不阻塞邀请、签到和钱包刷新，未开放签到也能看邀请价值。
+      function syncRewardRate() {
+        if (Date.now() < nextRateAt) return
+        nextRateAt = Infinity
+        api('GET', '/reward-rate').then(function (r) {
+          if (disposed) return
+          var rate = r.ok && r.data && r.data.cash_to_ut_rate
+          if (!Number.isSafeInteger(rate) || rate <= 0) rate = null
+          nextRateAt = Date.now() + (rate ? 300000 : 60000)
+          if (rate === cashToUtRate) return
+          cashToUtRate = rate
+          render(false)
+          // 弹窗可能比汇率先打开，只替换金额，保留焦点和已选择的海报样式。
+          if (share && share.invite) {
+            if (share.records) share.records.refreshValues()
+            var reward = inviteRegistrationReward(share.invite, t('share.locale'), rate)
+            var amount = share.body.querySelector('.urm-invite-reward-amount')
+            if (amount) amount.replaceWith(inviteRewardAmount(reward))
+            var rule = share.body.querySelector('.urm-invite-eligibility')
+            if (rule) rule.textContent = inviteRuleTextWithAmount(reward.ruleText, reward.amountText, t, reward.cny)
+            if (share.canvas) sharePaint(share)
+          }
+        })
+      }
 
       function syncWallet(status, force) {
         var owner = dshModelMarketEnabled(status) && status.state === 'paired' && status.device && status.device.device_id || ''
         if (owner !== walletOwner) {
+          clearDailyCredit()
           walletOwner = owner
           dailyExpanded = false
           walletSeq++
@@ -2958,7 +3143,9 @@ window.__ModuleLoader__.load({
           journey.response(op, r)
           walletPending = false
           if (r.ok && r.data) {
-            credited = r.data.already_done ? '' : r.data.credited_ut
+            // 同日重复签到也是成功响应，只按本次新入账的总额提示一次。
+            credited = r.data.already_done === false ? positiveUt(r.data.credited_ut) : 0
+            if (credited) showDailyCredit(credited)
             dailyExpanded = false
             wallet.checked_in_today = true
             wallet.streak_day = r.data.streak_day
@@ -2977,6 +3164,7 @@ window.__ModuleLoader__.load({
       var foot = el('div', { class: 'urm-foot' })
       wrap.appendChild(view)
       wrap.appendChild(foot)
+      wrap.appendChild(creditLive)
       root.appendChild(wrap)
       var offLocale = typeof i18n.subscribe === 'function'
         ? i18n.subscribe(function () { render(true) })
@@ -3265,7 +3453,8 @@ window.__ModuleLoader__.load({
               markConnectedGuideSeen()
               render(true)
             },
-          }, icon('close', 14)))
+          }, icon('close', 14)),
+          el('span', { class: 'urm-connected-login', text: t('connectedGuide.login') }))
       }
 
       function unpairedView() {
@@ -3390,8 +3579,12 @@ window.__ModuleLoader__.load({
         return node
       }
 
-      function inviteFeatureDescription() {
-        var reward = inviteRegistrationReward(state.shareInvite, t('share.locale'))
+      function inviteFeatureDescription(reward) {
+        if (reward.cny) {
+          return el('span', { class: 'urm-invite-value' },
+            highlightedText(t(isDshReward(reward) ? 'actions.dshValue' : 'actions.inviteValue', { cny: reward.cny }), reward.cny),
+            el('span', { text: reward.amountText + ' UT' }))
+        }
         if (reward.enabled && reward.amountText) {
           return highlightedText(t(isDshReward(reward) ? 'actions.dshReward' : 'actions.inviteReward', { amount: reward.amountText }), reward.amountText)
         }
@@ -3462,7 +3655,7 @@ window.__ModuleLoader__.load({
           if (cached) return Promise.resolve({ ok: true, data: cached, cached: true })
         }
         var request = api('GET', '/share-invite', null, operation).then(function (result) {
-          if (result && result.ok) rememberShareInvite(result.data)
+          if (shareInviteFlight === request && result && result.ok) rememberShareInvite(result.data)
           return result
         })
         shareInviteFlight = request
@@ -3508,15 +3701,18 @@ window.__ModuleLoader__.load({
         return null
       }
 
-      function shareLabels() {
+      function shareLabels(invite) {
         var brandTag = t('share.posterBrandTag')
+        var reward = inviteRegistrationReward(invite, t('share.locale'), cashToUtRate)
         return {
           brandTag: brandTag,
-          inviteFrom: t('share.posterInviteFrom'),
+          inviteFrom: reward.cny ? t(isDshReward(reward) ? 'share.dshPosterValue' : 'share.standardPosterValue', {
+            value: inviteRewardValue(reward.amountText, reward.cny, t),
+          }) : t('share.posterInviteFrom'),
           headline: t('share.posterHeadline'),
-          headlineHighlight: t('share.posterHeadlineHighlight'),
+          headlineHighlight: t(reward.cny ? 'share.posterCredits' : 'share.posterHeadlineHighlight'),
           codeLabel: t('share.posterCodeLabel'),
-          footer: 'UUMit · ' + brandTag,
+          footer: 'UUMit · ' + (reward.cny ? t('share.rewardUse') : brandTag),
         }
       }
 
@@ -3611,7 +3807,7 @@ window.__ModuleLoader__.load({
               qr: shareState.invite.qr,
               background: selected,
               backgroundImage: image,
-              labels: shareLabels(),
+              labels: shareLabels(shareState.invite),
               useConfigCopy: shareUseConfigCopy(),
             })
           } catch (e) {}
@@ -3867,7 +4063,8 @@ window.__ModuleLoader__.load({
           el('h3', { tabindex: '-1', text: t('share.rulesEligibilityTitle') }))
         if (reward.ruleText) {
           eligibility.appendChild(el('p', {
-            text: inviteRuleTextWithAmount(reward.ruleText, reward.amountText, t),
+            class: 'urm-invite-eligibility',
+            text: inviteRuleTextWithAmount(reward.ruleText, reward.amountText, t, reward.cny),
           }))
         }
         page.appendChild(eligibility)
@@ -3895,9 +4092,10 @@ window.__ModuleLoader__.load({
 
       function showInviteRules(shareState) {
         if (!shareState || shareState !== share || !shareState.invite) return
-        var reward = inviteRegistrationReward(shareState.invite, t('share.locale'))
+        var reward = inviteRegistrationReward(shareState.invite, t('share.locale'), cashToUtRate)
         if (!reward.ruleText) return
-        if (shareState.title) shareState.title.textContent = t(isDshReward(reward) ? 'share.dshRulesTitle' : 'share.rulesPageTitle')
+        shareState.heading.replaceChildren(shareState.title)
+        shareState.title.textContent = t(isDshReward(reward) ? 'share.dshRulesTitle' : 'share.rulesPageTitle')
         var page = inviteRulesPageView(shareState, reward)
         shareState.body.replaceChildren(page)
         var heading = page.querySelector('h3[tabindex="-1"]')
@@ -3906,23 +4104,147 @@ window.__ModuleLoader__.load({
         }
       }
 
+      function inviteRewardAmount(reward) {
+        return el('strong', { class: 'urm-invite-reward-amount' + (reward.cny ? ' has-value' : '') },
+          el('span', { text: reward.cny || '+' + reward.amountText }),
+          reward.cny
+            ? el('span', { class: 'urm-invite-ut', text: reward.amountText + ' UT' })
+            : el('span', { class: 'unit', text: 'UT' }))
+      }
+
+      // C29 只统计从 DSH 链接注册的好友。C30 则是当前账号所有渠道的注册奖励。
+      function inviteStatsView(invite) {
+        var stats = invite.stats
+        if (!isDshInvite(invite) || !stats || !Number.isSafeInteger(stats.invited) || !Number.isSafeInteger(stats.activated)) return null
+        var earned = positiveUt(stats.earned_ut)
+        var locale = t('share.locale')
+        return el('section', { class: 'urm-history-summary' },
+          el('h3', null, icon('gift', 16), t('share.dshStats')),
+          el('div', { class: 'urm-history-stats' },
+            el('div', null, t('share.invited'), el('strong', { text: stats.invited.toLocaleString(i18nIntl(i18n)) })),
+            el('div', null, t('share.activated'), el('strong', { text: stats.activated.toLocaleString(i18nIntl(i18n)) })),
+            el('div', null, t('share.earned'),
+              el('strong', { text: (formatInviteUtAmount(earned, locale) || '0') + ' UT' }),
+              rewardCny(earned, cashToUtRate, locale))))
+      }
+
+      function inviteRecordRow(row) {
+        var locale = t('share.locale')
+        var status = row.registration_reward_status
+        var paid = status === 'issued' && positiveUt(row.registration_reward_ut)
+        var label = status === 'issued' || status === 'pending' || status === 'waiting' ? status : 'unknownReward'
+        var value = rewardCny(paid, cashToUtRate, locale)
+        var registered = new Date(row.registered_at)
+        return el('div', { class: 'urm-history-row', role: 'listitem' },
+          el('div', null, el('strong', { text: row.invitee_nickname || t('share.friend') }),
+            row.registered_at && isFinite(registered.getTime()) ? el('time', {
+              datetime: row.registered_at,
+              text: registered.toLocaleString(i18nIntl(i18n), { dateStyle: 'medium', timeStyle: 'short' }),
+            }) : null),
+          el('div', null,
+            paid ? el('strong', { text: '+' + formatInviteUtAmount(paid, locale) + ' UT' }) : null,
+            el('small', { text: t('share.' + label) + (value ? ' · ' + value : '') })))
+      }
+
+      function showInviteRecords(shareState) {
+        if (share !== shareState || !shareState.invite || !shareOwner) return
+        var back = el('button', {
+          type: 'button', class: 'urm-history-back', 'data-j-id': 'share_records_back', 'aria-label': t('share.rulesBack'),
+          onclick: function () {
+            shareState.records = null
+            journey.show('share')
+            shareReadyView(shareState)
+            shareState.heading.querySelector('[data-j-id="share_records_open"]').focus()
+          },
+        }, icon('chevron', 21))
+        shareState.title.textContent = t('share.history')
+        shareState.heading.replaceChildren(back, shareState.title)
+        var summary = el('div')
+        var list = el('div', { class: 'urm-history-list', role: 'list', 'aria-label': t('share.allChannels') })
+        var foot = el('div', { class: 'urm-history-foot', role: 'status', 'aria-live': 'polite' })
+        var scroll = el('div', { class: 'urm-history-scroll', tabindex: '0', role: 'region', 'aria-label': t('share.allChannels') }, list, foot)
+        shareState.body.replaceChildren(summary,
+          el('div', { class: 'urm-history-labels' },
+            el('span', { text: t('share.allChannels') }), el('span', { text: t('share.myReward') })),
+          scroll)
+        var items = []
+        function appendRow(row) { list.appendChild(inviteRecordRow(row)) }
+        // 分享链接可缓存五分钟。打开记录时单独刷新较旧的统计，不阻塞明细或替换正在分享的链接。
+        var recent = freshShareCache(shareInviteCache, 30000)
+        var overview = recent || shareState.invite
+        var records = {
+          refreshValues: function () {
+            var stats = inviteStatsView(overview)
+            if (stats) summary.replaceChildren(stats)
+            list.replaceChildren()
+            items.forEach(appendRow)
+          },
+        }
+        shareState.records = records
+        records.refreshValues()
+        journey.show('invite_records')
+        back.focus()
+
+        function nextButton(cursor, retry) {
+          var action = retry ? 'share_records_retry' : 'share_records_more'
+          return el('button', {
+            type: 'button', class: 'urm-history-link', 'data-j-id': action,
+            text: t(retry ? 'share.retry' : 'share.historyMore'),
+            onclick: function () { load(cursor, action) },
+          })
+        }
+
+        function load(cursor, action) {
+          var op = journey.operation(action)
+          foot.textContent = t('share.historyLoading')
+          api('POST', '/share-invite/records', { device_id: shareOwner, cursor: cursor }, op).then(function (r) {
+            if (share !== shareState || shareState.records !== records) return
+            journey.response(op, r)
+            if (!r.ok) {
+              foot.replaceChildren(t('share.historyFailed'), nextButton(cursor, true))
+              return
+            }
+            var start = list.scrollHeight
+            items = items.concat(r.data.items)
+            r.data.items.forEach(appendRow)
+            if (r.data.next_cursor) foot.replaceChildren(nextButton(r.data.next_cursor, false))
+            else if (!items.length) foot.replaceChildren(icon('users', 30),
+              el('strong', { text: t('share.historyEmpty') }), t('share.historyHint'))
+            else foot.replaceChildren()
+            if (cursor) scroll.scrollTop = start
+          })
+        }
+        load('', 'share_records_open')
+        if (!recent && isDshInvite(overview)) {
+          loadShareInviteResource(true, journey.operation('share_records_open')).then(function (r) {
+            if (share !== shareState || shareState.records !== records || !r.ok || !r.data) return
+            var stats = inviteStatsView(r.data)
+            if (!stats) return
+            overview = r.data
+            summary.replaceChildren(stats)
+          })
+        }
+      }
+
       function shareReadyView(shareState) {
         var invite = shareState.invite
         var inviteUrl = String(invite.invite_url || '')
-        var reward = inviteRegistrationReward(invite, t('share.locale'))
+        var reward = inviteRegistrationReward(invite, t('share.locale'), cashToUtRate)
         var dsh = isDshReward(reward)
         var eyebrow = t(dsh ? 'share.dshEyebrow' : 'share.standardTitle')
         var content = el('div', { class: 'urm-invite-content' })
-        if (shareState.title) shareState.title.textContent = reward.enabled ? t('share.title') : t('share.titlePlain')
+        shareState.title.textContent = reward.enabled ? t('share.title') : t('share.titlePlain')
+        shareState.heading.replaceChildren(shareState.title)
+        if (shareOwner) shareState.heading.appendChild(el('button', {
+          type: 'button', class: 'urm-history-link', 'data-j-id': 'share_records_open', 'aria-label': t('share.history'),
+          onclick: function () { showInviteRecords(shareState) },
+        }, icon('history', 15), t('share.historyLink')))
 
         if (reward.enabled) {
           content.appendChild(el('section', { class: 'urm-invite-reward', 'aria-label': eyebrow },
             el('div', { class: 'urm-invite-reward-copy' },
               el('span', { class: 'urm-invite-reward-eyebrow', text: eyebrow }),
-              el('strong', { class: 'urm-invite-reward-amount' },
-                el('span', { text: '+' }),
-                el('span', { text: reward.amountText }),
-                el('span', { class: 'unit', text: 'UT' })),
+              inviteRewardAmount(reward),
               el('p', { class: 'urm-invite-reward-use', text: t('share.rewardUse') })),
             el('img', {
               class: 'urm-invite-mascot',
@@ -3947,7 +4269,7 @@ window.__ModuleLoader__.load({
           shareCopyText(inviteUrl, copyLinkBtn, 'share.linkCopied')
         })
         var copyTextBtn = shareButton('text', t('share.copyText'), '', function () {
-          shareCopyText(shareInviteText(invite, t), copyTextBtn, 'share.textCopied')
+          shareCopyText(shareInviteText(invite, t, cashToUtRate), copyTextBtn, 'share.textCopied')
         })
         content.appendChild(el('div', { class: 'urm-share-actions' }, copyLinkBtn, copyTextBtn))
         content.appendChild(el('p', {
@@ -4028,14 +4350,12 @@ window.__ModuleLoader__.load({
         shareTitleSeq += 1
         var titleId = 'urm-share-title-' + shareTitleSeq
         var title = el('h2', { id: titleId, text: t('share.titlePlain') })
+        var heading = el('div', { class: 'urm-share-heading' }, title)
         var closeBtn = el('button', { 'data-j-id': 'share_close', type: 'button', class: 'urm-share-close', 'aria-label': t('share.close'), onclick: function () { closeShare() } }, icon('close', 16))
         var body = el('div')
         var notice = el('div', { class: 'urm-share-notice', role: 'status', 'aria-live': 'polite' })
         var box = el('div', { class: 'urm urm-share-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId, tabindex: '-1' },
-          el('div', { class: 'urm-share-head' },
-            el('div', null,
-              title),
-            closeBtn),
+          el('div', { class: 'urm-share-head' }, heading, closeBtn),
           body,
           notice)
         var mask = el('div', { class: 'urm-mask', 'aria-hidden': 'true' })
@@ -4045,6 +4365,8 @@ window.__ModuleLoader__.load({
           body: body,
           notice: notice,
           closeBtn: closeBtn,
+          heading: heading,
+          records: null,
           title: title,
           returnFocus: document.activeElement,
           canvas: null,
@@ -4898,7 +5220,7 @@ window.__ModuleLoader__.load({
         }
       }
 
-      function dailyCard(s, marketURL) {
+      function dailyCard(s, marketURL, rate) {
         var shell = el('section', { class: 'urm-daily', 'aria-label': t('checkin.daily') })
         var done = wallet && wallet.checked_in_today
         var linked = wallet && wallet.client_binding_eligible
@@ -4945,6 +5267,11 @@ window.__ModuleLoader__.load({
           return el('b', { class: 'urm-daily-stamp' }, el('i', { 'aria-hidden': 'true' }, icon('check', 13)), text)
         }
 
+        function withValue(label, ut) {
+          var value = rewardCny(ut, rate, t('share.locale'))
+          return value ? label + ' ' + value : label
+        }
+
         if (walletError) {
           actions.appendChild(el('button', { class: 'primary', type: 'button', 'data-j-id': 'checkin_retry',
             disabled: walletPending, onclick: function () { syncWallet(s, true) } }, t('checkin.retry')))
@@ -4969,7 +5296,7 @@ window.__ModuleLoader__.load({
             var claimLabel = linked ? (boost > 0 && !bonus ? 'checkin.linkedClaim' : 'checkin.claim') : 'checkin.direct'
             actions.appendChild(el('button', { type: 'button', class: linked ? 'primary' : 'secondary',
               'data-j-id': 'checkin_claim', disabled: walletPending, onclick: claimDaily },
-              t(claimLabel, { amount: total }), icon('chevron', 14)))
+              linked ? t(claimLabel) : withValue(t(claimLabel, { amount: total }), total), icon('chevron', 14)))
           }
         }
         // 双倍规则下实发加成等于当天基础奖励，剩余部分为连签奖励。
@@ -4985,12 +5312,14 @@ window.__ModuleLoader__.load({
         var meta = compact
           ? el('div', { class: 'urm-daily-meta' }, streakLabel, el('span', { text: t('checkin.use') }))
           : el('div', { class: 'urm-daily-meta' },
-            done ? stamp(paid ? t('checkin.paid', { amount: paid }) : t('checkin.done')) : el('b', { text: t('checkin.daily') }),
+            done ? stamp(paid ? withValue(t('checkin.paid', { amount: paid }), paid) : t('checkin.done')) : el('b', { text: t('checkin.daily') }),
             streakLabel ? el('span', { text: streakLabel }) : null,
             wallet ? calendarButton() : null,
             !parts && !done && bonus > 0 ? el('span', { text: t('checkin.extra', { amount: bonus }) }) : null)
+        var cny = rewardCny(amount, rate, t('share.locale'))
         var headline = el('div', { class: 'urm-daily-amount', 'aria-live': 'polite' },
-          title, amount > 0 ? el('strong', {}, String(amount), el('small', { text: 'UT' })) : null, compact ? null : parts)
+          title, amount > 0 ? el('strong', {}, String(amount), el('small', { text: 'UT' })) : null,
+          cny ? el('span', { class: 'urm-daily-value', text: cny }) : null, compact ? null : parts)
         box.appendChild(el('div', { class: 'urm-daily-main' },
           el('div', { class: 'urm-daily-art', 'aria-hidden': 'true' },
             el('img', { src: '/uumit-remote/checkin-mascot.webp', alt: '', draggable: 'false' }), icon('sparkles', 17)),
@@ -5030,7 +5359,7 @@ window.__ModuleLoader__.load({
             journey.emit(journey.operation('benefit_visible'), 'access', 'shown')
           }
           var marketURL = base + MODEL_MARKET_PATH
-          features.appendChild(dailyCard(s, marketURL))
+          features.appendChild(dailyCard(s, marketURL, cashToUtRate))
           features.appendChild(featureCard({
             tone: 'model',
             iconName: 'sparkles',
@@ -5042,11 +5371,12 @@ window.__ModuleLoader__.load({
             journeyId: 'model_market_open',
           }))
         }
+        var reward = inviteRegistrationReward(state.shareInvite, t('share.locale'), cashToUtRate)
         features.appendChild(featureCard({
           tone: 'invite',
           iconName: 'gift',
-          title: t(inviteRegistrationReward(state.shareInvite, t('share.locale')).enabled ? 'actions.invite' : 'actions.invitePlain'),
-          description: inviteFeatureDescription(),
+          title: t(reward.enabled ? 'actions.invite' : 'actions.invitePlain'),
+          description: inviteFeatureDescription(reward),
           actionText: t('actions.inviteAction'),
           action: function () { openShare() },
           journeyId: 'share_open',
@@ -5477,7 +5807,7 @@ window.__ModuleLoader__.load({
         if (disposed) return
         // 绑定结果可能与上次相同，主面板会跳过重绘，弹窗仍需结束检查状态。
         if (accessDialog && accessDialog.updateBinding) accessDialog.updateBinding()
-        var key = JSON.stringify([wallet, walletError, walletPending, credited, state.status, state.localUpdate, state.management, state.managementError, state.shareInvite, state.busy, state.message, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide, state.updateRun, state.updateOutcome, i18nIntl(i18n)])
+        var key = JSON.stringify([wallet, walletError, walletPending, credited, cashToUtRate, state.status, state.localUpdate, state.management, state.managementError, state.shareInvite, state.busy, state.message, state.invite, state.dismissed, state.pairAutoTried, state.pairTrying, state.guide, state.updateRun, state.updateOutcome, i18nIntl(i18n)])
         if (!force && key === lastRendered) return
         var active = document.activeElement
         if (!force && active && wrap.contains(active) && active.tagName === 'INPUT' && active.type !== 'radio') return
@@ -5509,7 +5839,7 @@ window.__ModuleLoader__.load({
         }
         if (accessDialog && (s.state !== 'paired' || !s.device || s.device.device_id !== accessDialog.device ||
           (accessDialog.page === 'rename' && (!renameTarget(s) || s.service.entry_url !== accessDialog.url || accessDialog.hasWallet !== dshModelMarketEnabled(s))))) closeAccess()
-        journey.show(accessDialog ? accessDialog.page : share ? 'share' : download ? 'download' : s.state)
+        journey.show(accessDialog ? accessDialog.page : share ? (share.records ? 'invite_records' : 'share') : download ? 'download' : s.state)
         journey.observe(s)
         if (s.state === 'unavailable') {
           view.appendChild(card('', el('p', { class: 'urm-muted', text: t('unavailable') })))
@@ -5556,9 +5886,10 @@ window.__ModuleLoader__.load({
       // 邀请主卡只展示后端当前下发的注册奖励金额；接口不可用时回退到不含金额的说明。
       function loadShareInvite() {
         if (state.shareInviteState !== 'idle') return Promise.resolve()
+        var owner = shareOwner
         state.shareInviteState = 'loading'
         return loadShareInviteResource(false).then(function (r) {
-          if (disposed) return
+          if (disposed || owner !== shareOwner) return
           state.shareInvite = r.ok ? r.data : null
           state.shareInviteState = 'done'
           render(false)
@@ -5589,6 +5920,13 @@ window.__ModuleLoader__.load({
             return
           }
           var prevTier = state.status && state.status.service && state.status.service.tier
+          var owner = r.data && r.data.state === 'paired' && r.data.device && r.data.device.device_id || ''
+          if (shareOwner !== owner) {
+            closeShare()
+            shareOwner = owner
+            shareInviteCache = shareInviteFlight = state.shareInvite = null
+            state.shareInviteState = 'idle'
+          }
           state.status = r.data
           journey.attach(r.data)
           syncWallet(r.data, false)
@@ -5608,7 +5946,10 @@ window.__ModuleLoader__.load({
           }
           var tier = s && s.service && s.service.tier
           var p = tier === 'granted' && (force || prevTier !== 'granted' || !state.management) ? loadManagement() : Promise.resolve()
-          if (s && s.state === 'paired' && state.shareInviteState === 'idle') loadShareInvite()
+          if (s && s.state === 'paired') {
+            syncRewardRate()
+            if (state.shareInviteState === 'idle') loadShareInvite()
+          }
           if (tier !== 'granted') {
             state.invite = null
             state.management = null
@@ -5651,6 +5992,7 @@ window.__ModuleLoader__.load({
         clearTimeout(pollTimer)
         downloadWatches.slice().forEach(stopDownloadWatch)
         clearTimeout(toastTimer)
+        clearDailyCredit()
         closeShare()
         closeDownload()
         removeAddressQr()
@@ -6864,6 +7206,7 @@ window.__ModuleLoader__.load({
     module.exports.mountManager = mountManager
     module.exports.isLocalPage = isLocalPage
     module.exports.checkinLabel = checkinLabel
+    module.exports.rewardCny = rewardCny
     module.exports.dshModelMarketEnabled = dshModelMarketEnabled
     module.exports.ensureFooterHost = ensureFooterHost
     module.exports.dropStaleFooterHosts = dropStaleFooterHosts

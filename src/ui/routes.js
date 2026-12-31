@@ -224,13 +224,17 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
     return status
   }
 
-  async function withCurrentDevice(body, call) {
-    const deviceId = requireBenefit().device?.device_id
+  async function withCurrentDevice(body, call, currentStatus = requireBenefit) {
+    const pairedId = () => {
+      const status = currentStatus()
+      return status.state === 'paired' && status.device?.device_id
+    }
+    const deviceId = pairedId()
     if (!deviceId || body?.device_id !== deviceId) {
       throw Object.assign(new Error('绑定设备已变化，请刷新'), { status: 409, code: 'DEVICE_CHANGED' })
     }
     const result = await call()
-    if (requireBenefit().device?.device_id !== deviceId) {
+    if (pairedId() !== deviceId) {
       throw Object.assign(new Error('绑定设备已变化，请刷新'), { status: 409, code: 'DEVICE_CHANGED' })
     }
     return result
@@ -303,6 +307,12 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
       }
       return agent.api.desktopWalletSummary()
     },
+    // 邀请和签到共用公开的兑换比例，不需要钱包权限，也不透传其他平台配置。
+    'GET /api/reward-rate': async () => {
+      const configs = await agent.api.publicConfigs()
+      const rate = configs?.['currency.cash_to_ut_rate']
+      return { cash_to_ut_rate: Number.isSafeInteger(rate) && rate > 0 ? rate : null }
+    },
     'GET /api/client-download': async () => agent.clientDownload(),
     'POST /api/client-events': async (body) => {
       if (body.journey === true) return reportJourney(agent, body)
@@ -343,6 +353,21 @@ export function createManagementHandler({ agent, connection, log = {}, locale: l
       } catch (err) {
         log.warn?.(`invite poster qr failed: ${err && err.message}`)
         return invite
+      }
+    },
+    // 设备与游标只放在本机请求体中。平台按设备凭证查本人记录，与签到开关无关。
+    'POST /api/share-invite/records': async (body) => {
+      const cursor = typeof body.cursor === 'string' ? body.cursor : ''
+      const page = await withCurrentDevice(body, () => agent.api.desktopInviteRecords(cursor), () => agent.status())
+      if (!Array.isArray(page?.items)) throw new Error('邀请记录响应无效')
+      return {
+        items: page.items.map((row) => ({
+          invitee_nickname: row.invitee_nickname,
+          registered_at: row.registered_at,
+          registration_reward_status: row.registration_reward_status,
+          registration_reward_ut: row.registration_reward_status === 'issued' ? row.registration_reward_ut : null,
+        })),
+        next_cursor: page.has_more && typeof page.next_cursor === 'string' && page.next_cursor !== cursor ? page.next_cursor : null,
       }
     },
     'GET /api/share-poster/backgrounds': async () => normalizePosterBackgrounds(await agent.api.invitePosterBackgrounds()),
